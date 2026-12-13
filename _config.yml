@@ -12,8 +12,12 @@ plugins:
 # Build Settings (GitHub Pages: docs/)
 source: src
 destination: docs
-url: "https://drive.jiny.dev"
+url: "https://drive.jiny.app"
 baseurl: ""
+
+include:
+  - .nojekyll
+  - CNAME
 
 markdown: kramdown
 kramdown:
