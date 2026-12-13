@@ -1,0 +1,190 @@
+<style>
+.jd-hero {
+  background: radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.18), transparent 46%),
+              linear-gradient(135deg, #091328 0%, #143269 52%, #293285 100%);
+  color: #f8fafc;
+  padding: 4.5rem 1.5rem 4rem;
+}
+.jd-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+.jd-hero-title {
+  font-size: clamp(2rem, 4vw, 2.95rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+.jd-hero-subtitle {
+  font-size: 1.08rem;
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin-top: 1.1rem;
+  margin-bottom: 1.85rem;
+}
+.jd-btn-cyan {
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+  color: #ffffff !important;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 10px 24px -6px rgba(56, 189, 248, 0.5);
+}
+.jd-btn-cyan:hover {
+  background: linear-gradient(135deg, #7dd3fc 0%, #3b82f6 100%);
+  transform: translateY(-1px);
+}
+.jd-btn-ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff !important;
+  font-weight: 600;
+}
+.jd-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+}
+.jd-dual-icon-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 0.5rem;
+}
+.jd-dual-icon-stage::before {
+  content: "";
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(99, 102, 241, 0.08) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+.jd-icon-tile {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+.jd-icon-tile img {
+  width: 138px;
+  height: 138px;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.45));
+  transition: transform 0.3s ease;
+}
+.jd-icon-tile:hover img {
+  transform: translateY(-5px) scale(1.03);
+}
+.jd-sync-pulse {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  color: #7dd3fc;
+  font-weight: 800;
+  font-size: 1rem;
+}
+.jd-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.15rem;
+  height: 100%;
+  background: #ffffff;
+}
+.jd-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 28px -10px rgba(15, 23, 42, 0.12);
+  border-color: #2563eb;
+}
+.jd-pill-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+.jd-arch-band {
+  background: #f1f5f9;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 3.75rem 0;
+  margin-bottom: 3.5rem;
+}
+.jd-node-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 12px 26px -14px rgba(15, 23, 42, 0.18);
+  height: 100%;
+}
+.jd-node-card.is-dark {
+  background: linear-gradient(135deg, #0b1630 0%, #173a7a 100%);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #f8fafc;
+}
+</style>
+
+<section class="jd-hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7 text-center text-lg-start">
+        <div class="jd-hero-badge">
+          <span>Private Multi-Server Drive · macOS · Windows · iOS · Android</span>
+        </div>
+        <h1 class="jd-hero-title">
+          내 Mac과 Windows가 곧<br>초고속 개인 클라우드 드라이브
+        </h1>
+        <p class="jd-hero-subtitle">
+          Docker·포트포워딩·월간 클라우드 용량 구독 없이 보유한 <strong>Mac(Intel·Apple Silicon)</strong>과
+          <strong>Windows PC(x64·ARM64)</strong>를 원클릭 개인 스토리지 서버로 전환하세요.
+          <strong>Finder · Windows 파일 탐색기 좌측 사이드바</strong>에 여러 서버(<strong>맥1 ⇄ 윈도우1 ⇄ 맥2</strong>)를
+          동시에 마운트하고, <strong>QUIC + TLS 1.3</strong>으로 초고속 스트리밍 및 서버 간 양방향 동기화를 실행합니다.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+          <a href="{{ '/feature.html' | relative_url }}" class="btn jd-btn-cyan btn-lg px-4 py-2 rounded-pill">
+            핵심 주요 기능 보기 →
+          </a>
+          <a href="{{ '/start/' | relative_url }}" class="btn jd-btn-ghost btn-lg px-4 py-2 rounded-pill">
+            설치 및 시작 가이드
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-5 text-center">
+        <div class="jd-dual-icon-stage">
+          <div class="jd-icon-tile">
+            <img src="{{ '/assets/img/jinydrive_server_icon.png' | relative_url }}" alt="JinyDrive Server 앱 아이콘" width="138" height="138">
+            <span class="small fw-semibold text-white">JinyDrive Server</span>
+          </div>
+          <span class="jd-sync-pulse" aria-hidden="true">⇄</span>
+          <div class="jd-icon-tile">
+            <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}" alt="JinyDrive Client 앱 아이콘" width="138" height="138">
+            <span class="small fw-semibold text-white">JinyDrive Client</span>
+          </div>
+        </div>
+        <div class="mt-2 small text-white-50">
+          클라이언트 전 플랫폼 무료 · 서버 1회 영구 소장 옵션<br>
+          Mac App Store · Microsoft Store · iOS · Android
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

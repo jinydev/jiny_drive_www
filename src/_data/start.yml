@@ -1,0 +1,10 @@
+title: "시작하기 (Start)"
+main:
+  - title: "시작하기 개요"
+    url: "/start/"
+  - title: "1.1 설치 및 플랫폼 구성"
+    url: "/start/01-설치-및-구성.html"
+  - title: "1.2 6자리 PIN · QR 기기 페어링"
+    url: "/start/02-페어링-PIN-QR.html"
+  - title: "1.3 5대 플랫폼 호환성 가이드"
+    url: "/start/03-플랫폼별-지원.html"

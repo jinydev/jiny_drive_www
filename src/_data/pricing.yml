@@ -1,0 +1,8 @@
+title: "가격 및 약관"
+main:
+  - title: "가격 및 라이선스 정책"
+    url: "/pricing.html"
+  - title: "이용약관 (Terms of Use)"
+    url: "/terms.html"
+  - title: "개인정보 처리방침 (Privacy Policy)"
+    url: "/privacy.html"

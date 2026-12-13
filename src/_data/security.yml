@@ -1,0 +1,8 @@
+title: "보안 및 프로토콜"
+main:
+  - title: "보안 아키텍처 개요"
+    url: "/security/"
+  - title: "5.1 jinydrive.v1 · QUIC + TLS 1.3 통신"
+    url: "/security/01-QUIC-TLS13-프로토콜.html"
+  - title: "5.2 무팝업 격리 TLS 키체인 & Ed25519 인증"
+    url: "/security/02-격리키체인-Ed25519-인증.html"

@@ -1,0 +1,46 @@
+{% assign current_url = page.url | url_decode %}
+{% assign url_parts = current_url | split: '/' %}
+{% assign top_dir = url_parts[1] %}
+
+{% assign section_data = site.data.navigation %}
+{% if top_dir == "feature.html" %}
+  {% assign section_data = site.data.feature %}
+{% elsif top_dir == "pricing.html" or top_dir == "terms.html" or top_dir == "privacy.html" %}
+  {% assign section_data = site.data.pricing %}
+{% elsif top_dir == "start" %}
+  {% assign section_data = site.data.start %}
+{% elsif top_dir == "server" %}
+  {% assign section_data = site.data.server %}
+{% elsif top_dir == "client" %}
+  {% assign section_data = site.data.client %}
+{% elsif top_dir == "multisync" %}
+  {% assign section_data = site.data.multisync %}
+{% elsif top_dir == "security" %}
+  {% assign section_data = site.data.security %}
+{% endif %}
+
+{% assign part_data = section_data.main %}
+{% assign section_heading = section_data.title | default: "JinyDrive 공식 가이드" %}
+
+<nav class="bd-links w-100" id="bd-docs-nav" aria-label="문서 탐색">
+  <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
+    <li class="bd-links-group py-2">
+      <strong class="bd-links-heading d-flex w-100 align-items-center fw-semibold mb-2">
+        {{ section_heading }}
+      </strong>
+      <ul class="list-unstyled fw-normal pb-2 small">
+        {% for item in part_data %}
+        {% assign is_current = false %}
+        {% if current_url == item.url %}{% assign is_current = true %}{% endif %}
+        <li>
+          <a href="{{ item.url | relative_url }}"
+            class="bd-links-link d-inline-block rounded {% if is_current %}active{% endif %}"
+            {% if is_current %}aria-current="page"{% endif %}>
+            {{ item.title }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </li>
+  </ul>
+</nav>
