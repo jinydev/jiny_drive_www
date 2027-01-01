@@ -1,7 +1,11 @@
-title: "가격 및 약관"
+title: "정책 및 지원"
 main:
   - title: "가격 및 라이선스 정책"
     url: "/pricing.html"
+  - title: "다운로드 센터"
+    url: "/download.html"
+  - title: "고객 지원 및 FAQ"
+    url: "/support.html"
   - title: "이용약관 (Terms of Use)"
     url: "/terms.html"
   - title: "개인정보 처리방침 (Privacy Policy)"

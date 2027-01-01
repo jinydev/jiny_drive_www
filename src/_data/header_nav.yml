@@ -1,14 +1,54 @@
 - title: 주요 기능
   url: /feature.html
+  match: /feature
 - title: 가격 및 정책
   url: /pricing.html
-- title: 시작하기
+  match: /pricing
+  show_downloads: true
+  children:
+    - title: 가격 정책 (Free · Basic · Pro)
+      desc: 클라이언트 영구 무료 · 30일 무카드 Pro 체험 · 3단계 플랜
+      url: /pricing.html
+    - title: 👑 평생 구매 라이선스
+      desc: 1회 결제 영구 소유 ($79.99 단일 OS · $99.99 All-Platform)
+      url: /pricing.html#lifetime
+    - title: 앱스토어 배포
+      desc: Mac App Store · Microsoft Store · App Store · Google Play
+      url: /pricing.html#app-stores
+    - title: 독립 설치판 & 시리얼 키
+      desc: Windows Setup.exe / Portable ZIP · 3-트랙 하이브리드 키
+      url: /pricing.html#direct-purchase
+- title: 사용자 매뉴얼
   url: /start/
+  match: /start
+  children:
+    - title: 시작하기 & 페어링
+      desc: 5대 플랫폼 설치, 6자리 PIN · QR 코드 연결
+      url: /start/
+    - title: 서버 운영 (Mac · Windows)
+      desc: macOS Universal · Windows MSIX/독립형 · 방화벽 · 외장 디스크 보호
+      url: /server/
+    - title: 클라이언트 & 탐색기
+      desc: Finder 좌측 사이드바 · Windows Cloud Files · 기간 지정 오프라인 유지
+      url: /client/
+    - title: 멀티 서버 동기화
+      desc: 맥1 ⇄ 윈도우1 ⇄ 맥2 양방향 동기화 · CLI 자동화
+      url: /multisync/
+    - title: 보안 · 프로토콜
+      desc: QUIC+TLS 1.3 (24860) · 무팝업 격리 TLS · Ed25519
+      url: /security/
 - title: 서버 운영
   url: /server/
+  match: /server
 - title: 클라이언트
   url: /client/
-- title: 멀티 서버 동기화
+  match: /client
+- title: 멀티 서버
   url: /multisync/
-- title: 보안·프로토콜
+  match: /multisync
+- title: 보안
   url: /security/
+  match: /security
+- title: 업데이트
+  url: /changelog.html
+  match: /changelog

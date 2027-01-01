@@ -1,8 +1,45 @@
+<style>
+  .jd-plat-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .jd-plat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.16);
+  }
+  .jd-plat-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0f172a;
+    border-bottom: 1px solid #eef2f6;
+  }
+  .jd-plat-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .jd-plat-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+</style>
+
 <section class="container my-5">
   <div class="text-center mb-4">
     <span class="jd-pill-tag mb-2" style="background: #ecfeff; color: #0e7490;">ALL-PLATFORM NATIVE ECOSYSTEM</span>
-    <h2 class="fw-bold text-dark">macOS · Windows · iOS · Android 완전 호환</h2>
-    <p class="text-secondary">
+    <h2 class="fw-bold text-dark">macOS · Windows · iOS · iPadOS · Android 완전 호환</h2>
+    <p class="text-secondary mx-auto" style="max-width: 700px;">
       각 운영체제의 공식 네이티브 프레임워크로 구현해 가볍고 빠르며, 모든 플랫폼이 동일한
       <code>jinydrive.v1</code> 프로토콜과 NFC 한글 정규화로 100% 호환됩니다.
     </p>
@@ -10,50 +47,66 @@
 
   <div class="row g-4">
     <div class="col-md-6 col-lg-3">
-      <div class="jd-card p-4 d-flex flex-column">
-        <span class="jd-pill-tag mb-2 align-self-start" style="background: #f1f5f9; color: #0f172a;">macOS 14+ · Universal</span>
-        <h3 class="h5 fw-bold text-dark mb-2">JinyDrive Server (Mac)</h3>
-        <p class="small text-secondary flex-grow-1 lh-base mb-2">
-          <strong>Pure Swift 6 (<code>arm64</code> + <code>x86_64</code>)</strong>.
-          구형 Intel Mac 운영부터 Apple Silicon 테스트까지 단일 바이너리. 콘솔 데몬(<code>jinydrive-serverd</code>) + 6탭 SwiftUI 컨트롤러 + 격리 TLS 키체인.
-        </p>
-        <div class="small text-muted">FSEvents · SQLite WAL+FTS5 · IOPMAssertion</div>
+      <div class="jd-plat-card">
+        <div class="jd-plat-thumb">
+          <img src="{{ '/assets/img/visuals/feat_06_cli_daemon.jpg' | relative_url }}" alt="macOS JinyDrive Server" loading="lazy">
+        </div>
+        <div class="jd-plat-body">
+          <span class="jd-pill-tag mb-2 align-self-start" style="background: #f1f5f9; color: #0f172a;">macOS 14+ · Universal</span>
+          <h3 class="h5 fw-bold text-dark mb-2">JinyDrive Server (Mac)</h3>
+          <p class="small text-secondary flex-grow-1 lh-base mb-3">
+            <strong>Swift 6 (<code>arm64</code> + <code>x86_64</code>)</strong>. Intel Mac과 Apple Silicon 단일 바이너리, 6탭 SwiftUI 컨트롤러, 격리 TLS 키체인.
+          </p>
+          <div class="small text-muted border-top pt-2">FSEvents · SQLite WAL · IOPMAssertion</div>
+        </div>
       </div>
     </div>
 
     <div class="col-md-6 col-lg-3">
-      <div class="jd-card p-4 d-flex flex-column">
-        <span class="jd-pill-tag mb-2 align-self-start" style="background: #dbeafe; color: #1d4ed8;">macOS 14+ · Finder 통합</span>
-        <h3 class="h5 fw-bold text-dark mb-2">JinyDrive Client (Mac)</h3>
-        <p class="small text-secondary flex-grow-1 lh-base mb-2">
-          <strong><code>NSFileProviderReplicatedExtension</code></strong> 기반 Finder 좌측 사이드바 마운트,
-          상단 메뉴바 실시간 상태 아이콘, <code>서버 간 동기화</code> UI, 우클릭 다른 서버 복사 지원.
-        </p>
-        <div class="small text-muted">App Group 공유 · REVOKED 자동 해제</div>
+      <div class="jd-plat-card">
+        <div class="jd-plat-thumb">
+          <img src="{{ '/assets/img/visuals/feat_01_explorer_mount.jpg' | relative_url }}" alt="macOS Finder Client" loading="lazy">
+        </div>
+        <div class="jd-plat-body">
+          <span class="jd-pill-tag mb-2 align-self-start" style="background: #dbeafe; color: #1d4ed8;">macOS 14+ · Finder 통합</span>
+          <h3 class="h5 fw-bold text-dark mb-2">JinyDrive Client (Mac)</h3>
+          <p class="small text-secondary flex-grow-1 lh-base mb-3">
+            <strong>Finder 좌측 <code>위치</code></strong> &amp; <code>~/JinyDrive</code> 마운트, 기간 지정 오프라인 유지, 상단 메뉴바 상태 표시, 멀티 서버 동기화.
+          </p>
+          <div class="small text-muted border-top pt-2">FileProvider · REVOKED 자동 해제</div>
+        </div>
       </div>
     </div>
 
     <div class="col-md-6 col-lg-3">
-      <div class="jd-card p-4 d-flex flex-column">
-        <span class="jd-pill-tag mb-2 align-self-start" style="background: #e0f2fe; color: #0369a1;">Windows 10/11 · MS Store</span>
-        <h3 class="h5 fw-bold text-dark mb-2">JinyDrive for Windows</h3>
-        <p class="small text-secondary flex-grow-1 lh-base mb-2">
-          <strong>.NET 8 + WinUI 3 + MSIX (<code>x64</code> · <code>ARM64</code>)</strong>.
-          서버(MsQuic + <code>StartupTask</code>)와 클라이언트(<strong>Cloud Files API <code>cldapi.dll</code></strong> 탐색기 사이드바 마운트) 모두 Microsoft Store 최적화.
-        </p>
-        <div class="small text-muted">Mica Fluent UI · 맥1 ⇄ 윈도우1 양방향 동기화</div>
+      <div class="jd-plat-card">
+        <div class="jd-plat-thumb">
+          <img src="{{ '/assets/img/visuals/platform_windows_dual.jpg' | relative_url }}" alt="Windows JinyDrive Server and Client" loading="lazy">
+        </div>
+        <div class="jd-plat-body">
+          <span class="jd-pill-tag mb-2 align-self-start" style="background: #e0f2fe; color: #0369a1;">Windows 10/11 · Store &amp; 독립형</span>
+          <h3 class="h5 fw-bold text-dark mb-2">JinyDrive for Windows</h3>
+          <p class="small text-secondary flex-grow-1 lh-base mb-3">
+            <strong>.NET 8 + WinUI 3 (<code>x64</code> · <code>ARM64</code>)</strong>. Store MSIX + 독립형 <code>Setup.exe</code>, 네이티브 DNS-SD/mDNS, Cloud Files 탐색기 마운트.
+          </p>
+          <div class="small text-muted border-top pt-2">Mica UI · 원클릭 방화벽 · CLI 동봉</div>
+        </div>
       </div>
     </div>
 
     <div class="col-md-6 col-lg-3">
-      <div class="jd-card p-4 d-flex flex-column">
-        <span class="jd-pill-tag mb-2 align-self-start" style="background: #f3e8ff; color: #7e22ce;">iOS · iPadOS · Android</span>
-        <h3 class="h5 fw-bold text-dark mb-2">JinyDrive Mobile</h3>
-        <p class="small text-secondary flex-grow-1 lh-base mb-2">
-          iPhone/iPad <strong>파일(Files) 앱</strong> 통합, Android <strong>SAF·사진 자동 백업</strong>,
-          QR 스캔 10초 페어링으로 이동 중에도 집·작업실 대용량 원본에 즉시 접근합니다.
-        </p>
-        <div class="small text-muted">클라이언트 영구 무료 · 온디맨드 스트리밍</div>
+      <div class="jd-plat-card">
+        <div class="jd-plat-thumb">
+          <img src="{{ '/assets/img/visuals/platform_mobile_devices.jpg' | relative_url }}" alt="iOS iPadOS Android Mobile Client" loading="lazy">
+        </div>
+        <div class="jd-plat-body">
+          <span class="jd-pill-tag mb-2 align-self-start" style="background: #f3e8ff; color: #7e22ce;">iOS · iPadOS · Android</span>
+          <h3 class="h5 fw-bold text-dark mb-2">JinyDrive Mobile</h3>
+          <p class="small text-secondary flex-grow-1 lh-base mb-3">
+            iPhone/iPad <strong>파일(Files) 앱</strong> 통합 + 미디어 스트림 프록시, Android <strong>SAF · 사진 자동 백업</strong>, QR 10초 페어링.
+          </p>
+          <div class="small text-muted border-top pt-2">클라이언트 영구 무료 · 온디맨드 스트리밍</div>
+        </div>
       </div>
     </div>
   </div>

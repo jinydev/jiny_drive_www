@@ -4,7 +4,7 @@ main:
     url: "/server/"
   - title: "2.1 macOS 서버 (Intel · Apple Silicon)"
     url: "/server/01-macOS-서버-운영.html"
-  - title: "2.2 Windows 서버 (Microsoft Store MSIX)"
+  - title: "2.2 Windows 서버 (MSIX · 독립 설치판)"
     url: "/server/02-Windows-서버-운영.html"
   - title: "2.3 공유 폴더 & 외장 디스크 보호"
     url: "/server/03-공유폴더-외장디스크보호.html"

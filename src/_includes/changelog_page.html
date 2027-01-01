@@ -1,0 +1,66 @@
+<style>
+  .jdc-hero {
+    background-color: #0b1120;
+    background-image:
+      linear-gradient(180deg, rgba(11, 17, 32, 0.72) 0%, rgba(11, 17, 32, 0.88) 100%),
+      url("{{ '/assets/img/visuals/feat_06_cli_daemon.jpg' | relative_url }}");
+    background-size: cover;
+    background-position: center;
+    color: #f8fafc;
+    padding: 4rem 0 3.6rem;
+  }
+  .jdc-release {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 1.85rem;
+    box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.14);
+  }
+</style>
+
+<section class="jdc-hero text-center">
+  <div class="container">
+    <span class="badge rounded-pill px-3 py-2 mb-3" style="background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45);">
+      RELEASE NOTES
+    </span>
+    <h1 class="fw-bold text-white mb-2">업데이트 노트 (Changelog)</h1>
+    <p class="text-white-50 mx-auto mb-0" style="max-width: 620px;">
+      JinyDrive macOS · Windows · iOS/iPadOS 서버 및 클라이언트의 주요 기능 출시와 보안 강화 내역을 기록합니다.
+    </p>
+  </div>
+</section>
+
+<section class="container my-5" style="max-width: 880px;">
+  <div class="d-flex flex-column gap-4">
+    <article class="jdc-release">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge rounded-pill text-bg-primary px-3 py-2">v1.0.0</span>
+          <h2 class="h4 fw-bold text-dark mb-0">Windows 듀얼 배포 서버 &amp; 네이티브 DNS-SD/mDNS 정식 구축</h2>
+        </div>
+        <span class="small text-secondary">2026.12</span>
+      </div>
+      <ul class="text-secondary small ps-3 mb-0" style="line-height: 1.85;">
+        <li><strong>JinyDrive Server for Windows (<code>JinyDrive_Server_Windows</code>):</strong> 단일 코드베이스에서 Microsoft Store(MSIX)와 독립 설치판(Inno Setup <code>Setup.exe</code> + 무설치 <code>Portable.zip</code> + <code>jinydrive-serverd.exe</code> CLI) 동시 빌드 지원</li>
+        <li><strong>Windows 네이티브 DNS-SD / mDNS (<code>dnsapi.dll</code>):</strong> 별도 Bonjour 설치 없이 <code>_jinydrive._udp.local</code> 자동 광고 + UDP <code>24861</code> LAN 비콘 및 프로브 응답기 도입</li>
+        <li><strong>단일 포트 듀얼 리스너 (<code>24860</code>) &amp; 원클릭 방화벽 허용:</strong> 동일 포트에서 <code>QUIC_TLS + TCP_TLS</code> 동시 수신, MSIX 호환 포트 기반 Windows 방화벽 규칙 원클릭 등록</li>
+        <li><strong>3-트랙 하이브리드 라이선스:</strong> Standalone 전용 오프라인 NIST P-256 키(<code>JDS1-...</code>), Polar.sh MoR, JinyActivate(<code>JDRV-...</code> + 14일 리스 토큰) 구현 및 Store 빌드 컴파일 분리</li>
+      </ul>
+    </article>
+
+    <article class="jdc-release">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge rounded-pill text-bg-secondary px-3 py-2">v0.9.5</span>
+          <h2 class="h4 fw-bold text-dark mb-0">전 플랫폼 Zero-Trust 보안 감사 &amp; iOS/iPadOS 유니버설 클라이언트</h2>
+        </div>
+        <span class="small text-secondary">2026.12</span>
+      </div>
+      <ul class="text-secondary small ps-3 mb-0" style="line-height: 1.85;">
+        <li><strong>Zero-Trust 네트워크 보안 전면 강화:</strong> ±60초 타임스탬프·2분 Nonce 리플레이 차단, Cross-Share IDOR 차단, 업로드 세션 소유권/오프셋 검증, NTFS ReparsePoint/심볼릭 탈출 차단, <code>CurrentUserOnly</code> Named Pipe IPC 적용</li>
+        <li><strong>iOS / iPadOS 유니버설 클라이언트:</strong> Apple 파일(Files) 앱 <code>FileProvider</code> 확장 + 로컬 미디어 스트림 프록시 구현</li>
+        <li><strong>macOS 클라이언트 기간 지정 오프라인 유지:</strong> Finder 우클릭 <code>24시간~90일 / 직접 지정</code> 오프라인 보관 및 자동 클라우드 전환·<code>~/JinyDrive</code> 홈 링크 지원</li>
+      </ul>
+    </article>
+  </div>
+</section>

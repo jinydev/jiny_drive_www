@@ -9,6 +9,15 @@
       </p>
     </div>
 
+    <!-- Wide Editorial Visual Showcase (MarkSketch_www Showcase Band Pattern) -->
+    <div class="mb-4 rounded-4 overflow-hidden border shadow-sm bg-dark" style="border-color: #cbd5e1 !important;">
+      <img src="{{ '/assets/img/visuals/hero_ecosystem.jpg' | relative_url }}"
+           alt="Mac, Windows PC, 외장 SSD, iPad, iPhone이 개인 클라우드로 연결된 JinyDrive 멀티 서버 생태계"
+           class="w-100 d-block"
+           style="max-height: 410px; object-fit: cover;"
+           loading="eager">
+    </div>
+
     <div class="row g-3 align-items-stretch">
       <div class="col-lg-4">
         <div class="jd-node-card">
@@ -21,8 +30,8 @@
           </div>
           <ul class="list-unstyled small text-secondary mb-0">
             <li class="mb-2"><strong>🖥️ 맥1 (Intel / Apple Silicon)</strong><br>8TB 외장 SSD · <code>Volume UUID</code> 분리 보호</li>
-            <li class="mb-2"><strong>🪟 윈도우1 (Windows 11 MSIX)</strong><br>SATA/NVMe RAID · <code>FileSystemWatcher</code></li>
-            <li><strong>🖥️ 맥2 (작업실 Mac mini)</strong><br><code>--name "맥2"</code> 독립 mDNS · 무팝업 격리 TLS</li>
+            <li class="mb-2"><strong>🪟 윈도우1 (Windows 11 Store/독립형)</strong><br>SATA/NVMe RAID · 네이티브 DNS-SD/mDNS</li>
+            <li><strong>🖥️ 맥2 (작업실 Mac mini)</strong><br><code>--name "맥2"</code> 독립 탐색 · 무팝업 격리 TLS</li>
           </ul>
         </div>
       </div>
@@ -30,7 +39,7 @@
       <div class="col-lg-4">
         <div class="jd-node-card is-dark d-flex flex-column justify-content-center text-center">
           <div class="small fw-bold text-info mb-1">ZERO-TRUST TRANSPORT</div>
-          <div class="h5 fw-bold text-white mb-2">QUIC + TLS 1.3 (<code>jinydrive.v1</code>)</div>
+          <div class="h5 fw-bold text-white mb-2">QUIC + TLS 1.3 (<code>24860</code>)</div>
           <p class="small text-white-50 mb-3">
             동일 Wi-Fi에서는 <code>_jinydrive._udp</code> 자동 발견으로 초고속 LAN 직접 전송,
             외부 망에서는 P2P·E2EE Relay로 안전하게 연결합니다.
@@ -53,12 +62,51 @@
             </div>
           </div>
           <ul class="list-unstyled small text-secondary mb-0">
-            <li class="mb-2"><strong>Finder 좌측 <code>위치</code> 사이드바</strong><br><code>NSFileProviderReplicatedExtension</code> 온디맨드 스트리밍</li>
+            <li class="mb-2"><strong>Finder 좌측 <code>위치</code> + <code>~/JinyDrive</code></strong><br><code>NSFileProviderReplicatedExtension</code> 스트리밍</li>
             <li class="mb-2"><strong>Windows 탐색기 좌측 사이드바</strong><br><code>Cloud Files API (cldapi.dll)</code> 네이티브 마운트</li>
-            <li><strong>서버 간 동기화 (<code>맥1 ⇄ 윈도우1</code>)</strong><br>NFC 상대경로 매칭 · 30초 자동 동기화 · 우클릭 교차 복사</li>
+            <li><strong>서버 간 동기화 (<code>맥1 ⇄ 윈도우1</code>)</strong><br>NFC 상대경로 매칭 · 30초 자동 동기화 · 교차 복사</li>
           </ul>
         </div>
       </div>
+    </div>
+
+    <!-- Plain-Language Explainer: What are QUIC & TLS 1.3? -->
+    <div class="row g-3 mt-3">
+      <div class="col-md-6">
+        <div class="p-4 bg-white rounded-4 border h-100" style="border-color: #dbe4f0 !important;">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="badge rounded-pill text-bg-primary px-2 py-1">⚡ QUIC이란?</span>
+            <h3 class="h6 fw-bold text-dark mb-0">HTTP/3 표준 초고속 전송 기술</h3>
+          </div>
+          <p class="small text-secondary mb-2" style="line-height: 1.65;">
+            기존 파일 공유(SMB·FTP)가 쓰는 구형 TCP 대신, 차세대 웹(HTTP/3) 표준인 <strong>UDP 기반 고속 전송 프로토콜</strong>입니다.
+          </p>
+          <ul class="small text-secondary ps-3 mb-0" style="line-height: 1.65;">
+            <li><strong>병목 없는 동시 전송:</strong> 큰 동영상 하나를 받는 중에도 다른 폴더 탐색·문서 열기가 멈추지 않습니다.</li>
+            <li><strong>끊김에 강한 연결:</strong> Wi-Fi ↔ 5G 전환이나 노트북 잠자기 복귀 시에도 재연결이 매우 빠릅니다.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-4 bg-white rounded-4 border h-100" style="border-color: #dbe4f0 !important;">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="badge rounded-pill text-bg-dark px-2 py-1">🔒 TLS 1.3이란?</span>
+            <h3 class="h6 fw-bold text-dark mb-0">최신 금융급 암호화 보안 터널</h3>
+          </div>
+          <p class="small text-secondary mb-2" style="line-height: 1.65;">
+            데이터가 이동하는 모든 구간을 최신 국제 보안 표준으로 <strong>실시간 종단간 암호화</strong>하는 기술입니다.
+          </p>
+          <ul class="small text-secondary ps-3 mb-0" style="line-height: 1.65;">
+            <li><strong>도청·위변조 원천 차단:</strong> 공용 Wi-Fi나 외부 인터넷을 거쳐도 파일 내용과 파일명이 완전히 암호화됩니다.</li>
+            <li><strong>지문 핀닝 + 무팝업:</strong> 서버 인증서 지문을 고정 검증(MITM 방지)하면서도 OS 암호 팝업 없이 자동 연결됩니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-3">
+      <a href="{{ '/security/01-QUIC-TLS13-프로토콜.html' | relative_url }}" class="small fw-bold text-decoration-none">
+        QUIC + TLS 1.3 쉽게 이해하기 &amp; 프로토콜 상세 보기 →
+      </a>
     </div>
   </div>
 </section>

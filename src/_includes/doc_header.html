@@ -1,0 +1,77 @@
+{% assign decoded_url = page.url | url_decode %}
+{% assign top_dir = decoded_url | split: '/' | slice: 1 | first %}
+{% assign kicker_text = "JINYDRIVE GUIDE" %}
+{% assign banner_img = "/assets/img/visuals/hero_ecosystem.jpg" %}
+
+{% if top_dir == "start" %}
+  {% assign kicker_text = "GETTING STARTED · 설치 및 페어링" %}
+  {% if decoded_url contains "02-페어링" %}
+    {% assign banner_img = "/assets/img/visuals/doc_pin_qr_pairing.jpg" %}
+  {% elsif decoded_url contains "03-플랫폼별" %}
+    {% assign banner_img = "/assets/img/visuals/hero_ecosystem.jpg" %}
+  {% elsif decoded_url contains "01-설치" %}
+    {% assign banner_img = "/assets/img/visuals/hero_ecosystem.jpg" %}
+  {% else %}
+    {% assign banner_img = "/assets/img/visuals/hero_ecosystem.jpg" %}
+  {% endif %}
+{% elsif top_dir == "server" %}
+  {% assign kicker_text = "SERVER OPERATIONS · 서버 운영" %}
+  {% if decoded_url contains "01-macOS" %}
+    {% assign banner_img = "/assets/img/visuals/doc_macos_universal.jpg" %}
+  {% elsif decoded_url contains "02-Windows" %}
+    {% assign banner_img = "/assets/img/visuals/platform_windows_dual.jpg" %}
+  {% elsif decoded_url contains "03-공유폴더" %}
+    {% assign banner_img = "/assets/img/visuals/feat_05_external_ssd.jpg" %}
+  {% elsif decoded_url contains "04-기기권한" %}
+    {% assign banner_img = "/assets/img/visuals/doc_acl_permissions.jpg" %}
+  {% else %}
+    {% assign banner_img = "/assets/img/visuals/feat_06_cli_daemon.jpg" %}
+  {% endif %}
+{% elsif top_dir == "client" %}
+  {% assign kicker_text = "CLIENT & MOUNTS · 탐색기 마운트" %}
+  {% if decoded_url contains "02-Windows" %}
+    {% assign banner_img = "/assets/img/visuals/platform_windows_dual.jpg" %}
+  {% elsif decoded_url contains "03-오프라인핀" %}
+    {% assign banner_img = "/assets/img/visuals/feat_02_timed_offline.jpg" %}
+  {% else %}
+    {% assign banner_img = "/assets/img/visuals/feat_01_explorer_mount.jpg" %}
+  {% endif %}
+{% elsif top_dir == "multisync" %}
+  {% assign kicker_text = "MULTI-SERVER SYNC · 다중 서버 동기화" %}
+  {% if decoded_url contains "03-CLI" %}
+    {% assign banner_img = "/assets/img/visuals/doc_cli_automation.jpg" %}
+  {% else %}
+    {% assign banner_img = "/assets/img/visuals/feat_03_multisync.jpg" %}
+  {% endif %}
+{% elsif top_dir == "security" %}
+  {% assign kicker_text = "ZERO-TRUST SECURITY · 보안 & 프로토콜" %}
+  {% if decoded_url contains "01-QUIC" %}
+    {% assign banner_img = "/assets/img/visuals/doc_quic_multistream.jpg" %}
+  {% elsif decoded_url contains "02-격리키체인" %}
+    {% assign banner_img = "/assets/img/visuals/doc_tls13_keychain.jpg" %}
+  {% else %}
+    {% assign banner_img = "/assets/img/visuals/feat_04_zerotrust_security.jpg" %}
+  {% endif %}
+{% elsif top_dir == "support.html" %}
+  {% assign kicker_text = "SUPPORT & FAQ · 고객 지원" %}
+  {% assign banner_img = "/assets/img/visuals/doc_firewall_ports.jpg" %}
+{% elsif top_dir == "terms.html" or top_dir == "privacy.html" %}
+  {% assign kicker_text = "LEGAL & POLICY · 정책" %}
+  {% assign banner_img = "" %}
+{% endif %}
+
+<div class="mb-4">
+  <div class="jd-doc-header justify-content-between">
+    <span class="jd-doc-kicker">{{ kicker_text }}</span>
+    <span class="jd-doc-ver">jinydrive.v1 · v{{ site.data.footer.version | default: "1.0.0" }}</span>
+  </div>
+  {% if banner_img != "" %}
+  <div class="mt-2 rounded-4 overflow-hidden border" style="border-color: #e2e8f0 !important; background: #0f172a;">
+    <img src="{{ banner_img | relative_url }}"
+         alt="{{ page.title | strip_html | escape }}"
+         class="w-100 d-block"
+         style="aspect-ratio: 16 / 6.2; max-height: 224px; object-fit: cover;"
+         loading="eager">
+  </div>
+  {% endif %}
+</div>

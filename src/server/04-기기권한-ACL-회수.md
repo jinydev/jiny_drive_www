@@ -3,19 +3,117 @@ layout: docs
 title: "2.4 연결 기기 권한(ACL) & 즉시 회수"
 ---
 
-# 2.4 연결 기기 권한(ACL) & 즉시 회수
+# 2.4 페어링 보안 · 연결 기기 권한(ACL) & 즉시 회수
 
-## 기기 × 공유 폴더 세분화 ACL
-연결된 기기마다 공유 폴더별로 3단계 권한을 독립 지정할 수 있습니다.
+JinyDrive 서버는 외부 계정이나 중앙 인증 서버 없이 **1회용 6자리 PIN/QR 페어링 + 관리자 수동 승인 + Ed25519 공개키 서명**으로 기기를 신뢰하고, 공유 폴더 단위 세분화 권한(ACL)과 즉시 회수(`REVOKED`)를 제공합니다.
 
-| 권한 | 탐색/다운로드 | 생성/수정/삭제 | 비고 |
+<section class="jd-doc-section" markdown="1">
+
+## 1. Zero-Trust 페어링 보안 절차
+
+<figure class="jd-doc-section-media">
+<img src="{{ '/assets/img/visuals/2d/2d_pairing_pin_qr.jpg' | relative_url }}" alt="Zero-Trust 1회용 6자리 PIN 및 QR 코드 페어링 보안" loading="lazy">
+</figure>
+
+<div class="jd-doc-section-intro" markdown="1">
+
+페어링 코드는 5분 유효 1회용 티켓으로 동작하며, 브루트포스 차단과 소유 증명(PoP) 검증, 서버 관리자의 최종 수동 승인을 모두 통과해야 연결이 열립니다.
+
+1. **5분 유효 1회용 티켓 발급 (`+ 새 기기 연결 (QR/PIN)` / `jinydrive-serverd pair`):** 암호학적 난수로 생성된 **6자리 PIN**과 **256비트 토큰**이 포함된 `jinydrive://pair?v=1&data=...` QR 코드를 발급합니다. 첫 유효 연결 요청 접수 시 즉시 소모됩니다.
+2. **브루트포스 차단 & 공개키 사전 검증:** PIN과 토큰은 **상수 시간(Constant-Time) 비교**로 검증되며 **5회 오입력** 시 티켓이 즉시 폐기(`RATE_LIMITED`)됩니다. Windows 서버는 티켓 소모 전 Ed25519 공개키(32바이트)와 기기명 길이(최대 100자)를 사전 검증합니다.
+3. **승인 대기 큐 & `CheckPairStatus` 소유 증명(PoP):** 대기 요청은 최대 16건 보관되며, 승인 여부를 폴링하는 `CheckPairStatus` RPC조차 Ed25519 디지털 서명과 타임스탬프(±60초)·리플레이 검증을 통과해야 응답합니다.
+4. **관리자 명시적 승인 (`승인` / `연결 승인`):** **`연결 기기 & 권한`** 탭(주황 배지/알림 배너) 또는 CLI(`jinydrive-serverd approve <request-id> [--readonly]`)에서 관리자가 승인해야 접근 권한이 부여됩니다.
+
+</div>
+
+</section>
+
+<section class="jd-doc-section" markdown="1">
+
+## 2. 기기 × 공유 폴더 세분화 ACL 매트릭스
+
+<figure class="jd-doc-section-media">
+<img src="{{ '/assets/img/visuals/2d/2d_acl_matrix.jpg' | relative_url }}" alt="공유 폴더별 읽기/쓰기, 읽기 전용, 접근 차단 ACL 권한 매트릭스" loading="lazy">
+</figure>
+
+<div class="jd-doc-section-intro" markdown="1">
+
+승인된 기기마다 공유 폴더별로 독립된 접근 권한을 부여할 수 있으며, 변경 즉시 DB에 저장되고 연결된 클라이언트에 **`ACL_CHANGED`** Push 이벤트가 실시간 전송됩니다.
+
+| 권한 레벨 | 읽기 / 탐색 / 검색 | 업로드 / 수정 / 삭제 | 클라이언트 표시 및 동작 |
 | :--- | :---: | :---: | :--- |
-| **`READ_WRITE` (읽기/쓰기)** | 허용 | 허용 | 기본 작업 기기 |
-| **`READ` (읽기 전용)** | 허용 | 차단 | Finder/탐색기에 잠금 표시 |
-| **`NONE` (접근 차단)** | 차단 | 차단 | 클라이언트 목록에서 숨김 |
+| **`READ_WRITE` (읽기/쓰기)** | 허용 | 허용 | Finder / 탐색기에서 자유롭게 열람·편집·업로드·삭제 |
+| **`READ` (읽기 전용)** | 허용 | 차단 | 읽기 전용으로 표시되며 쓰기·수정·삭제 요청 시 서버 `FORBIDDEN` 거부 |
+| **`NONE` (접근 차단)** | 차단 | 차단 | 해당 기기의 `ListShares` 목록 및 탐색기에서 완전히 숨김 |
 
-## 즉시 회수 (`REVOKED`) 연동
-분실된 노트북이나 접근을 종료할 기기에서 **`[회수]`**를 누르면:
-1. 서버가 해당 기기의 상태를 `REVOKED`로 전환하고 활성 세션을 즉시 차단합니다.
-2. 클라이언트가 `REVOKED` 응답을 감지하는 즉시 **등록된 서버 프로필, 로컬 캐시 파일, 연관된 서버 간 동기화 규칙, 그리고 Finder/Windows 파일 탐색기 사이드바 마운트를 자동 삭제**합니다.
-3. 추후 같은 기기를 다시 승인할 때는 기존 공개키 행을 안전하게 교체해 제약 오류 없이 재페어링할 수 있습니다.
+</div>
+
+<article class="jd-doc-article" markdown="1">
+
+### GUI · CLI 실시간 권한 전환 & Cross-Share 격리
+
+<div class="jd-doc-article-grid">
+<figure class="jd-doc-article-media">
+<img src="{{ '/assets/img/visuals/2d/2d_ed25519_nonce_replay.jpg' | relative_url }}" alt="GUI와 CLI에서의 실시간 ACL 변경 및 IDOR 방어" loading="lazy">
+</figure>
+<div class="jd-doc-article-body" markdown="1">
+
+- **GUI 변경:** macOS·Windows 서버 **`연결 기기 & 권한`** 탭의 각 기기 카드 아래 폴더별 선택기에서 즉시 전환합니다.
+- **Cross-Share IDOR & Push 스트림 격리:** 모든 파일·검색·다운로드·업로드 RPC는 대상 `itemId`가 권한이 있는 `shareId`에 속하는지와 업로드 세션 소유권(`session.deviceId == device.deviceId`)을 교차 검증합니다. `WatchChanges` 실시간 알림도 읽기 권한이 있는 기기에만 선별 전송됩니다.
+
+</div>
+</div>
+
+<div class="jd-doc-article-wide" markdown="1">
+
+```powershell
+# Windows 서버 CLI에서 특정 기기의 공유 폴더 권한 실시간 변경
+jinydrive-serverd.exe acl <device-id> <share-id> READ
+jinydrive-serverd.exe acl <device-id> <share-id> NONE
+```
+
+</div>
+
+</article>
+
+</section>
+
+<section class="jd-doc-section" markdown="1">
+
+## 3. 즉시 회수 (`REVOKED`) & 목록 삭제
+
+<figure class="jd-doc-section-media">
+<img src="{{ '/assets/img/visuals/2d/2d_revoked_remote_wipe.jpg' | relative_url }}" alt="원격 REVOKED 접근 회수와 클라이언트 자동 정리" loading="lazy">
+</figure>
+
+<div class="jd-doc-section-intro" markdown="1">
+
+분실된 노트북이나 접근을 종료할 기기에서 서버 관리자가 **`접근 회수 (Revoke)`**(또는 CLI `jinydrive-serverd.exe revoke <device-id>`)를 실행하면 서버 차단부터 클라이언트 자동 정리까지 연쇄 동작합니다.
+
+1. **서버 세션 즉시 차단:** 해당 기기 공개키 상태를 `REVOKED`로 전환하고 `REVOKED` 이벤트를 전송한 뒤 활성 QUIC/TCP 연결을 즉시 절단합니다.
+2. **클라이언트 자동 정리:** 클라이언트가 `REVOKED`를 감지하는 즉시 등록된 서버 프로필, 로컬 캐시·오프라인 유지 파일, 서버 간 동기화 규칙, macOS **Finder 사이드바 도메인**(`~/JinyDrive` 링크) / Windows **탐색기 Sync Root**를 자동 제거합니다.
+3. **목록 정리 및 안전한 재페어링:** Windows 서버에서는 `REVOKED` 기기의 **`목록에서 삭제`**(`remove-device`)로 기록을 정리할 수 있으며, 추후 동일 기기를 다시 연결할 때 새 PIN/QR 승인으로 충돌 없이 안전하게 갱신됩니다.
+
+</div>
+
+</section>
+
+<section class="jd-doc-section" markdown="1">
+
+## 4. 클라이언트 주도 연결 해제 (`UnpairDevice` 자동 정리)
+
+<figure class="jd-doc-section-media">
+<img src="{{ '/assets/img/visuals/2d/2d_unpair_local_keep.jpg' | relative_url }}" alt="클라이언트 주도 UnpairDevice 연결 해제와 로컬 작업 파일 보존" loading="lazy">
+</figure>
+
+<div class="jd-doc-section-intro" markdown="1">
+
+사용자가 클라이언트 앱(`캐시 및 설정 → 연결 해제`)이나 `jinydrive-cli disconnect`로 서버 연결을 해제하면, 로컬 프로필을 지우기 전에 먼저 Ed25519 서명된 **`UnpairDevice`** RPC를 서버에 전송합니다.
+
+- **서버 기기 목록 자동 삭제:** 서버는 서명된 본인 기기의 레코드, ACL 권한, 진행 중이던 업로드 세션을 DB에서 즉시 삭제하고 활성 연결을 정리하며, 서버 대시보드의 **연결 기기 목록을 실시간으로 갱신**합니다.
+- **클라이언트 작업 파일 보존:** macOS 클라이언트 측에서는 `~/JinyDrive`가 일반 로컬 폴더로 전환되어 다운로드·수정하던 파일이 안전하게 보존됩니다.
+- **오프라인 폴백:** 서버가 꺼져 있거나 네트워크에 연결되어 있지 않아도 클라이언트의 로컬 연결 해제와 파일 보존은 중단 없이 완료됩니다.
+
+</div>
+
+</section>

@@ -1,0 +1,223 @@
+<style>
+  .jdd-hero {
+    background-color: #0b1120;
+    background-image:
+      linear-gradient(180deg, rgba(11, 17, 32, 0.65) 0%, rgba(11, 17, 32, 0.85) 100%),
+      url("{{ '/assets/img/visuals/hero_ecosystem.jpg' | relative_url }}");
+    background-size: cover;
+    background-position: center;
+    color: #f8fafc;
+    padding: 4.25rem 0 3.85rem;
+  }
+  .jdd-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 26px -16px rgba(15, 23, 42, 0.14);
+  }
+  .jdd-card-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    overflow: hidden;
+    background: #0f172a;
+    border-bottom: 1px solid #eef2f6;
+  }
+  .jdd-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .jdd-card-body {
+    padding: 1.45rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  .jdd-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
+  }
+</style>
+
+<section class="jdd-hero text-center">
+  <div class="container">
+    <span class="badge rounded-pill px-3 py-2 mb-3" style="background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45);">
+      DOWNLOAD CENTER · v{{ site.data.footer.version | default: "1.0.0" }}
+    </span>
+    <h1 class="fw-bold text-white mb-3" style="font-size: clamp(1.9rem, 3.6vw, 2.75rem);">
+      JinyDrive 다운로드 &amp; 설치 허브
+    </h1>
+    <p class="text-white-50 mx-auto mb-4" style="max-width: 680px;">
+      서버와 클라이언트를 분리해 필요한 기기에만 설치하세요. 모든 클라이언트는 영구 무료이며,
+      Windows 서버는 Microsoft Store(MSIX)와 독립 설치판(Setup.exe · Portable ZIP) 중 선택할 수 있습니다.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <a href="#windows" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold">🪟 Windows</a>
+      <a href="#macos" class="btn btn-outline-light btn-sm rounded-pill px-3">🍎 macOS</a>
+      <a href="#mobile" class="btn btn-outline-light btn-sm rounded-pill px-3">📱 iOS · iPadOS · Android</a>
+      <a href="#cli" class="btn btn-outline-light btn-sm rounded-pill px-3">⌨️ 콘솔 데몬 CLI</a>
+    </div>
+  </div>
+</section>
+
+<!-- Windows -->
+<section id="windows" class="container my-5 pt-2" style="scroll-margin-top: 90px;">
+  <div class="mb-4">
+    <span class="jdd-badge" style="background: #e0f2fe; color: #0369a1;">WINDOWS 10 (19041+) · WINDOWS 11 · x64 &amp; ARM64</span>
+    <h2 class="fw-bold text-dark">Windows용 JinyDrive (Store MSIX · 독립 설치판)</h2>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="jdd-card">
+        <div class="jdd-card-thumb">
+          <img src="{{ '/assets/img/visuals/platform_windows_dual.jpg' | relative_url }}" alt="Windows Microsoft Store MSIX 서버" loading="lazy">
+        </div>
+        <div class="jdd-card-body">
+          <span class="jdd-badge align-self-start" style="background: #dbeafe; color: #1d4ed8;">Microsoft Store · 권장</span>
+          <h3 class="h5 fw-bold text-dark">JinyDrive Server (MSIX)</h3>
+          <p class="small text-secondary flex-grow-1">
+            WinUI 3 Mica Fluent 대시보드, 원클릭 방화벽 허용(<code>24860</code>/<code>24861</code>), 네이티브 Windows DNS-SD/mDNS, <code>StartupTask</code> 자동 시작 지원.
+          </p>
+          <a href="{{ '/server/02-Windows-서버-운영.html' | relative_url }}" class="btn btn-primary rounded-pill fw-semibold">Windows 서버 가이드 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="jdd-card">
+        <div class="jdd-card-thumb">
+          <img src="{{ '/assets/img/visuals/feat_06_cli_daemon.jpg' | relative_url }}" alt="Windows 독립 설치판 및 CLI 데몬" loading="lazy">
+        </div>
+        <div class="jdd-card-body">
+          <span class="jdd-badge align-self-start" style="background: #fef3c7; color: #b45309;">독립 설치판 · 폐쇄망/CLI 포함</span>
+          <h3 class="h5 fw-bold text-dark">JinyDrive Server Standalone</h3>
+          <p class="small text-secondary flex-grow-1">
+            Inno Setup 설치 마법사(<code>Setup_1.0.0_x64.exe</code> / <code>ARM64.exe</code>)와 무설치 <code>Portable.zip</code>. 단일 파일 <strong><code>jinydrive-serverd.exe</code></strong> 동봉.
+          </p>
+          <a href="{{ '/pricing.html#direct-purchase' | relative_url }}" class="btn btn-dark rounded-pill fw-semibold">독립 설치판 &amp; 라이선스 안내 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="jdd-card">
+        <div class="jdd-card-thumb">
+          <img src="{{ '/assets/img/visuals/feat_01_explorer_mount.jpg' | relative_url }}" alt="Windows 탐색기 Cloud Files 클라이언트" loading="lazy">
+        </div>
+        <div class="jdd-card-body">
+          <span class="jdd-badge align-self-start" style="background: #dcfce7; color: #15803d;">100% 무료 · Cloud Files API</span>
+          <h3 class="h5 fw-bold text-dark">JinyDrive Client (Windows)</h3>
+          <p class="small text-secondary flex-grow-1">
+            Windows 파일 탐색기 좌측 사이드바에 서버별 가상 드라이브 마운트(<code>cldapi.dll</code>), 온디맨드 하이드레이션, 멀티 서버 동기화 지원.
+          </p>
+          <a href="{{ '/client/02-Windows-탐색기-마운트.html' | relative_url }}" class="btn btn-outline-primary rounded-pill fw-semibold">Windows 탐색기 마운트 가이드 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- macOS -->
+<section id="macos" class="py-5" style="background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; scroll-margin-top: 80px;">
+  <div class="container">
+    <div class="mb-4">
+      <span class="jdd-badge" style="background: #f1f5f9; color: #0f172a;">macOS 14.0+ SONOMA · UNIVERSAL BINARY (APPLE SILICON + INTEL)</span>
+      <h2 class="fw-bold text-dark">macOS용 JinyDrive (Universal Binary)</h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="jdd-card">
+          <div class="jdd-card-thumb">
+            <img src="{{ '/assets/img/visuals/feat_05_external_ssd.jpg' | relative_url }}" alt="macOS JinyDrive Server 및 외장 SSD" loading="lazy">
+          </div>
+          <div class="jdd-card-body">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <img src="{{ '/assets/img/jinydrive_server_icon.png' | relative_url }}" alt="" width="40" height="40">
+              <div>
+                <h3 class="h5 fw-bold text-dark mb-0">JinyDrive Server (macOS)</h3>
+                <div class="small text-secondary"><code>arm64</code> + <code>x86_64</code> 단일 Universal 앱</div>
+              </div>
+            </div>
+            <p class="small text-secondary flex-grow-1">
+              6탭 SwiftUI 컨트롤러, 격리 TLS 키체인(무팝업), FSEvents 실시간 감시, 외장 SSD <code>Volume UUID</code> 보호, <code>IOPMAssertion</code> 절전 방지.
+            </p>
+            <a href="{{ '/server/01-macOS-서버-운영.html' | relative_url }}" class="btn btn-outline-dark rounded-pill fw-semibold">macOS 서버 운영 가이드 →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="jdd-card">
+          <div class="jdd-card-thumb">
+            <img src="{{ '/assets/img/visuals/feat_02_timed_offline.jpg' | relative_url }}" alt="macOS Finder 통합 및 기간 지정 오프라인 유지" loading="lazy">
+          </div>
+          <div class="jdd-card-body">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}" alt="" width="40" height="40">
+              <div>
+                <h3 class="h5 fw-bold text-dark mb-0">JinyDrive Client (macOS)</h3>
+                <div class="small text-secondary">100% 무료 · Finder <code>위치</code> + <code>~/JinyDrive</code></div>
+              </div>
+            </div>
+            <p class="small text-secondary flex-grow-1">
+              <code>NSFileProviderReplicatedExtension</code> 내장, 기간 지정 오프라인 유지, 상단 메뉴바 상태 표시, 멀티 서버 양방향 동기화.
+            </p>
+            <a href="{{ '/client/01-macOS-Finder-마운트.html' | relative_url }}" class="btn btn-outline-primary rounded-pill fw-semibold">macOS Finder 마운트 가이드 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile & CLI -->
+<section id="mobile" class="container my-5" style="scroll-margin-top: 90px;">
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="jdd-card">
+        <div class="jdd-card-thumb">
+          <img src="{{ '/assets/img/visuals/platform_mobile_devices.jpg' | relative_url }}" alt="iPhone iPad Android 모바일 클라이언트" loading="lazy">
+        </div>
+        <div class="jdd-card-body">
+          <span class="jdd-badge align-self-start" style="background: #f3e8ff; color: #7e22ce;">iOS · iPadOS · ANDROID (100% 무료)</span>
+          <h3 class="h4 fw-bold text-dark mb-2">모바일 클라이언트</h3>
+          <p class="small text-secondary flex-grow-1">
+            <strong>iPhone / iPad (Universal):</strong> Apple 파일(Files) 앱 <code>FileProvider</code> 통합, 로컬 미디어 스트림 프록시, QR 10초 페어링.<br>
+            <strong>Android:</strong> SAF 파일 브라우저 및 원본 사진·동영상 자동 백업.
+          </p>
+          <a href="{{ '/start/03-플랫폼별-지원.html' | relative_url }}" class="btn btn-outline-dark rounded-pill fw-semibold">5대 플랫폼 호환성 가이드 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="cli" class="col-lg-6" style="scroll-margin-top: 90px;">
+      <div class="jdd-card" style="background: #0f172a; color: #f8fafc; border-color: #1e293b;">
+        <div class="jdd-card-thumb" style="border-bottom-color: #1e293b;">
+          <img src="{{ '/assets/img/visuals/feat_04_zerotrust_security.jpg' | relative_url }}" alt="Zero-Trust CLI 데몬" loading="lazy">
+        </div>
+        <div class="jdd-card-body">
+          <span class="jdd-badge align-self-start" style="background: rgba(56, 189, 248, 0.2); color: #7dd3fc;">HEADLESS CLI DAEMON</span>
+          <h3 class="h4 fw-bold text-white mb-2">무인 서버 &amp; SSH/PowerShell CLI</h3>
+          <p class="small text-white-50 mb-3">
+            GUI 없이 콘솔 단독으로 실행하거나 이미 실행 중인 데스크톱 서버를 원격 명령으로 제어할 수 있습니다.
+          </p>
+          <pre class="p-3 rounded-3 mb-3 small" style="background: #020617; color: #7dd3fc; overflow-x: auto;"><code>jinydrive-serverd run --name "홈서버"
+jinydrive-serverd status
+jinydrive-serverd pair</code></pre>
+          <a href="{{ '/multisync/03-CLI-자동화-가이드.html' | relative_url }}" class="btn btn-outline-info rounded-pill fw-semibold mt-auto">CLI 전체 명령어 보기 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

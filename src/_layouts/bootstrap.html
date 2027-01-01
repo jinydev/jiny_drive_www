@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' http://127.0.0.1:35729 ws://127.0.0.1:35729; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' http://127.0.0.1:35729 ws://127.0.0.1:35729 http://127.0.0.1:35731 ws://127.0.0.1:35731; object-src 'none'; base-uri 'self'; form-action 'self';">
   <link rel="icon" type="image/png" href="{{ '/assets/img/jinydrive_icon.png' | relative_url }}">
 
   {% seo %}
@@ -18,14 +18,22 @@
   <style>
     :root {
       color-scheme: light;
-      --jd-navy-deep: #0b1630;
-      --jd-ocean: #173a7a;
-      --jd-indigo: #2c358c;
+      --jd-navy-top: #111c38;
+      --jd-navy-mid: #1a2d5e;
+      --jd-navy-bot: #28286b;
       --jd-cyan: #38bdf8;
       --jd-blue: #2563eb;
+      --jd-gold: #f59e0b;
       --jd-slate-border: #e2e8f0;
       accent-color: var(--jd-blue);
       scrollbar-color: #94a3b8 #f1f5f9;
+    }
+
+    body {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      color: #1e293b;
+      background-color: #ffffff;
     }
 
     .jd-skip-link {
@@ -35,31 +43,34 @@
       z-index: 2000;
       padding: 0.55rem 1rem;
       border-radius: 0.5rem;
-      background: #0b1630;
+      background: #0f172a;
       color: #ffffff !important;
       font-weight: 700;
       text-decoration: none;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
 
+    /* Top Navbar — MarkSketch_www Signature Style adapted for JinyDrive */
     .bd-navbar {
-      background: linear-gradient(90deg, var(--jd-navy-deep) 0%, var(--jd-ocean) 55%, var(--jd-indigo) 100%) !important;
-      box-shadow: 0 2px 14px rgba(11, 22, 48, 0.22);
+      background: linear-gradient(90deg, var(--jd-navy-top) 0%, var(--jd-navy-mid) 52%, var(--jd-navy-bot) 100%) !important;
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.2);
     }
 
     .bd-navbar .navbar-brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.52rem;
       color: #ffffff !important;
       font-weight: 800;
       letter-spacing: -0.02em;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
     }
 
     .bd-navbar .nav-link {
-      color: rgba(255, 255, 255, 0.84) !important;
+      color: rgba(255, 255, 255, 0.82) !important;
       font-weight: 500;
+      font-size: 0.92rem;
+      white-space: nowrap;
       border-bottom: 2px solid transparent;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
@@ -76,53 +87,159 @@
       border-bottom-color: var(--jd-cyan);
     }
 
-    :where(a:any-link, button):focus-visible {
-      outline: 2px solid var(--jd-cyan);
-      outline-offset: 3px;
-    }
-
-    /* Language Switcher (Right Navbar) */
-    .jd-lang-switcher {
+    /* Top Navbar Dropdown (Desktop Dark Slate Card + Mobile Offcanvas Inline) */
+    .bd-navbar .jd-nav-dropdown-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-    }
-
-    .jd-lang-btn {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      min-inline-size: 28px;
-      min-block-size: 24px;
-      padding: 0.2rem;
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.85);
-      font-size: 0.8rem;
-      font-weight: 600;
-      line-height: 1;
+      justify-content: space-between;
+      gap: 0.32rem;
+      width: 100%;
       cursor: pointer;
-      opacity: 0.65;
-      transition: opacity 0.15s ease, transform 0.15s ease;
     }
 
-    .jd-lang-btn:hover,
-    .jd-lang-btn.is-active {
+    .bd-navbar .jd-nav-dropdown-toggle::after {
+      display: none !important;
+    }
+
+    .jd-nav-chevron {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      opacity: 0.8;
+      transition: transform 0.2s ease, opacity 0.15s ease;
+    }
+
+    .bd-navbar .jd-nav-dropdown-toggle[aria-expanded="true"] .jd-nav-chevron {
+      transform: rotate(180deg);
       opacity: 1;
     }
 
-    .jd-lang-btn:hover {
-      transform: translateY(-1px);
+    .jd-nav-dropdown-menu {
+      min-width: 300px;
+      padding: 0.55rem;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: #0f172a;
+      box-shadow: 0 22px 46px -12px rgba(2, 6, 23, 0.65);
+      margin-top: 0.45rem !important;
     }
 
-    .jd-lang-flag {
-      display: block;
-      inline-size: 24px;
-      block-size: 16px;
-      flex: none;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    .jd-nav-dropdown-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.14rem;
+      padding: 0.6rem 0.82rem;
+      border-radius: 10px;
+      color: #f8fafc !important;
+      text-decoration: none !important;
+      transition: background 0.15s ease;
+    }
+
+    .jd-nav-dropdown-item:hover,
+    .jd-nav-dropdown-item:focus-visible {
+      background: rgba(56, 189, 248, 0.16);
+      color: #ffffff !important;
+      outline: none;
+    }
+
+    .jd-nav-dropdown-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #f8fafc;
+    }
+
+    .jd-nav-dropdown-desc {
+      font-size: 0.74rem;
+      line-height: 1.38;
+      color: #94a3b8;
+    }
+
+    .jd-nav-dropdown-divider {
+      margin: 0.45rem 0.25rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .jd-nav-dl-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.52rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0 !important;
+      text-decoration: none !important;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin: 0.3rem 0.2rem 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .jd-nav-dl-link:hover,
+    .jd-nav-dl-link:focus-visible {
+      background: rgba(37, 99, 235, 0.28);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #ffffff !important;
+      outline: none;
+    }
+
+    .jd-nav-dl-ver {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+
+    .jd-nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.38rem 0.92rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a !important;
+      background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 100%);
+      text-decoration: none !important;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px -6px rgba(56, 189, 248, 0.65);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .jd-nav-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      color: #0f172a !important;
+    }
+
+    @media (min-width: 992px) {
+      .bd-navbar .jd-nav-dropdown-toggle {
+        width: auto;
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      .bd-navbar .jd-nav-dropdown-menu {
+        position: static !important;
+        transform: none !important;
+        float: none;
+        width: 100%;
+        min-width: 0;
+        margin: 0.2rem 0 0.6rem !important;
+        padding: 0.45rem 0.5rem;
+        background: rgba(15, 23, 42, 0.65);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-left: 3px solid #38bdf8;
+        border-radius: 10px;
+        box-shadow: none;
+      }
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 2px solid var(--jd-cyan);
+      outline-offset: 3px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -134,78 +251,9 @@
 
     @media (forced-colors: active) {
       .bd-navbar .nav-link[aria-current="page"],
-      .jd-lang-btn.is-active {
+      .bd-navbar .nav-link.active {
         outline: 2px solid Highlight;
       }
-    }
-
-    blockquote {
-      border-inline-start: solid 4px #2563eb;
-      padding: 0.8rem 1.05rem;
-      background-color: #f0f7ff;
-      border-radius: 0 0.55rem 0.55rem 0;
-      margin: 1.25rem 0;
-    }
-
-    blockquote > p:last-child {
-      margin-bottom: 0;
-    }
-
-    .bd-content table {
-      width: 100%;
-      margin-bottom: 1.5rem;
-      border-collapse: collapse;
-      font-size: 0.94rem;
-    }
-
-    .bd-content table th,
-    .bd-content table td {
-      padding: 0.65rem 0.85rem;
-      border: 1px solid #e2e8f0;
-      vertical-align: top;
-    }
-
-    .bd-content table thead th {
-      background-color: #f1f5f9;
-      color: #0f172a;
-      font-weight: 700;
-    }
-
-    .bd-content table tbody tr:nth-child(even) {
-      background-color: #f8fafc;
-    }
-
-    .bd-content h1, .bd-content h2, .bd-content h3 {
-      color: #0f172a;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .bd-content h2 {
-      margin-top: 2.25rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .bd-content pre {
-      background: #0b1630;
-      color: #e2e8f0;
-      padding: 1rem 1.15rem;
-      border-radius: 0.65rem;
-      overflow-x: auto;
-    }
-
-    .bd-content code {
-      font-size: 0.88em;
-    }
-
-    .bd-content p code,
-    .bd-content li code,
-    .bd-content td code {
-      background: #eff6ff;
-      color: #1e3a8a;
-      padding: 0.12rem 0.35rem;
-      border-radius: 0.3rem;
     }
 
     h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
@@ -223,12 +271,26 @@
       color: inherit;
     }
 
+    /* Accessible responsive table wrapper */
+    .jd-table-wrap {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      margin: 1.4rem 0;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .jd-table-wrap table {
+      margin: 0 !important;
+      border: 0 !important;
+    }
+
     @supports not (scrollbar-color: auto) {
       .scrollBar::-webkit-scrollbar {
         width: 6px;
       }
       .scrollBar::-webkit-scrollbar-thumb {
-        background: #94a3b8;
+        background: #cbd5e1;
         border-radius: 5px;
       }
       .scrollBar::-webkit-scrollbar-track {
@@ -258,8 +320,8 @@
       </div>
 
       <!-- Brand -->
-      <a class="navbar-brand p-0 me-0 me-lg-4" href="{{ '/' | relative_url }}" aria-label="JinyDrive 홈">
-        <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}" alt="" width="32" height="32" style="border-radius: 7px;">
+      <a class="navbar-brand p-0 me-0 me-lg-3" href="{{ '/' | relative_url }}" aria-label="JinyDrive 홈">
+        <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}" alt="" width="30" height="30" style="border-radius: 7px;">
         <span>JinyDrive</span>
       </a>
 
@@ -277,7 +339,7 @@
 
       <!-- Top Navigation Offcanvas -->
       <div class="offcanvas-lg offcanvas-end flex-grow-1" tabindex="-1" id="bdNavbar"
-        aria-labelledby="bdNavbarOffcanvasLabel" data-bs-scroll="true" style="background-color: #0b1630;">
+        aria-labelledby="bdNavbarOffcanvasLabel" data-bs-scroll="true" style="background-color: #111c38;">
         <div class="offcanvas-header px-4 pb-0">
           <h5 class="offcanvas-title text-white" id="bdNavbarOffcanvasLabel">JinyDrive</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="메뉴 닫기"
@@ -290,83 +352,60 @@
           {% assign decoded_page_url = page.url | url_decode %}
           <ul class="navbar-nav flex-column flex-lg-row bd-navbar-nav">
             {% for item in site.data.header_nav %}
+            {% assign match_key = item.match | default: item.url %}
             {% assign is_nav_active = false %}
-            {% if decoded_page_url contains item.url %}
+            {% if decoded_page_url contains match_key %}
               {% assign is_nav_active = true %}
             {% endif %}
+
+            {% if item.children %}
+            <li class="nav-item dropdown">
+              <button type="button"
+                class="nav-link py-2 px-0 px-lg-2 bg-transparent border-0 jd-nav-dropdown-toggle {% if is_nav_active %}active{% endif %}"
+                id="navDropdown-{{ forloop.index }}"
+                data-bs-toggle="dropdown"
+                data-bs-auto-close="outside"
+                aria-expanded="false">
+                <span>{{ item.title }}</span>
+                <svg class="jd-nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </button>
+              <div class="dropdown-menu jd-nav-dropdown-menu" aria-labelledby="navDropdown-{{ forloop.index }}">
+                {% for child in item.children %}
+                <a class="jd-nav-dropdown-item" href="{{ child.url | relative_url }}">
+                  <span class="jd-nav-dropdown-title">{{ child.title }}</span>
+                  {% if child.desc %}<span class="jd-nav-dropdown-desc">{{ child.desc }}</span>{% endif %}
+                </a>
+                {% endfor %}
+
+                {% if item.show_downloads %}
+                <div class="jd-nav-dropdown-divider" role="separator"></div>
+                <a class="jd-nav-dl-link" href="{{ '/download.html' | relative_url }}">
+                  <span>⬇️ 다운로드 센터</span>
+                  <span class="jd-nav-dl-ver">v{{ site.data.footer.version | default: "1.0.0" }} →</span>
+                </a>
+                {% endif %}
+              </div>
+            </li>
+            {% else %}
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 {% if is_nav_active %}active{% endif %}"
                 {% if is_nav_active %}aria-current="page"{% endif %}
                 href="{{ item.url | relative_url }}">{{ item.title }}</a>
             </li>
+            {% endif %}
             {% endfor %}
           </ul>
 
           <hr class="d-lg-none text-white-50">
 
-          <div class="d-flex align-items-center ms-lg-auto mt-2 mt-lg-0">
-            <div class="jd-lang-switcher" role="group" aria-label="언어 선택">
-              <button type="button" class="jd-lang-btn is-active" data-lang="ko" aria-label="한국어" aria-pressed="true" title="한국어">
-                <svg class="jd-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
-                  <rect width="24" height="16" fill="#ffffff"/>
-                  <g transform="translate(12 8) rotate(33.69)">
-                    <circle r="3.8" fill="#cd2e3a"/>
-                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
-                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
-                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
-                  </g>
-                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
-                    <g transform="translate(5.2 3.8) rotate(-56.31)">
-                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
-                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
-                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
-                    </g>
-                    <g transform="translate(18.8 12.2) rotate(-56.31)">
-                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
-                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
-                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
-                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
-                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
-                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
-                    </g>
-                    <g transform="translate(18.8 3.8) rotate(56.31)">
-                      <line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/>
-                      <line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/>
-                      <line x1="-2.1" y1="0" x2="2.1" y2="0"/>
-                      <line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/>
-                      <line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/>
-                    </g>
-                    <g transform="translate(5.2 12.2) rotate(56.31)">
-                      <line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/>
-                      <line x1="-2.1" y1="0" x2="-0.3" y2="0"/>
-                      <line x1="0.3" y1="0" x2="2.1" y2="0"/>
-                      <line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/>
-                    </g>
-                  </g>
-                </svg>
-                <span class="d-lg-none">한국어</span>
-              </button>
-              <button type="button" class="jd-lang-btn" data-lang="en" aria-label="English (준비 중)" aria-pressed="false" title="English (준비 중)">
-                <svg class="jd-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
-                  <rect width="24" height="16" fill="#ffffff"/>
-                  <g fill="#b22234">
-                    <rect y="0" width="24" height="1.23"/><rect y="2.46" width="24" height="1.23"/>
-                    <rect y="4.92" width="24" height="1.23"/><rect y="7.38" width="24" height="1.23"/>
-                    <rect y="9.85" width="24" height="1.23"/><rect y="12.31" width="24" height="1.23"/>
-                    <rect y="14.77" width="24" height="1.23"/>
-                  </g>
-                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
-                </svg>
-                <span class="d-lg-none">EN</span>
-              </button>
-              <button type="button" class="jd-lang-btn" data-lang="ja" aria-label="日本語 (준비 중)" aria-pressed="false" title="日本語 (준비 중)">
-                <svg class="jd-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
-                  <rect width="24" height="16" fill="#ffffff"/>
-                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
-                </svg>
-                <span class="d-lg-none">日本語</span>
-              </button>
-            </div>
+          <div class="d-flex align-items-center gap-2 ms-lg-auto mt-2 mt-lg-0">
+            <a href="{{ '/download.html' | relative_url }}" class="jd-nav-cta">
+              <span>다운로드</span>
+              <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
       </div>
@@ -406,6 +445,45 @@
     });
   </script>
   <script src="{{ '/assets/js/toc.js' | relative_url }}"></script>
+  <script>
+    (function () {
+      // Wrap markdown tables inside accessible scrollable region
+      document.querySelectorAll('.bd-content table').forEach(function (tbl, idx) {
+        if (tbl.closest('.jd-table-wrap')) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'jd-table-wrap';
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', '표 ' + (idx + 1));
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      });
+
+      // Close mobile offcanvas / desktop dropdown on link click
+      var offcanvasEl = document.getElementById('bdNavbar');
+      if (!offcanvasEl) return;
+      offcanvasEl.addEventListener('click', function (e) {
+        var link = e.target.closest('a.jd-nav-dropdown-item, a.jd-nav-dl-link, a.nav-link');
+        if (!link) return;
+        if (window.bootstrap) {
+          var oc = window.bootstrap.Offcanvas.getInstance(offcanvasEl);
+          if (oc) oc.hide();
+          var toggle = link.closest('.dropdown')?.querySelector('[data-bs-toggle="dropdown"]');
+          if (toggle) {
+            var dd = window.bootstrap.Dropdown.getInstance(toggle);
+            if (dd) dd.hide();
+          }
+        }
+      });
+
+      var topBtn = document.getElementById('jd-scroll-top-btn');
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
 </body>
 
 </html>

@@ -1,0 +1,12 @@
+<figure class="my-4">
+  <div class="rounded-4 overflow-hidden border shadow-sm" style="border-color: #e2e8f0 !important; background: #0f172a;">
+    <img src="{{ include.src | relative_url }}"
+         alt="{{ include.alt | default: include.caption | escape }}"
+         class="w-100 d-block"
+         style="aspect-ratio: 16 / 8; max-height: 320px; object-fit: cover;"
+         loading="lazy">
+  </div>
+  {% if include.caption %}
+  <figcaption class="small text-secondary text-center mt-2">{{ include.caption }}</figcaption>
+  {% endif %}
+</figure>
