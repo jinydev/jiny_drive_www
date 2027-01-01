@@ -13,7 +13,7 @@
 
 
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
@@ -64,8 +64,8 @@
         var saved = null;
         try { saved = window.localStorage.getItem('jinydrive_lang'); } catch (e) {}
         var hash = window.location.hash || '';
-        var prefixes = { en: '/en', jp: '/jp', ja: '/jp', zh: '/zh', de: '/de', es: '/es', fr: '/fr' };
-        if (saved === 'ko') {
+        var prefixes = { ko: '/ko', jp: '/jp', ja: '/jp', zh: '/zh', de: '/de', es: '/es', fr: '/fr' };
+        if (saved === 'en') {
           return;
         }
         if (saved && prefixes[saved]) {
@@ -73,22 +73,16 @@
           return;
         }
         if (!saved) {
-          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'ko'];
-          var detected = null;
+          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
           for (var i = 0; i < langs.length; i++) {
             var lc = String(langs[i] || '').toLowerCase();
-            if (lc.indexOf('ko') === 0) { detected = 'ko'; break; }
-            if (lc.indexOf('ja') === 0) { detected = 'jp'; break; }
-            if (lc.indexOf('zh') === 0) { detected = 'zh'; break; }
-            if (lc.indexOf('de') === 0) { detected = 'de'; break; }
-            if (lc.indexOf('es') === 0) { detected = 'es'; break; }
-            if (lc.indexOf('fr') === 0) { detected = 'fr'; break; }
-            if (lc.indexOf('en') === 0) { detected = 'en'; break; }
-          }
-          if (!detected) { detected = 'en'; }
-          if (detected !== 'ko' && prefixes[detected]) {
-            window.location.replace(prefixes[detected] + mapped + hash);
-            return;
+            if (lc.indexOf('ko') === 0) { window.location.replace('/ko' + mapped + hash); return; }
+            if (lc.indexOf('ja') === 0) { window.location.replace('/jp' + mapped + hash); return; }
+            if (lc.indexOf('zh') === 0) { window.location.replace('/zh' + mapped + hash); return; }
+            if (lc.indexOf('de') === 0) { window.location.replace('/de' + mapped + hash); return; }
+            if (lc.indexOf('es') === 0) { window.location.replace('/es' + mapped + hash); return; }
+            if (lc.indexOf('fr') === 0) { window.location.replace('/fr' + mapped + hash); return; }
+            if (lc.indexOf('en') === 0) { break; }
           }
         }
       }
@@ -96,19 +90,19 @@
   </script>
 
   <!-- Primary Meta Tags -->
-  <title>JinyDrive 업데이트 노트 (Changelog)</title>
-  <meta name="description" content="JinyDrive Server &amp; Client (macOS, Windows, iOS/iPadOS) 주요 릴리스 및 보안 업데이트 기록">
+  <title>Release Notes &amp; Changelog | JinyDrive</title>
+  <meta name="description" content="Version history and release notes for JinyDrive Server and Client across macOS, Windows, iOS, iPadOS, and Android.">
   <meta name="author" content="JinyDev">
   <link rel="canonical" href="https://drive.jiny.app/changelog.html">
 
   <!-- Open Graph / Facebook / KakaoTalk / Slack / LinkedIn / Discord -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JinyDrive">
-  <meta property="og:title" content="JinyDrive 업데이트 노트 (Changelog)">
-  <meta property="og:description" content="JinyDrive Server &amp; Client (macOS, Windows, iOS/iPadOS) 주요 릴리스 및 보안 업데이트 기록">
+  <meta property="og:title" content="Release Notes &amp; Changelog | JinyDrive">
+  <meta property="og:description" content="Version history and release notes for JinyDrive Server and Client across macOS, Windows, iOS, iPadOS, and Android.">
   <meta property="og:url" content="https://drive.jiny.app/changelog.html">
-  <meta property="og:locale" content="ko_KR">
-  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:locale:alternate" content="de_DE">
@@ -119,23 +113,23 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="JinyDrive Server(3×1U 랙 서버 아이콘)와 JinyDrive Client(중첩 클라우드 아이콘) — QUIC + TLS 1.3 개인 멀티 서버 클라우드 드라이브">
+  <meta property="og:image:alt" content="JinyDrive Server and JinyDrive Client — Private Multi-Server Cloud Drive over QUIC + TLS 1.3">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="JinyDrive 업데이트 노트 (Changelog)">
-  <meta name="twitter:description" content="JinyDrive Server &amp; Client (macOS, Windows, iOS/iPadOS) 주요 릴리스 및 보안 업데이트 기록">
+  <meta name="twitter:title" content="Release Notes &amp; Changelog | JinyDrive">
+  <meta name="twitter:description" content="Version history and release notes for JinyDrive Server and Client across macOS, Windows, iOS, iPadOS, and Android.">
   <meta name="twitter:image" content="https://drive.jiny.app/assets/img/og-image.jpg">
-  <meta name="twitter:image:alt" content="JinyDrive Server(3×1U 랙 서버 아이콘)와 JinyDrive Client(중첩 클라우드 아이콘) — QUIC + TLS 1.3 개인 멀티 서버 클라우드 드라이브">
+  <meta name="twitter:image:alt" content="JinyDrive Server and JinyDrive Client — Private Multi-Server Cloud Drive over QUIC + TLS 1.3">
 
-  <!-- Multilingual hreflang SEO --><link rel="alternate" hreflang="ko" href="https://drive.jiny.app/changelog.html">
-  <link rel="alternate" hreflang="en" href="https://drive.jiny.app/en/changelog.html">
+  <!-- Multilingual hreflang SEO --><link rel="alternate" hreflang="en" href="https://drive.jiny.app/changelog.html">
+  <link rel="alternate" hreflang="ko" href="https://drive.jiny.app/ko/changelog.html">
   <link rel="alternate" hreflang="ja" href="https://drive.jiny.app/jp/changelog.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://drive.jiny.app/zh/changelog.html">
   <link rel="alternate" hreflang="de" href="https://drive.jiny.app/de/changelog.html">
   <link rel="alternate" hreflang="es" href="https://drive.jiny.app/es/changelog.html">
   <link rel="alternate" hreflang="fr" href="https://drive.jiny.app/fr/changelog.html">
-  <link rel="alternate" hreflang="x-default" href="https://drive.jiny.app/en/changelog.html">
+  <link rel="alternate" hreflang="x-default" href="https://drive.jiny.app/changelog.html">
 
   <link href="/assets/css/bootstrap.min.css" rel="stylesheet" />
   <link href="/assets/css/docs.css" rel="stylesheet" />
@@ -488,15 +482,15 @@
 </head>
 
 <body>
-  <a href="#main-content" class="visually-hidden-focusable jd-skip-link">본문으로 건너뛰기</a>
+  <a href="#main-content" class="visually-hidden-focusable jd-skip-link">Skip to main content</a>
 
   <header class="navbar navbar-expand-lg bd-navbar sticky-top">
-    <nav class="container bd-gutter flex-wrap flex-lg-nowrap position-relative" aria-label="기본 내비게이션">
+    <nav class="container bd-gutter flex-wrap flex-lg-nowrap position-relative" aria-label="Primary navigation">
 
       <!-- Mobile: Left Sidebar Toggle -->
       <div class="bd-navbar-toggle d-lg-none">
         <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdSidebar"
-          aria-controls="bdSidebar" aria-label="문서 목차 열기">
+          aria-controls="bdSidebar" aria-label="Open documentation sidebar">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="bi" fill="currentColor"
             viewBox="0 0 16 16" aria-hidden="true">
             <path fill-rule="evenodd"
@@ -507,7 +501,7 @@
       </div>
 
       <!-- Brand -->
-      <a class="navbar-brand p-0 me-0 me-lg-3" href="/" aria-label="JinyDrive 홈">
+      <a class="navbar-brand p-0 me-0 me-lg-3" href="/" aria-label="JinyDrive Home">
         <img src="/assets/img/jinydrive_icon.png?v=3" alt="" width="30" height="30" style="border-radius: 7px;">
         <span>JinyDrive</span>
       </a>
@@ -515,7 +509,7 @@
       <!-- Mobile: Right Menu Toggle -->
       <div class="d-flex d-lg-none ms-auto">
         <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdNavbar"
-          aria-controls="bdNavbar" aria-label="상단 메뉴 열기">
+          aria-controls="bdNavbar" aria-label="Open navigation menu">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-grid"
             viewBox="0 0 16 16" aria-hidden="true">
             <path
@@ -529,7 +523,7 @@
         aria-labelledby="bdNavbarOffcanvasLabel" data-bs-scroll="true" style="background-color: #111c38;">
         <div class="offcanvas-header px-4 pb-0">
           <h5 class="offcanvas-title text-white" id="bdNavbarOffcanvasLabel">JinyDrive</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="메뉴 닫기"
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close menu"
             data-bs-target="#bdNavbar"></button>
         </div>
 
@@ -546,7 +540,7 @@
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 
-                href="/feature.html">주요 기능</a>
+                href="/feature.html">Features</a>
             </li>
             
             
@@ -562,7 +556,7 @@
                 data-bs-toggle="dropdown"
                 data-bs-auto-close="outside"
                 aria-expanded="false">
-                <span>가격 및 정책</span>
+                <span>Pricing</span>
                 <svg class="jd-nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 6l4 4 4-4" />
@@ -571,40 +565,40 @@
               <div class="dropdown-menu jd-nav-dropdown-menu" aria-labelledby="navDropdown-2">
                 
                 <a class="jd-nav-dropdown-item" href="/pricing.html">
-                  <span class="jd-nav-dropdown-title">가격 정책 개요 (일반용 · 기업용)</span>
-                  <span class="jd-nav-dropdown-desc">일반 1대 무료 · 기업 다중 서버 유료 전체 가격 체계 안내</span>
+                  <span class="jd-nav-dropdown-title">Pricing Overview (Personal · Enterprise)</span>
+                  <span class="jd-nav-dropdown-desc">Free forever for 1 server · Paid tiers for multi-server teams</span>
                 </a>
                 
                 <a class="jd-nav-dropdown-item" href="/pricing-server.html">
-                  <span class="jd-nav-dropdown-title">🖥️ 서버용 라이선스</span>
-                  <span class="jd-nav-dropdown-desc">Free($0) · Basic($14.99/년) · Pro($29.99/년) 서버 요금제</span>
+                  <span class="jd-nav-dropdown-title">🖥️ Server Licenses</span>
+                  <span class="jd-nav-dropdown-desc">Free ($0) · Basic ($14.99/yr) · Pro ($29.99/yr) server plans</span>
                 </a>
                 
                 <a class="jd-nav-dropdown-item" href="/pricing-client.html">
-                  <span class="jd-nav-dropdown-title">💻 클라이언트 라이선스</span>
-                  <span class="jd-nav-dropdown-desc">서버 1대 연결 영구 무료 · 다중 서버 확장($9.99/년 · 평생 $19.99)</span>
+                  <span class="jd-nav-dropdown-title">💻 Client Licenses</span>
+                  <span class="jd-nav-dropdown-desc">1 server connection Free Forever · Multi-Server ($9.99/yr · $19.99 Lifetime)</span>
                 </a>
                 
                 <a class="jd-nav-dropdown-item" href="/pricing-server.html#lifetime">
-                  <span class="jd-nav-dropdown-title">👑 평생 구매 라이선스</span>
-                  <span class="jd-nav-dropdown-desc">1회 결제 영구 소유 ($79.99 단일 OS · $99.99 All-Platform)</span>
+                  <span class="jd-nav-dropdown-title">👑 Lifetime License</span>
+                  <span class="jd-nav-dropdown-desc">One-time purchase ($79.99 Single OS · $99.99 All-Platform)</span>
                 </a>
                 
                 <a class="jd-nav-dropdown-item" href="/pricing.html#app-stores">
-                  <span class="jd-nav-dropdown-title">앱스토어 배포</span>
+                  <span class="jd-nav-dropdown-title">App Store Distribution</span>
                   <span class="jd-nav-dropdown-desc">Mac App Store · Microsoft Store · App Store · Google Play</span>
                 </a>
                 
                 <a class="jd-nav-dropdown-item" href="/pricing.html#direct-purchase">
-                  <span class="jd-nav-dropdown-title">독립 설치판 & 시리얼 키</span>
-                  <span class="jd-nav-dropdown-desc">Windows Setup.exe / Portable ZIP · 3-트랙 하이브리드 키</span>
+                  <span class="jd-nav-dropdown-title">Standalone & Serial Key</span>
+                  <span class="jd-nav-dropdown-desc">Windows Setup.exe / Portable ZIP · 3-Track Hybrid Key</span>
                 </a>
                 
 
                 
                 <div class="jd-nav-dropdown-divider" role="separator"></div>
                 <a class="jd-nav-dl-link" href="/download.html">
-                  <span>⬇️ 다운로드 센터</span>
+                  <span>⬇️ Download Center</span>
                   <span class="jd-nav-dl-ver">v1.0.0 →</span>
                 </a>
                 
@@ -624,7 +618,7 @@
                 data-bs-toggle="dropdown"
                 data-bs-auto-close="outside"
                 aria-expanded="false">
-                <span>사용자 매뉴얼</span>
+                <span>Manual</span>
                 <svg class="jd-nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 6l4 4 4-4" />
@@ -633,28 +627,28 @@
               <div class="dropdown-menu jd-nav-dropdown-menu" aria-labelledby="navDropdown-3">
                 
                 <a class="jd-nav-dropdown-item" href="/start/">
-                  <span class="jd-nav-dropdown-title">1. 시작하기 & 페어링</span>
-                  <span class="jd-nav-dropdown-desc">5대 플랫폼 설치, 6자리 PIN · QR 코드 연결</span>
+                  <span class="jd-nav-dropdown-title">1. Getting Started & Pairing</span>
+                  <span class="jd-nav-dropdown-desc">Install on 5 platforms, 6-digit PIN & QR pairing</span>
                 </a>
                 
-                <a class="jd-nav-dropdown-item" href="/start/server/">
-                  <span class="jd-nav-dropdown-title">2. 서버 운영 매뉴얼 (Mac · Windows)</span>
-                  <span class="jd-nav-dropdown-desc">CLI 없는 GUI 대시보드 · macOS Universal · Windows MSIX/독립형 · 외장 디스크</span>
+                <a class="jd-nav-dropdown-item" href="/start/#server-manual">
+                  <span class="jd-nav-dropdown-title">2. Server Operations Guide</span>
+                  <span class="jd-nav-dropdown-desc">Zero-CLI 6-tab GUI dashboard · macOS Universal · Windows MSIX/Standalone</span>
                 </a>
                 
-                <a class="jd-nav-dropdown-item" href="/start/client/">
-                  <span class="jd-nav-dropdown-title">3. 클라이언트 & 탐색기 매뉴얼</span>
-                  <span class="jd-nav-dropdown-desc">Finder 좌측 사이드바 · Windows Cloud Files · 기간 지정 오프라인 유지</span>
+                <a class="jd-nav-dropdown-item" href="/start/#client-manual">
+                  <span class="jd-nav-dropdown-title">3. Client & Explorer Guide</span>
+                  <span class="jd-nav-dropdown-desc">Finder sidebar · Windows Cloud Files · Timed offline pinning</span>
                 </a>
                 
-                <a class="jd-nav-dropdown-item" href="/start/multisync/">
-                  <span class="jd-nav-dropdown-title">4. 멀티 서버 동기화 매뉴얼</span>
-                  <span class="jd-nav-dropdown-desc">맥1 ⇄ 윈도우1 ⇄ 맥2 양방향 동기화 · CLI 자동화</span>
+                <a class="jd-nav-dropdown-item" href="/start/#multisync-manual">
+                  <span class="jd-nav-dropdown-title">4. Multi-Server Sync Guide</span>
+                  <span class="jd-nav-dropdown-desc">Bidirectional Mac ⇄ Windows ⇄ Mac sync & conflict guard</span>
                 </a>
                 
-                <a class="jd-nav-dropdown-item" href="/start/security/">
-                  <span class="jd-nav-dropdown-title">5. 보안 · QUIC + TLS 1.3 매뉴얼</span>
-                  <span class="jd-nav-dropdown-desc">QUIC+TLS 1.3 (24860) · 무팝업 격리 TLS · Ed25519</span>
+                <a class="jd-nav-dropdown-item" href="/start/#security-manual">
+                  <span class="jd-nav-dropdown-title">5. Security & QUIC + TLS 1.3</span>
+                  <span class="jd-nav-dropdown-desc">Port 24860 QUIC+TLS 1.3 · Ed25519 · Zero-popup isolated keystore</span>
                 </a>
                 
 
@@ -671,7 +665,7 @@
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 
-                href="/server/">서버 운영</a>
+                href="/server/">Server</a>
             </li>
             
             
@@ -683,7 +677,7 @@
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 "
                 
-                href="/client/">클라이언트</a>
+                href="/client/">Client</a>
             </li>
             
             
@@ -695,7 +689,7 @@
             <li class="nav-item">
               <a class="nav-link py-2 px-0 px-lg-2 active"
                 aria-current="page"
-                href="/changelog.html">업데이트</a>
+                href="/changelog.html">Changelog</a>
             </li>
             
             
@@ -705,14 +699,14 @@
 
           <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center gap-3 gap-lg-2 ms-lg-auto mt-2 mt-lg-0">
             <a href="/download.html" class="jd-nav-cta">
-              <span>다운로드</span>
+              <span>Download</span>
               <span aria-hidden="true">↓</span>
             </a>
 
             <!-- Right-Side 7-Country Flag Switcher (MarkSketch_www Signature Style) -->
-            <div class="jd-lang-switcher" role="group" aria-label="언어 선택">
+            <div class="jd-lang-switcher" role="group" aria-label="Language selection">
               <!-- English (/en/) -->
-              <button type="button" class="jd-lang-btn " data-lang="en" aria-label="English" aria-pressed="false" title="English">
+              <button type="button" class="jd-lang-btn is-active" data-lang="en" aria-label="English" aria-pressed="true" title="English">
                 <svg class="jd-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
                   <rect width="24" height="16" fill="#ffffff"/>
                   <g fill="#b22234">
@@ -737,7 +731,7 @@
               </button>
 
               <!-- Korean (Root /) -->
-              <button type="button" class="jd-lang-btn is-active" data-lang="ko" aria-label="한국어" aria-pressed="true" title="한국어">
+              <button type="button" class="jd-lang-btn " data-lang="ko" aria-label="한국어" aria-pressed="false" title="한국어">
                 <svg class="jd-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
                   <rect width="24" height="16" fill="#ffffff"/>
                   <g transform="translate(12 8) rotate(33.69)">
@@ -817,1146 +811,498 @@
     </nav>
   </header>
 
-  <main id="main-content" class="w-100 pb-5" tabindex="-1">
   
 <style>
-.jd-cl-hero {
-  background: linear-gradient(135deg, #0b1120 0%, #172554 48%, #28286b 100%);
-  color: #f8fafc;
-  padding: 4.25rem 1.5rem 3.5rem;
-  position: relative;
-  overflow: hidden;
-  word-break: keep-all;
-}
-.jd-cl-body, .jd-cl-cta-sec { word-break: keep-all; overflow-wrap: break-word; }
-.jd-cl-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 82% 22%, rgba(56, 189, 248, 0.18) 0%, transparent 42%),
-    radial-gradient(circle at 14% 84%, rgba(99, 102, 241, 0.22) 0%, transparent 45%);
-  pointer-events: none;
-}
-.jd-cl-hero .container { position: relative; z-index: 1; }
-.jd-cl-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  background: rgba(56, 189, 248, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  color: #7dd3fc;
-  padding: 0.34rem 0.95rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-}
-.jd-cl-h1 {
-  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  color: #ffffff;
-}
-.jd-cl-lead {
-  font-size: 1.05rem;
-  color: #cbd5e1;
-  line-height: 1.7;
-  max-width: 780px;
-}
-.jd-cl-hero-frame {
-  border-radius: 1.2rem;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 28px 60px -22px rgba(0, 0, 0, 0.55);
-  background: #0b1120;
-  max-height: 360px;
-}
-.jd-cl-hero-frame img {
-  display: block;
-  width: 100%;
-  max-height: 360px;
-  object-fit: cover;
-}
-.jd-cl-stat {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 0.9rem;
-  padding: 0.85rem 1rem;
-  height: 100%;
-}
-.jd-cl-jumpbar {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid #e2e8f0;
-  position: sticky;
-  top: 56px;
-  z-index: 20;
-}
-.jd-cl-jump-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #334155;
-  text-decoration: none;
-  padding: 0.38rem 0.92rem;
-  border-radius: 999px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  white-space: nowrap;
-  transition: all 0.15s ease;
-}
-.jd-cl-jump-pill:hover,
-.jd-cl-jump-pill.is-latest {
-  background: #1e293b;
-  color: #ffffff;
-  border-color: #1e293b;
-}
-.jd-cl-jump-pill.is-latest:hover {
-  background: #2563eb;
-  border-color: #2563eb;
-}
-.jd-cl-pillar-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 1.05rem;
-  padding: 1.35rem 1.4rem;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.14);
-}
-.jd-cl-os-card {
-  background: #ffffff;
-  border: 1px solid #dbe4f0;
-  border-radius: 1rem;
-  padding: 1.25rem;
-  height: 100%;
-}
-.jd-cl-version-section {
-  padding: 3.6rem 0 3.85rem;
-  border-bottom: 1px solid #e2e8f0;
-  scroll-margin-top: 112px;
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
-.jd-cl-version-section.is-tinted { background: #f8fafc; }
-.jd-cl-version-section.is-plain { background: #ffffff; }
-.jd-cl-version-section.is-latest {
-  background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 26%, #ffffff 100%);
-  border-top: 2px solid #2563eb;
-}
-.jd-ver-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.92rem;
-  font-weight: 800;
-  padding: 0.35rem 0.95rem;
-  border-radius: 999px;
-  background: #1e293b;
-  color: #ffffff;
-}
-.jd-cl-version-section.is-latest .jd-ver-badge {
-  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-}
-.jd-latest-pill {
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 0.22rem 0.65rem;
-  border-radius: 999px;
-  background: #fef3c7;
-  color: #92400e;
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.jd-release-summary {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-left: 4px solid #2563eb;
-  border-radius: 0 0.85rem 0.85rem 0;
-  padding: 1rem 1.25rem;
-  color: #334155;
-  font-size: 0.96rem;
-  line-height: 1.7;
-  box-shadow: 0 6px 18px -14px rgba(15, 23, 42, 0.12);
-}
-.jd-cl-visual-grid-card {
-  border-radius: 0.95rem;
-  overflow: hidden;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
-  height: 100%;
-  box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.14);
-}
-.jd-cl-visual-grid-card img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-  border-bottom: 1px solid #eef2f6;
-  background: #f8fafc;
-}
-.jd-cl-visual-banner {
-  border-radius: 1rem;
-  overflow: hidden;
-  border: 1px solid #dbe4f0;
-  background: #f8fafc;
-  max-height: 300px;
-  box-shadow: 0 14px 32px -20px rgba(15, 23, 42, 0.16);
-}
-.jd-cl-visual-banner img {
-  width: 100%;
-  max-height: 300px;
-  aspect-ratio: 16 / 7;
-  object-fit: cover;
-  display: block;
-}
-.jd-group-title {
-  font-size: 0.84rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.28rem 0.82rem;
-  border-radius: 999px;
-  margin-bottom: 1rem;
-}
-.jd-group-new { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-.jd-group-improved { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-.jd-group-fixed { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
-.jd-cl-change-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-top: 3px solid #cbd5e1;
-  border-radius: 1rem;
-  padding: 1.25rem 1.35rem;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.16);
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-.jd-cl-change-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 30px -18px rgba(15, 23, 42, 0.22);
-}
-.jd-cl-change-card.is-new { border-top-color: #10b981; }
-.jd-cl-change-card.is-improved { border-top-color: #2563eb; }
-.jd-cl-change-card.is-fixed { border-top-color: #f97316; }
-.jd-cl-change-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #2563eb;
-  text-decoration: none;
-}
-.jd-cl-change-link:hover {
-  color: #1d4ed8;
-  text-decoration: underline;
-}
-.jd-plat-badge {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 0.14rem 0.52rem;
-  border-radius: 999px;
-  background: #f1f5f9;
-  color: #334155;
-  border: 1px solid #cbd5e1;
-}
-.jd-plat-badge.is-all {
-  background: #eef2ff;
-  color: #3730a3;
-  border-color: #c7d2fe;
-}
+  .jdi-hero {
+    background: radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.22), transparent 44%),
+      linear-gradient(135deg, #0b132b 0%, #152550 52%, #1e2968 100%);
+    color: #f8fafc;
+    padding: 4.1rem 0 3.7rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .jdi-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.34rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #7dd3fc;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.1rem;
+  }
+  .jdi-hero h1 {
+    font-size: clamp(1.95rem, 4vw, 3.05rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    color: #ffffff;
+    margin-bottom: 1.05rem;
+  }
+  .jdi-hero p.jdi-lead {
+    font-size: 1.05rem;
+    line-height: 1.72;
+    color: #cbd5e1;
+    max-width: 720px;
+    margin-bottom: 1.6rem;
+  }
+  .jdi-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.72rem 1.4rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #0f172a !important;
+    background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 100%);
+    text-decoration: none !important;
+    box-shadow: 0 12px 26px -10px rgba(56, 189, 248, 0.75);
+    transition: transform 0.16s ease, filter 0.16s ease;
+  }
+  .jdi-btn-primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+  .jdi-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.72rem 1.35rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: #f8fafc !important;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    text-decoration: none !important;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+  .jdi-btn-outline:hover {
+    background: rgba(30, 41, 59, 0.75);
+    border-color: #7dd3fc;
+  }
+  .jdi-btn-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.68rem 1.3rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #ffffff !important;
+    background: #0f172a;
+    text-decoration: none !important;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .jdi-btn-dark:hover {
+    background: #1e3a8a;
+    transform: translateY(-1px);
+  }
+  .jdi-btn-soft {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.68rem 1.3rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #1e3a8a !important;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    text-decoration: none !important;
+    transition: background 0.15s ease;
+  }
+  .jdi-btn-soft:hover {
+    background: #dbeafe;
+  }
+  .jdi-section {
+    padding: 3.6rem 0;
+  }
+  .jdi-section-alt {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .jdi-kicker {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #2563eb;
+    margin-bottom: 0.45rem;
+  }
+  .jdi-section h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-bottom: 0.75rem;
+  }
+  .jdi-sublead {
+    color: #475569;
+    font-size: 1rem;
+    line-height: 1.68;
+    max-width: 760px;
+  }
+  .jdi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.55rem;
+    height: 100%;
+    box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.18);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .jdi-card:hover {
+    transform: translateY(-2px);
+    border-color: #93c5fd;
+    box-shadow: 0 18px 34px -18px rgba(37, 99, 235, 0.25);
+  }
+  .jdi-card.is-featured {
+    border: 2px solid #2563eb;
+    box-shadow: 0 20px 38px -18px rgba(37, 99, 235, 0.3);
+  }
+  .jdi-card.is-gold {
+    background: linear-gradient(145deg, #0f172a 0%, #172554 100%);
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    color: #f8fafc;
+  }
+  .jdi-visual-frame {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    box-shadow: 0 20px 42px -18px rgba(15, 23, 42, 0.4);
+    background: #0f172a;
+  }
+  .jdi-visual-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .jdi-price-tag {
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+  .jdi-card.is-gold .jdi-price-tag {
+    color: #fde68a;
+  }
+  .jdi-badge-blue {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  .jdi-badge-green {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: #dcfce7;
+    color: #15803d;
+  }
+  .jdi-badge-gold {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+  }
+  .jdi-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.52rem;
+    font-size: 0.9rem;
+    color: #334155;
+  }
+  .jdi-card.is-gold .jdi-list {
+    color: #e2e8f0;
+  }
+  .jdi-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    line-height: 1.5;
+  }
+  .jdi-list li::before {
+    content: "✓";
+    color: #2563eb;
+    font-weight: 800;
+    flex: none;
+  }
+  .jdi-card.is-gold .jdi-list li::before {
+    color: #fbbf24;
+  }
+  .jdi-icon-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.95rem 1.25rem;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(125, 211, 252, 0.28);
+  }
+  .jdi-icon-pair img {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  }
+  /* Unified Flagship Home Hero (1:1 Parity with Korean /ko/ Home) */
+  .jdi-home-hero {
+    background: radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.2), transparent 44%),
+                radial-gradient(circle at 12% 85%, rgba(99, 102, 241, 0.22), transparent 46%),
+                linear-gradient(135deg, #0b1120 0%, #142854 52%, #28286b 100%);
+    color: #f8fafc;
+    padding: 4.65rem 1.25rem 4.1rem;
+  }
+  .jdi-btn-glow {
+    background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+    color: #ffffff !important;
+    font-weight: 700;
+    border: none;
+    box-shadow: 0 10px 24px -6px rgba(56, 189, 248, 0.52);
+    transition: transform 0.16s ease, filter 0.16s ease;
+  }
+  .jdi-btn-glow:hover {
+    filter: brightness(1.07);
+    transform: translateY(-2px);
+    color: #ffffff !important;
+  }
+  .jdi-btn-ghost {
+    border: 1.5px solid rgba(255, 255, 255, 0.42);
+    color: #ffffff !important;
+    font-weight: 600;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+  .jdi-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+    color: #ffffff !important;
+  }
+  .jdi-dual-stage {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem 0.5rem;
+  }
+  .jdi-dual-stage::before {
+    content: "";
+    position: absolute;
+    inset: -40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(99, 102, 241, 0.08) 45%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .jdi-icon-tile {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .jdi-icon-tile img {
+    width: 136px;
+    height: 136px;
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+    transition: transform 0.3s ease;
+  }
+  .jdi-icon-tile:hover img {
+    transform: translateY(-5px) scale(1.03);
+  }
+  .jdi-sync-pulse {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(125, 211, 252, 0.5);
+    color: #7dd3fc;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+  .jdi-hero-stat {
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    height: 100%;
+  }
+  .jdi-hero-stat-val {
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .jdi-hero-stat-lbl {
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+  .jdi-node-card {
+    background: #ffffff;
+    border: 1px solid #dbe4f0;
+    border-radius: 16px;
+    padding: 1.4rem;
+    box-shadow: 0 14px 28px -18px rgba(15, 23, 42, 0.18);
+    height: 100%;
+  }
+  .jdi-node-card.is-dark {
+    background: linear-gradient(135deg, #0b1630 0%, #173a7a 100%);
+    border-color: rgba(56, 189, 248, 0.42);
+    color: #f8fafc;
+  }
+  .jdi-changelog-section {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.2);
+  }
+  .jdi-changelog-article {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.25rem 1.35rem;
+    height: 100%;
+  }
+  .jdi-cta-band {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    border-radius: 20px;
+    padding: 2.6rem 2rem;
+    color: #ffffff;
+  }
+  .jdi-jump-rows {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .jdi-jump-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.42rem 0.5rem;
+  }
+  .jdi-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    padding: 0.36rem 0.88rem;
+    border-radius: 999px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .jdi-jump-pill:hover {
+    background: #dbeafe;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+  }
 </style>
 
-<!-- HERO -->
-<section class="jd-cl-hero">
-  <div class="container">
-    <div class="text-center mx-auto" style="max-width: 860px;">
-      <div class="jd-cl-kicker mb-3">RELEASE NOTES &amp; VERSION HISTORY · v0.9.0 → v1.0.0</div>
-      <h1 class="jd-cl-h1 mb-3">JinyDrive 버전 히스토리 및 업데이트 내역</h1>
-      <p class="jd-cl-lead mx-auto mb-4">macOS · Windows · iOS · iPadOS · Android 5대 플랫폼 순수 네이티브 서버·클라이언트의 주요 신기능, GUI 사용성 개선, Zero-Trust 보안 강화 이력을 버전별로 확인하세요.</p>
-      <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
-        <a href="/download.html" class="btn btn-lg fw-bold rounded-pill px-4 py-2" style="background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; border: none;">
-          다운로드 센터 바로가기 →
-        </a>
-        <a href="/start/" class="btn btn-lg btn-outline-light rounded-pill px-4 py-2 fw-semibold">
-          5장 통합 사용자 매뉴얼
-        </a>
-      </div>
-      <div class="jd-cl-hero-frame mb-4">
-        <img src="/assets/img/visuals/hero_ecosystem.jpg" alt="JinyDrive 버전 히스토리 및 업데이트 내역" loading="eager" />
-      </div>
-      <div class="row g-2 g-md-3 text-center mt-2">
-        
-        <div class="col-6 col-md-3">
-          <div class="jd-cl-stat">
-            <div class="fw-bold fs-5" style="color: #7dd3fc;">v1.0.0</div>
-            <div class="small text-white-50">최신 정식 릴리스</div>
-          </div>
-        </div>
-        
-        <div class="col-6 col-md-3">
-          <div class="jd-cl-stat">
-            <div class="fw-bold fs-5" style="color: #7dd3fc;">5대 플랫폼</div>
-            <div class="small text-white-50">Mac · Win · iOS · iPad · Android</div>
-          </div>
-        </div>
-        
-        <div class="col-6 col-md-3">
-          <div class="jd-cl-stat">
-            <div class="fw-bold fs-5" style="color: #7dd3fc;">CLI 0회 GUI</div>
-            <div class="small text-white-50">초보자용 6탭 서버 대시보드</div>
-          </div>
-        </div>
-        
-        <div class="col-6 col-md-3">
-          <div class="jd-cl-stat">
-            <div class="fw-bold fs-5" style="color: #7dd3fc;">QUIC + TLS 1.3</div>
-            <div class="small text-white-50">포트 24860 · Ed25519 제로트러스트</div>
-          </div>
-        </div>
-        
-      </div>
-    </div>
-  </div>
-</section>
+<main id="main-content">
 
-<!-- STICKY VERSION JUMP BAR -->
-<nav class="jd-cl-jumpbar py-2" aria-label="버전별 바로가기">
-  <div class="container">
-    <div class="d-flex gap-2 overflow-auto py-1 align-items-center justify-content-lg-center">
-      
-      <a href="#v1-0-0" class="jd-cl-jump-pill is-latest">
-        <span>v1.0.0</span>
-        <span class="badge bg-warning text-dark rounded-pill" style="font-size: 0.65rem;">최신 버전</span>
-      </a>
-      
-      <a href="#v0-9-5" class="jd-cl-jump-pill">
-        <span>v0.9.5</span>
-        
-      </a>
-      
-      <a href="#v0-9-0" class="jd-cl-jump-pill">
-        <span>v0.9.0</span>
-        
-      </a>
-      
-    </div>
-  </div>
-</nav>
 
-<!-- v1.0.0 6-PILLAR RELEASE SUMMARY SECTION -->
-<section class="bg-white border-bottom py-5" style="word-break: keep-all;">
-  <div class="container" style="max-width: 1040px;">
-    <div class="text-center mb-4">
-      <span class="jd-group-title jd-group-new mb-2">v1.0.0 주요 변경 요약</span>
-      <h2 class="h3 fw-bold text-dark mb-2">v1.0.0 핵심 6대 업그레이드</h2>
-      <p class="small text-secondary mx-auto mb-0" style="max-width: 720px; line-height: 1.65;">CLI 명령어 없이 초보자도 1분 만에 운영하는 6탭 GUI 서버, Windows Store/독립형 듀얼 배포, 단일 포트 24860 듀얼 리스너, 5대 플랫폼 무료 클라이언트를 하나로 완성했습니다.</p>
-    </div>
-
-    <div class="row g-3 g-md-4 mb-4">
-      
-      <div class="col-md-6 col-lg-4">
-        <article class="jd-cl-pillar-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <h3 class="h6 fw-bold text-dark mb-0">CLI 없는 초보자용 6탭 GUI 서버</h3>
-            <span class="jd-plat-badge is-all">Mac · Win</span>
-          </div>
-          <p class="small text-secondary mb-0 lh-base">터미널 명령어 없이 GUI 대시보드에서 클릭만으로 서버 실행/정지, 공유 폴더 선택, QR/PIN 승인, 원클릭 방화벽, 실시간 트래픽 모니터링을 완료합니다.</p>
-        </article>
-      </div>
-      
-      <div class="col-md-6 col-lg-4">
-        <article class="jd-cl-pillar-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <h3 class="h6 fw-bold text-dark mb-0">Windows 듀얼 배포 (MSIX · 독립형)</h3>
-            <span class="jd-plat-badge is-all">Windows</span>
-          </div>
-          <p class="small text-secondary mb-0 lh-base">Microsoft Store(MSIX)와 독립 설치판(Inno Setup Setup.exe · 무설치 Portable.zip · jinydrive-serverd.exe)을 단일 코드베이스로 동시 제공합니다.</p>
-        </article>
-      </div>
-      
-      <div class="col-md-6 col-lg-4">
-        <article class="jd-cl-pillar-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <h3 class="h6 fw-bold text-dark mb-0">단일 포트 24860 듀얼 리스너</h3>
-            <span class="jd-plat-badge is-all">전 플랫폼</span>
-          </div>
-          <p class="small text-secondary mb-0 lh-base">기본 포트 24860에서 QUIC_TLS(UDP)와 TCP_TLS를 동시 수신하며, Windows 네이티브 DNS-SD/mDNS와 UDP 24861 3중 LAN 자동 발견을 지원합니다.</p>
-        </article>
-      </div>
-      
-      <div class="col-md-6 col-lg-4">
-        <article class="jd-cl-pillar-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <h3 class="h6 fw-bold text-dark mb-0">기간 지정 오프라인 유지 &amp; 자동 회수</h3>
-            <span class="jd-plat-badge is-all">macOS · Win</span>
-          </div>
-          <p class="small text-secondary mb-0 lh-base">Finder 우클릭으로 24시간~90일 또는 직접 날짜(1~365일)를 지정해 보관하고, 만료 시 자동으로 클라우드 전용 전환해 SSD 공간을 회수합니다.</p>
-        </article>
-      </div>
-      
-      <div class="col-md-6 col-lg-4">
-        <article class="jd-cl-pillar-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <h3 class="h6 fw-bold text-dark mb-0">멀티 서버 양방향 동기화 (맥1 ⇄ 윈도우1)</h3>
-            <span class="jd-plat-badge is-all">전 플랫폼</span>
-          </div>
-          <p class="small text-secondary mb-0 lh-base">여러 대의 Mac·Windows 서버를 동시에 마운트하고 30초 주기 양방향(⇄)·단방향(→) 동기화와 SHA-256 0바이트 스킵·한글 NFC 정규화를 수행합니다.</p>
-        </article>
-      </div>
-      
-      <div class="col-md-6 col-lg-4">
-        <article class="jd-cl-pillar-card">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <h3 class="h6 fw-bold text-dark mb-0">Zero-Trust 보안 &amp; 외장 SSD 보호</h3>
-            <span class="jd-plat-badge is-all">전 플랫폼</span>
-          </div>
-          <p class="small text-secondary mb-0 lh-base">무팝업 격리 TLS 키체인/DPAPI, Ed25519 전자서명, 2분 Nonce 리플레이 차단, 외장 SSD 분리 시 OFFLINE_VOLUME 삭제 전파 0건을 보장합니다.</p>
-        </article>
-      </div>
-      
-    </div>
-
-    <div class="p-4 rounded-4 border" style="background: #f8fafc;">
-      <div class="fw-bold text-dark mb-3">5대 플랫폼 네이티브 아키텍처 지원 현황</div>
-      <div class="row g-3">
-        
-        <div class="col-sm-6 col-lg-3">
-          <article class="jd-cl-os-card">
-            <h3 class="fw-bold text-dark small mb-1">macOS (Intel · Apple Silicon)</h3>
-            <p class="small text-secondary mb-0">Universal Binary 서버(SwiftUI 6탭 + 메뉴바 + 데몬) &amp; Finder FileProvider 클라이언트 (~/JinyDrive)</p>
-          </article>
-        </div>
-        
-        <div class="col-sm-6 col-lg-3">
-          <article class="jd-cl-os-card">
-            <h3 class="fw-bold text-dark small mb-1">Windows 10 / 11 (x64 · ARM64)</h3>
-            <p class="small text-secondary mb-0">WinUI 3 Fluent 서버(Store MSIX + 독립형 EXE) &amp; 탐색기 Cloud Files API 무료 클라이언트</p>
-          </article>
-        </div>
-        
-        <div class="col-sm-6 col-lg-3">
-          <article class="jd-cl-os-card">
-            <h3 class="fw-bold text-dark small mb-1">iOS · iPadOS</h3>
-            <p class="small text-secondary mb-0">Apple 파일(Files) 앱 사이드바 통합, QR 즉시 페어링 및 로컬 미디어 스트림 프록시 재생</p>
-          </article>
-        </div>
-        
-        <div class="col-sm-6 col-lg-3">
-          <article class="jd-cl-os-card">
-            <h3 class="fw-bold text-dark small mb-1">Android</h3>
-            <p class="small text-secondary mb-0">100% 무료 모바일 클라이언트, 온디맨드 파일 열람 및 Wi-Fi 복귀 시 사진·동영상 자동 백업</p>
-          </article>
-        </div>
-        
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- VERSION-BY-VERSION SECTIONS WITH ARTICLE CARD BOXES -->
-<div class="jd-cl-body">
   
-  
-  <section id="v1-0-0" class="jd-cl-version-section is-latest">
-    <div class="container" style="max-width: 1040px;">
-      <header class="mb-4">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <span class="jd-ver-badge">v1.0.0</span>
-            
-            <span class="jd-latest-pill">최신 버전</span>
-            
-            <span class="small text-muted fw-semibold">2026-12-31</span>
-          </div>
-          <div class="d-flex flex-wrap gap-1">
-            
-            <span class="jd-plat-badge">macOS</span>
-            
-            <span class="jd-plat-badge">Windows</span>
-            
-            <span class="jd-plat-badge">iPadOS · iOS</span>
-            
-            <span class="jd-plat-badge">Android</span>
-            
-          </div>
-        </div>
-
-        <h2 class="h3 fw-bold text-dark mb-3">Windows 듀얼 배포 서버(MSIX · 독립형) · CLI 없는 6탭 GUI 서버 관리 · 네이티브 DNS-SD/mDNS · 단일 포트 24860 듀얼 리스너 &amp; 원클릭 방화벽</h2>
-        <div class="jd-release-summary">macOS와 Windows 양대 플랫폼에서 터미널·CLI 없이 초보자도 클릭만으로 개인 클라우드 서버를 운영할 수 있는 6탭 네이티브 GUI 대시보드와 단일 포트(24860) QUIC_TLS + TCP_TLS 듀얼 리스너를 완성했습니다. Windows 서버는 Microsoft Store(MSIX)와 독립 설치판(Setup.exe / Portable.zip / jinydrive-serverd.exe) 듀얼 배포 채널, 별도 Bonjour 설치 없는 3중 LAN 자동 발견, MSIX 호환 원클릭 방화벽 허용, 30분 주기 백그라운드 스토리지 GC, Free·Basic·Pro + 평생회원 라이선스 체계를 정식 도입했습니다.</div>
-      </header>
-
+  <section class="jdi-hero">
+    <div class="container">
+      <div class="jdi-pill">RELEASE HISTORY</div>
+      <h1>JinyDrive Changelog</h1>
+      <p class="jdi-lead mb-0">Major milestones, protocol upgrades, and platform enhancements across Server and Client apps.</p>
+    </div>
+  </section>
+  <section class="jdi-section">
+    <div class="container">
       
-      <div class="row g-3 mb-4">
-        
-        <div class="col-md-4">
-          <div class="jd-cl-visual-grid-card">
-            <img src="/assets/img/visuals/2d/2d_macos_6tab_dashboard.jpg" alt="CLI 없는 6탭 GUI 서버 대시보드 &amp; 실시간 모니터링" loading="lazy" />
-            <div class="p-2 px-3 small fw-semibold text-dark text-center">CLI 없는 6탭 GUI 서버 대시보드 &amp; 실시간 모니터링</div>
+      <section class="jdi-changelog-section" id="v-1-0-0">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
+          <div>
+            <span class="jdi-badge-blue me-2">v1.0.0</span>
+            <span class="small text-secondary fw-semibold">2026-04-01</span>
+            <h2 class="h3 fw-bold text-dark mt-2 mb-0">Official Multi-Platform Launch &amp; 6-Tab GUI Server</h2>
           </div>
-        </div>
-        
-        <div class="col-md-4">
-          <div class="jd-cl-visual-grid-card">
-            <img src="/assets/img/visuals/platform_windows_dual.jpg" alt="Windows Microsoft Store(MSIX) &amp; 독립 설치판 듀얼 배포" loading="lazy" />
-            <div class="p-2 px-3 small fw-semibold text-dark text-center">Windows Microsoft Store(MSIX) &amp; 독립 설치판 듀얼 배포</div>
-          </div>
-        </div>
-        
-        <div class="col-md-4">
-          <div class="jd-cl-visual-grid-card">
-            <img src="/assets/img/visuals/2d/2d_firewall_ports.jpg" alt="단일 포트 24860 듀얼 리스너 &amp; 원클릭 방화벽 허용" loading="lazy" />
-            <div class="p-2 px-3 small fw-semibold text-dark text-center">단일 포트 24860 듀얼 리스너 &amp; 원클릭 방화벽 허용</div>
-          </div>
-        </div>
-        
-      </div>
-      
-
-      
-      <div class="mb-4">
-        <div class="jd-group-title jd-group-new">
-          <span>✨</span>
-          <span>신규 기능 (New)</span>
         </div>
         <div class="row g-3">
           
           <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">JinyDrive Server for Windows 듀얼 배포판 (Store MSIX · Setup.exe · Portable.zip)</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">Windows</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">.NET 8 + WinUI 3(MicaBackdrop) 기반 Windows 서버(x64 · ARM64)를 단일 코드베이스에서 Microsoft Store MSIX와 비관리자 독립 설치판(Setup.exe / 무설치 Portable.zip + jinydrive-serverd.exe)으로 동시 빌드·배포합니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/server/02-Windows-%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81.html" class="jd-cl-change-link">
-                  📖 2.2 Windows 서버 운영 매뉴얼 보기 →
-                </a>
-              </div>
-              
+            <article class="jdi-changelog-article">
+              <span class="jdi-badge-green mb-2">SERVER</span>
+              <h3 class="h5 fw-bold text-dark mt-1 mb-2">Beginner-Friendly 6-Tab GUI Server Dashboard</h3>
+              <p class="small text-secondary mb-0" style="line-height:1.62;">Released native macOS (Universal) and Windows (MSIX &amp; Standalone) GUI servers allowing complete setup, folder sharing, PIN/QR pairing, and ACL revocation without CLI.</p>
             </article>
           </div>
           
           <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">초보자도 1분 만에 운영하는 CLI 없는 6탭 네이티브 GUI 대시보드</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">macOS</span>
-                  
-                  <span class="jd-plat-badge">Windows</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">터미널 명령어를 직접 입력하지 않고 GUI에서 원클릭 서버 실행/정지/재시작, 탐색기 창 공유 폴더 지정, 6자리 PIN·QR 발급 및 승인, 폴더별 ACL 드롭다운 전환, 실시간 트래픽·5,000건 활동 로그 조회까지 완결합니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/server/" class="jd-cl-change-link">
-                  📖 서버 운영 개요 (GUI 관리) 보기 →
-                </a>
-              </div>
-              
+            <article class="jdi-changelog-article">
+              <span class="jdi-badge-green mb-2">CLIENT</span>
+              <h3 class="h5 fw-bold text-dark mt-1 mb-2">Native Finder &amp; Windows Explorer Virtual Drives</h3>
+              <p class="small text-secondary mb-0" style="line-height:1.62;">Integrated Apple File Provider Extension and Windows Cloud Files API (CfApi) with timed offline pinning (1–365 days) and automatic LRU cache cleanup.</p>
             </article>
           </div>
           
           <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Windows 네이티브 DNS-SD/mDNS (dnsapi.dll) &amp; UDP 24861 3중 LAN 자동 발견</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">Windows</span>
-                  
-                  <span class="jd-plat-badge is-all">전 플랫폼</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">별도 Bonjour 설치 없이 Windows OS 내장 DNS-SD API로 _jinydrive._udp.local을 직접 광고하고, UDP 24861 멀티캐스트 비콘 및 Active LAN 프로브 응답기로 macOS·모바일 클라이언트에서 Windows 서버를 즉시 자동 발견합니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/02-%ED%8E%98%EC%96%B4%EB%A7%81-PIN-QR.html" class="jd-cl-change-link">
-                  📖 1.2 6자리 PIN · QR 페어링 가이드 →
-                </a>
-              </div>
-              
+            <article class="jdi-changelog-article">
+              <span class="jdi-badge-green mb-2">SYNC &amp; SECURITY</span>
+              <h3 class="h5 fw-bold text-dark mt-1 mb-2">Multi-Server Bidirectional Sync &amp; QUIC + TLS 1.3</h3>
+              <p class="small text-secondary mb-0" style="line-height:1.62;">Launched port 24860 QUIC + TLS 1.3 transport, Ed25519 request signing, zero-popup isolated TLS keystore, and 30-second Mac ⇄ Windows ⇄ Mac sync.</p>
             </article>
           </div>
           
           <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">단일 포트 24860 듀얼 리스너 (QUIC_TLS + TCP_TLS) &amp; 원클릭 방화벽 허용</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">Windows</span>
-                  
-                  <span class="jd-plat-badge">macOS</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">기본 포트 24860에서 UDP 기반 QUIC + TLS 1.3과 암호화 TCP_TLS를 동시 수신하며, Windows 서버는 앱 업데이트 시에도 깨지지 않는 포트 기반 방화벽 인바운드 규칙(UDP/TCP 24860, UDP 24861)을 버튼 1회로 자동 등록합니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/security/01-QUIC-TLS13-%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C.html" class="jd-cl-change-link">
-                  📖 5.1 QUIC + TLS 1.3 프로토콜 규격 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">3단계 요금제(Free · Basic · Pro) + 평생회원 &amp; Windows 3-트랙 하이브리드 라이선스</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge is-all">전 플랫폼</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">모든 클라이언트를 100% 영구 무료로 제공하고, 서버는 30일 무카드 Pro 체험·Free($0)·Basic($14.99/년)·Pro($29.99/년)·Pro 평생회원($79.99/$99.99) 체계를 구축했습니다. Windows 독립형은 오프라인 P-256 키(JDS1-...)·Polar·JinyActivate(JDRV-...) 3-트랙을 지원합니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/pricing.html" class="jd-cl-change-link">
-                  📖 가격 및 라이선스 정책 보기 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">30분 주기 백그라운드 스토리지 GC (임시 .part · 30일 경과 휴지통 자동 정리)</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">Windows</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">서버 시작 직후 및 30분마다 백그라운드 가비지 컬렉터가 만료된 업로드 .part 임시 파일(6시간 만료 / 25시간 고아 파일)과 30일이 지난 .jinydrive_trash 항목을 자동 정리해 디스크 누수를 방지합니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/server/03-%EA%B3%B5%EC%9C%A0%ED%8F%B4%EB%8D%94-%EC%99%B8%EC%9E%A5%EB%94%94%EC%8A%A4%ED%81%AC%EB%B3%B4%ED%98%B8.html" class="jd-cl-change-link">
-                  📖 2.3 공유 폴더 &amp; 안전 삭제 매뉴얼 →
-                </a>
-              </div>
-              
+            <article class="jdi-changelog-article">
+              <span class="jdi-badge-green mb-2">DESIGN &amp; LICENSING</span>
+              <h3 class="h5 fw-bold text-dark mt-1 mb-2">New Flagship Icons &amp; Personal-Free Licensing</h3>
+              <p class="small text-secondary mb-0" style="line-height:1.62;">Introduced the double-cloud Client icon and 3×1U rack Server icon across all 5 platforms, alongside permanent free 1-server client licensing.</p>
             </article>
           </div>
           
         </div>
-      </div>
-      
-      <div class="">
-        <div class="jd-group-title jd-group-improved">
-          <span>⚡</span>
-          <span>기능 개선 및 최적화 (Improved)</span>
-        </div>
-        <div class="row g-3">
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-improved">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">전 플랫폼 기본 포트 24860 통일 &amp; 포트 변경 시 자동 재시작</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">macOS</span>
-                  
-                  <span class="jd-plat-badge">Windows</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">IANA 미할당 대역인 24860을 macOS·Windows 서버 기본 우선 포트로 통일했으며, 설정에서 포트를 변경해 저장하면 서버가 새 포트로 자동 재시작되고 방화벽 상태도 즉시 재점검합니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/server/01-macOS-%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81.html" class="jd-cl-change-link">
-                  📖 2.1 macOS 서버 운영 매뉴얼 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-improved">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">WinUI 3 깜빡임 없는 2초 증분 갱신(In-Place Diffing) &amp; DPAPI 영구 키셋</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">Windows</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">대시보드·기기 목록·활동 로그 갱신 시 화면 깜빡임을 제거하고, RSA-2048 X.509v3 TLS 인증서(10년 유효, 만료 7일 전 자동 갱신)를 Windows DPAPI + UserKeySet으로 로드해 SChannel/MsQuic 경고 팝업을 원천 제거했습니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/security/02-%EA%B2%A9%EB%A6%AC%ED%82%A4%EC%B2%B4%EC%9D%B8-Ed25519-%EC%9D%B8%EC%A6%9D.html" class="jd-cl-change-link">
-                  📖 5.2 무팝업 격리 TLS &amp; DPAPI 인증 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-        </div>
-      </div>
+      </section>
       
     </div>
   </section>
-  
-  
-  <section id="v0-9-5" class="jd-cl-version-section is-tinted">
-    <div class="container" style="max-width: 1040px;">
-      <header class="mb-4">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <span class="jd-ver-badge">v0.9.5</span>
-            
-            <span class="small text-muted fw-semibold">2026-12-20</span>
-          </div>
-          <div class="d-flex flex-wrap gap-1">
-            
-            <span class="jd-plat-badge">macOS</span>
-            
-            <span class="jd-plat-badge">Windows</span>
-            
-            <span class="jd-plat-badge">iPadOS · iOS</span>
-            
-          </div>
-        </div>
 
-        <h2 class="h3 fw-bold text-dark mb-3">전 플랫폼 Zero-Trust 보안 전면 감사 · iOS/iPadOS 유니버설 클라이언트 · 기간 지정 오프라인 유지 &amp; ~/JinyDrive 홈 링크</h2>
-        <div class="jd-release-summary">전체 서버·클라이언트 코드베이스에 대한 네트워크 보안 감사를 완료해 Replay·IDOR·심볼릭 탈출·로컬 IPC 권한 취약점을 전면 해소했습니다. 아울러 iOS/iPadOS Apple 파일 앱 통합 클라이언트와 macOS Finder 우클릭 기반 기간 지정 오프라인 유지(24시간~365일)·자동 클라우드 전환·~/JinyDrive 홈 링크를 출시했습니다.</div>
-      </header>
-
-      
-      <div class="jd-cl-visual-banner mb-4">
-        <img src="/assets/img/visuals/2d/2d_tls_keychain.jpg" alt="v0.9.5 — 전 플랫폼 Zero-Trust 보안 전면 감사 · iOS/iPadOS 유니버설 클라이언트 · 기간 지정 오프라인 유지 &amp; ~/JinyDrive 홈 링크" loading="lazy" />
-      </div>
-      
-
-      
-      <div class="mb-4">
-        <div class="jd-group-title jd-group-new">
-          <span>✨</span>
-          <span>신규 기능 (New)</span>
-        </div>
-        <div class="row g-3">
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">iOS · iPadOS 유니버설 클라이언트 (Apple 파일 앱 통합 &amp; 미디어 스트림 프록시)</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">iPadOS · iOS</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">QR 코드 스캔만으로 내 Mac/Windows 서버에 연결하고 Apple 기본 파일(Files) 앱 사이드바에 마운트합니다. 내장 로컬 스트림 프록시로 대용량 영상·음원을 전부 다운로드하지 않고 즉시 재생합니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/client/" class="jd-cl-change-link">
-                  📖 클라이언트 소개 &amp; 모바일 지원 보기 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">macOS 기간 지정 오프라인 유지 (24h · 7d · 30d · 90d · 1~365일) &amp; 자동 공간 회수</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">macOS</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">Finder 우클릭 메뉴와 앱 브라우저에서 원하는 기간 동안만 로컬 SSD에 유지하고, 만료 시 App·FileProvider 이중 엔진이 자동으로 클라우드 전용 전환해 공간을 회수합니다(미동기화 로컬 수정 파일 절대 보호).</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/client/03-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%ED%95%80-%EC%BA%90%EC%8B%9C-%EC%B6%A9%EB%8F%8C%ED%95%B4%EA%B2%B0.html" class="jd-cl-change-link">
-                  📖 3.3 기간 지정 오프라인 유지 매뉴얼 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">OneDrive 방식 ~/JinyDrive 홈 링크 &amp; 연결 해제 시 작업 파일 안전 보존</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">macOS</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">긴 CloudStorage 경로 대신 ~/JinyDrive 링크를 자동 구성해 Finder·터미널·IDE에서 바로 접근합니다. 사용자가 서버 연결을 해제하면 일반 로컬 폴더로 전환되어 다운로드·수정 파일이 그대로 보존됩니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/client/01-macOS-Finder-%EB%A7%88%EC%9A%B4%ED%8A%B8.html" class="jd-cl-change-link">
-                  📖 3.1 macOS Finder 마운트 매뉴얼 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">클라이언트 주도 연결 해제 (UnpairDevice) 서버 목록 자동 정리</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">macOS</span>
-                  
-                  <span class="jd-plat-badge">Windows</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">클라이언트에서 연결을 해제할 때 Ed25519 서명된 UnpairDevice RPC를 서버에 전송해 서버 DB의 기기 레코드·ACL·활성 세션을 즉시 정리하고 대시보드를 실시간 갱신합니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/server/04-%EA%B8%B0%EA%B8%B0%EA%B6%8C%ED%95%9C-ACL-%ED%9A%8C%EC%88%98.html" class="jd-cl-change-link">
-                  📖 2.4 기기 권한(ACL) &amp; 연결 해제 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-        </div>
-      </div>
-      
-      <div class="mb-4">
-        <div class="jd-group-title jd-group-improved">
-          <span>⚡</span>
-          <span>보안 강화 (Security Hardening)</span>
-        </div>
-        <div class="row g-3">
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-improved">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Ed25519 전 RPC 서명 · ±60초/2분 Nonce 리플레이 차단 · Cross-Share IDOR 방어</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge is-all">전 플랫폼</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">CheckPairStatus 소유 증명(PoP)을 포함한 모든 RPC에 Ed25519 전자서명과 10,000건 상한 Nonce 캐시를 적용하고, itemId의 shareId 소속 및 업로드 세션 기기 소유권을 서버에서 교차 검증합니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/security/02-%EA%B2%A9%EB%A6%AC%ED%82%A4%EC%B2%B4%EC%9D%B8-Ed25519-%EC%9D%B8%EC%A6%9D.html" class="jd-cl-change-link">
-                  📖 5.2 Ed25519 서명 &amp; 리플레이 방어 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-improved">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">심볼릭 링크 · NTFS ReparsePoint 탈출 차단 &amp; 로컬 IPC 접근 격리</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">macOS</span>
-                  
-                  <span class="jd-plat-badge">Windows</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">공유 폴더 바깥을 가리키는 심볼릭 링크와 NTFS Junction을 파일시스템 엔진과 인덱서 양쪽에서 차단하며, macOS 0600 Unix 소켓과 Windows CurrentUserOnly Named Pipe로 로컬 IPC를 격리했습니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/server/03-%EA%B3%B5%EC%9C%A0%ED%8F%B4%EB%8D%94-%EC%99%B8%EC%9E%A5%EB%94%94%EC%8A%A4%ED%81%AC%EB%B3%B4%ED%98%B8.html" class="jd-cl-change-link">
-                  📖 2.3 경로 탈출 · 파일명 보안 검증 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-        </div>
-      </div>
-      
-      <div class="">
-        <div class="jd-group-title jd-group-fixed">
-          <span>🛠️</span>
-          <span>안정성 및 버그 수정 (Fixed)</span>
-        </div>
-        <div class="row g-3">
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-fixed">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">macOS 로그인 키체인 암호 팝업 완전 제거 (격리 키체인 + 60초 Keepalive)</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">macOS</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">로그인 키체인 대신 앱 전용 격리 키체인(jinydrive_tls.keychain-db, 0600)과 60초 주기 Keepalive 잠금 해제를 적용해 5분 자동 잠금이나 OS 암호 팝업 없이 무인 가동하도록 수정했습니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/security/02-%EA%B2%A9%EB%A6%AC%ED%82%A4%EC%B2%B4%EC%9D%B8-Ed25519-%EC%9D%B8%EC%A6%9D.html" class="jd-cl-change-link">
-                  📖 5.2 무팝업 격리 TLS 키체인 구조 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-fixed">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">미연결(고아) Finder 드라이브 자동 감지 &amp; 미동기화 파일 백업 후 안전 제거</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">macOS</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">앱 재설치나 서버 초기화 후 Finder 사이드바에 남은 고아 도메인을 자동 감지하고, 서버 미업로드 로컬 수정 파일을 백업 폴더에 안전 보존한 뒤 제거하는 복구 흐름을 추가했습니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/client/01-macOS-Finder-%EB%A7%88%EC%9A%B4%ED%8A%B8.html" class="jd-cl-change-link">
-                  📖 3.1 고아 드라이브 안전 정리 보기 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-        </div>
-      </div>
-      
-    </div>
-  </section>
-  
-  
-  <section id="v0-9-0" class="jd-cl-version-section is-plain">
-    <div class="container" style="max-width: 1040px;">
-      <header class="mb-4">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <span class="jd-ver-badge">v0.9.0</span>
-            
-            <span class="small text-muted fw-semibold">2026-12-10</span>
-          </div>
-          <div class="d-flex flex-wrap gap-1">
-            
-            <span class="jd-plat-badge">macOS</span>
-            
-            <span class="jd-plat-badge">Windows</span>
-            
-          </div>
-        </div>
-
-        <h2 class="h3 fw-bold text-dark mb-3">JinyDrive 브랜드 리뉴얼 · 멀티 서버 양방향 동기화(맥1 ⇄ 윈도우1 ⇄ 맥2) · 외장 SSD 분리 보호(OFFLINE_VOLUME)</h2>
-        <div class="jd-release-summary">HomeVault 초기 프로토타입을 JinyDrive 브랜드와 신규 아이콘으로 전면 리뉴얼하고, 여러 대의 Mac·Windows 서버를 동시에 연결해 양방향·단방향 동기화하는 멀티 서버 코어와 외장 SSD 분리 보호·무손실 충돌 분기 엔진을 구축했습니다.</div>
-      </header>
-
-      
-      <div class="jd-cl-visual-banner mb-4">
-        <img src="/assets/img/visuals/2d/2d_multisync_flow.jpg" alt="v0.9.0 — JinyDrive 브랜드 리뉴얼 · 멀티 서버 양방향 동기화(맥1 ⇄ 윈도우1 ⇄ 맥2) · 외장 SSD 분리 보호(OFFLINE_VOLUME)" loading="lazy" />
-      </div>
-      
-
-      
-      <div class="">
-        <div class="jd-group-title jd-group-new">
-          <span>✨</span>
-          <span>신규 기능 (New)</span>
-        </div>
-        <div class="row g-3">
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">macOS Intel · Apple Silicon Universal Binary 서버 &amp; Finder FileProvider 클라이언트</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">macOS</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">Apple Silicon(arm64)과 Intel Mac(x86_64)을 단일 Universal Binary로 지원하며, Finder 좌측 위치 사이드바 마운트와 상단 메뉴바 4색 실시간 상태 아이콘을 구현했습니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/01-%EC%84%A4%EC%B9%98-%EB%B0%8F-%EA%B5%AC%EC%84%B1.html" class="jd-cl-change-link">
-                  📖 1.1 설치 및 플랫폼 구성 보기 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">맥1 ⇄ 윈도우1 ⇄ 맥2 다중 서버 동시 마운트 &amp; 30초 자동 양방향·단방향 동기화</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">macOS</span>
-                  
-                  <span class="jd-plat-badge">Windows</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">여러 대의 서버를 고유 Server ID로 독립 마운트하고, 공유 폴더 간 양방향(⇄)·단방향(→) 자동 동기화, SHA-256 0바이트 스킵, 우클릭 다른 서버로 복사, jinydrive-cli 자동화를 도입했습니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/multisync/" class="jd-cl-change-link">
-                  📖 4. 멀티 서버 동기화 매뉴얼 보기 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">외장 SSD/USB 분리 보호 (OFFLINE_VOLUME) &amp; 안전한 Soft-Delete 휴지통</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge">macOS</span>
-                  
-                  <span class="jd-plat-badge">Windows</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">외장 디스크가 실수로 분리되면 Volume UUID/시리얼 감시로 즉시 OFFLINE_VOLUME 보호 모드로 전환해 삭제 전파 0건을 보장하며, 삭제 파일은 휴지통/.jinydrive_trash에 안전 보관합니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/server/03-%EA%B3%B5%EC%9C%A0%ED%8F%B4%EB%8D%94-%EC%99%B8%EC%9E%A5%EB%94%94%EC%8A%A4%ED%81%AC%EB%B3%B4%ED%98%B8.html" class="jd-cl-change-link">
-                  📖 2.3 외장 디스크 보호 정책 보기 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-          <div class="col-md-6">
-            <article class="jd-cl-change-card is-new">
-              <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h6 fw-bold text-dark mb-0 lh-sm">Optimistic Locking 무손실 충돌 분기 &amp; 크로스 플랫폼 한글 NFC 정규화</h3>
-                
-                <div class="d-flex flex-wrap gap-1 flex-shrink-0">
-                  
-                  <span class="jd-plat-badge is-all">전 플랫폼</span>
-                  
-                </div>
-                
-              </div>
-              <p class="small text-secondary lh-base mb-0">동시 수정 시 원본을 덮어쓰지 않고 충돌 사본으로 안전 분기하며, macOS(NFD)와 Windows(NFC) 간 한글 자모 분리 및 OS 잡파일(.DS_Store, Thumbs.db 등) 오염을 원천 차단합니다.</p>
-              
-              <div class="mt-auto pt-3">
-                <a href="/start/03-%ED%94%8C%EB%9E%AB%ED%8F%BC%EB%B3%84-%EC%A7%80%EC%9B%90.html" class="jd-cl-change-link">
-                  📖 1.3 5대 플랫폼 호환성 가이드 →
-                </a>
-              </div>
-              
-            </article>
-          </div>
-          
-        </div>
-      </div>
-      
-    </div>
-  </section>
-  
-</div>
-
-<!-- FINAL CTA SECTION -->
-<section class="jd-cl-cta-sec bg-white border-top py-5">
-  <div class="container" style="max-width: 820px;">
-    <div class="text-center p-4 p-md-5 rounded-4 border bg-white shadow-sm">
-      <h3 class="h4 fw-bold text-dark mb-2">최신 JinyDrive v1.0.0을 지금 무료로 시작해 보세요</h3>
-      <p class="text-secondary mb-4">모든 클라이언트 앱은 100% 영구 무료이며, 서버 앱은 카드 등록 없이 30일간 Pro 전 기능을 체험할 수 있습니다.</p>
-      <div class="d-flex flex-wrap justify-content-center gap-2">
-        <a href="/download.html" class="btn btn-dark rounded-pill px-4 py-2 fw-semibold">
-          무료 다운로드 센터 →
-        </a>
-        <a href="/feature.html" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-semibold">
-          핵심 기능 한눈에 보기
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
 
 
 </main>
+
 
 
   
@@ -2101,7 +1447,7 @@
           <span class="badge rounded-pill text-bg-light border text-secondary" style="font-size: 0.7rem;">v1.0.0</span>
         </div>
         <p class="small text-secondary mb-3 pe-lg-3" style="line-height: 1.62;">
-          보유한 Mac(Intel · Apple Silicon)과 Windows PC(x64 · ARM64)를 CLI·Docker 없이 6-탭 GUI 대시보드 원클릭 개인 클라우드 서버로 전환하고, Finder와 Windows 파일 탐색기 좌측 사이드바에서 여러 서버(맥1 ⇄ 윈도우1 ⇄ 맥2)를 동시에 마운트·동기화하는 순수 네이티브 프라이빗 드라이브입니다.
+          Turn any Mac (Intel · Apple Silicon) or Windows PC (x64 · ARM64) into a high-speed private cloud server with an intuitive 6-tab GUI—no CLI or Docker required—and mount multiple servers natively inside Finder and Windows Explorer.
         </p>
 
         <div class="jd-footer-stores">
@@ -2144,37 +1490,37 @@
       <div class="col-lg-6 ms-lg-auto">
         <div class="row g-4 justify-content-lg-end">
           <div class="col-6 col-sm-5 col-lg-5">
-            <div class="jd-footer-heading">제품</div>
+            <div class="jd-footer-heading">Product</div>
             <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
               
-              <li><a href="/feature.html" class="jd-footer-link">핵심 주요 기능</a></li>
+              <li><a href="/feature.html" class="jd-footer-link">Core Features</a></li>
               
-              <li><a href="/server/" class="jd-footer-link">JinyDrive Server 소개</a></li>
+              <li><a href="/server/" class="jd-footer-link">JinyDrive Server</a></li>
               
-              <li><a href="/client/" class="jd-footer-link">JinyDrive Client 소개</a></li>
+              <li><a href="/client/" class="jd-footer-link">JinyDrive Client</a></li>
               
-              <li><a href="/pricing.html" class="jd-footer-link">가격 및 라이선스 정책</a></li>
+              <li><a href="/pricing.html" class="jd-footer-link">Pricing & Licensing</a></li>
               
-              <li><a href="/download.html" class="jd-footer-link">다운로드 센터 (Store · 독립형)</a></li>
+              <li><a href="/download.html" class="jd-footer-link">Download Center</a></li>
               
-              <li><a href="/changelog.html" class="jd-footer-link">업데이트 노트 (v1.0.0)</a></li>
+              <li><a href="/changelog.html" class="jd-footer-link">Release Notes (v1.0.0)</a></li>
               
             </ul>
           </div>
 
           <div class="col-6 col-sm-6 col-lg-5">
-            <div class="jd-footer-heading">매뉴얼</div>
+            <div class="jd-footer-heading">Documentation</div>
             <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
               
-              <li><a href="/start/" class="jd-footer-link">사용자 매뉴얼 (시작하기)</a></li>
+              <li><a href="/start/" class="jd-footer-link">User Manual & Quick Start</a></li>
               
-              <li><a href="/start/server/" class="jd-footer-link">서버 운영 매뉴얼 (macOS · Windows)</a></li>
+              <li><a href="/start/#server-manual" class="jd-footer-link">Server Operations Guide</a></li>
               
-              <li><a href="/start/client/" class="jd-footer-link">Finder · 탐색기 마운트 & 기간 유지 매뉴얼</a></li>
+              <li><a href="/start/#client-manual" class="jd-footer-link">Client & Explorer Mount Guide</a></li>
               
-              <li><a href="/start/multisync/" class="jd-footer-link">멀티 서버 양방향 동기화 매뉴얼</a></li>
+              <li><a href="/start/#multisync-manual" class="jd-footer-link">Multi-Server Sync Guide</a></li>
               
-              <li><a href="/start/security/" class="jd-footer-link">Zero-Trust 보안 · QUIC+TLS 1.3 매뉴얼</a></li>
+              <li><a href="/start/#security-manual" class="jd-footer-link">Zero-Trust & QUIC + TLS 1.3</a></li>
               
             </ul>
           </div>
@@ -2183,9 +1529,9 @@
     </div>
 
     <!-- Centered 7-Language Selector Bar (MarkSketch_www Signature Style) -->
-    <div class="jd-footer-langs" aria-label="언어 선택">
-      <a href="/en/" class="jd-footer-lang-link " data-lang="en">English</a>
-      <a href="/" class="jd-footer-lang-link is-active" data-lang="ko">한국어</a>
+    <div class="jd-footer-langs" aria-label="Language selection">
+      <a href="/" class="jd-footer-lang-link is-active" data-lang="en">English</a>
+      <a href="/ko/" class="jd-footer-lang-link " data-lang="ko">한국어</a>
       <a href="/jp/" class="jd-footer-lang-link " data-lang="jp">日本語</a>
       <a href="/zh/" class="jd-footer-lang-link " data-lang="zh">中文</a>
       <a href="/de/" class="jd-footer-lang-link " data-lang="de">Deutsch</a>
@@ -2208,11 +1554,11 @@
         </a>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
-        <a href="/support.html" class="jd-footer-link" style="font-size: 0.79rem;">고객 지원</a>
-        <a href="/terms.html" class="jd-footer-link" style="font-size: 0.79rem;">이용약관</a>
-        <a href="/privacy.html" class="jd-footer-link" style="font-size: 0.79rem;">개인정보 처리방침</a>
+        <a href="/support.html" class="jd-footer-link" style="font-size: 0.79rem;">Support</a>
+        <a href="/terms.html" class="jd-footer-link" style="font-size: 0.79rem;">Terms</a>
+        <a href="/privacy.html" class="jd-footer-link" style="font-size: 0.79rem;">Privacy</a>
         <button type="button" id="jd-scroll-top-btn" class="btn btn-link p-0 border-0 jd-footer-link" style="font-size: 0.79rem;">
-          맨 위로 ↑
+          Back to top ↑
         </button>
       </div>
     </div>

@@ -64,8 +64,8 @@
         var saved = null;
         try { saved = window.localStorage.getItem('jinydrive_lang'); } catch (e) {}
         var hash = window.location.hash || '';
-        var prefixes = { en: '/en', jp: '/jp', ja: '/jp', zh: '/zh', de: '/de', es: '/es', fr: '/fr' };
-        if (saved === 'ko') {
+        var prefixes = { ko: '/ko', jp: '/jp', ja: '/jp', zh: '/zh', de: '/de', es: '/es', fr: '/fr' };
+        if (saved === 'en') {
           return;
         }
         if (saved && prefixes[saved]) {
@@ -73,22 +73,16 @@
           return;
         }
         if (!saved) {
-          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'ko'];
-          var detected = null;
+          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
           for (var i = 0; i < langs.length; i++) {
             var lc = String(langs[i] || '').toLowerCase();
-            if (lc.indexOf('ko') === 0) { detected = 'ko'; break; }
-            if (lc.indexOf('ja') === 0) { detected = 'jp'; break; }
-            if (lc.indexOf('zh') === 0) { detected = 'zh'; break; }
-            if (lc.indexOf('de') === 0) { detected = 'de'; break; }
-            if (lc.indexOf('es') === 0) { detected = 'es'; break; }
-            if (lc.indexOf('fr') === 0) { detected = 'fr'; break; }
-            if (lc.indexOf('en') === 0) { detected = 'en'; break; }
-          }
-          if (!detected) { detected = 'en'; }
-          if (detected !== 'ko' && prefixes[detected]) {
-            window.location.replace(prefixes[detected] + mapped + hash);
-            return;
+            if (lc.indexOf('ko') === 0) { window.location.replace('/ko' + mapped + hash); return; }
+            if (lc.indexOf('ja') === 0) { window.location.replace('/jp' + mapped + hash); return; }
+            if (lc.indexOf('zh') === 0) { window.location.replace('/zh' + mapped + hash); return; }
+            if (lc.indexOf('de') === 0) { window.location.replace('/de' + mapped + hash); return; }
+            if (lc.indexOf('es') === 0) { window.location.replace('/es' + mapped + hash); return; }
+            if (lc.indexOf('fr') === 0) { window.location.replace('/fr' + mapped + hash); return; }
+            if (lc.indexOf('en') === 0) { break; }
           }
         }
       }
@@ -128,14 +122,14 @@
   <meta name="twitter:image" content="https://drive.jiny.app/assets/img/og-image.jpg">
   <meta name="twitter:image:alt" content="JinyDrive Server &amp; Client — Private Multi-Server Cloud Drive über QUIC + TLS 1.3">
 
-  <!-- Multilingual hreflang SEO --><link rel="alternate" hreflang="ko" href="https://drive.jiny.app/download.html">
-  <link rel="alternate" hreflang="en" href="https://drive.jiny.app/en/download.html">
+  <!-- Multilingual hreflang SEO --><link rel="alternate" hreflang="en" href="https://drive.jiny.app/download.html">
+  <link rel="alternate" hreflang="ko" href="https://drive.jiny.app/ko/download.html">
   <link rel="alternate" hreflang="ja" href="https://drive.jiny.app/jp/download.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://drive.jiny.app/zh/download.html">
   <link rel="alternate" hreflang="de" href="https://drive.jiny.app/de/download.html">
   <link rel="alternate" hreflang="es" href="https://drive.jiny.app/es/download.html">
   <link rel="alternate" hreflang="fr" href="https://drive.jiny.app/fr/download.html">
-  <link rel="alternate" hreflang="x-default" href="https://drive.jiny.app/en/download.html">
+  <link rel="alternate" hreflang="x-default" href="https://drive.jiny.app/download.html">
 
   <link href="/assets/css/bootstrap.min.css" rel="stylesheet" />
   <link href="/assets/css/docs.css" rel="stylesheet" />
@@ -1074,6 +1068,119 @@
     border-radius: 14px;
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
   }
+  /* Unified Flagship Home Hero (1:1 Parity with Korean /ko/ Home) */
+  .jdi-home-hero {
+    background: radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.2), transparent 44%),
+                radial-gradient(circle at 12% 85%, rgba(99, 102, 241, 0.22), transparent 46%),
+                linear-gradient(135deg, #0b1120 0%, #142854 52%, #28286b 100%);
+    color: #f8fafc;
+    padding: 4.65rem 1.25rem 4.1rem;
+  }
+  .jdi-btn-glow {
+    background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+    color: #ffffff !important;
+    font-weight: 700;
+    border: none;
+    box-shadow: 0 10px 24px -6px rgba(56, 189, 248, 0.52);
+    transition: transform 0.16s ease, filter 0.16s ease;
+  }
+  .jdi-btn-glow:hover {
+    filter: brightness(1.07);
+    transform: translateY(-2px);
+    color: #ffffff !important;
+  }
+  .jdi-btn-ghost {
+    border: 1.5px solid rgba(255, 255, 255, 0.42);
+    color: #ffffff !important;
+    font-weight: 600;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+  .jdi-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+    color: #ffffff !important;
+  }
+  .jdi-dual-stage {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem 0.5rem;
+  }
+  .jdi-dual-stage::before {
+    content: "";
+    position: absolute;
+    inset: -40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(99, 102, 241, 0.08) 45%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .jdi-icon-tile {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .jdi-icon-tile img {
+    width: 136px;
+    height: 136px;
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+    transition: transform 0.3s ease;
+  }
+  .jdi-icon-tile:hover img {
+    transform: translateY(-5px) scale(1.03);
+  }
+  .jdi-sync-pulse {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(125, 211, 252, 0.5);
+    color: #7dd3fc;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+  .jdi-hero-stat {
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    height: 100%;
+  }
+  .jdi-hero-stat-val {
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .jdi-hero-stat-lbl {
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+  .jdi-node-card {
+    background: #ffffff;
+    border: 1px solid #dbe4f0;
+    border-radius: 16px;
+    padding: 1.4rem;
+    box-shadow: 0 14px 28px -18px rgba(15, 23, 42, 0.18);
+    height: 100%;
+  }
+  .jdi-node-card.is-dark {
+    background: linear-gradient(135deg, #0b1630 0%, #173a7a 100%);
+    border-color: rgba(56, 189, 248, 0.42);
+    color: #f8fafc;
+  }
   .jdi-changelog-section {
     background: #ffffff;
     border: 1px solid #e2e8f0;
@@ -1448,8 +1555,8 @@
 
     <!-- Centered 7-Language Selector Bar (MarkSketch_www Signature Style) -->
     <div class="jd-footer-langs" aria-label="Sprachauswahl">
-      <a href="/en/" class="jd-footer-lang-link " data-lang="en">English</a>
-      <a href="/" class="jd-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/" class="jd-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="jd-footer-lang-link " data-lang="ko">한국어</a>
       <a href="/jp/" class="jd-footer-lang-link " data-lang="jp">日本語</a>
       <a href="/zh/" class="jd-footer-lang-link " data-lang="zh">中文</a>
       <a href="/de/" class="jd-footer-lang-link is-active" data-lang="de">Deutsch</a>

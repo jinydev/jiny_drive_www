@@ -91,6 +91,35 @@ home:
     btn_price: Client Pricing
   cta_band_title: Start Your Private Cloud in 3 Minutes
   cta_band_desc: Try every Pro feature free for 30 days with no credit card required—or stay permanently free with 1 server and unlimited personal clients.
+  pair_caption_strong: Personal 1-Server Free Forever · Enterprise Multi-Server Expansion
+  pair_caption_sub: Mac App Store · Microsoft Store · Windows Standalone · iOS · Android
+  stats:
+  - val: 1 Server Free Forever
+    lbl: Personal client free · Multi-server paid expansion
+  - val: QUIC + TLS 1.3
+    lbl: Port 24860 dual listener · Ed25519 Zero-Trust
+  - val: Native OS Explorer
+    lbl: Finder Locations · Windows Cloud Files mount
+  - val: Zero-CLI 6-Tab GUI
+    lbl: Start, share & firewall control with mouse clicks
+  arch_kicker: MULTI-SERVER ARCHITECTURE
+  arch_title: 'Connect Mac #1, Windows #1 & Mac #2 Over One Unified Protocol'
+  arch_sub: Host storage on any Mac or Windows PC you own, link them through encrypted QUIC + TLS 1.3, and mount all drives natively on every device.
+  arch_left_title: JinyDrive Servers
+  arch_left_items:
+  - 'Mac #1 (Intel / Apple Silicon) — 8TB External SSD · Volume UUID guard'
+  - 'Windows #1 (x64 / ARM64) — MSIX & Standalone · 1-Click Firewall'
+  - 'Mac #2 (Office / Studio) — 30s Bidirectional Multi-Server Sync'
+  arch_mid_title: jinydrive.v1 Zero-Trust Core
+  arch_mid_items:
+  - QUIC/UDP + TLS 1.3/TCP on Port 24860
+  - Ed25519 per-request signatures & 2-min replay guard
+  - Zero-popup isolated TLS keystore & 120s PIN/QR
+  arch_right_title: 5-Platform Native Clients
+  arch_right_items:
+  - macOS Finder Locations (Apple File Provider) + ~/JinyDrive
+  - Windows Explorer Cloud Files API (1MB on-demand hydration)
+  - iOS/iPadOS Files app & Android SAF + Wi-Fi photo backup
 feature:
   badge: ARCHITECTURE & CAPABILITIES
   title: Six Core Technologies Behind JinyDrive
@@ -440,7 +469,7 @@ start:
     num: CHAPTER 1
     title: Getting Started & 60-Second Pairing
     desc: Install JinyDrive Server on your host computer, add a folder, and pair your first client with a 6-digit PIN or QR code.
-    ko_doc_url: /start/
+    ko_doc_url: /ko/start/
     bullets:
     - Launch JinyDrive Server and click Start in the Overview tab
     - Add any local or external SSD folder in the Shared Folders tab
@@ -449,7 +478,7 @@ start:
     num: CHAPTER 2
     title: Server Operations (macOS & Windows)
     desc: Configure GUI tabs, macOS Intel/Apple Silicon universal builds, Windows MSIX/Standalone editions, and external drive protection.
-    ko_doc_url: /start/server/
+    ko_doc_url: /ko/start/server/
     bullets:
     - Manage Start/Stop, live logs, and per-device Read/Write ACL in GUI
     - Enable external SSD safe-unmount guard to avoid false deletions
@@ -458,7 +487,7 @@ start:
     num: CHAPTER 3
     title: Client & Native Explorer Mounting
     desc: Use Finder Locations on macOS, Windows Explorer Cloud Files, timed offline keep, and smart cache sizing.
-    ko_doc_url: /start/client/
+    ko_doc_url: /ko/start/client/
     bullets:
     - Enable JinyDrive under macOS Finder Settings → Sidebar Locations
     - Right-click files/folders to pin offline for 1, 7, 30 days, or forever
@@ -467,7 +496,7 @@ start:
     num: CHAPTER 4
     title: Multi-Server Bidirectional Sync
     desc: 'Synchronize folders across Mac #1, Windows #1, and Mac #2 with SHA-256 delta checks and conflict branches.'
-    ko_doc_url: /start/multisync/
+    ko_doc_url: /ko/start/multisync/
     bullets:
     - Choose Bidirectional Sync or One-Way Backup per folder
     - 30-second lightweight delta polling + instant FSEvents push
@@ -476,7 +505,7 @@ start:
     num: CHAPTER 5
     title: Zero-Trust Security & QUIC + TLS 1.3
     desc: Understand port 24860 UDP/TCP transport, Ed25519 signing, zero-popup isolated certificates, and firewall setup.
-    ko_doc_url: /start/security/
+    ko_doc_url: /ko/start/security/
     bullets:
     - Default port 24860 (QUIC/UDP + TLS 1.3/TCP) with ALPN jinydrive-v1
     - Per-request Ed25519 signatures and nonce replay protection

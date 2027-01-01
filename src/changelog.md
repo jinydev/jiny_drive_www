@@ -1,7 +1,7 @@
 ---
-layout: home
-title: "JinyDrive 업데이트 노트 (Changelog)"
-description: "JinyDrive Server & Client (macOS, Windows, iOS/iPadOS) 주요 릴리스 및 보안 업데이트 기록"
+layout: bootstrap
+title: "Release Notes & Changelog | JinyDrive"
+description: "Version history and release notes for JinyDrive Server and Client across macOS, Windows, iOS, iPadOS, and Android."
 ---
 
-{% include changelog_page.html %}
+{% include intl_page.html page_key="changelog" %}

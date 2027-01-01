@@ -91,6 +91,35 @@ home:
     btn_price: 客户端价格
   cta_band_title: 3 分钟搭建你的专属高速私有云
   cta_band_desc: 无需绑定银行卡即可免费体验 30 天 Server Pro 全部功能；个人单服务器方案之后也可永久免费使用。
+  pair_caption_strong: 个人连接 1 台服务器永久免费 · 企业/团队多服务器灵活扩展
+  pair_caption_sub: Mac App Store · Microsoft Store · Windows 独立版 · iOS · Android
+  stats:
+  - val: 单服连接永久免费
+    lbl: 个人客户端免费 · 企业多服务器付费扩展
+  - val: QUIC + TLS 1.3
+    lbl: 24860 双协议监听 · Ed25519 零信任
+  - val: 系统资源管理器原生
+    lbl: Finder 侧边栏 · Windows Cloud Files 挂载
+  - val: 免 CLI 6 标签 GUI
+    lbl: 鼠标点击即可完成启停、共享与防火墙配置
+  arch_kicker: 多服务器拓扑架构
+  arch_title: 用统一协议连接 Mac1 ⇄ Windows1 ⇄ Mac2
+  arch_sub: 把闲置 Mac 与 Windows 变为私有云服务器，通过强制加密的 QUIC + TLS 1.3 原生挂载到五大平台设备。
+  arch_left_title: JinyDrive 服务器集群
+  arch_left_items:
+  - Mac 1（Intel / Apple Silicon）— 外接 SSD · Volume UUID 保护
+  - Windows 1（x64 / ARM64）— MSIX 与独立版 · 一键防火墙
+  - Mac 2（办公室 / 工作室）— 30 秒多服务器双向自动同步
+  arch_mid_title: jinydrive.v1 零信任核心
+  arch_mid_items:
+  - 端口 24860 原生支持 QUIC/UDP 与 TLS 1.3/TCP
+  - 逐请求 Ed25519 数字签名与防重放校验
+  - 无弹窗隔离 TLS 密钥存储与 120 秒 PIN/二维码
+  arch_right_title: 五大平台原生客户端
+  arch_right_items:
+  - macOS Finder 侧边栏 (File Provider) + ~/JinyDrive
+  - Windows 资源管理器 Cloud Files API 按需流式加载
+  - iOS/iPadOS 文件 App 与 Android SAF 相册自动备份
 feature:
   badge: 核心技术与架构
   title: JinyDrive 六大关键能力
@@ -440,7 +469,7 @@ start:
     num: 第 1 章
     title: 快速上手与 60 秒配对
     desc: 在主机上启动 JinyDrive Server，添加共享目录，并用 6 位 PIN 码或二维码完成首台设备连接。
-    ko_doc_url: /start/
+    ko_doc_url: /ko/start/
     bullets:
     - 打开 JinyDrive Server，在「概览」页一键启动服务
     - 在「共享文件夹」页选择本地或外接 SSD 目录
@@ -449,7 +478,7 @@ start:
     num: 第 2 章
     title: 服务器运维指南（Mac · Windows）
     desc: 详解 6 标签页 GUI 管理、macOS 通用版、Windows MSIX/独立版及外接硬盘保护。
-    ko_doc_url: /start/server/
+    ko_doc_url: /ko/start/server/
     bullets:
     - 图形化管理启停、实时日志与逐设备读写 ACL
     - 开启外接 SSD 断连安全守护，杜绝误删同步
@@ -458,7 +487,7 @@ start:
     num: 第 3 章
     title: 客户端与资源管理器挂载
     desc: 配置 Finder 侧边栏、Windows Cloud Files 虚拟盘、定时离线固定与缓存容量上限。
-    ko_doc_url: /start/client/
+    ko_doc_url: /ko/start/client/
     bullets:
     - 在 macOS Finder 设置中启用「位置」侧边栏显示
     - 右键文件或文件夹设置 1 天 / 7 天 / 30 天 / 永久离线
@@ -467,7 +496,7 @@ start:
     num: 第 4 章
     title: 多服务器双向同步
     desc: 在 Mac1 ⇄ Windows1 ⇄ Mac2 之间配置 SHA-256 增量同步与冲突保护机制。
-    ko_doc_url: /start/multisync/
+    ko_doc_url: /ko/start/multisync/
     bullets:
     - 按目录选择双向同步或单向镜像备份
     - 30 秒轻量增量轮询结合 FSEvents 实时推送
@@ -476,7 +505,7 @@ start:
     num: 第 5 章
     title: 零信任安全与 QUIC + TLS 1.3
     desc: 了解 24860 端口、Ed25519 请求签名、无弹窗隔离证书与防火墙配置。
-    ko_doc_url: /start/security/
+    ko_doc_url: /ko/start/security/
     bullets:
     - 默认端口 24860（QUIC/UDP + TLS 1.3/TCP，ALPN jinydrive-v1）
     - 逐请求 Ed25519 签名与防重放保护

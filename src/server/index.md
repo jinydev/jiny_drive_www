@@ -1,7 +1,7 @@
 ---
-layout: home
-title: "JinyDrive Server — CLI 없이 초보자도 쉬운 개인 클라우드 서버"
-description: "터미널과 CLI 명령어 없이 직관적인 네이티브 GUI 대시보드에서 macOS와 Windows PC를 1분 만에 초고속 개인 클라우드 서버로 운영하는 JinyDrive Server 소개"
+layout: bootstrap
+title: "JinyDrive Server — Easy 6-Tab GUI Personal Cloud Server"
+description: "Operate a high-speed private cloud on macOS (Intel & Apple Silicon) or Windows (x64 & ARM64) with zero CLI commands. Includes multi-server sync and QUIC + TLS 1.3 Zero-Trust."
 ---
 
-{% include server_showcase_page.html %}
+{% include intl_page.html page_key="server" %}

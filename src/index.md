@@ -1,18 +1,7 @@
 ---
-layout: home
-title: "JinyDrive — 내 Mac·Windows를 초고속 개인 클라우드 드라이브로"
+layout: bootstrap
+title: "JinyDrive — Turn Your Mac & Windows into a Private High-Speed Cloud"
+description: "Native personal & multi-server cloud drive with an easy 6-tab GUI server (no CLI or Docker), native Finder & Windows Explorer mounting, and QUIC + TLS 1.3 Zero-Trust security."
 ---
 
-{% include home_hero.html %}
-
-{% include home_architecture.html %}
-
-{% include home_features.html %}
-
-{% include home_compare.html %}
-
-{% include home_platforms.html %}
-
-{% include home_download.html %}
-
-{% include home_manual_grid.html %}
+{% include intl_page.html page_key="home" %}

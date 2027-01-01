@@ -1,8 +1,8 @@
 {% assign decoded_url = page.url | url_decode %}
 {% assign first_seg = decoded_url | split: '/' | slice: 1 | first %}
-{% assign site_lang = "ko" %}
+{% assign site_lang = "en" %}
 {% assign lang_prefix = "" %}
-{% if first_seg == "en" or first_seg == "jp" or first_seg == "zh" or first_seg == "de" or first_seg == "es" or first_seg == "fr" %}
+{% if first_seg == "ko" or first_seg == "jp" or first_seg == "zh" or first_seg == "de" or first_seg == "es" or first_seg == "fr" %}
   {% assign site_lang = first_seg %}
   {% assign lang_prefix = "/" | append: first_seg %}
 {% endif %}
@@ -208,8 +208,8 @@
 
     <!-- Centered 7-Language Selector Bar (MarkSketch_www Signature Style) -->
     <div class="jd-footer-langs" aria-label="{{ t.ui.lang_group_label }}">
-      <a href="{{ '/en/' | relative_url }}" class="jd-footer-lang-link {% if site_lang == 'en' %}is-active{% endif %}" data-lang="en">English</a>
-      <a href="{{ '/' | relative_url }}" class="jd-footer-lang-link {% if site_lang == 'ko' %}is-active{% endif %}" data-lang="ko">한국어</a>
+      <a href="{{ '/' | relative_url }}" class="jd-footer-lang-link {% if site_lang == 'en' %}is-active{% endif %}" data-lang="en">English</a>
+      <a href="{{ '/ko/' | relative_url }}" class="jd-footer-lang-link {% if site_lang == 'ko' %}is-active{% endif %}" data-lang="ko">한국어</a>
       <a href="{{ '/jp/' | relative_url }}" class="jd-footer-lang-link {% if site_lang == 'jp' %}is-active{% endif %}" data-lang="jp">日本語</a>
       <a href="{{ '/zh/' | relative_url }}" class="jd-footer-lang-link {% if site_lang == 'zh' %}is-active{% endif %}" data-lang="zh">中文</a>
       <a href="{{ '/de/' | relative_url }}" class="jd-footer-lang-link {% if site_lang == 'de' %}is-active{% endif %}" data-lang="de">Deutsch</a>

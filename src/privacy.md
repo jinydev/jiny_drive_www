@@ -1,20 +1,7 @@
 ---
-layout: docs
-title: "개인정보 처리방침 (Privacy Policy)"
+layout: bootstrap
+title: "Privacy Policy | JinyDrive"
+description: "Zero-knowledge privacy policy: JinyDrive never stores, inspects, or monetizes your files."
 ---
 
-# 개인정보 처리방침 (Privacy Policy)
-
-**JinyDrive**는 **Local-First · Zero-Trust 프라이빗 클라우드** 원칙에 따라 설계되었습니다.
-
-## 1. 수집하지 않는 정보
-- 사용자의 파일 내용, 파일명, 폴더 구조, 썸네일, 메타데이터 DB(`jinydrive_meta.sqlite`)는 **100% 사용자 소유의 기기에만 저장**되며 개발사 서버로 전송되지 않습니다.
-- 기기 인증에 사용되는 Ed25519 개인키 및 앱 전용 격리 TLS 인증서는 외부로 절대 유출되지 않습니다.
-
-## 2. 로컬 네트워크 및 권한 사용 목적
-- **로컬 네트워크(`_jinydrive._udp`):** 동일 Wi-Fi 내 개인 서버 자동 탐색 및 LAN 초고속 직접 전송.
-- **선택 폴더 접근 권한:** 사용자가 명시적으로 지정한 공유 폴더만 인덱싱 및 동기화.
-- **카메라(모바일/선택):** 서버 화면의 `jinydrive://pair` QR 코드 스캔 용도.
-
-## 3. E2EE Relay 사용 시 보안
-- 외부 망에서 E2EE Relay 경로를 이용하는 경우에도 모든 데이터는 서버 ↔ 클라이언트 간 TLS 1.3으로 종단간 암호화되어 중계 서버가 내용을 복호화할 수 없습니다.
+{% include intl_page.html page_key="privacy" %}

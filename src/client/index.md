@@ -1,7 +1,7 @@
 ---
-layout: home
-title: "JinyDrive Client — 5대 플랫폼 영구 무료 네이티브 클라우드 드라이브"
-description: "macOS Finder 좌측 사이드바(~/JinyDrive), Windows 파일 탐색기 Cloud Files, iPhone·iPad 파일 앱과 Android에서 내 서버의 대용량 원본을 즉시 스트리밍하는 100% 무료 JinyDrive Client 소개"
+layout: bootstrap
+title: "JinyDrive Client — Native Finder & Windows Explorer Cloud Drive"
+description: "Mount your home and office servers natively inside macOS Finder, Windows Explorer, iOS, iPadOS, and Android. Free forever for 1 server connection."
 ---
 
-{% include client_showcase_page.html %}
+{% include intl_page.html page_key="client" %}

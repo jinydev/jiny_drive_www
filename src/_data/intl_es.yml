@@ -91,6 +91,35 @@ home:
     btn_price: Precios Cliente
   cta_band_title: Crea tu nube privada en 3 minutos
   cta_band_desc: Prueba Pro gratis durante 30 días sin tarjeta de crédito, o quédate gratis para siempre con 1 servidor.
+  pair_caption_strong: 1 Servidor Gratis para siempre · Expansión Multiservidor para equipos
+  pair_caption_sub: Mac App Store · Microsoft Store · Windows Independiente · iOS · Android
+  stats:
+  - val: 1 Servidor Gratis
+    lbl: Cliente personal gratis · Multiservidor para equipos
+  - val: QUIC + TLS 1.3
+    lbl: Puerto 24860 dual · Ed25519 Zero-Trust
+  - val: Nativo en Explorador
+    lbl: Finder · Windows Cloud Files API
+  - val: GUI 6 Pestañas sin CLI
+    lbl: Inicia, comparte y configura con un clic
+  arch_kicker: ARQUITECTURA MULTISERVIDOR
+  arch_title: 'Conecta Mac #1, Windows #1 y Mac #2 bajo un solo protocolo'
+  arch_sub: Aloja tus archivos en tus propios equipos Mac o Windows y móntalos nativamente en todos tus dispositivos vía QUIC + TLS 1.3.
+  arch_left_title: Servidores JinyDrive
+  arch_left_items:
+  - 'Mac #1 (Intel / Apple Silicon) — SSD externo · Protección Volume UUID'
+  - 'Windows #1 (x64 / ARM64) — MSIX e independiente · Firewall 1 clic'
+  - 'Mac #2 (Oficina / Estudio) — Sincronización bidireccional cada 30 s'
+  arch_mid_title: Núcleo Zero-Trust jinydrive.v1
+  arch_mid_items:
+  - QUIC/UDP + TLS 1.3/TCP en el puerto 24860
+  - Firmas Ed25519 por solicitud y defensa anti-replay
+  - Almacén TLS aislado sin popups y PIN/QR de 120 s
+  arch_right_title: Clientes nativos en 5 plataformas
+  arch_right_items:
+  - Barra lateral Finder en macOS (File Provider) + ~/JinyDrive
+  - Explorador de Windows Cloud Files API bajo demanda
+  - App Archivos iOS/iPadOS y Android SAF con respaldo de fotos
 feature:
   badge: ARQUITECTURA Y CAPACIDADES
   title: Seis tecnologías clave detrás de JinyDrive
@@ -440,7 +469,7 @@ start:
     num: CAPÍTULO 1
     title: Inicio rápido y vinculación en 60 s
     desc: Inicia el servidor, agrega una carpeta y vincula tu primer cliente con PIN de 6 dígitos o QR.
-    ko_doc_url: /start/
+    ko_doc_url: /ko/start/
     bullets:
     - Abre JinyDrive Server y pulsa Iniciar en Resumen
     - Añade carpetas locales o SSD externos en Carpetas compartidas
@@ -449,7 +478,7 @@ start:
     num: CAPÍTULO 2
     title: Operación del servidor (macOS y Windows)
     desc: Panel GUI de 6 pestañas, macOS Universal, Windows MSIX/Standalone y protección SSD.
-    ko_doc_url: /start/server/
+    ko_doc_url: /ko/start/server/
     bullets:
     - Control visual de estado, registros y ACL por dispositivo
     - Protección contra desconexión accidental de discos externos
@@ -458,7 +487,7 @@ start:
     num: CAPÍTULO 3
     title: Cliente y montaje nativo
     desc: Barra lateral de Finder, Windows Cloud Files, offline programado y caché LRU.
-    ko_doc_url: /start/client/
+    ko_doc_url: /ko/start/client/
     bullets:
     - Activa JinyDrive en Ajustes de Finder → Barra lateral
     - Clic derecho para fijar offline 1, 7, 30 días o siempre
@@ -467,7 +496,7 @@ start:
     num: CAPÍTULO 4
     title: Sincronización bidireccional multiservidor
     desc: 'Mac #1 ⇄ Windows #1 ⇄ Mac #2 con verificación SHA-256 y protección de conflictos.'
-    ko_doc_url: /start/multisync/
+    ko_doc_url: /ko/start/multisync/
     bullets:
     - Elige sincronización bidireccional o copia unidireccional
     - Sondeo diferencial cada 30 s + eventos FSEvents
@@ -476,7 +505,7 @@ start:
     num: CAPÍTULO 5
     title: Seguridad Zero-Trust y QUIC + TLS 1.3
     desc: Puerto 24860, firmas Ed25519, certificados aislados y firewall.
-    ko_doc_url: /start/security/
+    ko_doc_url: /ko/start/security/
     bullets:
     - Puerto 24860 (QUIC/UDP + TLS 1.3/TCP, ALPN jinydrive-v1)
     - Firmas Ed25519 y protección anti-replay

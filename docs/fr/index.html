@@ -64,8 +64,8 @@
         var saved = null;
         try { saved = window.localStorage.getItem('jinydrive_lang'); } catch (e) {}
         var hash = window.location.hash || '';
-        var prefixes = { en: '/en', jp: '/jp', ja: '/jp', zh: '/zh', de: '/de', es: '/es', fr: '/fr' };
-        if (saved === 'ko') {
+        var prefixes = { ko: '/ko', jp: '/jp', ja: '/jp', zh: '/zh', de: '/de', es: '/es', fr: '/fr' };
+        if (saved === 'en') {
           return;
         }
         if (saved && prefixes[saved]) {
@@ -73,22 +73,16 @@
           return;
         }
         if (!saved) {
-          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'ko'];
-          var detected = null;
+          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
           for (var i = 0; i < langs.length; i++) {
             var lc = String(langs[i] || '').toLowerCase();
-            if (lc.indexOf('ko') === 0) { detected = 'ko'; break; }
-            if (lc.indexOf('ja') === 0) { detected = 'jp'; break; }
-            if (lc.indexOf('zh') === 0) { detected = 'zh'; break; }
-            if (lc.indexOf('de') === 0) { detected = 'de'; break; }
-            if (lc.indexOf('es') === 0) { detected = 'es'; break; }
-            if (lc.indexOf('fr') === 0) { detected = 'fr'; break; }
-            if (lc.indexOf('en') === 0) { detected = 'en'; break; }
-          }
-          if (!detected) { detected = 'en'; }
-          if (detected !== 'ko' && prefixes[detected]) {
-            window.location.replace(prefixes[detected] + mapped + hash);
-            return;
+            if (lc.indexOf('ko') === 0) { window.location.replace('/ko' + mapped + hash); return; }
+            if (lc.indexOf('ja') === 0) { window.location.replace('/jp' + mapped + hash); return; }
+            if (lc.indexOf('zh') === 0) { window.location.replace('/zh' + mapped + hash); return; }
+            if (lc.indexOf('de') === 0) { window.location.replace('/de' + mapped + hash); return; }
+            if (lc.indexOf('es') === 0) { window.location.replace('/es' + mapped + hash); return; }
+            if (lc.indexOf('fr') === 0) { window.location.replace('/fr' + mapped + hash); return; }
+            if (lc.indexOf('en') === 0) { break; }
           }
         }
       }
@@ -128,14 +122,14 @@
   <meta name="twitter:image" content="https://drive.jiny.app/assets/img/og-image.jpg">
   <meta name="twitter:image:alt" content="JinyDrive Server et Client — Cloud privé multi-serveurs sur QUIC + TLS 1.3">
 
-  <!-- Multilingual hreflang SEO --><link rel="alternate" hreflang="ko" href="https://drive.jiny.app/">
-  <link rel="alternate" hreflang="en" href="https://drive.jiny.app/en/">
+  <!-- Multilingual hreflang SEO --><link rel="alternate" hreflang="en" href="https://drive.jiny.app/">
+  <link rel="alternate" hreflang="ko" href="https://drive.jiny.app/ko/">
   <link rel="alternate" hreflang="ja" href="https://drive.jiny.app/jp/">
   <link rel="alternate" hreflang="zh-Hans" href="https://drive.jiny.app/zh/">
   <link rel="alternate" hreflang="de" href="https://drive.jiny.app/de/">
   <link rel="alternate" hreflang="es" href="https://drive.jiny.app/es/">
   <link rel="alternate" hreflang="fr" href="https://drive.jiny.app/fr/">
-  <link rel="alternate" hreflang="x-default" href="https://drive.jiny.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://drive.jiny.app/">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -1096,6 +1090,119 @@
     border-radius: 14px;
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
   }
+  /* Unified Flagship Home Hero (1:1 Parity with Korean /ko/ Home) */
+  .jdi-home-hero {
+    background: radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.2), transparent 44%),
+                radial-gradient(circle at 12% 85%, rgba(99, 102, 241, 0.22), transparent 46%),
+                linear-gradient(135deg, #0b1120 0%, #142854 52%, #28286b 100%);
+    color: #f8fafc;
+    padding: 4.65rem 1.25rem 4.1rem;
+  }
+  .jdi-btn-glow {
+    background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+    color: #ffffff !important;
+    font-weight: 700;
+    border: none;
+    box-shadow: 0 10px 24px -6px rgba(56, 189, 248, 0.52);
+    transition: transform 0.16s ease, filter 0.16s ease;
+  }
+  .jdi-btn-glow:hover {
+    filter: brightness(1.07);
+    transform: translateY(-2px);
+    color: #ffffff !important;
+  }
+  .jdi-btn-ghost {
+    border: 1.5px solid rgba(255, 255, 255, 0.42);
+    color: #ffffff !important;
+    font-weight: 600;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+  .jdi-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+    color: #ffffff !important;
+  }
+  .jdi-dual-stage {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem 0.5rem;
+  }
+  .jdi-dual-stage::before {
+    content: "";
+    position: absolute;
+    inset: -40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(99, 102, 241, 0.08) 45%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .jdi-icon-tile {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .jdi-icon-tile img {
+    width: 136px;
+    height: 136px;
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+    transition: transform 0.3s ease;
+  }
+  .jdi-icon-tile:hover img {
+    transform: translateY(-5px) scale(1.03);
+  }
+  .jdi-sync-pulse {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(125, 211, 252, 0.5);
+    color: #7dd3fc;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+  .jdi-hero-stat {
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    height: 100%;
+  }
+  .jdi-hero-stat-val {
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .jdi-hero-stat-lbl {
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+  .jdi-node-card {
+    background: #ffffff;
+    border: 1px solid #dbe4f0;
+    border-radius: 16px;
+    padding: 1.4rem;
+    box-shadow: 0 14px 28px -18px rgba(15, 23, 42, 0.18);
+    height: 100%;
+  }
+  .jdi-node-card.is-dark {
+    background: linear-gradient(135deg, #0b1630 0%, #173a7a 100%);
+    border-color: rgba(56, 189, 248, 0.42);
+    color: #f8fafc;
+  }
   .jdi-changelog-section {
     background: #ffffff;
     border: 1px solid #e2e8f0;
@@ -1156,30 +1263,112 @@
 
 
   
-  <section class="jdi-hero">
+  <!-- Unified Flagship Home Hero (1:1 Visual Parity with Korean /ko/) -->
+  <section class="jdi-home-hero">
     <div class="container">
-      <div class="row align-items-center g-4 g-lg-5">
-        <div class="col-lg-6">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7 text-center text-lg-start">
           <div class="jdi-pill">SERVEUR GUI SANS CLI · SYNCHRO MULTI-SERVEURS · QUIC + TLS 1.3</div>
-          <h1>Transformez votre Mac et Windows en cloud privé ultra-rapide.</h1>
-          <p class="jdi-lead">Sans Docker, sans commandes terminal et sans abonnement mensuel de stockage cloud. Pilotez votre serveur via une console GUI à 6 onglets et montez Mac ⇄ Windows ⇄ Mac nativement dans le Finder et l'Explorateur Windows.</p>
-          <div class="d-flex flex-wrap gap-2 mb-4">
-            <a href="/fr/download.html" class="jdi-btn-primary">Télécharger v1.0.0 ↓</a>
-            <a href="/fr/pricing.html" class="jdi-btn-outline">Voir les tarifs →</a>
-          </div>
-          <div class="jdi-icon-pair">
-            <img src="/assets/img/jinydrive_server_icon.png?v=3" alt="JinyDrive Server" />
-            <span style="color:#7dd3fc;font-weight:800;font-size:1.1rem;">⇄</span>
-            <img src="/assets/img/jinydrive_icon.png?v=3" alt="JinyDrive Client" />
-            <div class="small" style="color:#cbd5e1;line-height:1.45;">
-              <strong class="text-white d-block">JinyDrive Server  ⇄  JinyDrive Client</strong>
-              <span>macOS · Windows · iOS · iPadOS · Android · Port 24860</span>
-            </div>
+          <h1 class="fw-bold text-white mb-3" style="font-size:clamp(2rem,4vw,3rem);line-height:1.19;letter-spacing:-0.028em;">Transformez votre Mac et Windows en cloud privé ultra-rapide.</h1>
+          <p class="mb-4" style="font-size:1.05rem;color:#cbd5e1;line-height:1.7;">Sans Docker, sans commandes terminal et sans abonnement mensuel de stockage cloud. Pilotez votre serveur via une console GUI à 6 onglets et montez Mac ⇄ Windows ⇄ Mac nativement dans le Finder et l'Explorateur Windows.</p>
+          <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+            <a href="/fr/download.html" class="btn jdi-btn-glow btn-lg px-4 py-2 rounded-pill">Télécharger v1.0.0 →</a>
+            <a href="/fr/feature.html" class="btn jdi-btn-ghost btn-lg px-4 py-2 rounded-pill">Voir les tarifs</a>
           </div>
         </div>
-        <div class="col-lg-6">
-          <div class="jdi-visual-frame">
-            <img src="/assets/img/visuals/hero_ecosystem.jpg" alt="JinyDrive Ecosystem" />
+
+        <div class="col-lg-5 text-center">
+          <div class="jdi-dual-stage">
+            <div class="jdi-icon-tile">
+              <img src="/assets/img/jinydrive_server_icon.png?v=3" alt="JinyDrive Server" width="136" height="136" />
+              <span class="small fw-semibold text-white">JinyDrive Server</span>
+            </div>
+            <span class="jdi-sync-pulse" aria-hidden="true">⇄</span>
+            <div class="jdi-icon-tile">
+              <img src="/assets/img/jinydrive_icon.png?v=3" alt="JinyDrive Client" width="136" height="136" />
+              <span class="small fw-semibold text-white">JinyDrive Client</span>
+            </div>
+          </div>
+          <div class="mt-2 small text-white-50">
+            <strong class="text-white">1 Serveur Gratuit à vie · Extension Multi-Serveurs pour équipes</strong><br />
+            Mac App Store · Microsoft Store · Windows Autonome · iOS · Android
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Glassmorphic Proof Cards -->
+      <div class="row g-3 mt-4 pt-2">
+        
+        <div class="col-6 col-lg-3">
+          <div class="jdi-hero-stat">
+            <div class="jdi-hero-stat-val">1 Serveur Gratuit</div>
+            <div class="jdi-hero-stat-lbl">Client personnel gratuit · Multi-serveurs pro</div>
+          </div>
+        </div>
+        
+        <div class="col-6 col-lg-3">
+          <div class="jdi-hero-stat">
+            <div class="jdi-hero-stat-val">QUIC + TLS 1.3</div>
+            <div class="jdi-hero-stat-lbl">Port 24860 double · Ed25519 Zero-Trust</div>
+          </div>
+        </div>
+        
+        <div class="col-6 col-lg-3">
+          <div class="jdi-hero-stat">
+            <div class="jdi-hero-stat-val">Natif Finder / Explorer</div>
+            <div class="jdi-hero-stat-lbl">Barre latérale Finder · Windows Cloud Files</div>
+          </div>
+        </div>
+        
+        <div class="col-6 col-lg-3">
+          <div class="jdi-hero-stat">
+            <div class="jdi-hero-stat-val">GUI 6 Onglets sans CLI</div>
+            <div class="jdi-hero-stat-lbl">Démarrez, partagez et gérez à la souris</div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Column Multi-Server Architecture Band (Parity with Korean home_architecture.html) -->
+  <section class="jdi-section jdi-section-alt">
+    <div class="container">
+      <div class="text-center mx-auto mb-4" style="max-width:760px;">
+        <div class="jdi-kicker">ARCHITECTURE MULTI-SERVEURS</div>
+        <h2>Reliez Mac #1, Windows #1 et Mac #2 sur un protocole unifié</h2>
+        <p class="jdi-sublead mx-auto mb-0">Hébergez vos disques sur vos propres Mac ou PC Windows et montez-les nativement partout via QUIC + TLS 1.3.</p>
+      </div>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-4">
+          <div class="jdi-node-card">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <img src="/assets/img/jinydrive_server_icon.png?v=3" alt="" width="34" height="34" />
+              <h3 class="h5 fw-bold text-dark mb-0">Serveurs JinyDrive</h3>
+            </div>
+            <ul class="jdi-list mt-2">
+              <li>Mac #1 (Intel / Apple Silicon) — SSD externe · Garde Volume UUID</li><li>Windows #1 (x64 / ARM64) — MSIX &amp; Autonome · Pare-feu 1 clic</li><li>Mac #2 (Bureau / Studio) — Synchro bidirectionnelle toutes les 30 s</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="jdi-node-card is-dark">
+            <span class="jdi-badge-gold mb-2">PORT 24860 · ZERO-TRUST</span>
+            <h3 class="h5 fw-bold text-white mb-2">Cœur Zero-Trust jinydrive.v1</h3>
+            <ul class="jdi-list mt-2" style="color:#e2e8f0;">
+              <li style="color:#e2e8f0;">QUIC/UDP + TLS 1.3/TCP sur le port 24860</li><li style="color:#e2e8f0;">Signatures Ed25519 par requête et protection anti-rejeu</li><li style="color:#e2e8f0;">Magasin TLS isolé sans popups et PIN/QR 120 s</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="jdi-node-card">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <img src="/assets/img/jinydrive_icon.png?v=3" alt="" width="34" height="34" />
+              <h3 class="h5 fw-bold text-dark mb-0">Clients natifs sur 5 plateformes</h3>
+            </div>
+            <ul class="jdi-list mt-2">
+              <li>Barre latérale Finder macOS (File Provider) + ~/JinyDrive</li><li>Explorateur Windows Cloud Files API à la demande</li><li>App Fichiers iOS/iPadOS et Android SAF sauvegarde photo</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -1550,8 +1739,8 @@
 
     <!-- Centered 7-Language Selector Bar (MarkSketch_www Signature Style) -->
     <div class="jd-footer-langs" aria-label="Choix de la langue">
-      <a href="/en/" class="jd-footer-lang-link " data-lang="en">English</a>
-      <a href="/" class="jd-footer-lang-link " data-lang="ko">한국어</a>
+      <a href="/" class="jd-footer-lang-link " data-lang="en">English</a>
+      <a href="/ko/" class="jd-footer-lang-link " data-lang="ko">한국어</a>
       <a href="/jp/" class="jd-footer-lang-link " data-lang="jp">日本語</a>
       <a href="/zh/" class="jd-footer-lang-link " data-lang="zh">中文</a>
       <a href="/de/" class="jd-footer-lang-link " data-lang="de">Deutsch</a>

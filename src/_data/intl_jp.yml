@@ -91,6 +91,35 @@ home:
     btn_price: クライアント料金
   cta_band_title: 3分で自分専用の高速クラウドを開始
   cta_band_desc: クレジットカード不要でPro全機能を30日間無料体験。個人1台サーバー接続ならその後もずっと無料で使えます。
+  pair_caption_strong: 個人1台サーバー接続は永久無料 · 法人/チーム向けマルチサーバー拡張
+  pair_caption_sub: Mac App Store · Microsoft Store · Windows 独立版 · iOS · Android
+  stats:
+  - val: 1台接続 永久無料
+    lbl: 個人クライアント無料 · 法人マルチサーバー拡張
+  - val: QUIC + TLS 1.3
+    lbl: ポート24860 デュアル · Ed25519 ゼロトラスト
+  - val: OSエクスプローラー統合
+    lbl: Finder場所 · Windows Cloud Files 標準マウント
+  - val: CLI不要 6タブGUI
+    lbl: 起動・共有・ファイアウォールをマウス操作だけで完結
+  arch_kicker: マルチサーバー構成
+  arch_title: Mac1 ⇄ Windows1 ⇄ Mac2 を単一プロトコルで統合
+  arch_sub: お手持ちのMacやWindows PCをサーバー化し、暗号化されたQUIC + TLS 1.3経由で全端末のファイル管理画面へ直接マウントします。
+  arch_left_title: JinyDrive サーバー群
+  arch_left_items:
+  - Mac 1（Intel / Apple Silicon）— 外付けSSD · Volume UUID保護
+  - Windows 1（x64 / ARM64）— MSIX / 独立版 · ワンクリックFW
+  - Mac 2（オフィス / スタジオ）— 30秒双方向マルチサーバー同期
+  arch_mid_title: jinydrive.v1 ゼロトラスト核
+  arch_mid_items:
+  - ポート24860 QUIC/UDP + TLS 1.3/TCP 両対応
+  - 全リクエスト Ed25519 署名 & リプレイ攻撃防御
+  - ゼロポップアップ隔離TLS & 120秒ワンタイムPIN/QR
+  arch_right_title: 5プラットフォーム標準クライアント
+  arch_right_items:
+  - macOS Finder「場所」(File Provider) + ~/JinyDrive
+  - Windowsエクスプローラー Cloud Files API オンデマンド
+  - iOS/iPadOS「ファイル」& Android SAF 自動写真バックアップ
 feature:
   badge: アーキテクチャ & 機能
   title: JinyDriveを支えるコア技術
@@ -440,7 +469,7 @@ start:
     num: 第1章
     title: はじめに & 60秒ペアリング
     desc: サーバーを起動し、共有フォルダを選択して6桁PINまたはQRコードでクライアントを接続します。
-    ko_doc_url: /start/
+    ko_doc_url: /ko/start/
     bullets:
     - JinyDrive Serverを起動し「概要」タブでサーバーを開始
     - 「共有フォルダ」タブで内蔵ディスクまたは外付けSSDを追加
@@ -449,7 +478,7 @@ start:
     num: 第2章
     title: サーバー運用マニュアル（Mac・Windows）
     desc: 6タブGUI管理、macOS Universal、Windows MSIX/独立版、外付けSSD保護の設定方法。
-    ko_doc_url: /start/server/
+    ko_doc_url: /ko/start/server/
     bullets:
     - GUI上で起動・停止・接続端末ACL・活動ログをリアルタイム監視
     - 外付けドライブ抜去時の安全一時停止ガード
@@ -458,7 +487,7 @@ start:
     num: 第3章
     title: クライアント & エクスプローラー統合
     desc: Finder左サイドバー、Windows Cloud Filesマウント、期限付きオフライン保持の使い方。
-    ko_doc_url: /start/client/
+    ko_doc_url: /ko/start/client/
     bullets:
     - Finder設定 → サイドバー「場所」でJinyDriveを表示
     - 右クリックで1日・7日・30日・常時オフライン保持を選択
@@ -467,7 +496,7 @@ start:
     num: 第4章
     title: マルチサーバー双方向同期
     desc: Mac1 ⇄ Windows1 ⇄ Mac2間の自動同期、SHA-256差分検出、衝突保護。
-    ko_doc_url: /start/multisync/
+    ko_doc_url: /ko/start/multisync/
     bullets:
     - フォルダごとに双方向同期または片方向バックアップを設定
     - 30秒差分同期＋FSEventsリアルタイムプッシュ
@@ -476,7 +505,7 @@ start:
     num: 第5章
     title: ゼロトラスト & QUIC + TLS 1.3
     desc: ポート24860、Ed25519署名、ゼロポップアップ隔離証明書、ファイアウォール構成。
-    ko_doc_url: /start/security/
+    ko_doc_url: /ko/start/security/
     bullets:
     - 標準ポート24860（QUIC/UDP + TLS 1.3/TCP, ALPN jinydrive-v1）
     - リクエスト毎のEd25519署名とリプレイ攻撃防止

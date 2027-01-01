@@ -1,7 +1,7 @@
 {% assign current_url = page.url | url_decode %}
 {% assign url_parts = current_url | split: '/' %}
-{% assign top_dir = url_parts[1] %}
-{% assign second_dir = url_parts[2] %}
+{% assign top_dir = url_parts[2] | default: url_parts[1] %}
+{% assign second_dir = url_parts[3] %}
 
 {% assign section_data = site.data.start %}
 {% if top_dir == "pricing.html" or top_dir == "terms.html" or top_dir == "privacy.html" or top_dir == "support.html" or top_dir == "download.html" %}
@@ -83,10 +83,10 @@
     <li class="bd-links-group py-1">
       <div class="jd-sidebar-subhead">빠른 바로가기</div>
       <ul class="list-unstyled fw-normal pb-2 small">
-        <li><a href="{{ '/server/' | relative_url }}" class="bd-links-link rounded">JinyDrive Server 소개</a></li>
-        <li><a href="{{ '/client/' | relative_url }}" class="bd-links-link rounded">JinyDrive Client 소개</a></li>
-        <li><a href="{{ '/download.html' | relative_url }}" class="bd-links-link rounded">다운로드 센터</a></li>
-        <li><a href="{{ '/support.html' | relative_url }}" class="bd-links-link rounded {% if top_dir == 'support.html' %}active{% endif %}">고객 지원 &amp; FAQ</a></li>
+        <li><a href="{{ '/ko/server/' | relative_url }}" class="bd-links-link rounded">JinyDrive Server 소개</a></li>
+        <li><a href="{{ '/ko/client/' | relative_url }}" class="bd-links-link rounded">JinyDrive Client 소개</a></li>
+        <li><a href="{{ '/ko/download.html' | relative_url }}" class="bd-links-link rounded">다운로드 센터</a></li>
+        <li><a href="{{ '/ko/support.html' | relative_url }}" class="bd-links-link rounded {% if top_dir == 'support.html' %}active{% endif %}">고객 지원 &amp; FAQ</a></li>
       </ul>
     </li>
   </ul>

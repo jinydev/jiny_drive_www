@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var SUPPORTED = ['ko', 'en', 'jp', 'zh', 'de', 'es', 'fr'];
+  var SUPPORTED = ['en', 'ko', 'jp', 'zh', 'de', 'es', 'fr'];
   var STORAGE_KEY = 'jinydrive_lang';
 
   function normalizePath(pathname) {
@@ -16,11 +16,11 @@
   }
 
   function stripLangPrefix(path) {
-    var m = path.match(/^\/(en|jp|zh|de|es|fr)(\/.*)?$/);
+    var m = path.match(/^\/(ko|jp|zh|de|es|fr)(\/.*)?$/);
     if (m) {
       return { lang: m[1], bare: m[2] || '/' };
     }
-    return { lang: 'ko', bare: path };
+    return { lang: 'en', bare: path };
   }
 
   function resolveTargetUrl(targetLang) {
@@ -29,17 +29,17 @@
     var current = normalizePath(window.location.pathname);
     var parsed = stripLangPrefix(current);
     var bare = parsed.bare;
+    var prefix = targetLang === 'en' ? '' : '/' + targetLang;
 
-    // Deep Korean manual pages (/start/server/..., /start/client/...) map to /<lang>/start/
+    // Deep Korean manual pages (/ko/start/server/..., /ko/start/client/...) map to <prefix>/start/#<section>-manual
     if (targetLang !== 'ko' && bare.indexOf('/start/') === 0 && bare !== '/start/') {
-      if (bare.indexOf('/start/server') === 0) return '/' + targetLang + '/start/#server-manual';
-      if (bare.indexOf('/start/client') === 0) return '/' + targetLang + '/start/#client-manual';
-      if (bare.indexOf('/start/multisync') === 0) return '/' + targetLang + '/start/#multisync-manual';
-      if (bare.indexOf('/start/security') === 0) return '/' + targetLang + '/start/#security-manual';
-      return '/' + targetLang + '/start/';
+      if (bare.indexOf('/start/server') === 0) return prefix + '/start/#server-manual';
+      if (bare.indexOf('/start/client') === 0) return prefix + '/start/#client-manual';
+      if (bare.indexOf('/start/multisync') === 0) return prefix + '/start/#multisync-manual';
+      if (bare.indexOf('/start/security') === 0) return prefix + '/start/#security-manual';
+      return prefix + '/start/';
     }
 
-    var prefix = targetLang === 'ko' ? '' : '/' + targetLang;
     if (bare === '/') {
       return prefix ? prefix + '/' : '/';
     }
@@ -47,7 +47,7 @@
   }
 
   function getFallbackUrl(targetLang, candidate) {
-    var prefix = targetLang === 'ko' ? '' : '/' + targetLang;
+    var prefix = targetLang === 'en' ? '' : '/' + targetLang;
     if (candidate.indexOf('/start/') !== -1) return prefix + '/start/';
     if (candidate.indexOf('/server/') !== -1) return prefix + '/server/';
     if (candidate.indexOf('/client/') !== -1) return prefix + '/client/';

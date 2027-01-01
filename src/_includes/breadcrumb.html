@@ -1,40 +1,33 @@
 {% assign decoded_url = page.url | url_decode %}
 <nav aria-label="현재 위치" class="mt-3">
   <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="{{ '/' | relative_url }}">홈</a></li>
+    <li class="breadcrumb-item"><a href="{{ '/ko/' | relative_url }}">홈</a></li>
     {% assign crumbs = decoded_url | split: '/' %}
     {% assign current_path = "" %}
     {% for crumb in crumbs offset: 1 %}
       {% if crumb != "index.html" and crumb != "" %}
         {% assign current_path = current_path | append: "/" | append: crumb %}
+        {% if crumb == "ko" %}{% continue %}{% endif %}
         {% if forloop.last %}
           <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
         {% else %}
           {% assign crumb_title = crumb | replace: '-', ' ' %}
-          {% if current_path == "/start" %}
+          {% if current_path == "/ko/start" %}
             {% assign crumb_title = "사용자 매뉴얼" %}
-          {% elsif current_path == "/start/server" %}
+          {% elsif current_path == "/ko/start/server" %}
             {% assign crumb_title = "서버 운영 매뉴얼" %}
-          {% elsif current_path == "/start/client" %}
+          {% elsif current_path == "/ko/start/client" %}
             {% assign crumb_title = "클라이언트 매뉴얼" %}
-          {% elsif current_path == "/start/multisync" %}
+          {% elsif current_path == "/ko/start/multisync" %}
             {% assign crumb_title = "멀티 서버 동기화 매뉴얼" %}
-          {% elsif current_path == "/start/security" %}
+          {% elsif current_path == "/ko/start/security" %}
             {% assign crumb_title = "보안 · 프로토콜 매뉴얼" %}
-          {% elsif current_path == "/client" %}
+          {% elsif current_path == "/ko/client" %}
             {% assign crumb_title = "클라이언트" %}
-          {% elsif current_path == "/multisync" %}
+          {% elsif current_path == "/ko/multisync" %}
             {% assign crumb_title = "멀티 서버 동기화" %}
-          {% elsif current_path == "/security" %}
+          {% elsif current_path == "/ko/security" %}
             {% assign crumb_title = "보안 및 프로토콜" %}
-          {% else %}
-            {% for nav_item in site.data.navigation.main %}
-              {% assign nav_url_check = nav_item.url | remove: "/" %}
-              {% assign crumb_check = current_path | remove: "/" %}
-              {% if nav_url_check == crumb_check %}
-                {% assign crumb_title = nav_item.title %}
-              {% endif %}
-            {% endfor %}
           {% endif %}
           <li class="breadcrumb-item"><a href="{{ current_path | append: '/' | relative_url }}">{{ crumb_title }}</a></li>
         {% endif %}

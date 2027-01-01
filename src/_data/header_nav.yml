@@ -1,54 +1,54 @@
 - title: 주요 기능
-  url: /feature.html
+  url: /ko/feature.html
   match: /feature
 - title: 가격 및 정책
-  url: /pricing.html
+  url: /ko/pricing.html
   match: /pricing
   show_downloads: true
   children:
     - title: 가격 정책 개요 (일반용 · 기업용)
       desc: 일반 1대 무료 · 기업 다중 서버 유료 전체 가격 체계 안내
-      url: /pricing.html
+      url: /ko/pricing.html
     - title: 🖥️ 서버용 라이선스
       desc: Free($0) · Basic($14.99/년) · Pro($29.99/년) 서버 요금제
-      url: /pricing-server.html
+      url: /ko/pricing-server.html
     - title: 💻 클라이언트 라이선스
       desc: 서버 1대 연결 영구 무료 · 다중 서버 확장($9.99/년 · 평생 $19.99)
-      url: /pricing-client.html
+      url: /ko/pricing-client.html
     - title: 👑 평생 구매 라이선스
       desc: 1회 결제 영구 소유 ($79.99 단일 OS · $99.99 All-Platform)
-      url: /pricing-server.html#lifetime
+      url: /ko/pricing-server.html#lifetime
     - title: 앱스토어 배포
       desc: Mac App Store · Microsoft Store · App Store · Google Play
-      url: /pricing.html#app-stores
+      url: /ko/pricing.html#app-stores
     - title: 독립 설치판 & 시리얼 키
       desc: Windows Setup.exe / Portable ZIP · 3-트랙 하이브리드 키
-      url: /pricing.html#direct-purchase
+      url: /ko/pricing.html#direct-purchase
 - title: 사용자 매뉴얼
-  url: /start/
+  url: /ko/start/
   match: /start
   children:
     - title: 1. 시작하기 & 페어링
       desc: 5대 플랫폼 설치, 6자리 PIN · QR 코드 연결
-      url: /start/
+      url: /ko/start/
     - title: 2. 서버 운영 매뉴얼 (Mac · Windows)
       desc: CLI 없는 GUI 대시보드 · macOS Universal · Windows MSIX/독립형 · 외장 디스크
-      url: /start/server/
+      url: /ko/start/server/
     - title: 3. 클라이언트 & 탐색기 매뉴얼
       desc: Finder 좌측 사이드바 · Windows Cloud Files · 기간 지정 오프라인 유지
-      url: /start/client/
+      url: /ko/start/client/
     - title: 4. 멀티 서버 동기화 매뉴얼
       desc: 맥1 ⇄ 윈도우1 ⇄ 맥2 양방향 동기화 · CLI 자동화
-      url: /start/multisync/
+      url: /ko/start/multisync/
     - title: 5. 보안 · QUIC + TLS 1.3 매뉴얼
       desc: QUIC+TLS 1.3 (24860) · 무팝업 격리 TLS · Ed25519
-      url: /start/security/
+      url: /ko/start/security/
 - title: 서버 운영
-  url: /server/
+  url: /ko/server/
   match: /server
 - title: 클라이언트
-  url: /client/
+  url: /ko/client/
   match: /client
 - title: 업데이트
-  url: /changelog.html
+  url: /ko/changelog.html
   match: /changelog

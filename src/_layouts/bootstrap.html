@@ -1,13 +1,13 @@
 {% assign decoded_page_url = page.url | url_decode %}
 {% assign first_seg = decoded_page_url | split: '/' | slice: 1 | first %}
-{% assign site_lang = "ko" %}
+{% assign site_lang = "en" %}
 {% assign lang_prefix = "" %}
-{% if first_seg == "en" or first_seg == "jp" or first_seg == "zh" or first_seg == "de" or first_seg == "es" or first_seg == "fr" %}
+{% if first_seg == "ko" or first_seg == "jp" or first_seg == "zh" or first_seg == "de" or first_seg == "es" or first_seg == "fr" %}
   {% assign site_lang = first_seg %}
   {% assign lang_prefix = "/" | append: first_seg %}
 {% endif %}
 {% assign t = site.data.i18n[site_lang] %}
-{% assign html_lang = t.html_lang | default: "ko" %}
+{% assign html_lang = t.html_lang | default: "en" %}
 {% assign home_url = lang_prefix | append: "/" %}
 {% assign _site_url = "https://drive.jiny.app" %}
 {% assign _u = page.url | default: '/' | replace: 'index.html', '' %}
@@ -29,9 +29,9 @@
 {% endif %}
 {% assign _meta_desc = page.description | default: t.ui.og_default_desc | strip_html | strip_newlines | truncate: 200 %}
 {%- assign _rel = _u -%}
-{%- assign _cur_hreflang = 'ko' -%}
-{%- if _u == '/en' or _u == '/en/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'en' -%}
-{%- elsif _u contains '/en/' -%}{%- assign _rel = _u | remove_first: '/en' -%}{%- assign _cur_hreflang = 'en' -%}
+{%- assign _cur_hreflang = 'en' -%}
+{%- if _u == '/ko' or _u == '/ko/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'ko' -%}
+{%- elsif _u contains '/ko/' -%}{%- assign _rel = _u | remove_first: '/ko' -%}{%- assign _cur_hreflang = 'ko' -%}
 {%- elsif _u == '/jp' or _u == '/jp/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'ja' -%}
 {%- elsif _u contains '/jp/' -%}{%- assign _rel = _u | remove_first: '/jp' -%}{%- assign _cur_hreflang = 'ja' -%}
 {%- elsif _u == '/zh' or _u == '/zh/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'zh-Hans' -%}
@@ -95,8 +95,8 @@
         var saved = null;
         try { saved = window.localStorage.getItem('jinydrive_lang'); } catch (e) {}
         var hash = window.location.hash || '';
-        var prefixes = { en: '/en', jp: '/jp', ja: '/jp', zh: '/zh', de: '/de', es: '/es', fr: '/fr' };
-        if (saved === 'ko') {
+        var prefixes = { ko: '/ko', jp: '/jp', ja: '/jp', zh: '/zh', de: '/de', es: '/es', fr: '/fr' };
+        if (saved === 'en') {
           return;
         }
         if (saved && prefixes[saved]) {
@@ -104,22 +104,16 @@
           return;
         }
         if (!saved) {
-          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'ko'];
-          var detected = null;
+          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
           for (var i = 0; i < langs.length; i++) {
             var lc = String(langs[i] || '').toLowerCase();
-            if (lc.indexOf('ko') === 0) { detected = 'ko'; break; }
-            if (lc.indexOf('ja') === 0) { detected = 'jp'; break; }
-            if (lc.indexOf('zh') === 0) { detected = 'zh'; break; }
-            if (lc.indexOf('de') === 0) { detected = 'de'; break; }
-            if (lc.indexOf('es') === 0) { detected = 'es'; break; }
-            if (lc.indexOf('fr') === 0) { detected = 'fr'; break; }
-            if (lc.indexOf('en') === 0) { detected = 'en'; break; }
-          }
-          if (!detected) { detected = 'en'; }
-          if (detected !== 'ko' && prefixes[detected]) {
-            window.location.replace(prefixes[detected] + mapped + hash);
-            return;
+            if (lc.indexOf('ko') === 0) { window.location.replace('/ko' + mapped + hash); return; }
+            if (lc.indexOf('ja') === 0) { window.location.replace('/jp' + mapped + hash); return; }
+            if (lc.indexOf('zh') === 0) { window.location.replace('/zh' + mapped + hash); return; }
+            if (lc.indexOf('de') === 0) { window.location.replace('/de' + mapped + hash); return; }
+            if (lc.indexOf('es') === 0) { window.location.replace('/es' + mapped + hash); return; }
+            if (lc.indexOf('fr') === 0) { window.location.replace('/fr' + mapped + hash); return; }
+            if (lc.indexOf('en') === 0) { break; }
           }
         }
       }
@@ -163,14 +157,14 @@
   {%- assign _shared_pages = "|/|/feature.html|/server/|/client/|/pricing.html|/pricing-server.html|/pricing-client.html|/download.html|/changelog.html|/start/|/support.html|/terms.html|/privacy.html|" -%}
   {%- assign _probe = "|" | append: _rel | append: "|" -%}
   {%- if _shared_pages contains _probe -%}
-  <link rel="alternate" hreflang="ko" href="{{ _site_url }}{{ _rel }}">
-  <link rel="alternate" hreflang="en" href="{{ _site_url }}/en{{ _rel }}">
+  <link rel="alternate" hreflang="en" href="{{ _site_url }}{{ _rel }}">
+  <link rel="alternate" hreflang="ko" href="{{ _site_url }}/ko{{ _rel }}">
   <link rel="alternate" hreflang="ja" href="{{ _site_url }}/jp{{ _rel }}">
   <link rel="alternate" hreflang="zh-Hans" href="{{ _site_url }}/zh{{ _rel }}">
   <link rel="alternate" hreflang="de" href="{{ _site_url }}/de{{ _rel }}">
   <link rel="alternate" hreflang="es" href="{{ _site_url }}/es{{ _rel }}">
   <link rel="alternate" hreflang="fr" href="{{ _site_url }}/fr{{ _rel }}">
-  <link rel="alternate" hreflang="x-default" href="{{ _site_url }}/en{{ _rel }}">
+  <link rel="alternate" hreflang="x-default" href="{{ _site_url }}{{ _rel }}">
   {%- else -%}
   <link rel="alternate" hreflang="{{ _cur_hreflang }}" href="{{ _canonical_url }}">
   {%- endif -%}
