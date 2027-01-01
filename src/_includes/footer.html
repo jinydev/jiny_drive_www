@@ -136,7 +136,7 @@
   <div class="container">
     <div class="row g-4 pb-4 align-items-start justify-content-between">
       <!-- Left: Brand + Compact Store Buttons + 5 Platforms -->
-      <div class="col-lg-5">
+      <div class="col-lg-4">
         <div class="d-flex align-items-center gap-2 mb-2">
           <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}?v=3" alt="" width="30" height="30" style="border-radius: 7px;">
           <span class="fs-5 fw-bold text-dark">{{ f.brand.title }}</span>
@@ -182,10 +182,10 @@
         </div>
       </div>
 
-      <!-- Right: Product & Manual 2-Column Links -->
-      <div class="col-lg-6 ms-lg-auto">
+      <!-- Right: Product, Manual & Family Sites 3-Column Layout -->
+      <div class="col-lg-8 ms-lg-auto">
         <div class="row g-4 justify-content-lg-end">
-          <div class="col-6 col-sm-5 col-lg-5">
+          <div class="col-6 col-md-4">
             <div class="jd-footer-heading">{{ t.ui.footer_product_heading }}</div>
             <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
               {% for link in t.footer.guide_links %}
@@ -194,11 +194,24 @@
             </ul>
           </div>
 
-          <div class="col-6 col-sm-6 col-lg-5">
+          <div class="col-6 col-md-4">
             <div class="jd-footer-heading">{{ t.ui.footer_manual_heading }}</div>
             <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
               {% for link in t.footer.resource_links %}
               <li><a href="{{ link.url | relative_url }}" class="jd-footer-link">{{ link.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="jd-footer-heading">{{ t.ui.footer_family_heading }}</div>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              {% for fam in f.family_sites %}
+              <li>
+                <a href="{{ fam.url }}" target="_blank" rel="noopener noreferrer" class="jd-footer-link">
+                  {{ fam.title }} <span class="text-muted" style="font-size:0.76rem;">({{ fam.domain }}) ↗</span>
+                </a>
+              </li>
               {% endfor %}
             </ul>
           </div>

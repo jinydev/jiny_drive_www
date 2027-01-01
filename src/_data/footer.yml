@@ -26,6 +26,18 @@ resource_links:
     url: "/ko/start/multisync/"
   - title: "Zero-Trust 보안 · QUIC+TLS 1.3 매뉴얼"
     url: "/ko/start/security/"
+family_sites:
+  - title: "MarkSketch"
+    domain: "mark.jiny.app"
+    url: "https://mark.jiny.app"
+    desc:
+      ko: "마크다운 에디터 · 판서 · AI 스튜디오"
+      en: "Markdown Editor · Ink · AI Studio"
+      jp: "Markdownエディタ・手書き・AI"
+      zh: "Markdown 编辑器 · 批注 · AI"
+      de: "Markdown-Editor · Skizzen · AI"
+      es: "Editor Markdown · Anotación · IA"
+      fr: "Éditeur Markdown · Dessin · IA"
 copyright:
   years: "2026"
   owner: "JinyDev"

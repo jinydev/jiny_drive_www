@@ -20,6 +20,7 @@ ko:
     footer_terms: 이용약관
     footer_privacy: 개인정보 처리방침
     footer_back_to_top: 맨 위로 ↑
+    footer_family_heading: 패밀리 사이트
   header_nav:
   - title: 주요 기능
     url: /ko/feature.html
@@ -123,6 +124,7 @@ en:
     footer_terms: Terms
     footer_privacy: Privacy
     footer_back_to_top: Back to top ↑
+    footer_family_heading: Family Sites
   header_nav:
   - title: Features
     url: /feature.html
@@ -226,6 +228,7 @@ jp:
     footer_terms: 利用規約
     footer_privacy: プライバシーポリシー
     footer_back_to_top: トップへ戻る ↑
+    footer_family_heading: ファミリーサイト
   header_nav:
   - title: 主な機能
     url: /jp/feature.html
@@ -329,6 +332,7 @@ zh:
     footer_terms: 服务条款
     footer_privacy: 隐私政策
     footer_back_to_top: 返回顶部 ↑
+    footer_family_heading: 家族站点
   header_nav:
   - title: 核心功能
     url: /zh/feature.html
@@ -432,6 +436,7 @@ de:
     footer_terms: Nutzungsbedingungen
     footer_privacy: Datenschutz
     footer_back_to_top: Nach oben ↑
+    footer_family_heading: Familien-Sites
   header_nav:
   - title: Funktionen
     url: /de/feature.html
@@ -535,6 +540,7 @@ es:
     footer_terms: Términos
     footer_privacy: Privacidad
     footer_back_to_top: Volver arriba ↑
+    footer_family_heading: Sitios de la familia
   header_nav:
   - title: Funciones
     url: /es/feature.html
@@ -638,6 +644,7 @@ fr:
     footer_terms: Conditions
     footer_privacy: Confidentialité
     footer_back_to_top: Haut de page ↑
+    footer_family_heading: Sites associés
   header_nav:
   - title: Fonctions
     url: /fr/feature.html
