@@ -1,0 +1,260 @@
+ui:
+  latest_badge: 최신 버전
+
+hero:
+  kicker: RELEASE NOTES & VERSION HISTORY · v0.9.0 → v1.0.0
+  title: JinyDrive 버전 히스토리 및 업데이트 내역
+  subtitle: macOS · Windows · iOS · iPadOS · Android 5대 플랫폼 순수 네이티브 서버·클라이언트의 주요 신기능, GUI 사용성 개선, Zero-Trust 보안 강화 이력을 버전별로 확인하세요.
+  primary_text: 다운로드 센터 바로가기 →
+  primary_url: /download.html
+  secondary_text: 5장 통합 사용자 매뉴얼
+  secondary_url: /start/
+  stats:
+    - val: v1.0.0
+      label: 최신 정식 릴리스
+    - val: 5대 플랫폼
+      label: Mac · Win · iOS · iPad · Android
+    - val: CLI 0회 GUI
+      label: 초보자용 6탭 서버 대시보드
+    - val: QUIC + TLS 1.3
+      label: 포트 24860 · Ed25519 제로트러스트
+
+highlights:
+  kicker: v1.0.0 주요 변경 요약
+  title: v1.0.0 핵심 6대 업그레이드
+  subtitle: CLI 명령어 없이 초보자도 1분 만에 운영하는 6탭 GUI 서버, Windows Store/독립형 듀얼 배포, 단일 포트 24860 듀얼 리스너, 5대 플랫폼 무료 클라이언트를 하나로 완성했습니다.
+  pillars:
+    - title: CLI 없는 초보자용 6탭 GUI 서버
+      badge: Mac · Win
+      desc: 터미널 명령어 없이 GUI 대시보드에서 클릭만으로 서버 실행/정지, 공유 폴더 선택, QR/PIN 승인, 원클릭 방화벽, 실시간 트래픽 모니터링을 완료합니다.
+    - title: Windows 듀얼 배포 (MSIX · 독립형)
+      badge: Windows
+      desc: Microsoft Store(MSIX)와 독립 설치판(Inno Setup Setup.exe · 무설치 Portable.zip · jinydrive-serverd.exe)을 단일 코드베이스로 동시 제공합니다.
+    - title: 단일 포트 24860 듀얼 리스너
+      badge: 전 플랫폼
+      desc: 기본 포트 24860에서 QUIC_TLS(UDP)와 TCP_TLS를 동시 수신하며, Windows 네이티브 DNS-SD/mDNS와 UDP 24861 3중 LAN 자동 발견을 지원합니다.
+    - title: 기간 지정 오프라인 유지 & 자동 회수
+      badge: macOS · Win
+      desc: Finder 우클릭으로 24시간~90일 또는 직접 날짜(1~365일)를 지정해 보관하고, 만료 시 자동으로 클라우드 전용 전환해 SSD 공간을 회수합니다.
+    - title: 멀티 서버 양방향 동기화 (맥1 ⇄ 윈도우1)
+      badge: 전 플랫폼
+      desc: 여러 대의 Mac·Windows 서버를 동시에 마운트하고 30초 주기 양방향(⇄)·단방향(→) 동기화와 SHA-256 0바이트 스킵·한글 NFC 정규화를 수행합니다.
+    - title: Zero-Trust 보안 & 외장 SSD 보호
+      badge: 전 플랫폼
+      desc: 무팝업 격리 TLS 키체인/DPAPI, Ed25519 전자서명, 2분 Nonce 리플레이 차단, 외장 SSD 분리 시 OFFLINE_VOLUME 삭제 전파 0건을 보장합니다.
+  parity_title: 5대 플랫폼 네이티브 아키텍처 지원 현황
+  platforms:
+    - name: macOS (Intel · Apple Silicon)
+      desc: Universal Binary 서버(SwiftUI 6탭 + 메뉴바 + 데몬) & Finder FileProvider 클라이언트 (~/JinyDrive)
+    - name: Windows 10 / 11 (x64 · ARM64)
+      desc: WinUI 3 Fluent 서버(Store MSIX + 독립형 EXE) & 탐색기 Cloud Files API 무료 클라이언트
+    - name: iOS · iPadOS
+      desc: Apple 파일(Files) 앱 사이드바 통합, QR 즉시 페어링 및 로컬 미디어 스트림 프록시 재생
+    - name: Android
+      desc: 100% 무료 모바일 클라이언트, 온디맨드 파일 열람 및 Wi-Fi 복귀 시 사진·동영상 자동 백업
+
+releases:
+  - version: v1.0.0
+    anchor: v1-0-0
+    date: "2026-12-31"
+    latest: true
+    platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+      - Android
+    title: Windows 듀얼 배포 서버(MSIX · 독립형) · CLI 없는 6탭 GUI 서버 관리 · 네이티브 DNS-SD/mDNS · 단일 포트 24860 듀얼 리스너 & 원클릭 방화벽
+    summary: macOS와 Windows 양대 플랫폼에서 터미널·CLI 없이 초보자도 클릭만으로 개인 클라우드 서버를 운영할 수 있는 6탭 네이티브 GUI 대시보드와 단일 포트(24860) QUIC_TLS + TCP_TLS 듀얼 리스너를 완성했습니다. Windows 서버는 Microsoft Store(MSIX)와 독립 설치판(Setup.exe / Portable.zip / jinydrive-serverd.exe) 듀얼 배포 채널, 별도 Bonjour 설치 없는 3중 LAN 자동 발견, MSIX 호환 원클릭 방화벽 허용, 30분 주기 백그라운드 스토리지 GC, Free·Basic·Pro + 평생회원 라이선스 체계를 정식 도입했습니다.
+    visual_grid:
+      - img: /assets/img/visuals/2d/2d_macos_6tab_dashboard.jpg
+        caption: CLI 없는 6탭 GUI 서버 대시보드 & 실시간 모니터링
+      - img: /assets/img/visuals/platform_windows_dual.jpg
+        caption: Windows Microsoft Store(MSIX) & 독립 설치판 듀얼 배포
+      - img: /assets/img/visuals/2d/2d_firewall_ports.jpg
+        caption: 단일 포트 24860 듀얼 리스너 & 원클릭 방화벽 허용
+    groups:
+      - kind: new
+        icon: ✨
+        label: 신규 기능 (New)
+        entries:
+          - title: JinyDrive Server for Windows 듀얼 배포판 (Store MSIX · Setup.exe · Portable.zip)
+            platforms:
+              - Windows
+            desc: .NET 8 + WinUI 3(MicaBackdrop) 기반 Windows 서버(x64 · ARM64)를 단일 코드베이스에서 Microsoft Store MSIX와 비관리자 독립 설치판(Setup.exe / 무설치 Portable.zip + jinydrive-serverd.exe)으로 동시 빌드·배포합니다.
+            manual_text: 📖 2.2 Windows 서버 운영 매뉴얼 보기 →
+            manual_url: /start/server/02-Windows-서버-운영.html
+          - title: 초보자도 1분 만에 운영하는 CLI 없는 6탭 네이티브 GUI 대시보드
+            platforms:
+              - macOS
+              - Windows
+            desc: 터미널 명령어를 직접 입력하지 않고 GUI에서 원클릭 서버 실행/정지/재시작, 탐색기 창 공유 폴더 지정, 6자리 PIN·QR 발급 및 승인, 폴더별 ACL 드롭다운 전환, 실시간 트래픽·5,000건 활동 로그 조회까지 완결합니다.
+            manual_text: 📖 서버 운영 개요 (GUI 관리) 보기 →
+            manual_url: /start/server/
+          - title: Windows 네이티브 DNS-SD/mDNS (dnsapi.dll) & UDP 24861 3중 LAN 자동 발견
+            platforms:
+              - Windows
+              - 전 플랫폼
+            desc: 별도 Bonjour 설치 없이 Windows OS 내장 DNS-SD API로 _jinydrive._udp.local을 직접 광고하고, UDP 24861 멀티캐스트 비콘 및 Active LAN 프로브 응답기로 macOS·모바일 클라이언트에서 Windows 서버를 즉시 자동 발견합니다.
+            manual_text: 📖 1.2 6자리 PIN · QR 페어링 가이드 →
+            manual_url: /start/02-페어링-PIN-QR.html
+          - title: 단일 포트 24860 듀얼 리스너 (QUIC_TLS + TCP_TLS) & 원클릭 방화벽 허용
+            platforms:
+              - Windows
+              - macOS
+            desc: 기본 포트 24860에서 UDP 기반 QUIC + TLS 1.3과 암호화 TCP_TLS를 동시 수신하며, Windows 서버는 앱 업데이트 시에도 깨지지 않는 포트 기반 방화벽 인바운드 규칙(UDP/TCP 24860, UDP 24861)을 버튼 1회로 자동 등록합니다.
+            manual_text: 📖 5.1 QUIC + TLS 1.3 프로토콜 규격 →
+            manual_url: /start/security/01-QUIC-TLS13-프로토콜.html
+          - title: 3단계 요금제(Free · Basic · Pro) + 평생회원 & Windows 3-트랙 하이브리드 라이선스
+            platforms:
+              - 전 플랫폼
+            desc: 모든 클라이언트를 100% 영구 무료로 제공하고, 서버는 30일 무카드 Pro 체험·Free($0)·Basic($14.99/년)·Pro($29.99/년)·Pro 평생회원($79.99/$99.99) 체계를 구축했습니다. Windows 독립형은 오프라인 P-256 키(JDS1-...)·Polar·JinyActivate(JDRV-...) 3-트랙을 지원합니다.
+            manual_text: 📖 가격 및 라이선스 정책 보기 →
+            manual_url: /pricing.html
+          - title: 30분 주기 백그라운드 스토리지 GC (임시 .part · 30일 경과 휴지통 자동 정리)
+            platforms:
+              - Windows
+            desc: 서버 시작 직후 및 30분마다 백그라운드 가비지 컬렉터가 만료된 업로드 .part 임시 파일(6시간 만료 / 25시간 고아 파일)과 30일이 지난 .jinydrive_trash 항목을 자동 정리해 디스크 누수를 방지합니다.
+            manual_text: 📖 2.3 공유 폴더 & 안전 삭제 매뉴얼 →
+            manual_url: /start/server/03-공유폴더-외장디스크보호.html
+      - kind: improved
+        icon: ⚡
+        label: 기능 개선 및 최적화 (Improved)
+        entries:
+          - title: 전 플랫폼 기본 포트 24860 통일 & 포트 변경 시 자동 재시작
+            platforms:
+              - macOS
+              - Windows
+            desc: IANA 미할당 대역인 24860을 macOS·Windows 서버 기본 우선 포트로 통일했으며, 설정에서 포트를 변경해 저장하면 서버가 새 포트로 자동 재시작되고 방화벽 상태도 즉시 재점검합니다.
+            manual_text: 📖 2.1 macOS 서버 운영 매뉴얼 →
+            manual_url: /start/server/01-macOS-서버-운영.html
+          - title: WinUI 3 깜빡임 없는 2초 증분 갱신(In-Place Diffing) & DPAPI 영구 키셋
+            platforms:
+              - Windows
+            desc: 대시보드·기기 목록·활동 로그 갱신 시 화면 깜빡임을 제거하고, RSA-2048 X.509v3 TLS 인증서(10년 유효, 만료 7일 전 자동 갱신)를 Windows DPAPI + UserKeySet으로 로드해 SChannel/MsQuic 경고 팝업을 원천 제거했습니다.
+            manual_text: 📖 5.2 무팝업 격리 TLS & DPAPI 인증 →
+            manual_url: /start/security/02-격리키체인-Ed25519-인증.html
+
+  - version: v0.9.5
+    anchor: v0-9-5
+    date: "2026-12-20"
+    latest: false
+    platforms:
+      - macOS
+      - Windows
+      - iPadOS · iOS
+    title: 전 플랫폼 Zero-Trust 보안 전면 감사 · iOS/iPadOS 유니버설 클라이언트 · 기간 지정 오프라인 유지 & ~/JinyDrive 홈 링크
+    summary: 전체 서버·클라이언트 코드베이스에 대한 네트워크 보안 감사를 완료해 Replay·IDOR·심볼릭 탈출·로컬 IPC 권한 취약점을 전면 해소했습니다. 아울러 iOS/iPadOS Apple 파일 앱 통합 클라이언트와 macOS Finder 우클릭 기반 기간 지정 오프라인 유지(24시간~365일)·자동 클라우드 전환·~/JinyDrive 홈 링크를 출시했습니다.
+    banner: /assets/img/visuals/2d/2d_tls_keychain.jpg
+    groups:
+      - kind: new
+        icon: ✨
+        label: 신규 기능 (New)
+        entries:
+          - title: iOS · iPadOS 유니버설 클라이언트 (Apple 파일 앱 통합 & 미디어 스트림 프록시)
+            platforms:
+              - iPadOS · iOS
+            desc: QR 코드 스캔만으로 내 Mac/Windows 서버에 연결하고 Apple 기본 파일(Files) 앱 사이드바에 마운트합니다. 내장 로컬 스트림 프록시로 대용량 영상·음원을 전부 다운로드하지 않고 즉시 재생합니다.
+            manual_text: 📖 클라이언트 소개 & 모바일 지원 보기 →
+            manual_url: /client/
+          - title: macOS 기간 지정 오프라인 유지 (24h · 7d · 30d · 90d · 1~365일) & 자동 공간 회수
+            platforms:
+              - macOS
+            desc: Finder 우클릭 메뉴와 앱 브라우저에서 원하는 기간 동안만 로컬 SSD에 유지하고, 만료 시 App·FileProvider 이중 엔진이 자동으로 클라우드 전용 전환해 공간을 회수합니다(미동기화 로컬 수정 파일 절대 보호).
+            manual_text: 📖 3.3 기간 지정 오프라인 유지 매뉴얼 →
+            manual_url: /start/client/03-오프라인핀-캐시-충돌해결.html
+          - title: OneDrive 방식 ~/JinyDrive 홈 링크 & 연결 해제 시 작업 파일 안전 보존
+            platforms:
+              - macOS
+            desc: 긴 CloudStorage 경로 대신 ~/JinyDrive 링크를 자동 구성해 Finder·터미널·IDE에서 바로 접근합니다. 사용자가 서버 연결을 해제하면 일반 로컬 폴더로 전환되어 다운로드·수정 파일이 그대로 보존됩니다.
+            manual_text: 📖 3.1 macOS Finder 마운트 매뉴얼 →
+            manual_url: /start/client/01-macOS-Finder-마운트.html
+          - title: 클라이언트 주도 연결 해제 (UnpairDevice) 서버 목록 자동 정리
+            platforms:
+              - macOS
+              - Windows
+            desc: 클라이언트에서 연결을 해제할 때 Ed25519 서명된 UnpairDevice RPC를 서버에 전송해 서버 DB의 기기 레코드·ACL·활성 세션을 즉시 정리하고 대시보드를 실시간 갱신합니다.
+            manual_text: 📖 2.4 기기 권한(ACL) & 연결 해제 →
+            manual_url: /start/server/04-기기권한-ACL-회수.html
+      - kind: improved
+        icon: ⚡
+        label: 보안 강화 (Security Hardening)
+        entries:
+          - title: Ed25519 전 RPC 서명 · ±60초/2분 Nonce 리플레이 차단 · Cross-Share IDOR 방어
+            platforms:
+              - 전 플랫폼
+            desc: CheckPairStatus 소유 증명(PoP)을 포함한 모든 RPC에 Ed25519 전자서명과 10,000건 상한 Nonce 캐시를 적용하고, itemId의 shareId 소속 및 업로드 세션 기기 소유권을 서버에서 교차 검증합니다.
+            manual_text: 📖 5.2 Ed25519 서명 & 리플레이 방어 →
+            manual_url: /start/security/02-격리키체인-Ed25519-인증.html
+          - title: 심볼릭 링크 · NTFS ReparsePoint 탈출 차단 & 로컬 IPC 접근 격리
+            platforms:
+              - macOS
+              - Windows
+            desc: 공유 폴더 바깥을 가리키는 심볼릭 링크와 NTFS Junction을 파일시스템 엔진과 인덱서 양쪽에서 차단하며, macOS 0600 Unix 소켓과 Windows CurrentUserOnly Named Pipe로 로컬 IPC를 격리했습니다.
+            manual_text: 📖 2.3 경로 탈출 · 파일명 보안 검증 →
+            manual_url: /start/server/03-공유폴더-외장디스크보호.html
+      - kind: fixed
+        icon: 🛠️
+        label: 안정성 및 버그 수정 (Fixed)
+        entries:
+          - title: macOS 로그인 키체인 암호 팝업 완전 제거 (격리 키체인 + 60초 Keepalive)
+            platforms:
+              - macOS
+            desc: 로그인 키체인 대신 앱 전용 격리 키체인(jinydrive_tls.keychain-db, 0600)과 60초 주기 Keepalive 잠금 해제를 적용해 5분 자동 잠금이나 OS 암호 팝업 없이 무인 가동하도록 수정했습니다.
+            manual_text: 📖 5.2 무팝업 격리 TLS 키체인 구조 →
+            manual_url: /start/security/02-격리키체인-Ed25519-인증.html
+          - title: 미연결(고아) Finder 드라이브 자동 감지 & 미동기화 파일 백업 후 안전 제거
+            platforms:
+              - macOS
+            desc: 앱 재설치나 서버 초기화 후 Finder 사이드바에 남은 고아 도메인을 자동 감지하고, 서버 미업로드 로컬 수정 파일을 백업 폴더에 안전 보존한 뒤 제거하는 복구 흐름을 추가했습니다.
+            manual_text: 📖 3.1 고아 드라이브 안전 정리 보기 →
+            manual_url: /start/client/01-macOS-Finder-마운트.html
+
+  - version: v0.9.0
+    anchor: v0-9-0
+    date: "2026-12-10"
+    latest: false
+    platforms:
+      - macOS
+      - Windows
+    title: JinyDrive 브랜드 리뉴얼 · 멀티 서버 양방향 동기화(맥1 ⇄ 윈도우1 ⇄ 맥2) · 외장 SSD 분리 보호(OFFLINE_VOLUME)
+    summary: HomeVault 초기 프로토타입을 JinyDrive 브랜드와 신규 아이콘으로 전면 리뉴얼하고, 여러 대의 Mac·Windows 서버를 동시에 연결해 양방향·단방향 동기화하는 멀티 서버 코어와 외장 SSD 분리 보호·무손실 충돌 분기 엔진을 구축했습니다.
+    banner: /assets/img/visuals/2d/2d_multisync_flow.jpg
+    groups:
+      - kind: new
+        icon: ✨
+        label: 신규 기능 (New)
+        entries:
+          - title: macOS Intel · Apple Silicon Universal Binary 서버 & Finder FileProvider 클라이언트
+            platforms:
+              - macOS
+            desc: Apple Silicon(arm64)과 Intel Mac(x86_64)을 단일 Universal Binary로 지원하며, Finder 좌측 위치 사이드바 마운트와 상단 메뉴바 4색 실시간 상태 아이콘을 구현했습니다.
+            manual_text: 📖 1.1 설치 및 플랫폼 구성 보기 →
+            manual_url: /start/01-설치-및-구성.html
+          - title: 맥1 ⇄ 윈도우1 ⇄ 맥2 다중 서버 동시 마운트 & 30초 자동 양방향·단방향 동기화
+            platforms:
+              - macOS
+              - Windows
+            desc: 여러 대의 서버를 고유 Server ID로 독립 마운트하고, 공유 폴더 간 양방향(⇄)·단방향(→) 자동 동기화, SHA-256 0바이트 스킵, 우클릭 다른 서버로 복사, jinydrive-cli 자동화를 도입했습니다.
+            manual_text: 📖 4. 멀티 서버 동기화 매뉴얼 보기 →
+            manual_url: /start/multisync/
+          - title: 외장 SSD/USB 분리 보호 (OFFLINE_VOLUME) & 안전한 Soft-Delete 휴지통
+            platforms:
+              - macOS
+              - Windows
+            desc: 외장 디스크가 실수로 분리되면 Volume UUID/시리얼 감시로 즉시 OFFLINE_VOLUME 보호 모드로 전환해 삭제 전파 0건을 보장하며, 삭제 파일은 휴지통/.jinydrive_trash에 안전 보관합니다.
+            manual_text: 📖 2.3 외장 디스크 보호 정책 보기 →
+            manual_url: /start/server/03-공유폴더-외장디스크보호.html
+          - title: Optimistic Locking 무손실 충돌 분기 & 크로스 플랫폼 한글 NFC 정규화
+            platforms:
+              - 전 플랫폼
+            desc: 동시 수정 시 원본을 덮어쓰지 않고 충돌 사본으로 안전 분기하며, macOS(NFD)와 Windows(NFC) 간 한글 자모 분리 및 OS 잡파일(.DS_Store, Thumbs.db 등) 오염을 원천 차단합니다.
+            manual_text: 📖 1.3 5대 플랫폼 호환성 가이드 →
+            manual_url: /start/03-플랫폼별-지원.html
+
+cta:
+  title: 최신 JinyDrive v1.0.0을 지금 무료로 시작해 보세요
+  subtitle: 모든 클라이언트 앱은 100% 영구 무료이며, 서버 앱은 카드 등록 없이 30일간 Pro 전 기능을 체험할 수 있습니다.
+  manual_text: 무료 다운로드 센터 →
+  manual_url: /download.html
+  feature_text: 핵심 기능 한눈에 보기
+  feature_url: /feature.html

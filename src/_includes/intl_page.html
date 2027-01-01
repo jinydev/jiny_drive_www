@@ -1,0 +1,574 @@
+{% assign decoded_url = page.url | url_decode %}
+{% assign first_seg = decoded_url | split: '/' | slice: 1 | first %}
+{% assign lang_code = first_seg %}
+{% assign lp = "/" | append: lang_code %}
+{% assign data_key = "intl_" | append: lang_code %}
+{% assign d = site.data[data_key] %}
+{% assign pk = include.page_key %}
+{% include intl_styles.html %}
+
+<main id="main-content">
+
+{% if pk == "home" %}
+  {% assign h = d.home %}
+  <section class="jdi-hero">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-6">
+          <div class="jdi-pill">{{ h.badge }}</div>
+          <h1>{{ h.title }}</h1>
+          <p class="jdi-lead">{{ h.subtitle }}</p>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <a href="{{ lp | append: '/download.html' | relative_url }}" class="jdi-btn-primary">{{ h.cta_primary }} ↓</a>
+            <a href="{{ lp | append: '/pricing.html' | relative_url }}" class="jdi-btn-outline">{{ h.cta_secondary }} →</a>
+          </div>
+          <div class="jdi-icon-pair">
+            <img src="{{ '/assets/img/jinydrive_server_icon.png' | relative_url }}?v=3" alt="JinyDrive Server">
+            <span style="color:#7dd3fc;font-weight:800;font-size:1.1rem;">⇄</span>
+            <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}?v=3" alt="JinyDrive Client">
+            <div class="small" style="color:#cbd5e1;line-height:1.45;">
+              <strong class="text-white d-block">{{ h.pair_title }}</strong>
+              <span>{{ h.pair_sub }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="jdi-visual-frame">
+            <img src="{{ '/assets/img/visuals/hero_ecosystem.jpg' | relative_url }}" alt="JinyDrive Ecosystem">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="jdi-section">
+    <div class="container">
+      <div class="jdi-kicker">{{ h.highlights_kicker }}</div>
+      <h2>{{ h.highlights_title }}</h2>
+      <p class="jdi-sublead mb-4">{{ h.highlights_desc }}</p>
+      <div class="row g-4">
+        {% for item in h.highlights %}
+        <div class="col-md-6 col-lg-4">
+          <div class="jdi-card">
+            <div class="mb-3 rounded-3 overflow-hidden border" style="aspect-ratio:16/9;background:#f1f5f9;">
+              <img src="{{ item.img | relative_url }}" alt="{{ item.title }}" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <h3 class="h5 fw-bold text-dark mb-2">{{ item.title }}</h3>
+            <p class="small text-secondary mb-0" style="line-height:1.65;">{{ item.desc }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="jdi-section jdi-section-alt">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-6">
+          <div class="jdi-card d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <img src="{{ '/assets/img/jinydrive_server_icon.png' | relative_url }}?v=3" alt="Server" width="48" height="48" style="border-radius:12px;">
+                <div>
+                  <span class="jdi-badge-blue">{{ h.server_card.tag }}</span>
+                  <h3 class="h4 fw-bold text-dark mt-1 mb-0">{{ h.server_card.title }}</h3>
+                </div>
+              </div>
+              <p class="text-secondary small" style="line-height:1.65;">{{ h.server_card.desc }}</p>
+              <ul class="jdi-list">
+                {% for b in h.server_card.bullets %}<li>{{ b }}</li>{% endfor %}
+              </ul>
+            </div>
+            <div class="mt-4 d-flex flex-wrap gap-2">
+              <a href="{{ lp | append: '/server/' | relative_url }}" class="jdi-btn-dark">{{ h.server_card.btn_more }} →</a>
+              <a href="{{ lp | append: '/pricing-server.html' | relative_url }}" class="jdi-btn-soft">{{ h.server_card.btn_price }}</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="jdi-card d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}?v=3" alt="Client" width="48" height="48" style="border-radius:12px;">
+                <div>
+                  <span class="jdi-badge-green">{{ h.client_card.tag }}</span>
+                  <h3 class="h4 fw-bold text-dark mt-1 mb-0">{{ h.client_card.title }}</h3>
+                </div>
+              </div>
+              <p class="text-secondary small" style="line-height:1.65;">{{ h.client_card.desc }}</p>
+              <ul class="jdi-list">
+                {% for b in h.client_card.bullets %}<li>{{ b }}</li>{% endfor %}
+              </ul>
+            </div>
+            <div class="mt-4 d-flex flex-wrap gap-2">
+              <a href="{{ lp | append: '/client/' | relative_url }}" class="jdi-btn-dark">{{ h.client_card.btn_more }} →</a>
+              <a href="{{ lp | append: '/pricing-client.html' | relative_url }}" class="jdi-btn-soft">{{ h.client_card.btn_price }}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="jdi-section">
+    <div class="container">
+      <div class="jdi-cta-band text-center">
+        <h2 class="text-white mb-2">{{ h.cta_band_title }}</h2>
+        <p class="mb-4 mx-auto" style="color:#cbd5e1;max-width:640px;">{{ h.cta_band_desc }}</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a href="{{ lp | append: '/download.html' | relative_url }}" class="jdi-btn-primary">{{ h.cta_primary }} ↓</a>
+          <a href="{{ lp | append: '/start/' | relative_url }}" class="jdi-btn-outline">{{ h.cta_manual }} →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% elsif pk == "feature" %}
+  {% assign f = d.feature %}
+  <section class="jdi-hero">
+    <div class="container">
+      <div class="jdi-pill">{{ f.badge }}</div>
+      <h1>{{ f.title }}</h1>
+      <p class="jdi-lead mb-4">{{ f.subtitle }}</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ lp | append: '/download.html' | relative_url }}" class="jdi-btn-primary">{{ d.home.cta_primary }} ↓</a>
+        <a href="{{ lp | append: '/pricing.html' | relative_url }}" class="jdi-btn-outline">{{ d.home.cta_secondary }} →</a>
+      </div>
+    </div>
+  </section>
+  <nav class="py-2 border-bottom bg-white sticky-top" style="top:56px;z-index:20;" aria-label="Feature sections">
+    <div class="container">
+      <div class="jdi-jump-rows">
+        <div class="jdi-jump-row">
+          {% for sec in f.sections limit:4 %}
+          <a href="#feat-{{ forloop.index }}" class="jdi-jump-pill">{{ forloop.index }}. {{ sec.short_label | default: sec.kicker }}</a>
+          {% endfor %}
+        </div>
+        <div class="jdi-jump-row">
+          {% for sec in f.sections offset:4 %}
+          {% assign idx = forloop.index | plus: 4 %}
+          <a href="#feat-{{ idx }}" class="jdi-jump-pill">{{ idx }}. {{ sec.short_label | default: sec.kicker }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </nav>
+  {% for sec in f.sections %}
+  <section id="feat-{{ forloop.index }}" class="jdi-section {% cycle '', 'jdi-section-alt' %}" style="scroll-margin-top:158px;">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5 {% cycle '', 'flex-lg-row-reverse' %}">
+        <div class="col-lg-6">
+          <div class="jdi-kicker">{{ sec.kicker }}</div>
+          <h2>{{ sec.title }}</h2>
+          <p class="jdi-sublead">{{ sec.desc }}</p>
+          <ul class="jdi-list">
+            {% for b in sec.bullets %}<li>{{ b }}</li>{% endfor %}
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="jdi-visual-frame">
+            <img src="{{ sec.img | relative_url }}" alt="{{ sec.title }}" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+  <section class="jdi-section">
+    <div class="container">
+      <div class="jdi-cta-band text-center">
+        <h2 class="text-white mb-2">{{ d.home.cta_band_title }}</h2>
+        <p class="mb-4 mx-auto" style="color:#cbd5e1;max-width:640px;">{{ d.home.cta_band_desc }}</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a href="{{ lp | append: '/download.html' | relative_url }}" class="jdi-btn-primary">{{ d.home.cta_primary }} ↓</a>
+          <a href="{{ lp | append: '/start/' | relative_url }}" class="jdi-btn-outline">{{ d.home.cta_manual }} →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% elsif pk == "server" %}
+  {% assign s = d.server %}
+  <section class="jdi-hero">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="jdi-pill">{{ s.badge }}</div>
+          <h1>{{ s.title }}</h1>
+          <p class="jdi-lead">{{ s.subtitle }}</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{{ lp | append: '/download.html' | relative_url }}" class="jdi-btn-primary">{{ s.cta_download }} ↓</a>
+            <a href="{{ lp | append: '/pricing-server.html' | relative_url }}" class="jdi-btn-outline">{{ s.cta_pricing }} →</a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center">
+          <img src="{{ '/assets/img/jinydrive_server_icon.png' | relative_url }}?v=3" alt="JinyDrive Server" width="160" height="160" style="border-radius:32px;box-shadow:0 24px 48px rgba(0,0,0,0.45);">
+        </div>
+      </div>
+    </div>
+  </section>
+  {% for sec in s.sections %}
+  <section id="{{ sec.id }}" class="jdi-section {% cycle '', 'jdi-section-alt' %}">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5 {% cycle '', 'flex-lg-row-reverse' %}">
+        <div class="col-lg-6">
+          <div class="jdi-kicker">{{ sec.kicker }}</div>
+          <h2>{{ sec.title }}</h2>
+          <p class="jdi-sublead">{{ sec.desc }}</p>
+          <ul class="jdi-list">
+            {% for b in sec.bullets %}<li>{{ b }}</li>{% endfor %}
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="jdi-visual-frame">
+            <img src="{{ sec.img | relative_url }}" alt="{{ sec.title }}">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+
+{% elsif pk == "client" %}
+  {% assign c = d.client %}
+  <section class="jdi-hero">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="jdi-pill">{{ c.badge }}</div>
+          <h1>{{ c.title }}</h1>
+          <p class="jdi-lead">{{ c.subtitle }}</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{{ lp | append: '/download.html' | relative_url }}" class="jdi-btn-primary">{{ c.cta_download }} ↓</a>
+            <a href="{{ lp | append: '/pricing-client.html' | relative_url }}" class="jdi-btn-outline">{{ c.cta_pricing }} →</a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center">
+          <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}?v=3" alt="JinyDrive Client" width="160" height="160" style="border-radius:32px;box-shadow:0 24px 48px rgba(0,0,0,0.45);">
+        </div>
+      </div>
+    </div>
+  </section>
+  {% for sec in c.sections %}
+  <section class="jdi-section {% cycle '', 'jdi-section-alt' %}">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5 {% cycle '', 'flex-lg-row-reverse' %}">
+        <div class="col-lg-6">
+          <div class="jdi-kicker">{{ sec.kicker }}</div>
+          <h2>{{ sec.title }}</h2>
+          <p class="jdi-sublead">{{ sec.desc }}</p>
+          <ul class="jdi-list">
+            {% for b in sec.bullets %}<li>{{ b }}</li>{% endfor %}
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="jdi-visual-frame">
+            <img src="{{ sec.img | relative_url }}" alt="{{ sec.title }}">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+
+{% elsif pk == "pricing" %}
+  {% assign p = d.pricing %}
+  <section class="jdi-hero">
+    <div class="container">
+      <div class="jdi-pill">{{ p.badge }}</div>
+      <h1>{{ p.title }}</h1>
+      <p class="jdi-lead mb-0">{{ p.subtitle }}</p>
+    </div>
+  </section>
+
+  <section class="jdi-section">
+    <div class="container">
+      <div class="jdi-kicker">{{ p.audience_kicker }}</div>
+      <h2>{{ p.audience_title }}</h2>
+      <p class="jdi-sublead mb-4">{{ p.audience_desc }}</p>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="jdi-card">
+            <span class="jdi-badge-green mb-2">{{ p.personal.tag }}</span>
+            <h3 class="h4 fw-bold text-dark">{{ p.personal.title }}</h3>
+            <p class="text-secondary small">{{ p.personal.desc }}</p>
+            <ul class="jdi-list">
+              {% for b in p.personal.bullets %}<li>{{ b }}</li>{% endfor %}
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="jdi-card is-featured">
+            <span class="jdi-badge-blue mb-2">{{ p.enterprise.tag }}</span>
+            <h3 class="h4 fw-bold text-dark">{{ p.enterprise.title }}</h3>
+            <p class="text-secondary small">{{ p.enterprise.desc }}</p>
+            <ul class="jdi-list">
+              {% for b in p.enterprise.bullets %}<li>{{ b }}</li>{% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="jdi-section jdi-section-alt">
+    <div class="container">
+      <div class="jdi-kicker">{{ p.catalog_kicker }}</div>
+      <h2>{{ p.catalog_title }}</h2>
+      <div class="row g-4 mt-1">
+        {% for cat in p.catalog %}
+        <div class="col-md-4">
+          <div class="jdi-card {% if cat.gold %}is-gold{% endif %} d-flex flex-column justify-content-between">
+            <div>
+              <h3 class="h5 fw-bold {% if cat.gold %}text-white{% else %}text-dark{% endif %}">{{ cat.title }}</h3>
+              <div class="jdi-price-tag my-2">{{ cat.price }}</div>
+              <p class="small {% if cat.gold %}text-light{% else %}text-secondary{% endif %}">{{ cat.desc }}</p>
+            </div>
+            <a href="{{ lp | append: cat.url | relative_url }}" class="mt-3 {% if cat.gold %}jdi-btn-primary{% else %}jdi-btn-dark{% endif %}">{{ cat.btn }} →</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="app-stores" class="jdi-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="jdi-card">
+            <div class="jdi-kicker">APP STORES</div>
+            <h3 class="h4 fw-bold text-dark">{{ p.stores.title }}</h3>
+            <p class="small text-secondary">{{ p.stores.desc }}</p>
+            <ul class="jdi-list">
+              {% for b in p.stores.bullets %}<li>{{ b }}</li>{% endfor %}
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6" id="direct-purchase">
+          <div class="jdi-card">
+            <div class="jdi-kicker">STANDALONE &amp; SERIAL KEY</div>
+            <h3 class="h4 fw-bold text-dark">{{ p.direct.title }}</h3>
+            <p class="small text-secondary">{{ p.direct.desc }}</p>
+            <ul class="jdi-list">
+              {% for b in p.direct.bullets %}<li>{{ b }}</li>{% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% elsif pk == "pricing_server" %}
+  {% assign ps = d.pricing_server %}
+  <section class="jdi-hero">
+    <div class="container">
+      <div class="jdi-pill">{{ ps.badge }}</div>
+      <h1>{{ ps.title }}</h1>
+      <p class="jdi-lead mb-0">{{ ps.subtitle }}</p>
+    </div>
+  </section>
+  <section class="jdi-section">
+    <div class="container">
+      <div class="row g-4">
+        {% for tier in ps.tiers %}
+        <div class="col-lg-4">
+          <div class="jdi-card {% if tier.featured %}is-featured{% endif %} d-flex flex-column justify-content-between">
+            <div>
+              <span class="{% if tier.featured %}jdi-badge-blue{% else %}jdi-badge-green{% endif %} mb-2">{{ tier.tag }}</span>
+              <h2 class="h4 fw-bold text-dark mt-1">{{ tier.name }}</h2>
+              <div class="jdi-price-tag my-2">{{ tier.price }}</div>
+              <p class="small text-secondary">{{ tier.desc }}</p>
+              <ul class="jdi-list">
+                {% for b in tier.bullets %}<li>{{ b }}</li>{% endfor %}
+              </ul>
+            </div>
+            <a href="{{ lp | append: '/download.html' | relative_url }}" class="mt-4 {% if tier.featured %}jdi-btn-primary justify-content-center{% else %}jdi-btn-dark{% endif %}">{{ ps.cta_start }}</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <section id="lifetime" class="jdi-section jdi-section-alt">
+    <div class="container">
+      <div class="jdi-card is-gold p-4 p-lg-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="jdi-badge-gold mb-2">{{ ps.lifetime.tag }}</span>
+            <h2 class="text-white mt-1">{{ ps.lifetime.title }}</h2>
+            <p class="mb-3" style="color:#cbd5e1;">{{ ps.lifetime.desc }}</p>
+            <ul class="jdi-list">
+              {% for b in ps.lifetime.bullets %}<li>{{ b }}</li>{% endfor %}
+            </ul>
+          </div>
+          <div class="col-lg-5">
+            <div class="p-4 rounded-4" style="background:rgba(15,23,42,0.7);border:1px solid rgba(251,191,36,0.35);">
+              <div class="small text-warning fw-bold">{{ ps.lifetime.single_label }}</div>
+              <div class="jdi-price-tag mb-3">$79.99</div>
+              <div class="small text-info fw-bold">{{ ps.lifetime.all_label }}</div>
+              <div class="jdi-price-tag mb-3">$99.99</div>
+              <div class="small" style="color:#94a3b8;">{{ ps.lifetime.relay_note }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% elsif pk == "pricing_client" %}
+  {% assign pc = d.pricing_client %}
+  <section class="jdi-hero">
+    <div class="container">
+      <div class="jdi-pill">{{ pc.badge }}</div>
+      <h1>{{ pc.title }}</h1>
+      <p class="jdi-lead mb-0">{{ pc.subtitle }}</p>
+    </div>
+  </section>
+  <section class="jdi-section">
+    <div class="container">
+      <div class="row g-4">
+        {% for tier in pc.tiers %}
+        <div class="col-lg-6">
+          <div class="jdi-card {% if tier.featured %}is-featured{% endif %} d-flex flex-column justify-content-between">
+            <div>
+              <span class="{% if tier.featured %}jdi-badge-blue{% else %}jdi-badge-green{% endif %} mb-2">{{ tier.tag }}</span>
+              <h2 class="h4 fw-bold text-dark mt-1">{{ tier.name }}</h2>
+              <div class="jdi-price-tag my-2">{{ tier.price }}</div>
+              <p class="small text-secondary">{{ tier.desc }}</p>
+              <ul class="jdi-list">
+                {% for b in tier.bullets %}<li>{{ b }}</li>{% endfor %}
+              </ul>
+            </div>
+            <a href="{{ lp | append: '/download.html' | relative_url }}" class="mt-4 {% if tier.featured %}jdi-btn-primary justify-content-center{% else %}jdi-btn-dark{% endif %}">{{ pc.cta_btn }}</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+{% elsif pk == "download" %}
+  {% assign dl = d.download %}
+  <section class="jdi-hero">
+    <div class="container">
+      <div class="jdi-pill">{{ dl.badge }}</div>
+      <h1>{{ dl.title }}</h1>
+      <p class="jdi-lead mb-0">{{ dl.subtitle }}</p>
+    </div>
+  </section>
+  <section class="jdi-section">
+    <div class="container">
+      <div class="row g-4">
+        {% for item in dl.platforms %}
+        <div class="col-md-6" id="{{ item.id }}">
+          <div class="jdi-card d-flex flex-column justify-content-between">
+            <div>
+              <span class="jdi-badge-blue mb-2">{{ item.tag }}</span>
+              <h2 class="h4 fw-bold text-dark mt-1">{{ item.title }}</h2>
+              <p class="small text-secondary">{{ item.desc }}</p>
+              <ul class="jdi-list">
+                {% for b in item.bullets %}<li>{{ b }}</li>{% endfor %}
+              </ul>
+            </div>
+            <div class="mt-4 d-flex flex-wrap gap-2">
+              <a href="{{ lp | append: '/start/' | relative_url }}" class="jdi-btn-dark">{{ item.btn_guide }} →</a>
+              <a href="{{ lp | append: '/pricing.html' | relative_url }}" class="jdi-btn-soft">{{ item.btn_license }}</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+{% elsif pk == "changelog" %}
+  {% assign cl = d.changelog %}
+  <section class="jdi-hero">
+    <div class="container">
+      <div class="jdi-pill">{{ cl.badge }}</div>
+      <h1>{{ cl.title }}</h1>
+      <p class="jdi-lead mb-0">{{ cl.subtitle }}</p>
+    </div>
+  </section>
+  <section class="jdi-section">
+    <div class="container">
+      {% for rel in cl.releases %}
+      <section class="jdi-changelog-section" id="v-{{ rel.version | replace: '.', '-' }}">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
+          <div>
+            <span class="jdi-badge-blue me-2">v{{ rel.version }}</span>
+            <span class="small text-secondary fw-semibold">{{ rel.date }}</span>
+            <h2 class="h3 fw-bold text-dark mt-2 mb-0">{{ rel.title }}</h2>
+          </div>
+        </div>
+        <div class="row g-3">
+          {% for art in rel.articles %}
+          <div class="col-md-6">
+            <article class="jdi-changelog-article">
+              <span class="jdi-badge-green mb-2">{{ art.category }}</span>
+              <h3 class="h5 fw-bold text-dark mt-1 mb-2">{{ art.title }}</h3>
+              <p class="small text-secondary mb-0" style="line-height:1.62;">{{ art.desc }}</p>
+            </article>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+  </section>
+
+{% elsif pk == "start" %}
+  {% assign st = d.start %}
+  <section class="jdi-hero">
+    <div class="container">
+      <div class="jdi-pill">{{ st.badge }}</div>
+      <h1>{{ st.title }}</h1>
+      <p class="jdi-lead mb-0">{{ st.subtitle }}</p>
+    </div>
+  </section>
+  <section class="jdi-section">
+    <div class="container">
+      <div class="row g-4">
+        {% for ch in st.chapters %}
+        <div class="col-lg-6" id="{{ ch.id }}">
+          <div class="jdi-card">
+            <span class="jdi-badge-blue mb-2">{{ ch.num }}</span>
+            <h2 class="h4 fw-bold text-dark mt-1">{{ ch.title }}</h2>
+            <p class="small text-secondary">{{ ch.desc }}</p>
+            <ul class="jdi-list">
+              {% for b in ch.bullets %}<li>{{ b }}</li>{% endfor %}
+            </ul>
+            <div class="mt-3 pt-2 border-top">
+              <a href="{{ ch.ko_doc_url | relative_url }}" class="small fw-semibold text-decoration-none">{{ st.full_doc_link }} →</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+{% elsif pk == "support" or pk == "terms" or pk == "privacy" %}
+  {% assign leg = d[pk] %}
+  <section class="jdi-hero">
+    <div class="container">
+      <div class="jdi-pill">{{ leg.badge }}</div>
+      <h1>{{ leg.title }}</h1>
+      <p class="jdi-lead mb-0">{{ leg.subtitle }}</p>
+    </div>
+  </section>
+  <section class="jdi-section">
+    <div class="container" style="max-width: 860px;">
+      {% for block in leg.blocks %}
+      <div class="jdi-card mb-4">
+        <h2 class="h4 fw-bold text-dark mb-2">{{ block.title }}</h2>
+        <p class="text-secondary mb-0" style="line-height:1.72;">{{ block.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+</main>

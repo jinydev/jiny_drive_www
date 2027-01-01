@@ -11,13 +11,31 @@
           <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
         {% else %}
           {% assign crumb_title = crumb | replace: '-', ' ' %}
-          {% for nav_item in site.data.navigation.main %}
-            {% assign nav_url_check = nav_item.url | remove: "/" %}
-            {% assign crumb_check = current_path | remove: "/" %}
-            {% if nav_url_check == crumb_check %}
-              {% assign crumb_title = nav_item.title %}
-            {% endif %}
-          {% endfor %}
+          {% if current_path == "/start" %}
+            {% assign crumb_title = "사용자 매뉴얼" %}
+          {% elsif current_path == "/start/server" %}
+            {% assign crumb_title = "서버 운영 매뉴얼" %}
+          {% elsif current_path == "/start/client" %}
+            {% assign crumb_title = "클라이언트 매뉴얼" %}
+          {% elsif current_path == "/start/multisync" %}
+            {% assign crumb_title = "멀티 서버 동기화 매뉴얼" %}
+          {% elsif current_path == "/start/security" %}
+            {% assign crumb_title = "보안 · 프로토콜 매뉴얼" %}
+          {% elsif current_path == "/client" %}
+            {% assign crumb_title = "클라이언트" %}
+          {% elsif current_path == "/multisync" %}
+            {% assign crumb_title = "멀티 서버 동기화" %}
+          {% elsif current_path == "/security" %}
+            {% assign crumb_title = "보안 및 프로토콜" %}
+          {% else %}
+            {% for nav_item in site.data.navigation.main %}
+              {% assign nav_url_check = nav_item.url | remove: "/" %}
+              {% assign crumb_check = current_path | remove: "/" %}
+              {% if nav_url_check == crumb_check %}
+                {% assign crumb_title = nav_item.title %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
           <li class="breadcrumb-item"><a href="{{ current_path | append: '/' | relative_url }}">{{ crumb_title }}</a></li>
         {% endif %}
       {% endif %}

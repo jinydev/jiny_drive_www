@@ -1,5 +1,50 @@
+{% assign decoded_page_url = page.url | url_decode %}
+{% assign first_seg = decoded_page_url | split: '/' | slice: 1 | first %}
+{% assign site_lang = "ko" %}
+{% assign lang_prefix = "" %}
+{% if first_seg == "en" or first_seg == "jp" or first_seg == "zh" or first_seg == "de" or first_seg == "es" or first_seg == "fr" %}
+  {% assign site_lang = first_seg %}
+  {% assign lang_prefix = "/" | append: first_seg %}
+{% endif %}
+{% assign t = site.data.i18n[site_lang] %}
+{% assign html_lang = t.html_lang | default: "ko" %}
+{% assign home_url = lang_prefix | append: "/" %}
+{% assign _site_url = "https://drive.jiny.app" %}
+{% assign _u = page.url | default: '/' | replace: 'index.html', '' %}
+{% assign _canonical_url = _site_url | append: _u %}
+{% assign _og_image_path = page.image | default: '/assets/img/og-image.jpg' %}
+{% if _og_image_path contains 'http://' or _og_image_path contains 'https://' %}
+  {% assign _og_image_url = _og_image_path %}
+{% else %}
+  {% assign _og_image_url = _site_url | append: _og_image_path %}
+{% endif %}
+{% if page.title and page.title != "" %}
+  {% if page.title contains "JinyDrive" %}
+    {% assign _meta_title = page.title %}
+  {% else %}
+    {% assign _meta_title = page.title | append: " | JinyDrive" %}
+  {% endif %}
+{% else %}
+  {% assign _meta_title = t.ui.og_default_title %}
+{% endif %}
+{% assign _meta_desc = page.description | default: t.ui.og_default_desc | strip_html | strip_newlines | truncate: 200 %}
+{%- assign _rel = _u -%}
+{%- assign _cur_hreflang = 'ko' -%}
+{%- if _u == '/en' or _u == '/en/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'en' -%}
+{%- elsif _u contains '/en/' -%}{%- assign _rel = _u | remove_first: '/en' -%}{%- assign _cur_hreflang = 'en' -%}
+{%- elsif _u == '/jp' or _u == '/jp/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'ja' -%}
+{%- elsif _u contains '/jp/' -%}{%- assign _rel = _u | remove_first: '/jp' -%}{%- assign _cur_hreflang = 'ja' -%}
+{%- elsif _u == '/zh' or _u == '/zh/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'zh-Hans' -%}
+{%- elsif _u contains '/zh/' -%}{%- assign _rel = _u | remove_first: '/zh' -%}{%- assign _cur_hreflang = 'zh-Hans' -%}
+{%- elsif _u == '/de' or _u == '/de/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'de' -%}
+{%- elsif _u contains '/de/' -%}{%- assign _rel = _u | remove_first: '/de' -%}{%- assign _cur_hreflang = 'de' -%}
+{%- elsif _u == '/es' or _u == '/es/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'es' -%}
+{%- elsif _u contains '/es/' -%}{%- assign _rel = _u | remove_first: '/es' -%}{%- assign _cur_hreflang = 'es' -%}
+{%- elsif _u == '/fr' or _u == '/fr/' -%}{%- assign _rel = '/' -%}{%- assign _cur_hreflang = 'fr' -%}
+{%- elsif _u contains '/fr/' -%}{%- assign _rel = _u | remove_first: '/fr' -%}{%- assign _cur_hreflang = 'fr' -%}
+{%- endif -%}
 <!doctype html>
-<html lang="ko">
+<html lang="{{ html_lang }}">
 
 <head>
   <meta charset="utf-8">
@@ -7,9 +52,153 @@
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' http://127.0.0.1:35729 ws://127.0.0.1:35729 http://127.0.0.1:35731 ws://127.0.0.1:35731; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <link rel="icon" type="image/png" href="{{ '/assets/img/jinydrive_icon.png' | relative_url }}">
+  <link rel="icon" type="image/png" href="{{ '/assets/img/jinydrive_icon.png' | relative_url }}?v=3">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/jinydrive_icon.png' | relative_url }}?v=3">
 
-  {% seo %}
+  <!-- Automatic Browser Language Detection & Preference Routing (Root Pages) -->
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var rootMap = {
+        '/': '/',
+        '/index.html': '/',
+        '/feature': '/feature.html',
+        '/feature.html': '/feature.html',
+        '/server': '/server/',
+        '/server/': '/server/',
+        '/server/index.html': '/server/',
+        '/client': '/client/',
+        '/client/': '/client/',
+        '/client/index.html': '/client/',
+        '/pricing': '/pricing.html',
+        '/pricing.html': '/pricing.html',
+        '/pricing-server': '/pricing-server.html',
+        '/pricing-server.html': '/pricing-server.html',
+        '/pricing-client': '/pricing-client.html',
+        '/pricing-client.html': '/pricing-client.html',
+        '/download': '/download.html',
+        '/download.html': '/download.html',
+        '/changelog': '/changelog.html',
+        '/changelog.html': '/changelog.html',
+        '/start': '/start/',
+        '/start/': '/start/',
+        '/start/index.html': '/start/',
+        '/support': '/support.html',
+        '/support.html': '/support.html',
+        '/terms': '/terms.html',
+        '/terms.html': '/terms.html',
+        '/privacy': '/privacy.html',
+        '/privacy.html': '/privacy.html'
+      };
+      var mapped = rootMap[p];
+      if (mapped) {
+        var saved = null;
+        try { saved = window.localStorage.getItem('jinydrive_lang'); } catch (e) {}
+        var hash = window.location.hash || '';
+        var prefixes = { en: '/en', jp: '/jp', ja: '/jp', zh: '/zh', de: '/de', es: '/es', fr: '/fr' };
+        if (saved === 'ko') {
+          return;
+        }
+        if (saved && prefixes[saved]) {
+          window.location.replace(prefixes[saved] + mapped + hash);
+          return;
+        }
+        if (!saved) {
+          var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'ko'];
+          var detected = null;
+          for (var i = 0; i < langs.length; i++) {
+            var lc = String(langs[i] || '').toLowerCase();
+            if (lc.indexOf('ko') === 0) { detected = 'ko'; break; }
+            if (lc.indexOf('ja') === 0) { detected = 'jp'; break; }
+            if (lc.indexOf('zh') === 0) { detected = 'zh'; break; }
+            if (lc.indexOf('de') === 0) { detected = 'de'; break; }
+            if (lc.indexOf('es') === 0) { detected = 'es'; break; }
+            if (lc.indexOf('fr') === 0) { detected = 'fr'; break; }
+            if (lc.indexOf('en') === 0) { detected = 'en'; break; }
+          }
+          if (!detected) { detected = 'en'; }
+          if (detected !== 'ko' && prefixes[detected]) {
+            window.location.replace(prefixes[detected] + mapped + hash);
+            return;
+          }
+        }
+      }
+    })();
+  </script>
+
+  <!-- Primary Meta Tags -->
+  <title>{{ _meta_title | escape }}</title>
+  <meta name="description" content="{{ _meta_desc | escape }}">
+  <meta name="author" content="JinyDev">
+  <link rel="canonical" href="{{ _canonical_url }}">
+
+  <!-- Open Graph / Facebook / KakaoTalk / Slack / LinkedIn / Discord -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JinyDrive">
+  <meta property="og:title" content="{{ _meta_title | escape }}">
+  <meta property="og:description" content="{{ _meta_desc | escape }}">
+  <meta property="og:url" content="{{ _canonical_url }}">
+  <meta property="og:locale" content="{{ t.og_locale | default: 'ko_KR' }}">
+  {%- assign _all_locales = "ko_KR,en_US,ja_JP,zh_CN,de_DE,es_ES,fr_FR" | split: "," -%}
+  {%- for loc in _all_locales -%}
+    {%- if loc != t.og_locale %}
+  <meta property="og:locale:alternate" content="{{ loc }}">
+    {%- endif -%}
+  {%- endfor %}
+  <meta property="og:image" content="{{ _og_image_url }}">
+  <meta property="og:image:secure_url" content="{{ _og_image_url }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ t.ui.og_image_alt | escape }}">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ _meta_title | escape }}">
+  <meta name="twitter:description" content="{{ _meta_desc | escape }}">
+  <meta name="twitter:image" content="{{ _og_image_url }}">
+  <meta name="twitter:image:alt" content="{{ t.ui.og_image_alt | escape }}">
+
+  <!-- Multilingual hreflang SEO -->
+  {%- assign _shared_pages = "|/|/feature.html|/server/|/client/|/pricing.html|/pricing-server.html|/pricing-client.html|/download.html|/changelog.html|/start/|/support.html|/terms.html|/privacy.html|" -%}
+  {%- assign _probe = "|" | append: _rel | append: "|" -%}
+  {%- if _shared_pages contains _probe -%}
+  <link rel="alternate" hreflang="ko" href="{{ _site_url }}{{ _rel }}">
+  <link rel="alternate" hreflang="en" href="{{ _site_url }}/en{{ _rel }}">
+  <link rel="alternate" hreflang="ja" href="{{ _site_url }}/jp{{ _rel }}">
+  <link rel="alternate" hreflang="zh-Hans" href="{{ _site_url }}/zh{{ _rel }}">
+  <link rel="alternate" hreflang="de" href="{{ _site_url }}/de{{ _rel }}">
+  <link rel="alternate" hreflang="es" href="{{ _site_url }}/es{{ _rel }}">
+  <link rel="alternate" hreflang="fr" href="{{ _site_url }}/fr{{ _rel }}">
+  <link rel="alternate" hreflang="x-default" href="{{ _site_url }}/en{{ _rel }}">
+  {%- else -%}
+  <link rel="alternate" hreflang="{{ _cur_hreflang }}" href="{{ _canonical_url }}">
+  {%- endif -%}
+
+  {%- if _rel == '/' %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "JinyDrive",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS, Windows, iOS, iPadOS, Android",
+      "url": "{{ _canonical_url }}",
+      "image": "{{ _og_image_url }}",
+      "description": {{ _meta_desc | jsonify }},
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "JinyDev",
+        "url": "{{ _site_url }}"
+      }
+    }
+  </script>
+  {%- endif %}
 
   <link href="{{ '/assets/css/bootstrap.min.css' | relative_url }}" rel="stylesheet" />
   <link href="{{ '/assets/css/docs.css' | relative_url }}" rel="stylesheet" />
@@ -69,7 +258,7 @@
     .bd-navbar .nav-link {
       color: rgba(255, 255, 255, 0.82) !important;
       font-weight: 500;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       white-space: nowrap;
       border-bottom: 2px solid transparent;
       transition: color 0.15s ease, border-color 0.15s ease;
@@ -195,10 +384,10 @@
     .jd-nav-cta {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.38rem 0.92rem;
+      gap: 0.35rem;
+      padding: 0.34rem 0.82rem;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: #0f172a !important;
       background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 100%);
@@ -212,6 +401,66 @@
       transform: translateY(-1px);
       filter: brightness(1.06);
       color: #0f172a !important;
+    }
+
+    /* Language Switcher (Right Navbar — MarkSketch_www Signature Style) */
+    .jd-lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    @media (min-width: 992px) {
+      .jd-lang-switcher {
+        flex-wrap: nowrap;
+        padding-left: 0.65rem;
+        margin-left: 0.25rem;
+        border-left: 1px solid rgba(148, 163, 184, 0.25);
+      }
+    }
+
+    .jd-lang-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.18rem;
+      border: none;
+      border-radius: 2px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.52;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .jd-lang-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .jd-lang-btn.is-active {
+      opacity: 1;
+    }
+
+    .jd-lang-btn:focus-visible {
+      outline: 2px solid var(--jd-gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .jd-lang-flag {
+      display: block;
+      inline-size: 22px;
+      block-size: 15px;
+      border-radius: 1px;
+      flex: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.38);
     }
 
     @media (min-width: 992px) {
@@ -251,7 +500,8 @@
 
     @media (forced-colors: active) {
       .bd-navbar .nav-link[aria-current="page"],
-      .bd-navbar .nav-link.active {
+      .bd-navbar .nav-link.active,
+      .jd-lang-btn.is-active {
         outline: 2px solid Highlight;
       }
     }
@@ -301,15 +551,15 @@
 </head>
 
 <body>
-  <a href="#main-content" class="visually-hidden-focusable jd-skip-link">본문으로 건너뛰기</a>
+  <a href="#main-content" class="visually-hidden-focusable jd-skip-link">{{ t.ui.skip_link }}</a>
 
   <header class="navbar navbar-expand-lg bd-navbar sticky-top">
-    <nav class="container bd-gutter flex-wrap flex-lg-nowrap position-relative" aria-label="기본 내비게이션">
+    <nav class="container bd-gutter flex-wrap flex-lg-nowrap position-relative" aria-label="{{ t.ui.nav_aria_label }}">
 
       <!-- Mobile: Left Sidebar Toggle -->
       <div class="bd-navbar-toggle d-lg-none">
         <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdSidebar"
-          aria-controls="bdSidebar" aria-label="문서 목차 열기">
+          aria-controls="bdSidebar" aria-label="{{ t.ui.open_sidebar_label }}">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="bi" fill="currentColor"
             viewBox="0 0 16 16" aria-hidden="true">
             <path fill-rule="evenodd"
@@ -320,15 +570,15 @@
       </div>
 
       <!-- Brand -->
-      <a class="navbar-brand p-0 me-0 me-lg-3" href="{{ '/' | relative_url }}" aria-label="JinyDrive 홈">
-        <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}" alt="" width="30" height="30" style="border-radius: 7px;">
+      <a class="navbar-brand p-0 me-0 me-lg-3" href="{{ home_url | relative_url }}" aria-label="{{ t.ui.brand_home_label }}">
+        <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}?v=3" alt="" width="30" height="30" style="border-radius: 7px;">
         <span>JinyDrive</span>
       </a>
 
       <!-- Mobile: Right Menu Toggle -->
       <div class="d-flex d-lg-none ms-auto">
         <button class="navbar-toggler p-2 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdNavbar"
-          aria-controls="bdNavbar" aria-label="상단 메뉴 열기">
+          aria-controls="bdNavbar" aria-label="{{ t.ui.open_menu_label }}">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-grid"
             viewBox="0 0 16 16" aria-hidden="true">
             <path
@@ -342,16 +592,15 @@
         aria-labelledby="bdNavbarOffcanvasLabel" data-bs-scroll="true" style="background-color: #111c38;">
         <div class="offcanvas-header px-4 pb-0">
           <h5 class="offcanvas-title text-white" id="bdNavbarOffcanvasLabel">JinyDrive</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="메뉴 닫기"
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="{{ t.ui.close_menu_label }}"
             data-bs-target="#bdNavbar"></button>
         </div>
 
         <div class="offcanvas-body p-4 pt-0 p-lg-0">
           <hr class="d-lg-none text-white-50">
 
-          {% assign decoded_page_url = page.url | url_decode %}
           <ul class="navbar-nav flex-column flex-lg-row bd-navbar-nav">
-            {% for item in site.data.header_nav %}
+            {% for item in t.header_nav %}
             {% assign match_key = item.match | default: item.url %}
             {% assign is_nav_active = false %}
             {% if decoded_page_url contains match_key %}
@@ -382,8 +631,8 @@
 
                 {% if item.show_downloads %}
                 <div class="jd-nav-dropdown-divider" role="separator"></div>
-                <a class="jd-nav-dl-link" href="{{ '/download.html' | relative_url }}">
-                  <span>⬇️ 다운로드 센터</span>
+                <a class="jd-nav-dl-link" href="{{ lang_prefix | append: '/download.html' | relative_url }}">
+                  <span>{{ t.ui.download_center }}</span>
                   <span class="jd-nav-dl-ver">v{{ site.data.footer.version | default: "1.0.0" }} →</span>
                 </a>
                 {% endif %}
@@ -401,11 +650,114 @@
 
           <hr class="d-lg-none text-white-50">
 
-          <div class="d-flex align-items-center gap-2 ms-lg-auto mt-2 mt-lg-0">
-            <a href="{{ '/download.html' | relative_url }}" class="jd-nav-cta">
-              <span>다운로드</span>
+          <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center gap-3 gap-lg-2 ms-lg-auto mt-2 mt-lg-0">
+            <a href="{{ lang_prefix | append: '/download.html' | relative_url }}" class="jd-nav-cta">
+              <span>{{ t.ui.download_cta }}</span>
               <span aria-hidden="true">↓</span>
             </a>
+
+            <!-- Right-Side 7-Country Flag Switcher (MarkSketch_www Signature Style) -->
+            <div class="jd-lang-switcher" role="group" aria-label="{{ t.ui.lang_group_label }}">
+              <!-- English (/en/) -->
+              <button type="button" class="jd-lang-btn {% if site_lang == 'en' %}is-active{% endif %}" data-lang="en" aria-label="English" aria-pressed="{% if site_lang == 'en' %}true{% else %}false{% endif %}" title="English">
+                <svg class="jd-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g fill="#b22234">
+                    <rect y="0" width="24" height="1.23"/>
+                    <rect y="2.46" width="24" height="1.23"/>
+                    <rect y="4.92" width="24" height="1.23"/>
+                    <rect y="7.38" width="24" height="1.23"/>
+                    <rect y="9.85" width="24" height="1.23"/>
+                    <rect y="12.31" width="24" height="1.23"/>
+                    <rect y="14.77" width="24" height="1.23"/>
+                  </g>
+                  <rect width="10.4" height="8.62" fill="#3c3b6e"/>
+                  <g fill="#ffffff">
+                    <circle cx="1.9" cy="1.7" r="0.55"/><circle cx="4.1" cy="1.7" r="0.55"/><circle cx="6.3" cy="1.7" r="0.55"/><circle cx="8.5" cy="1.7" r="0.55"/>
+                    <circle cx="3.0" cy="3.2" r="0.55"/><circle cx="5.2" cy="3.2" r="0.55"/><circle cx="7.4" cy="3.2" r="0.55"/>
+                    <circle cx="1.9" cy="4.7" r="0.55"/><circle cx="4.1" cy="4.7" r="0.55"/><circle cx="6.3" cy="4.7" r="0.55"/><circle cx="8.5" cy="4.7" r="0.55"/>
+                    <circle cx="3.0" cy="6.2" r="0.55"/><circle cx="5.2" cy="6.2" r="0.55"/><circle cx="7.4" cy="6.2" r="0.55"/>
+                    <circle cx="1.9" cy="7.4" r="0.55"/><circle cx="4.1" cy="7.4" r="0.55"/><circle cx="6.3" cy="7.4" r="0.55"/><circle cx="8.5" cy="7.4" r="0.55"/>
+                  </g>
+                </svg>
+                <span class="d-lg-none">EN</span>
+              </button>
+
+              <!-- Korean (Root /) -->
+              <button type="button" class="jd-lang-btn {% if site_lang == 'ko' %}is-active{% endif %}" data-lang="ko" aria-label="한국어" aria-pressed="{% if site_lang == 'ko' %}true{% else %}false{% endif %}" title="한국어">
+                <svg class="jd-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <g transform="translate(12 8) rotate(33.69)">
+                    <circle r="3.8" fill="#cd2e3a"/>
+                    <path d="M -3.8,0 A 3.8,3.8 0 0 0 3.8,0 Z" fill="#0047a0"/>
+                    <circle cx="1.9" cy="0" r="1.9" fill="#0047a0"/>
+                    <circle cx="-1.9" cy="0" r="1.9" fill="#cd2e3a"/>
+                  </g>
+                  <g stroke="#111827" stroke-width="0.78" stroke-linecap="butt">
+                    <g transform="translate(5.2 3.8) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 12.2) rotate(-56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(18.8 3.8) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="-0.3" y2="-1.2"/><line x1="0.3" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="-0.3" y2="1.2"/><line x1="0.3" y1="1.2" x2="2.1" y2="1.2"/></g>
+                    <g transform="translate(5.2 12.2) rotate(56.31)"><line x1="-2.1" y1="-1.2" x2="2.1" y2="-1.2"/><line x1="-2.1" y1="0" x2="-0.3" y2="0"/><line x1="0.3" y1="0" x2="2.1" y2="0"/><line x1="-2.1" y1="1.2" x2="2.1" y2="1.2"/></g>
+                  </g>
+                </svg>
+                <span class="d-lg-none">한국어</span>
+              </button>
+
+              <!-- Japanese (/jp/) -->
+              <button type="button" class="jd-lang-btn {% if site_lang == 'jp' %}is-active{% endif %}" data-lang="jp" aria-label="日本語" aria-pressed="{% if site_lang == 'jp' %}true{% else %}false{% endif %}" title="日本語">
+                <svg class="jd-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+                <span class="d-lg-none">日本語</span>
+              </button>
+
+              <!-- French (/fr/) -->
+              <button type="button" class="jd-lang-btn {% if site_lang == 'fr' %}is-active{% endif %}" data-lang="fr" aria-label="Français" aria-pressed="{% if site_lang == 'fr' %}true{% else %}false{% endif %}" title="Français">
+                <svg class="jd-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="8" height="16" fill="#002395"/>
+                  <rect x="8" y="0" width="8" height="16" fill="#ffffff"/>
+                  <rect x="16" y="0" width="8" height="16" fill="#ed2939"/>
+                </svg>
+                <span class="d-lg-none">FR</span>
+              </button>
+
+              <!-- German (/de/) -->
+              <button type="button" class="jd-lang-btn {% if site_lang == 'de' %}is-active{% endif %}" data-lang="de" aria-label="Deutsch" aria-pressed="{% if site_lang == 'de' %}true{% else %}false{% endif %}" title="Deutsch">
+                <svg class="jd-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="5.34" fill="#111111"/>
+                  <rect x="0" y="5.33" width="24" height="5.34" fill="#dd0000"/>
+                  <rect x="0" y="10.66" width="24" height="5.34" fill="#ffce00"/>
+                </svg>
+                <span class="d-lg-none">DE</span>
+              </button>
+
+              <!-- Spanish (/es/) -->
+              <button type="button" class="jd-lang-btn {% if site_lang == 'es' %}is-active{% endif %}" data-lang="es" aria-label="Español" aria-pressed="{% if site_lang == 'es' %}true{% else %}false{% endif %}" title="Español">
+                <svg class="jd-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect x="0" y="0" width="24" height="4" fill="#aa151b"/>
+                  <rect x="0" y="4" width="24" height="8" fill="#f1bf00"/>
+                  <rect x="0" y="12" width="24" height="4" fill="#aa151b"/>
+                  <rect x="6.2" y="6.1" width="2.8" height="3.8" rx="0.4" fill="#aa151b"/>
+                  <rect x="6.7" y="6.7" width="1.8" height="2.6" fill="#f1bf00"/>
+                  <rect x="7.2" y="7.1" width="0.8" height="1.8" fill="#aa151b"/>
+                </svg>
+                <span class="d-lg-none">ES</span>
+              </button>
+
+              <!-- Chinese (/zh/) -->
+              <button type="button" class="jd-lang-btn {% if site_lang == 'zh' %}is-active{% endif %}" data-lang="zh" aria-label="中文" aria-pressed="{% if site_lang == 'zh' %}true{% else %}false{% endif %}" title="中文">
+                <svg class="jd-lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <rect width="24" height="16" fill="#de2910"/>
+                  <polygon fill="#ffde00" points="4.5,2.2 5.1,4.0 7.0,4.0 5.5,5.1 6.0,6.9 4.5,5.8 3.0,6.9 3.5,5.1 2.0,4.0 3.9,4.0"/>
+                  <circle cx="8.6" cy="2.2" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="3.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="10.0" cy="5.8" r="0.65" fill="#ffde00"/>
+                  <circle cx="8.6" cy="7.4" r="0.65" fill="#ffde00"/>
+                </svg>
+                <span class="d-lg-none">中文</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -445,6 +797,7 @@
     });
   </script>
   <script src="{{ '/assets/js/toc.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/lang.js' | relative_url }}"></script>
   <script>
     (function () {
       // Wrap markdown tables inside accessible scrollable region
@@ -454,7 +807,7 @@
         wrap.className = 'jd-table-wrap';
         wrap.setAttribute('tabindex', '0');
         wrap.setAttribute('role', 'region');
-        wrap.setAttribute('aria-label', '표 ' + (idx + 1));
+        wrap.setAttribute('aria-label', 'Table ' + (idx + 1));
         tbl.parentNode.insertBefore(wrap, tbl);
         wrap.appendChild(tbl);
       });

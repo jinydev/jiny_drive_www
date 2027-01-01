@@ -1,0 +1,727 @@
+ko:
+  html_lang: "ko"
+  og_locale: "ko_KR"
+  ui:
+    brand_home_label: "JinyDrive 홈"
+    skip_link: "본문으로 건너뛰기"
+    nav_aria_label: "기본 내비게이션"
+    open_sidebar_label: "문서 목차 열기"
+    open_menu_label: "상단 메뉴 열기"
+    close_menu_label: "메뉴 닫기"
+    lang_group_label: "언어 선택"
+    download_cta: "다운로드"
+    download_center: "⬇️ 다운로드 센터"
+    og_default_title: "JinyDrive — 내 Mac·Windows를 초고속 개인 클라우드로"
+    og_default_desc: "보유한 Mac과 Windows PC를 CLI 없이 GUI 대시보드 원클릭 개인 클라우드 서버로 전환하고, Finder와 Windows 탐색기에서 멀티 서버를 동기화하는 순수 네이티브 프라이빗 드라이브입니다."
+    og_image_alt: "JinyDrive Server(3×1U 랙 서버 아이콘)와 JinyDrive Client(중첩 클라우드 아이콘) — QUIC + TLS 1.3 개인 멀티 서버 클라우드 드라이브"
+    footer_product_heading: "제품"
+    footer_manual_heading: "매뉴얼"
+    footer_support: "고객 지원"
+    footer_terms: "이용약관"
+    footer_privacy: "개인정보 처리방침"
+    footer_back_to_top: "맨 위로 ↑"
+  header_nav:
+    - title: 주요 기능
+      url: /feature.html
+      match: /feature
+    - title: 가격 및 정책
+      url: /pricing.html
+      match: /pricing
+      show_downloads: true
+      children:
+        - title: 가격 정책 개요 (일반용 · 기업용)
+          desc: 일반 1대 무료 · 기업 다중 서버 유료 전체 가격 체계 안내
+          url: /pricing.html
+        - title: "🖥️ 서버용 라이선스"
+          desc: Free($0) · Basic($14.99/년) · Pro($29.99/년) 서버 요금제
+          url: /pricing-server.html
+        - title: "💻 클라이언트 라이선스"
+          desc: 서버 1대 연결 영구 무료 · 다중 서버 확장($9.99/년 · 평생 $19.99)
+          url: /pricing-client.html
+        - title: "👑 평생 구매 라이선스"
+          desc: 1회 결제 영구 소유 ($79.99 단일 OS · $99.99 All-Platform)
+          url: /pricing-server.html#lifetime
+        - title: 앱스토어 배포
+          desc: Mac App Store · Microsoft Store · App Store · Google Play
+          url: /pricing.html#app-stores
+        - title: 독립 설치판 & 시리얼 키
+          desc: Windows Setup.exe / Portable ZIP · 3-트랙 하이브리드 키
+          url: /pricing.html#direct-purchase
+    - title: 사용자 매뉴얼
+      url: /start/
+      match: /start
+      children:
+        - title: 1. 시작하기 & 페어링
+          desc: 5대 플랫폼 설치, 6자리 PIN · QR 코드 연결
+          url: /start/
+        - title: 2. 서버 운영 매뉴얼 (Mac · Windows)
+          desc: CLI 없는 GUI 대시보드 · macOS Universal · Windows MSIX/독립형 · 외장 디스크
+          url: /start/server/
+        - title: 3. 클라이언트 & 탐색기 매뉴얼
+          desc: Finder 좌측 사이드바 · Windows Cloud Files · 기간 지정 오프라인 유지
+          url: /start/client/
+        - title: 4. 멀티 서버 동기화 매뉴얼
+          desc: 맥1 ⇄ 윈도우1 ⇄ 맥2 양방향 동기화 · CLI 자동화
+          url: /start/multisync/
+        - title: 5. 보안 · QUIC + TLS 1.3 매뉴얼
+          desc: QUIC+TLS 1.3 (24860) · 무팝업 격리 TLS · Ed25519
+          url: /start/security/
+    - title: 서버 운영
+      url: /server/
+      match: /server
+    - title: 클라이언트
+      url: /client/
+      match: /client
+    - title: 업데이트
+      url: /changelog.html
+      match: /changelog
+  footer:
+    description: "보유한 Mac(Intel · Apple Silicon)과 Windows PC(x64 · ARM64)를 CLI·Docker 없이 6-탭 GUI 대시보드 원클릭 개인 클라우드 서버로 전환하고, Finder와 Windows 파일 탐색기 좌측 사이드바에서 여러 서버(맥1 ⇄ 윈도우1 ⇄ 맥2)를 동시에 마운트·동기화하는 순수 네이티브 프라이빗 드라이브입니다."
+    guide_links:
+      - title: 핵심 주요 기능
+        url: /feature.html
+      - title: JinyDrive Server 소개
+        url: /server/
+      - title: JinyDrive Client 소개
+        url: /client/
+      - title: 가격 및 라이선스 정책
+        url: /pricing.html
+      - title: 다운로드 센터 (Store · 독립형)
+        url: /download.html
+      - title: 업데이트 노트 (v1.0.0)
+        url: /changelog.html
+    resource_links:
+      - title: 사용자 매뉴얼 (시작하기)
+        url: /start/
+      - title: 서버 운영 매뉴얼 (macOS · Windows)
+        url: /start/server/
+      - title: Finder · 탐색기 마운트 & 기간 유지 매뉴얼
+        url: /start/client/
+      - title: 멀티 서버 양방향 동기화 매뉴얼
+        url: /start/multisync/
+      - title: Zero-Trust 보안 · QUIC+TLS 1.3 매뉴얼
+        url: /start/security/
+
+en:
+  html_lang: "en"
+  og_locale: "en_US"
+  ui:
+    brand_home_label: "JinyDrive Home"
+    skip_link: "Skip to main content"
+    nav_aria_label: "Primary navigation"
+    open_sidebar_label: "Open documentation sidebar"
+    open_menu_label: "Open navigation menu"
+    close_menu_label: "Close menu"
+    lang_group_label: "Language selection"
+    download_cta: "Download"
+    download_center: "⬇️ Download Center"
+    og_default_title: "JinyDrive — Turn Your Mac & Windows into a Private High-Speed Cloud"
+    og_default_desc: "Native personal & multi-server cloud drive with an easy 6-tab GUI server (no CLI or Docker), native Finder & Windows Explorer mounting, and QUIC + TLS 1.3 Zero-Trust security."
+    og_image_alt: "JinyDrive Server and JinyDrive Client — Private Multi-Server Cloud Drive over QUIC + TLS 1.3"
+    footer_product_heading: "Product"
+    footer_manual_heading: "Documentation"
+    footer_support: "Support"
+    footer_terms: "Terms"
+    footer_privacy: "Privacy"
+    footer_back_to_top: "Back to top ↑"
+  header_nav:
+    - title: Features
+      url: /en/feature.html
+      match: /feature
+    - title: Pricing
+      url: /en/pricing.html
+      match: /pricing
+      show_downloads: true
+      children:
+        - title: Pricing Overview (Personal · Enterprise)
+          desc: Free forever for 1 server · Paid tiers for multi-server teams
+          url: /en/pricing.html
+        - title: "🖥️ Server Licenses"
+          desc: Free ($0) · Basic ($14.99/yr) · Pro ($29.99/yr) server plans
+          url: /en/pricing-server.html
+        - title: "💻 Client Licenses"
+          desc: 1 server connection Free Forever · Multi-Server ($9.99/yr · $19.99 Lifetime)
+          url: /en/pricing-client.html
+        - title: "👑 Lifetime License"
+          desc: One-time purchase ($79.99 Single OS · $99.99 All-Platform)
+          url: /en/pricing-server.html#lifetime
+        - title: App Store Distribution
+          desc: Mac App Store · Microsoft Store · App Store · Google Play
+          url: /en/pricing.html#app-stores
+        - title: Standalone & Serial Key
+          desc: Windows Setup.exe / Portable ZIP · 3-Track Hybrid Key
+          url: /en/pricing.html#direct-purchase
+    - title: Manual
+      url: /en/start/
+      match: /start
+      children:
+        - title: 1. Getting Started & Pairing
+          desc: Install on 5 platforms, 6-digit PIN & QR pairing
+          url: /en/start/
+        - title: 2. Server Operations Guide
+          desc: Zero-CLI 6-tab GUI dashboard · macOS Universal · Windows MSIX/Standalone
+          url: /en/start/#server-manual
+        - title: 3. Client & Explorer Guide
+          desc: Finder sidebar · Windows Cloud Files · Timed offline pinning
+          url: /en/start/#client-manual
+        - title: 4. Multi-Server Sync Guide
+          desc: Bidirectional Mac ⇄ Windows ⇄ Mac sync & conflict guard
+          url: /en/start/#multisync-manual
+        - title: 5. Security & QUIC + TLS 1.3
+          desc: Port 24860 QUIC+TLS 1.3 · Ed25519 · Zero-popup isolated keystore
+          url: /en/start/#security-manual
+    - title: Server
+      url: /en/server/
+      match: /server
+    - title: Client
+      url: /en/client/
+      match: /client
+    - title: Changelog
+      url: /en/changelog.html
+      match: /changelog
+  footer:
+    description: "Turn any Mac (Intel · Apple Silicon) or Windows PC (x64 · ARM64) into a high-speed private cloud server with an intuitive 6-tab GUI—no CLI or Docker required—and mount multiple servers natively inside Finder and Windows Explorer."
+    guide_links:
+      - title: Core Features
+        url: /en/feature.html
+      - title: JinyDrive Server
+        url: /en/server/
+      - title: JinyDrive Client
+        url: /en/client/
+      - title: Pricing & Licensing
+        url: /en/pricing.html
+      - title: Download Center
+        url: /en/download.html
+      - title: Release Notes (v1.0.0)
+        url: /en/changelog.html
+    resource_links:
+      - title: User Manual & Quick Start
+        url: /en/start/
+      - title: Server Operations Guide
+        url: /en/start/#server-manual
+      - title: Client & Explorer Mount Guide
+        url: /en/start/#client-manual
+      - title: Multi-Server Sync Guide
+        url: /en/start/#multisync-manual
+      - title: Zero-Trust & QUIC + TLS 1.3
+        url: /en/start/#security-manual
+
+jp:
+  html_lang: "ja"
+  og_locale: "ja_JP"
+  ui:
+    brand_home_label: "JinyDrive ホーム"
+    skip_link: "メインコンテンツへスキップ"
+    nav_aria_label: "メインナビゲーション"
+    open_sidebar_label: "ドキュメント目次を開く"
+    open_menu_label: "ナビゲーションメニューを開く"
+    close_menu_label: "メニューを閉じる"
+    lang_group_label: "言語選択"
+    download_cta: "ダウンロード"
+    download_center: "⬇️ ダウンロードセンター"
+    og_default_title: "JinyDrive — Mac・Windowsを超高速プライベートクラウドへ"
+    og_default_desc: "CLIやDocker不要の6タブGUIサーバーでMac・Windowsを個人クラウド化。FinderやWindowsエクスプローラーにネイティブマウントし、QUIC + TLS 1.3でマルチサーバーを安全に同期します。"
+    og_image_alt: "JinyDrive Server & Client — QUIC + TLS 1.3 プライベートマルチサーバークラウドドライブ"
+    footer_product_heading: "製品"
+    footer_manual_heading: "マニュアル"
+    footer_support: "サポート"
+    footer_terms: "利用規約"
+    footer_privacy: "プライバシーポリシー"
+    footer_back_to_top: "トップへ戻る ↑"
+  header_nav:
+    - title: 主な機能
+      url: /jp/feature.html
+      match: /feature
+    - title: 料金・ライセンス
+      url: /jp/pricing.html
+      match: /pricing
+      show_downloads: true
+      children:
+        - title: 料金概要（個人・法人）
+          desc: 個人1台サーバー接続は永久無料・法人マルチサーバー拡張プラン
+          url: /jp/pricing.html
+        - title: "🖥️ サーバーライセンス"
+          desc: Free ($0) · Basic ($14.99/年) · Pro ($29.99/年)
+          url: /jp/pricing-server.html
+        - title: "💻 クライアントライセンス"
+          desc: サーバー1台接続は永久無料・マルチサーバー ($9.99/年 · 買い切り $19.99)
+          url: /jp/pricing-client.html
+        - title: "👑 買い切り（永久）ライセンス"
+          desc: 1回払いで永久所有 ($79.99 単一OS · $99.99 All-Platform)
+          url: /jp/pricing-server.html#lifetime
+        - title: 公式アプリストア配布
+          desc: Mac App Store · Microsoft Store · App Store · Google Play
+          url: /jp/pricing.html#app-stores
+        - title: スタンドアロン版 & シリアルキー
+          desc: Windows Setup.exe / Portable ZIP · ハイブリッドキー
+          url: /jp/pricing.html#direct-purchase
+    - title: マニュアル
+      url: /jp/start/
+      match: /start
+      children:
+        - title: 1. はじめに & ペアリング
+          desc: 5プラットフォーム導入、6桁PIN・QRコード接続
+          url: /jp/start/
+        - title: 2. サーバー運用マニュアル
+          desc: CLI不要GUIダッシュボード · macOS Universal · Windows MSIX/独立版
+          url: /jp/start/#server-manual
+        - title: 3. クライアント・エクスプローラー
+          desc: Finderサイドバー · Windows Cloud Files · 期限付きオフライン保持
+          url: /jp/start/#client-manual
+        - title: 4. マルチサーバー同期
+          desc: Mac ⇄ Windows ⇄ Mac 双方向自動同期
+          url: /jp/start/#multisync-manual
+        - title: 5. セキュリティ · QUIC + TLS 1.3
+          desc: ポート24860 QUIC+TLS 1.3 · Ed25519 · ゼロポップアップTLS
+          url: /jp/start/#security-manual
+    - title: サーバー
+      url: /jp/server/
+      match: /server
+    - title: クライアント
+      url: /jp/client/
+      match: /client
+    - title: 更新履歴
+      url: /jp/changelog.html
+      match: /changelog
+  footer:
+    description: "お持ちのMac（Intel・Apple Silicon）やWindows PC（x64・ARM64）をCLI・Docker不要のGUI操作だけで個人クラウドサーバー化し、FinderとWindowsエクスプローラーから複数サーバーを直接マウント・同期するネイティブドライブです。"
+    guide_links:
+      - title: 主な機能
+        url: /jp/feature.html
+      - title: JinyDrive Server 紹介
+        url: /jp/server/
+      - title: JinyDrive Client 紹介
+        url: /jp/client/
+      - title: 料金・ライセンス体系
+        url: /jp/pricing.html
+      - title: ダウンロードセンター
+        url: /jp/download.html
+      - title: リリースノート (v1.0.0)
+        url: /jp/changelog.html
+    resource_links:
+      - title: ユーザーマニュアル（はじめに）
+        url: /jp/start/
+      - title: サーバー運用ガイド
+        url: /jp/start/#server-manual
+      - title: Finder・エクスプローラーガイド
+        url: /jp/start/#client-manual
+      - title: マルチサーバー同期ガイド
+        url: /jp/start/#multisync-manual
+      - title: ゼロトラスト & QUIC + TLS 1.3
+        url: /jp/start/#security-manual
+
+zh:
+  html_lang: "zh-Hans"
+  og_locale: "zh_CN"
+  ui:
+    brand_home_label: "JinyDrive 首页"
+    skip_link: "跳至主要内容"
+    nav_aria_label: "主导航"
+    open_sidebar_label: "打开文档目录"
+    open_menu_label: "打开顶部菜单"
+    close_menu_label: "关闭菜单"
+    lang_group_label: "语言选择"
+    download_cta: "下载"
+    download_center: "⬇️ 下载中心"
+    og_default_title: "JinyDrive — 将你的 Mac 与 Windows 变为超高速私有云盘"
+    og_default_desc: "无需命令行与 Docker，6 标签页 GUI 控制台一键部署私有云服务器；原生挂载至 Finder 与 Windows 资源管理器，基于 QUIC + TLS 1.3 实现多服务器零信任双向同步。"
+    og_image_alt: "JinyDrive Server 与 JinyDrive Client — 基于 QUIC + TLS 1.3 的多服务器私有云盘"
+    footer_product_heading: "产品"
+    footer_manual_heading: "使用手册"
+    footer_support: "技术支持"
+    footer_terms: "服务条款"
+    footer_privacy: "隐私政策"
+    footer_back_to_top: "返回顶部 ↑"
+  header_nav:
+    - title: 核心功能
+      url: /zh/feature.html
+      match: /feature
+    - title: 价格与授权
+      url: /zh/pricing.html
+      match: /pricing
+      show_downloads: true
+      children:
+        - title: 价格方案总览（个人 · 企业）
+          desc: 个人连接 1 台服务器永久免费 · 企业多服务器扩展方案
+          url: /zh/pricing.html
+        - title: "🖥️ 服务器授权"
+          desc: Free ($0) · Basic ($14.99/年) · Pro ($29.99/年)
+          url: /zh/pricing-server.html
+        - title: "💻 客户端授权"
+          desc: 单服务器永久免费 · 多服务器连接 ($9.99/年 · 买断 $19.99)
+          url: /zh/pricing-client.html
+        - title: "👑 终身买断授权"
+          desc: 一次付费永久拥有 ($79.99 单平台 · $99.99 全平台)
+          url: /zh/pricing-server.html#lifetime
+        - title: 官方应用商店
+          desc: Mac App Store · Microsoft Store · App Store · Google Play
+          url: /zh/pricing.html#app-stores
+        - title: 独立安装包与序列号
+          desc: Windows Setup.exe / Portable ZIP · 混合授权密钥
+          url: /zh/pricing.html#direct-purchase
+    - title: 使用手册
+      url: /zh/start/
+      match: /start
+      children:
+        - title: 1. 快速上手与配对
+          desc: 五大平台安装、6 位 PIN 码与二维码配对
+          url: /zh/start/
+        - title: 2. 服务器运维指南
+          desc: 免命令行 GUI 控制台 · macOS 通用版 · Windows MSIX/独立版
+          url: /zh/start/#server-manual
+        - title: 3. 客户端与资源管理器
+          desc: Finder 侧边栏 · Windows Cloud Files · 定时离线保留
+          url: /zh/start/#client-manual
+        - title: 4. 多服务器双向同步
+          desc: Mac ⇄ Windows ⇄ Mac 自动同步与冲突保护
+          url: /zh/start/#multisync-manual
+        - title: 5. 安全架构 · QUIC + TLS 1.3
+          desc: 端口 24860 QUIC+TLS 1.3 · Ed25519 · 零弹窗密钥隔离
+          url: /zh/start/#security-manual
+    - title: 服务器端
+      url: /zh/server/
+      match: /server
+    - title: 客户端
+      url: /zh/client/
+      match: /client
+    - title: 更新日志
+      url: /zh/changelog.html
+      match: /changelog
+  footer:
+    description: "无需端口映射、CLI 或 Docker，通过 6 标签页原生 GUI 控制台即可将 Mac（Intel · Apple Silicon）与 Windows PC（x64 · ARM64）变为超高速私有云服务器，并在 Finder 与 Windows 资源管理器侧边栏直接挂载同步多台服务器。"
+    guide_links:
+      - title: 核心功能亮点
+        url: /zh/feature.html
+      - title: JinyDrive Server 介绍
+        url: /zh/server/
+      - title: JinyDrive Client 介绍
+        url: /zh/client/
+      - title: 价格与授权方案
+        url: /zh/pricing.html
+      - title: 下载中心（商店 · 独立版）
+        url: /zh/download.html
+      - title: 更新日志 (v1.0.0)
+        url: /zh/changelog.html
+    resource_links:
+      - title: 用户手册与快速入门
+        url: /zh/start/
+      - title: 服务器运维指南
+        url: /zh/start/#server-manual
+      - title: Finder 与资源管理器挂载
+        url: /zh/start/#client-manual
+      - title: 多服务器同步手册
+        url: /zh/start/#multisync-manual
+      - title: 零信任安全与 QUIC + TLS 1.3
+        url: /zh/start/#security-manual
+
+de:
+  html_lang: "de"
+  og_locale: "de_DE"
+  ui:
+    brand_home_label: "JinyDrive Startseite"
+    skip_link: "Zum Hauptinhalt springen"
+    nav_aria_label: "Hauptnavigation"
+    open_sidebar_label: "Dokumentationsmenü öffnen"
+    open_menu_label: "Navigationsmenü öffnen"
+    close_menu_label: "Menü schließen"
+    lang_group_label: "Sprachauswahl"
+    download_cta: "Download"
+    download_center: "⬇️ Download-Center"
+    og_default_title: "JinyDrive — Ihr Mac & Windows als ultraschnelle Private Cloud"
+    og_default_desc: "Native Private Cloud ohne CLI oder Docker: 6-Tab-GUI-Server, direktes Einhängen im Finder & Windows-Explorer und Multi-Server-Synchronisation über QUIC + TLS 1.3."
+    og_image_alt: "JinyDrive Server & Client — Private Multi-Server Cloud Drive über QUIC + TLS 1.3"
+    footer_product_heading: "Produkt"
+    footer_manual_heading: "Handbuch"
+    footer_support: "Support"
+    footer_terms: "Nutzungsbedingungen"
+    footer_privacy: "Datenschutz"
+    footer_back_to_top: "Nach oben ↑"
+  header_nav:
+    - title: Funktionen
+      url: /de/feature.html
+      match: /feature
+    - title: Preise
+      url: /de/pricing.html
+      match: /pricing
+      show_downloads: true
+      children:
+        - title: Preisübersicht (Privat · Unternehmen)
+          desc: 1 Server dauerhaft kostenlos · Multi-Server-Pläne für Teams
+          url: /de/pricing.html
+        - title: "🖥️ Server-Lizenzen"
+          desc: Free ($0) · Basic ($14.99/Jahr) · Pro ($29.99/Jahr)
+          url: /de/pricing-server.html
+        - title: "💻 Client-Lizenzen"
+          desc: 1 Server dauerhaft gratis · Multi-Server ($9.99/Jahr · $19.99 Lifetime)
+          url: /de/pricing-client.html
+        - title: "👑 Lifetime-Lizenz"
+          desc: Einmalzahlung ($79.99 Einzel-OS · $99.99 All-Platform)
+          url: /de/pricing-server.html#lifetime
+        - title: App-Store-Vertrieb
+          desc: Mac App Store · Microsoft Store · App Store · Google Play
+          url: /de/pricing.html#app-stores
+        - title: Standalone & Lizenzschlüssel
+          desc: Windows Setup.exe / Portable ZIP · Hybrid-Schlüssel
+          url: /de/pricing.html#direct-purchase
+    - title: Handbuch
+      url: /de/start/
+      match: /start
+      children:
+        - title: 1. Erste Schritte & Kopplung
+          desc: Installation auf 5 Plattformen, 6-stellige PIN & QR-Code
+          url: /de/start/
+        - title: 2. Server-Handbuch
+          desc: 6-Tab-GUI ohne CLI · macOS Universal · Windows MSIX/Standalone
+          url: /de/start/#server-manual
+        - title: 3. Client & Explorer
+          desc: Finder-Seitenleiste · Windows Cloud Files · Zeitgesteuertes Offline
+          url: /de/start/#client-manual
+        - title: 4. Multi-Server-Sync
+          desc: Bidirektionale Synchronisation Mac ⇄ Windows ⇄ Mac
+          url: /de/start/#multisync-manual
+        - title: 5. Sicherheit · QUIC + TLS 1.3
+          desc: Port 24860 QUIC+TLS 1.3 · Ed25519 · Zero-Trust
+          url: /de/start/#security-manual
+    - title: Server
+      url: /de/server/
+      match: /server
+    - title: Client
+      url: /de/client/
+      match: /client
+    - title: Updates
+      url: /de/changelog.html
+      match: /changelog
+  footer:
+    description: "Verwandeln Sie Ihren Mac (Intel · Apple Silicon) oder Windows-PC (x64 · ARM64) per 6-Tab-GUI ohne CLI oder Docker in einen privaten Hochgeschwindigkeits-Cloud-Server und binden Sie mehrere Server nativ im Finder und Windows-Explorer ein."
+    guide_links:
+      - title: Hauptfunktionen
+        url: /de/feature.html
+      - title: JinyDrive Server
+        url: /de/server/
+      - title: JinyDrive Client
+        url: /de/client/
+      - title: Preise & Lizenzen
+        url: /de/pricing.html
+      - title: Download-Center
+        url: /de/download.html
+      - title: Versionshinweise (v1.0.0)
+        url: /de/changelog.html
+    resource_links:
+      - title: Benutzerhandbuch & Schnellstart
+        url: /de/start/
+      - title: Server-Betriebshandbuch
+        url: /de/start/#server-manual
+      - title: Finder- & Explorer-Anleitung
+        url: /de/start/#client-manual
+      - title: Multi-Server-Synchronisation
+        url: /de/start/#multisync-manual
+      - title: Zero-Trust & QUIC + TLS 1.3
+        url: /de/start/#security-manual
+
+es:
+  html_lang: "es"
+  og_locale: "es_ES"
+  ui:
+    brand_home_label: "Inicio de JinyDrive"
+    skip_link: "Ir al contenido principal"
+    nav_aria_label: "Navegación principal"
+    open_sidebar_label: "Abrir índice de documentación"
+    open_menu_label: "Abrir menú de navegación"
+    close_menu_label: "Cerrar menú"
+    lang_group_label: "Selección de idioma"
+    download_cta: "Descargar"
+    download_center: "⬇️ Centro de descargas"
+    og_default_title: "JinyDrive — Convierte tu Mac y Windows en una nube privada ultrarrápida"
+    og_default_desc: "Nube privada nativa sin CLI ni Docker: panel GUI de 6 pestañas, montaje nativo en Finder y Explorador de Windows y sincronización multiservidor con QUIC + TLS 1.3."
+    og_image_alt: "JinyDrive Server y Client — Nube privada multiservidor con QUIC + TLS 1.3"
+    footer_product_heading: "Producto"
+    footer_manual_heading: "Manual"
+    footer_support: "Soporte"
+    footer_terms: "Términos"
+    footer_privacy: "Privacidad"
+    footer_back_to_top: "Volver arriba ↑"
+  header_nav:
+    - title: Funciones
+      url: /es/feature.html
+      match: /feature
+    - title: Precios
+      url: /es/pricing.html
+      match: /pricing
+      show_downloads: true
+      children:
+        - title: Resumen de precios (Personal · Empresa)
+          desc: 1 servidor gratis para siempre · Planes multiservidor para equipos
+          url: /es/pricing.html
+        - title: "🖥️ Licencias de Servidor"
+          desc: Free ($0) · Basic ($14.99/año) · Pro ($29.99/año)
+          url: /es/pricing-server.html
+        - title: "💻 Licencias de Cliente"
+          desc: 1 servidor gratis para siempre · Multiservidor ($9.99/año · $19.99 vitalicia)
+          url: /es/pricing-client.html
+        - title: "👑 Licencia Vitalicia"
+          desc: Pago único ($79.99 un SO · $99.99 All-Platform)
+          url: /es/pricing-server.html#lifetime
+        - title: Tiendas oficiales
+          desc: Mac App Store · Microsoft Store · App Store · Google Play
+          url: /es/pricing.html#app-stores
+        - title: Instalador independiente y clave
+          desc: Windows Setup.exe / Portable ZIP · Clave híbrida
+          url: /es/pricing.html#direct-purchase
+    - title: Manual
+      url: /es/start/
+      match: /start
+      children:
+        - title: 1. Inicio rápido y vinculación
+          desc: Instalación en 5 plataformas, PIN de 6 dígitos y QR
+          url: /es/start/
+        - title: 2. Manual del Servidor
+          desc: Panel GUI de 6 pestañas sin CLI · macOS Universal · Windows MSIX/Standalone
+          url: /es/start/#server-manual
+        - title: 3. Cliente y Explorador
+          desc: Barra lateral de Finder · Windows Cloud Files · Offline programado
+          url: /es/start/#client-manual
+        - title: 4. Sincronización Multiservidor
+          desc: Sincronización bidireccional Mac ⇄ Windows ⇄ Mac
+          url: /es/start/#multisync-manual
+        - title: 5. Seguridad · QUIC + TLS 1.3
+          desc: Puerto 24860 QUIC+TLS 1.3 · Ed25519 · Zero-Trust
+          url: /es/start/#security-manual
+    - title: Servidor
+      url: /es/server/
+      match: /server
+    - title: Cliente
+      url: /es/client/
+      match: /client
+    - title: Cambios
+      url: /es/changelog.html
+      match: /changelog
+  footer:
+    description: "Convierte cualquier Mac (Intel · Apple Silicon) o PC Windows (x64 · ARM64) en un servidor de nube privada ultrarrápido con una interfaz GUI de 6 pestañas —sin CLI ni Docker— y monta varios servidores de forma nativa en Finder y el Explorador de Windows."
+    guide_links:
+      - title: Funciones clave
+        url: /es/feature.html
+      - title: JinyDrive Server
+        url: /es/server/
+      - title: JinyDrive Client
+        url: /es/client/
+      - title: Precios y licencias
+        url: /es/pricing.html
+      - title: Centro de descargas
+        url: /es/download.html
+      - title: Notas de versión (v1.0.0)
+        url: /es/changelog.html
+    resource_links:
+      - title: Manual de usuario e inicio rápido
+        url: /es/start/
+      - title: Guía de operación del servidor
+        url: /es/start/#server-manual
+      - title: Guía de Finder y Explorador
+        url: /es/start/#client-manual
+      - title: Sincronización multiservidor
+        url: /es/start/#multisync-manual
+      - title: Seguridad Zero-Trust y QUIC + TLS 1.3
+        url: /es/start/#security-manual
+
+fr:
+  html_lang: "fr"
+  og_locale: "fr_FR"
+  ui:
+    brand_home_label: "Accueil JinyDrive"
+    skip_link: "Aller au contenu principal"
+    nav_aria_label: "Navigation principale"
+    open_sidebar_label: "Ouvrir le sommaire de la documentation"
+    open_menu_label: "Ouvrir le menu de navigation"
+    close_menu_label: "Fermer le menu"
+    lang_group_label: "Choix de la langue"
+    download_cta: "Télécharger"
+    download_center: "⬇️ Centre de téléchargement"
+    og_default_title: "JinyDrive — Transformez votre Mac et Windows en cloud privé ultra-rapide"
+    og_default_desc: "Cloud privé natif sans CLI ni Docker : console GUI à 6 onglets, montage natif dans le Finder et l'Explorateur Windows, et synchronisation multi-serveurs via QUIC + TLS 1.3."
+    og_image_alt: "JinyDrive Server et Client — Cloud privé multi-serveurs sur QUIC + TLS 1.3"
+    footer_product_heading: "Produit"
+    footer_manual_heading: "Manuel"
+    footer_support: "Support"
+    footer_terms: "Conditions"
+    footer_privacy: "Confidentialité"
+    footer_back_to_top: "Haut de page ↑"
+  header_nav:
+    - title: Fonctions
+      url: /fr/feature.html
+      match: /feature
+    - title: Tarifs
+      url: /fr/pricing.html
+      match: /pricing
+      show_downloads: true
+      children:
+        - title: Aperçu des tarifs (Particuliers · Entreprises)
+          desc: 1 serveur gratuit à vie · Offres multi-serveurs pour équipes
+          url: /fr/pricing.html
+        - title: "🖥️ Licences Serveur"
+          desc: Free ($0) · Basic ($14.99/an) · Pro ($29.99/an)
+          url: /fr/pricing-server.html
+        - title: "💻 Licences Client"
+          desc: 1 serveur gratuit à vie · Multi-serveurs ($9.99/an · $19.99 à vie)
+          url: /fr/pricing-client.html
+        - title: "👑 Licence à vie"
+          desc: Paiement unique ($79.99 un OS · $99.99 All-Platform)
+          url: /fr/pricing-server.html#lifetime
+        - title: Boutiques officielles
+          desc: Mac App Store · Microsoft Store · App Store · Google Play
+          url: /fr/pricing.html#app-stores
+        - title: Installeur autonome & Clé série
+          desc: Windows Setup.exe / Portable ZIP · Clé hybride
+          url: /fr/pricing.html#direct-purchase
+    - title: Manuel
+      url: /fr/start/
+      match: /start
+      children:
+        - title: 1. Démarrage & Jumelage
+          desc: Installation sur 5 plateformes, PIN à 6 chiffres et QR code
+          url: /fr/start/
+        - title: 2. Guide Serveur
+          desc: Tableau de bord GUI sans CLI · macOS Universal · Windows MSIX/Autonome
+          url: /fr/start/#server-manual
+        - title: 3. Client & Explorateur
+          desc: Barre latérale Finder · Windows Cloud Files · Hors-ligne temporisé
+          url: /fr/start/#client-manual
+        - title: 4. Synchro Multi-Serveurs
+          desc: Synchronisation bidirectionnelle Mac ⇄ Windows ⇄ Mac
+          url: /fr/start/#multisync-manual
+        - title: 5. Sécurité · QUIC + TLS 1.3
+          desc: Port 24860 QUIC+TLS 1.3 · Ed25519 · Zero-Trust
+          url: /fr/start/#security-manual
+    - title: Serveur
+      url: /fr/server/
+      match: /server
+    - title: Client
+      url: /fr/client/
+      match: /client
+    - title: Nouveautés
+      url: /fr/changelog.html
+      match: /changelog
+  footer:
+    description: "Transformez n'importe quel Mac (Intel · Apple Silicon) ou PC Windows (x64 · ARM64) en serveur cloud privé ultra-rapide via une console GUI à 6 onglets — sans CLI ni Docker — et montez plusieurs serveurs nativement dans le Finder et l'Explorateur Windows."
+    guide_links:
+      - title: Fonctionnalités clés
+        url: /fr/feature.html
+      - title: JinyDrive Server
+        url: /fr/server/
+      - title: JinyDrive Client
+        url: /fr/client/
+      - title: Tarifs et licences
+        url: /fr/pricing.html
+      - title: Centre de téléchargement
+        url: /fr/download.html
+      - title: Notes de version (v1.0.0)
+        url: /fr/changelog.html
+    resource_links:
+      - title: Manuel utilisateur & Démarrage
+        url: /fr/start/
+      - title: Guide d'administration Serveur
+        url: /fr/start/#server-manual
+      - title: Guide Finder & Explorateur
+        url: /fr/start/#client-manual
+      - title: Synchronisation multi-serveurs
+        url: /fr/start/#multisync-manual
+      - title: Sécurité Zero-Trust & QUIC + TLS 1.3
+        url: /fr/start/#security-manual

@@ -1,21 +1,11 @@
 {% assign decoded_url = page.url | url_decode %}
 {% assign top_dir = decoded_url | split: '/' | slice: 1 | first %}
+{% assign second_dir = decoded_url | split: '/' | slice: 2 | first %}
 {% assign kicker_text = "JINYDRIVE GUIDE" %}
 {% assign banner_img = "/assets/img/visuals/hero_ecosystem.jpg" %}
 
-{% if top_dir == "start" %}
-  {% assign kicker_text = "GETTING STARTED · 설치 및 페어링" %}
-  {% if decoded_url contains "02-페어링" %}
-    {% assign banner_img = "/assets/img/visuals/doc_pin_qr_pairing.jpg" %}
-  {% elsif decoded_url contains "03-플랫폼별" %}
-    {% assign banner_img = "/assets/img/visuals/hero_ecosystem.jpg" %}
-  {% elsif decoded_url contains "01-설치" %}
-    {% assign banner_img = "/assets/img/visuals/hero_ecosystem.jpg" %}
-  {% else %}
-    {% assign banner_img = "/assets/img/visuals/hero_ecosystem.jpg" %}
-  {% endif %}
-{% elsif top_dir == "server" %}
-  {% assign kicker_text = "SERVER OPERATIONS · 서버 운영" %}
+{% if top_dir == "start" and second_dir == "server" %}
+  {% assign kicker_text = "USER MANUAL · 서버 운영 (Mac · Windows)" %}
   {% if decoded_url contains "01-macOS" %}
     {% assign banner_img = "/assets/img/visuals/doc_macos_universal.jpg" %}
   {% elsif decoded_url contains "02-Windows" %}
@@ -27,8 +17,8 @@
   {% else %}
     {% assign banner_img = "/assets/img/visuals/feat_06_cli_daemon.jpg" %}
   {% endif %}
-{% elsif top_dir == "client" %}
-  {% assign kicker_text = "CLIENT & MOUNTS · 탐색기 마운트" %}
+{% elsif top_dir == "start" and second_dir == "client" %}
+  {% assign kicker_text = "USER MANUAL · 클라이언트 & 탐색기 마운트" %}
   {% if decoded_url contains "02-Windows" %}
     {% assign banner_img = "/assets/img/visuals/platform_windows_dual.jpg" %}
   {% elsif decoded_url contains "03-오프라인핀" %}
@@ -36,21 +26,28 @@
   {% else %}
     {% assign banner_img = "/assets/img/visuals/feat_01_explorer_mount.jpg" %}
   {% endif %}
-{% elsif top_dir == "multisync" %}
-  {% assign kicker_text = "MULTI-SERVER SYNC · 다중 서버 동기화" %}
+{% elsif top_dir == "start" and second_dir == "multisync" %}
+  {% assign kicker_text = "USER MANUAL · 멀티 서버 동기화" %}
   {% if decoded_url contains "03-CLI" %}
     {% assign banner_img = "/assets/img/visuals/doc_cli_automation.jpg" %}
   {% else %}
     {% assign banner_img = "/assets/img/visuals/feat_03_multisync.jpg" %}
   {% endif %}
-{% elsif top_dir == "security" %}
-  {% assign kicker_text = "ZERO-TRUST SECURITY · 보안 & 프로토콜" %}
+{% elsif top_dir == "start" and second_dir == "security" %}
+  {% assign kicker_text = "USER MANUAL · 보안 & QUIC + TLS 1.3" %}
   {% if decoded_url contains "01-QUIC" %}
     {% assign banner_img = "/assets/img/visuals/doc_quic_multistream.jpg" %}
   {% elsif decoded_url contains "02-격리키체인" %}
     {% assign banner_img = "/assets/img/visuals/doc_tls13_keychain.jpg" %}
   {% else %}
     {% assign banner_img = "/assets/img/visuals/feat_04_zerotrust_security.jpg" %}
+  {% endif %}
+{% elsif top_dir == "start" %}
+  {% assign kicker_text = "USER MANUAL · 시작하기 및 페어링" %}
+  {% if decoded_url contains "02-페어링" %}
+    {% assign banner_img = "/assets/img/visuals/doc_pin_qr_pairing.jpg" %}
+  {% else %}
+    {% assign banner_img = "/assets/img/visuals/hero_ecosystem.jpg" %}
   {% endif %}
 {% elsif top_dir == "support.html" %}
   {% assign kicker_text = "SUPPORT & FAQ · 고객 지원" %}

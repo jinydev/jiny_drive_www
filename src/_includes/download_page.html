@@ -56,10 +56,14 @@
     <h1 class="fw-bold text-white mb-3" style="font-size: clamp(1.9rem, 3.6vw, 2.75rem);">
       JinyDrive 다운로드 &amp; 설치 허브
     </h1>
-    <p class="text-white-50 mx-auto mb-4" style="max-width: 680px;">
-      서버와 클라이언트를 분리해 필요한 기기에만 설치하세요. 모든 클라이언트는 영구 무료이며,
-      Windows 서버는 Microsoft Store(MSIX)와 독립 설치판(Setup.exe · Portable ZIP) 중 선택할 수 있습니다.
+    <p class="text-white-50 mx-auto mb-4" style="max-width: 730px;">
+      대부분의 <strong class="text-white">일반 개인 사용자는 클라이언트 1대 서버 연결을 영구 무료($0)</strong>로 바로 시작할 수 있으며,
+      <strong class="text-info">여러 대의 서버를 동시에 연결·동기화하는 팀·기업 환경</strong>은 다중 서버 유료 확장 또는 Pro·평생회원으로 확장합니다.
     </p>
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+      <span class="badge rounded-pill px-3 py-2" style="background: rgba(16, 185, 129, 0.18); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.42);">👤 일반 사용자: 클라이언트 1대 서버 연결 영구 무료 ($0)</span>
+      <span class="badge rounded-pill px-3 py-2" style="background: rgba(56, 189, 248, 0.16); color: #e0f2fe; border: 1px solid rgba(56, 189, 248, 0.38);">🏢 기업 · 파워유저: 다중 서버(2대+) 연결 &amp; Pro/평생 유료 확장</span>
+    </div>
     <div class="d-flex flex-wrap justify-content-center gap-2">
       <a href="#windows" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold">🪟 Windows</a>
       <a href="#macos" class="btn btn-outline-light btn-sm rounded-pill px-3">🍎 macOS</a>
@@ -88,7 +92,7 @@
           <p class="small text-secondary flex-grow-1">
             WinUI 3 Mica Fluent 대시보드, 원클릭 방화벽 허용(<code>24860</code>/<code>24861</code>), 네이티브 Windows DNS-SD/mDNS, <code>StartupTask</code> 자동 시작 지원.
           </p>
-          <a href="{{ '/server/02-Windows-서버-운영.html' | relative_url }}" class="btn btn-primary rounded-pill fw-semibold">Windows 서버 가이드 →</a>
+          <a href="{{ '/start/server/02-Windows-서버-운영.html' | relative_url }}" class="btn btn-primary rounded-pill fw-semibold">Windows 서버 가이드 →</a>
         </div>
       </div>
     </div>
@@ -120,7 +124,7 @@
           <p class="small text-secondary flex-grow-1">
             Windows 파일 탐색기 좌측 사이드바에 서버별 가상 드라이브 마운트(<code>cldapi.dll</code>), 온디맨드 하이드레이션, 멀티 서버 동기화 지원.
           </p>
-          <a href="{{ '/client/02-Windows-탐색기-마운트.html' | relative_url }}" class="btn btn-outline-primary rounded-pill fw-semibold">Windows 탐색기 마운트 가이드 →</a>
+          <a href="{{ '/start/client/02-Windows-탐색기-마운트.html' | relative_url }}" class="btn btn-outline-primary rounded-pill fw-semibold">Windows 탐색기 마운트 가이드 →</a>
         </div>
       </div>
     </div>
@@ -143,7 +147,7 @@
           </div>
           <div class="jdd-card-body">
             <div class="d-flex align-items-center gap-3 mb-2">
-              <img src="{{ '/assets/img/jinydrive_server_icon.png' | relative_url }}" alt="" width="40" height="40">
+              <img src="{{ '/assets/img/jinydrive_server_icon.png' | relative_url }}?v=3" alt="" width="40" height="40">
               <div>
                 <h3 class="h5 fw-bold text-dark mb-0">JinyDrive Server (macOS)</h3>
                 <div class="small text-secondary"><code>arm64</code> + <code>x86_64</code> 단일 Universal 앱</div>
@@ -152,7 +156,7 @@
             <p class="small text-secondary flex-grow-1">
               6탭 SwiftUI 컨트롤러, 격리 TLS 키체인(무팝업), FSEvents 실시간 감시, 외장 SSD <code>Volume UUID</code> 보호, <code>IOPMAssertion</code> 절전 방지.
             </p>
-            <a href="{{ '/server/01-macOS-서버-운영.html' | relative_url }}" class="btn btn-outline-dark rounded-pill fw-semibold">macOS 서버 운영 가이드 →</a>
+            <a href="{{ '/start/server/01-macOS-서버-운영.html' | relative_url }}" class="btn btn-outline-dark rounded-pill fw-semibold">macOS 서버 운영 가이드 →</a>
           </div>
         </div>
       </div>
@@ -164,7 +168,7 @@
           </div>
           <div class="jdd-card-body">
             <div class="d-flex align-items-center gap-3 mb-2">
-              <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}" alt="" width="40" height="40">
+              <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}?v=3" alt="" width="40" height="40">
               <div>
                 <h3 class="h5 fw-bold text-dark mb-0">JinyDrive Client (macOS)</h3>
                 <div class="small text-secondary">100% 무료 · Finder <code>위치</code> + <code>~/JinyDrive</code></div>
@@ -173,7 +177,7 @@
             <p class="small text-secondary flex-grow-1">
               <code>NSFileProviderReplicatedExtension</code> 내장, 기간 지정 오프라인 유지, 상단 메뉴바 상태 표시, 멀티 서버 양방향 동기화.
             </p>
-            <a href="{{ '/client/01-macOS-Finder-마운트.html' | relative_url }}" class="btn btn-outline-primary rounded-pill fw-semibold">macOS Finder 마운트 가이드 →</a>
+            <a href="{{ '/start/client/01-macOS-Finder-마운트.html' | relative_url }}" class="btn btn-outline-primary rounded-pill fw-semibold">macOS Finder 마운트 가이드 →</a>
           </div>
         </div>
       </div>
@@ -215,7 +219,7 @@
           <pre class="p-3 rounded-3 mb-3 small" style="background: #020617; color: #7dd3fc; overflow-x: auto;"><code>jinydrive-serverd run --name "홈서버"
 jinydrive-serverd status
 jinydrive-serverd pair</code></pre>
-          <a href="{{ '/multisync/03-CLI-자동화-가이드.html' | relative_url }}" class="btn btn-outline-info rounded-pill fw-semibold mt-auto">CLI 전체 명령어 보기 →</a>
+          <a href="{{ '/start/multisync/03-CLI-자동화-가이드.html' | relative_url }}" class="btn btn-outline-info rounded-pill fw-semibold mt-auto">CLI 전체 명령어 보기 →</a>
         </div>
       </div>
     </div>

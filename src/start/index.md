@@ -99,6 +99,10 @@ JinyDrive는 **서버 앱 1대 이상**과 **클라이언트 앱 1대 이상**�
 - [1.1 설치 및 플랫폼 구성](./01-설치-및-구성.md) — macOS · Windows (MSIX / 독립형) · iOS · Android 설치 및 초기 권한 설정
 - [1.2 6자리 PIN · QR 기기 페어링](./02-페어링-PIN-QR.md) — 동일 LAN 자동 탐색, 수동 IP:24860 연결, 서버 관리자 승인 흐름
 - [1.3 5대 플랫폼 호환성 가이드](./03-플랫폼별-지원.md) — 운영체제별 최소 요구 사양 및 지원 기능 매트릭스
+- [2. 서버 운영 매뉴얼 (Mac · Windows)](./server/index.md) — CLI 없는 GUI 6탭 대시보드, macOS/Windows 상세 운영, 외장 디스크 보호, 기기 권한(ACL) 및 즉시 회수
+- [3. 클라이언트 매뉴얼 (Finder · 탐색기)](./client/index.md) — macOS Finder 좌측 마운트 & `~/JinyDrive`, Windows Cloud Files, 기간 지정 오프라인 유지 · 충돌 해결 센터
+- [4. 멀티 서버 동기화 매뉴얼](./multisync/index.md) — `맥1 ⇄ 윈도우1 ⇄ 맥2` 다중 서버 동시 연결, 양방향·단방향 규칙, `jinydrive-cli` 자동화
+- [5. 보안 · QUIC + TLS 1.3 매뉴얼](./security/index.md) — QUIC·TLS 1.3 개념 해설, `jinydrive.v1` 규격, 무팝업 격리 키체인 & Ed25519 인증
 
 </div>
 

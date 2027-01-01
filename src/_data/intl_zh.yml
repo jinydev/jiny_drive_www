@@ -1,0 +1,516 @@
+meta:
+  home:
+    title: JinyDrive — 将你的 Mac 与 Windows 变为超高速私有云盘
+    desc: 无需命令行与 Docker，6 标签页 GUI 控制台一键运行私有云服务器；原生挂载至 Finder 与 Windows 资源管理器，基于 QUIC + TLS 1.3 实现多服务器双向同步。
+  feature:
+    title: 核心功能 | JinyDrive
+    desc: 探索 JinyDrive 的 6 标签页 GUI 服务器、Finder 与 Windows 资源管理器原生挂载、定时离线保留、多服务器同步及 QUIC + TLS 1.3 零信任安全。
+  server:
+    title: JinyDrive Server — 免命令行 6 标签页 GUI 私有云服务器
+    desc: 在 macOS（Intel · Apple Silicon）或 Windows（x64 · ARM64）上通过鼠标即可运营高速私有云服务器，内置多服务器同步与零信任安全。
+  client:
+    title: JinyDrive Client — Finder 与 Windows 资源管理器原生虚拟盘
+    desc: 在 macOS、Windows、iOS、iPadOS 与 Android 上原生访问你的私有服务器。连接 1 台服务器永久免费。
+  pricing:
+    title: 价格与授权方案（个人 · 企业）| JinyDrive
+    desc: 个人连接 1 台服务器在五大平台永久免费；团队与企业多服务器需求可灵活升级 Server Pro 或客户端多服务器扩展。
+  pricing_server:
+    title: 服务器授权方案（Free · Basic · Pro · 买断）| JinyDrive
+    desc: 无需绑定信用卡即可免费试用 30 天 Pro 完整功能。支持 Free ($0)、Basic ($14.99/年)、Pro ($29.99/年) 与终身买断 ($79.99 起)。
+  pricing_client:
+    title: 客户端授权方案（单服免费 · 多服扩展）| JinyDrive
+    desc: 五大平台连接 1 台服务器永久免费；同时挂载 2 台及以上服务器仅需 $9.99/年 或 $19.99 终身买断。
+  download:
+    title: 下载中心（官方商店 · 独立安装包）| JinyDrive
+    desc: 下载适用于 macOS、Windows（Microsoft Store 与独立安装/便携版）、iOS、iPadOS 和 Android 的 JinyDrive v1.0.0。
+  changelog:
+    title: 更新日志 | JinyDrive
+    desc: JinyDrive Server 与 Client 的版本演进记录与功能更新说明。
+  start:
+    title: 用户手册与快速入门 | JinyDrive
+    desc: 涵盖快速配对、GUI 服务器运维、Finder/资源管理器挂载、多服务器同步与 QUIC + TLS 1.3 的五章完整手册。
+  support:
+    title: 技术支持中心 | JinyDrive
+    desc: 获取 JinyDrive 安装协助、故障排查、授权恢复与官方邮件支持。
+  terms:
+    title: 服务条款 | JinyDrive
+    desc: JinyDrive Server 与 Client 软件授权及服务条款。
+  privacy:
+    title: 隐私政策 | JinyDrive
+    desc: 零知识隐私保护承诺：JinyDrive 绝不存储、扫描或出售你的文件数据。
+home:
+  badge: 免命令行 GUI 服务器 · 多服务器同步 · QUIC + TLS 1.3
+  title: 把你的 Mac 与 Windows，变成超高速私有云盘。
+  subtitle: 无需 Docker、无需终端命令、告别按月付费的公有云网盘。通过直观的 6 标签页 GUI 控制台一键管理服务器，在 Finder 与 Windows 资源管理器侧边栏直接挂载同步 Mac ⇄ Windows ⇄ Mac。
+  cta_primary: 下载 v1.0.0
+  cta_secondary: 查看价格方案
+  cta_manual: 阅读使用手册
+  pair_title: JinyDrive Server  ⇄  JinyDrive Client
+  pair_sub: macOS · Windows · iOS · iPadOS · Android · 端口 24860
+  highlights_kicker: 核心优势
+  highlights_title: 新手即装即用，同样胜任企业多服务器同步
+  highlights_desc: 深度融合操作系统原生文件系统与零信任加密协议，让自有硬件秒变高速私人云。
+  highlights:
+  - title: 免命令行 6 标签页 GUI 服务器
+    desc: 启停服务、添加共享目录、6 位 PIN/二维码配对与实时日志全部图形化操作，零运维基础也能轻松上手。
+    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+  - title: Finder 与资源管理器原生侧边栏
+    desc: 基于 Apple File Provider 与 Windows Cloud Files API，直接作为系统虚拟磁盘按需流式读取，不占本机 SSD。
+    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+  - title: 定时离线保留（1–365 天）
+    desc: 右键即可将项目文件夹固定离线 1 天、7 天或 30 天；到期自动释放本地缓存，兼顾差旅离线与空间整洁。
+    img: /assets/img/visuals/feat_02_timed_offline.jpg
+  - title: 多服务器 30 秒双向自动同步
+    desc: 同时连接 Mac1、Windows1 与 Mac2，通过 SHA-256 增量检测与冲突分支保护，保持多地文件一致。
+    img: /assets/img/visuals/feat_03_multisync.jpg
+  - title: QUIC + TLS 1.3 零信任加密
+    desc: 端口 24860 原生支持 QUIC/UDP 与 TLS 1.3/TCP，逐请求 Ed25519 签名，并彻底告别 macOS 钥匙串重复弹窗。
+    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+  - title: 外接 SSD / USB 断连保护
+    desc: 直接共享数 TB 外置移动硬盘；意外拔出硬盘时自动暂停共享，绝不会误触发远程删除。
+    img: /assets/img/visuals/feat_05_external_ssd.jpg
+  server_card:
+    tag: 服务器端（macOS · Windows）
+    title: JinyDrive Server
+    desc: 安装在闲置 Mac（Intel / Apple Silicon）或 Windows PC（x64 / ARM64）上，即刻提供私有云存储服务。
+    bullets:
+    - 直观 6 标签页原生 GUI 控制台（亦支持无界面 CLI 守护进程）
+    - 6 位 PIN / 二维码快速配对、分文件夹读写 ACL 与实时踢出设备
+    - 提供 Free ($0)、Basic ($14.99/年)、Pro ($29.99/年) 与终身买断 ($79.99)
+    btn_more: 了解服务器端
+    btn_price: 服务器价格
+  client_card:
+    tag: 客户端（五大平台 · 单服永久免费）
+    title: JinyDrive Client
+    desc: 支持 macOS、Windows、iOS、iPadOS 与 Android。个人连接 1 台服务器不限设备永久免费。
+    bullets:
+    - Finder 与 Windows 资源管理器按需加载虚拟盘
+    - 连接 1 台服务器永久免费 ($0)，不限个人安装设备数量
+    - 同时连接 2 台以上服务器可通过多服扩展或 Server Pro 解锁
+    btn_more: 了解客户端
+    btn_price: 客户端价格
+  cta_band_title: 3 分钟搭建你的专属高速私有云
+  cta_band_desc: 无需绑定银行卡即可免费体验 30 天 Server Pro 全部功能；个人单服务器方案之后也可永久免费使用。
+feature:
+  badge: 核心技术与架构
+  title: JinyDrive 六大关键能力
+  subtitle: 从新手友好的图形化服务器面板，到基于 QUIC + TLS 1.3 的零信任传输层，全部采用原生开发。
+  sections:
+  - kicker: 01 · 免 CLI 图形化运维
+    title: 人人都能轻松上手的 6 标签页 GUI 控制台
+    desc: 无需编写 Docker Compose 或学习 Linux 命令。概览、共享文件夹、已连接设备 ACL、控制台监控、活动日志与设置一目了然。
+    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+    bullets:
+    - 一键启动、停止、重启，实时查看连接状态与吞吐
+    - 可视化勾选共享目录并随时切换只读 / 读写权限
+    - 设备丢失时在 ACL 列表中一键吊销授权，即时断开
+    short_label: 6标签GUI
+  - kicker: 02 · 系统原生虚拟盘
+    title: 无缝融入 Finder 与 Windows 文件资源管理器
+    desc: 告别网页端逐个上传下载。像访问本地硬盘一样直接用 Premiere、Photoshop、Office 或 IDE 打开服务器文件。
+    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    bullets:
+    - macOS Apple File Provider 扩展，支持原生云端状态角标
+    - Windows Cloud Files API (CfApi) 侧边栏直接挂载
+    - iOS/iPadOS 文件 App 与 Android SAF 原生集成
+    short_label: 原生挂载
+  - kicker: 03 · 智能缓存与离线
+    title: 定时离线保留与自动缓存回收
+    desc: 出差前右键选择保留 1 天、7 天或 30 天离线副本；到期自动回归云端占位，不浪费笔记本 SSD 空间。
+    img: /assets/img/visuals/feat_02_timed_offline.jpg
+    bullets:
+    - 智能 LRU 缓存上限控制，自动清理长期未读缓存
+    - SHA-256 校验跳过未修改块，极速完成增量同步
+    - 多端并发编辑自动保留冲突副本，杜绝覆盖丢数据
+    short_label: 定时离线
+  - kicker: 04 · 多服务器协同
+    title: Mac ⇄ Windows ⇄ Mac 跨平台多服同步
+    desc: 同时挂载家中 Mac mini、工作室 Windows 主机与办公室电脑，每 30 秒自动保持指定目录同步。
+    img: /assets/img/visuals/feat_03_multisync.jpg
+    bullets:
+    - 独立服务器标识与命名空间，清晰区分多台主机
+    - 按目录灵活配置双向同步或单向备份模式
+    - 跨系统文件名规范化过滤，避免 Windows/macOS 兼容冲突
+    short_label: 多服同步
+  - kicker: 05 · 传输协议与安全
+    title: 什么是 QUIC 与 TLS 1.3？
+    desc: QUIC 是基于 UDP 的新一代传输协议，消除了 TCP 队头阻塞；TLS 1.3 则是当前最高强度的端到端传输加密标准。
+    img: /assets/img/visuals/doc_quic_multistream.jpg
+    bullets:
+    - Wi-Fi 与 5G 切换时保持连接迁移，大文件传输不中断
+    - 隔离式零弹窗 TLS 密钥存储，彻底消除 macOS 钥匙串密码打扰
+    - Ed25519 逐请求数字签名与防重放校验
+    short_label: QUIC+TLS
+  - kicker: 06 · 60 秒配对与精细 ACL
+    short_label: PIN/QR 与 ACL
+    title: 6 位 PIN / 二维码快速配对与丢失设备即时吊销
+    desc: 告别复杂账号与手动输入 IP。服务器生成 120 秒有效的一次性 PIN 或二维码，60 秒完成密钥交换；设备丢失时一键吊销即刻断开。
+    img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
+    bullets:
+    - mDNS 自动发现局域网服务器 + 120 秒自动失效 PIN/二维码
+    - 按设备 × 文件夹粒度配置读写、只读或禁止访问
+    - 一键 REVOKED 实时切断会话并清除客户端绑定记录
+  - kicker: 07 · 外接 SSD 保护与三重防丢
+    short_label: 外接 SSD 保护
+    title: 外接硬盘断连保护 & 30 天安全回收金库
+    desc: 放心共享多 TB 外置 NVMe/USB 硬盘：实时监控 Volume UUID，意外拔线立即冻结同步，杜绝误删扩散；删除文件默认保留 30 天。
+    img: /assets/img/visuals/feat_05_external_ssd.jpg
+    bullets:
+    - 拔出外接盘立即触发 OFFLINE_VOLUME 保护，绝不传播清空操作
+    - .jinydrive_trash 30 天安全回收站与每 30 分钟自动垃圾回收
+    - 并发编辑自动保留冲突副本，双向改动永不相互覆盖
+  - kicker: 08 · 五大平台 100% 原生生态
+    short_label: 五大原生平台
+    title: 从旧 Intel Mac 到 Windows ARM64 与移动端全面原生
+    desc: 拒绝臃肿网页套壳，全平台原生编写。让闲置的 Intel Mac 变身低功耗家庭服务器，并支持手机相册自动备份与高清视频流式播放。
+    img: /assets/img/visuals/platform_mobile_devices.jpg
+    bullets:
+    - macOS 通用二进制原生支持 Intel 与 Apple Silicon (M1–M4)
+    - Windows 同时提供 Microsoft Store (MSIX) 与独立 Setup/Portable ZIP
+    - 原子化分块上传与内核 FSEvents 监听，断网也不残留损坏文件
+server:
+  badge: JINYDRIVE SERVER · macOS & WINDOWS
+  title: 无需命令行，用鼠标即可运营高速私有云服务器。
+  subtitle: 告别端口映射与复杂脚本。将家中或办公室的 Mac / Windows 变为 24 小时零信任存储中心，并内置多服务器同步。
+  cta_download: 下载服务器端
+  cta_pricing: 服务器授权
+  sections:
+  - id: gui-dashboard
+    kicker: 图形化服务器管理
+    title: 6 标签页原生 GUI 控制台（兼顾 CLI 模式）
+    desc: 通过清晰的桌面界面完成所有配置，同时保留 jinydrive-serverd 命令行守护进程供无头服务器使用。
+    img: /assets/img/visuals/doc_macos_universal.jpg
+    bullets:
+    - macOS Universal 通用二进制，原生支持 Intel 与 Apple Silicon
+    - Windows 同时提供 Microsoft Store (MSIX) 与独立安装/便携版
+    - 支持 SSH / PowerShell 无界面后台运行
+  - id: multi-server
+    kicker: 多服务器同步
+    title: 跨地点多台服务器 30 秒自动镜像
+    desc: 连接家庭服务器与公司服务器，重要资料自动跨机双向备份。
+    img: /assets/img/visuals/feat_03_multisync.jpg
+    bullets:
+    - 完美支持 Mac ⇄ Windows ⇄ Mac 混合拓扑
+    - 外接 SSD / USB 拔出即时保护，防止误删同步
+    - 回收站与版本留存守护文件安全
+  - id: zero-trust
+    kicker: 零信任安全
+    title: 强制 QUIC + TLS 1.3 加密与实时吊销
+    desc: 端口 24860 全程加密通信，每台客户端拥有独立 Ed25519 身份密钥，吊销即秒断。
+    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+    bullets:
+    - 6 位 PIN 码与二维码 120 秒自动失效
+    - 精细到每个设备、每个共享文件夹的读写 ACL
+    - 无第三方明文中转，数据 100% 留存于自有硬盘
+client:
+  badge: JINYDRIVE CLIENT · 五大原生平台
+  title: 在 Finder 与资源管理器中，统一驾驭你的所有私有服务器。
+  subtitle: 连接 1 台服务器在 macOS、Windows、iOS、iPadOS 与 Android 上永久免费。按需流式打开、定时离线固定，或随时扩展多服务器同步。
+  cta_download: 下载客户端
+  cta_pricing: 客户端价格
+  sections:
+  - kicker: 桌面端深度集成
+    title: 宛如系统内置的云盘体验
+    desc: 在 Finder 侧边栏与 Windows 资源管理器中直接访问 TB 级文件，局域网内跑满千兆/万兆带宽。
+    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    bullets:
+    - 菜单栏与系统托盘实时展示连接与传输进度
+    - 右键一键设置 1 天 / 7 天 / 30 天 / 永久离线保留
+    - 兼容各类音视频剪辑、设计、代码与办公软件直接读写
+  - kicker: 移动与平板端
+    title: iPhone、iPad 与 Android 随时随地访问
+    desc: 扫描一次服务器二维码即可随时浏览家中照片、文档与高清视频。
+    img: /assets/img/visuals/platform_mobile_devices.jpg
+    bullets:
+    - 深度集成 iOS/iPadOS 文件 App，支持分屏拖拽协作
+    - 局域网直连优先，外出自动切换加密中继
+    - 支持生物识别锁与安全本地凭据存储
+  - kicker: 个人免费 vs 团队多服
+    title: 单台服务器永久免费 · 多台服务器按需扩展
+    desc: 绝大多数个人用户仅连接 1 台私有服务器，可永久免费使用；团队或企业需要同时挂载 2 台以上服务器时再按需升级。
+    img: /assets/img/visuals/2d/2d_ecosystem_hub.jpg
+    bullets:
+    - 连接 1 台服务器：五大平台不限设备永久免费 ($0)
+    - 同时连接 2 台及以上：$9.99/年 或 $19.99 买断（Server Pro 已包含）
+    - 在家中、工作室与办公室服务器间一键自由切换
+pricing:
+  badge: 个人单服永久免费 · 企业多服按需付费
+  title: 单服务器连接永久免费，多服务器协作透明扩展。
+  subtitle: 个人用户连接 1 台服务器在全平台客户端永久免费。服务器支持 30 天免绑卡 Pro 全功能试用。
+  audience_kicker: 按真实使用场景设计
+  audience_title: 个人用户 vs. 企业与多服务器团队
+  audience_desc: 让普通用户零门槛拥有私有云，同时为多服务器、多部门协作提供高性价比专业授权。
+  personal:
+    tag: 个人 · 家庭私有云
+    title: 连接 1 台服务器 — 永久免费
+    desc: 在你的 Mac、Windows、iPhone、iPad 和 Android 上免费安装 JinyDrive Client。
+    bullets:
+    - 客户端（连接 1 台服务器）：永久免费 ($0)
+    - Server Free ($0)：1 个共享目录 · 2 台设备 · 2 GB/月 中继
+    - 升级 Server Basic ($14.99/年) 可享 5 目录 · 5 设备
+  enterprise:
+    tag: 企业 · 团队 · 进阶用户
+    title: 多服务器协同与无限扩展
+    desc: 同时挂载办公室、工作室与多地主机，享受 30 秒双向同步与精细权限管控。
+    bullets:
+    - Server Pro ($29.99/年)：无限目录与设备 · 多服务器双向同步
+    - Server Pro 终身买断（单平台 $79.99 / 全平台 3 台 $99.99）
+    - Client 多服务器扩展（$9.99/年 或 $19.99 终身买断）
+  catalog_kicker: 授权分类入口
+  catalog_title: 查看各类授权详情
+  catalog:
+  - title: 🖥️ 服务器授权
+    price: $0 – $29.99/年
+    desc: 详细对比 Free、Basic、Pro 档位、30 天试用与无限中继扩展。
+    btn: 查看服务器价格
+    url: /pricing-server.html
+    gold: false
+  - title: 💻 客户端授权
+    price: $0（单服免费）
+    desc: 1 台服务器永久免费，以及 2 台以上多服务器扩展（$9.99/年 · $19.99 买断）。
+    btn: 查看客户端价格
+    url: /pricing-client.html
+    gold: false
+  - title: 👑 终身买断授权
+    price: $79.99 / $99.99
+    desc: 一次买断无订阅费。单系统 ($79.99) 或全平台最多 3 台服务器 ($99.99)。
+    btn: 查看终身买断
+    url: /pricing-server.html#lifetime
+    gold: true
+  stores:
+    title: 官方应用商店分发
+    desc: 由 Apple、Microsoft 与 Google 官方商店提供自动更新与安全支付。
+    bullets:
+    - Mac App Store 与 iOS / iPadOS App Store
+    - Microsoft Store（Windows 10/11 MSIX）
+    - Google Play 商店（Android）
+  direct:
+    title: 独立安装包与混合序列号
+    desc: 专为企业离线内网部署、便携 U 盘运行与官网直购打造。
+    bullets:
+    - Windows Setup.exe / Portable ZIP 与 macOS 官方公证 DMG
+    - 基于 Ed25519 签名的混合序列号，支持完全离线激活
+    - 支持解绑旧机并迁移至新设备
+pricing_server:
+  badge: 服务器授权 · 30 天免绑卡 Pro 试用
+  title: JinyDrive Server 价格方案
+  subtitle: 先免费体验 30 天 Pro 完整功能（无需信用卡），到期后可继续使用 Free 或升级 Basic / Pro / 终身买断。
+  cta_start: 立即免费下载
+  tiers:
+  - tag: 入门体验
+    name: Server Free
+    price: $0 / 永久免费
+    desc: 适合个人单目录共享与轻量日常使用。
+    featured: false
+    bullets:
+    - 1 个共享文件夹 · 最多 2 台连接设备
+    - 完整 6 标签页 GUI 控制台
+    - QUIC + TLS 1.3 局域网全速不限流
+    - 每月 2 GB 加密远程中继
+  - tag: 家庭私有云
+    name: Server Basic
+    price: $14.99 / 年
+    desc: 适合外接 SSD 扩容与多设备家庭用户。
+    featured: false
+    bullets:
+    - 最多 5 个共享文件夹 · 5 台连接设备
+    - 外接 SSD / USB 拔出保护
+    - 定时离线保留（1–30 天）
+    - 每月 10 GB 加密远程中继
+  - tag: 最受欢迎 · 团队推荐
+    name: Server Pro
+    price: $29.99 / 年
+    desc: 无限容量、30 秒多服务器双向同步与完整企业级权限控制。
+    featured: true
+    bullets:
+    - 无限共享文件夹 · 无限连接设备
+    - 30 秒多服务器双向同步（Mac ⇄ Win）
+    - 1–365 天定时离线保留与精细 ACL
+    - 无界面 CLI 守护进程 + 每月 30 GB 中继
+  lifetime:
+    tag: 一次付费 · 拒绝订阅焦虑
+    title: Server Pro 终身买断授权
+    desc: 一次支付即可永久拥有 Server Pro 全部能力，含全部 v1.x 版本更新与多服务器同步。
+    single_label: 单平台版（macOS 或 Windows）
+    all_label: 全平台通行证（最多 3 台服务器）
+    relay_note: 可选扩展：高频公网远程访问可加购 Relay Unlimited（$2.99/月 或 $24.99/年）。
+    bullets:
+    - 无后续续费，永久解锁全部 Server Pro 特性
+    - 全平台通行证支持 Mac 与 Windows 混搭部署最多 3 台服务器
+    - 连接至 Pro / 买断服务器的客户端自动解锁多服务器协同
+pricing_client:
+  badge: 客户端授权 · 五大平台统一策略
+  title: JinyDrive Client 价格方案
+  subtitle: 五大平台连接 1 台服务器永久免费；仅在同时挂载 2 台及以上服务器时需要扩展授权。
+  cta_btn: 下载客户端
+  tiers:
+  - tag: 个人 · 永久免费
+    name: Client Free（1 台服务器）
+    price: $0 / 永久免费
+    desc: 面向个人用户的完整原生客户端，连接 1 台服务器永久免费。
+    featured: false
+    bullets:
+    - 同时连接 1 台服务器永久免费
+    - macOS、Windows、iOS、iPadOS、Android 不限安装台数
+    - 完整 Finder / 资源管理器虚拟盘与局域网满速传输
+    - 无广告、无隐私追踪、无带宽限速
+  - tag: 团队与多机进阶用户
+    name: Client 多服务器扩展
+    price: $9.99/年 · $19.99 买断
+    desc: 在同一侧边栏中同时挂载并同步 2 台及以上 JinyDrive 服务器。
+    featured: true
+    bullets:
+    - 无限同时连接多台服务器（家中 + 工作室 + 办公室）
+    - 跨服务器文件拖拽与统一传输监控面板
+    - 支持独立订阅 ($9.99/年) 或一次性终身买断 ($19.99)
+    - 若已连接 Server Pro / 买断服务器，将自动附赠此权限
+download:
+  badge: 版本 v1.0.0 · 原生安装包
+  title: JinyDrive 下载中心
+  subtitle: 按操作系统选择对应版本。服务器端用于共享存储，客户端用于跨设备原生挂载。
+  platforms:
+  - id: macos
+    tag: macOS 14+ UNIVERSAL（INTEL 与 APPLE SILICON）
+    title: macOS 服务器端与客户端
+    desc: 一份通用安装包同时原生优化 Apple Silicon（M1–M4）与 Intel Mac。
+    btn_guide: 安装指南
+    btn_license: 查看价格
+    bullets:
+    - JinyDrive Server（6 标签页 GUI + jinydrive-serverd）
+    - JinyDrive Client（Finder 原生 File Provider 扩展）
+    - 支持 Mac App Store 与官方公证 DMG 下载
+  - id: windows
+    tag: WINDOWS 10 / 11（x64 与 ARM64）
+    title: Windows 服务器端与客户端
+    desc: 原生集成 Windows Cloud Files API，提供商店版与独立版双渠道。
+    btn_guide: 安装指南
+    btn_license: 查看价格
+    bullets:
+    - Microsoft Store (MSIX) 一键安装与自动更新
+    - 独立 Setup.exe 与 Portable ZIP（适合离线及企业 PC）
+    - 文件资源管理器左侧栏直接挂载
+  - id: mobile
+    tag: iOS 17+ · iPadOS 17+
+    title: iPhone 与 iPad 客户端
+    desc: 直接集成至系统「文件」App，随时访问家中私有云盘。
+    btn_guide: 配对教程
+    btn_license: 单服永久免费
+    bullets:
+    - 扫描二维码 60 秒完成安全配对
+    - 支持离线固定，飞行模式下照常查看编辑
+    - 连接 1 台服务器永久免费
+  - id: android
+    tag: ANDROID 11+
+    title: Android 客户端
+    desc: 基于 QUIC 协议的高速移动客户端，支持系统文件框架。
+    btn_guide: 配对教程
+    btn_license: 单服永久免费
+    bullets:
+    - Wi-Fi 与 5G 网络无缝切换不中断传输
+    - 支持相册后台自动备份至私有服务器
+    - 连接 1 台服务器永久免费
+changelog:
+  badge: 版本历史
+  title: JinyDrive 更新日志
+  subtitle: 服务器端与客户端在五大平台的里程碑与功能演进记录。
+  releases:
+  - version: 1.0.0
+    date: '2026-04-01'
+    title: 全平台正式发布 & 6 标签页 GUI 服务器
+    articles:
+    - category: SERVER
+      title: 新手友好的 6 标签页 GUI 服务器控制台
+      desc: 推出 macOS Universal 与 Windows（MSIX / 独立版）图形化服务器，无需命令行即可完成目录共享、PIN/二维码配对与 ACL 权限吊销。
+    - category: CLIENT
+      title: Finder 与 Windows 资源管理器原生虚拟盘
+      desc: 完整整合 Apple File Provider 与 Windows Cloud Files API，支持 1–365 天定时离线保留与 LRU 智能缓存回收。
+    - category: SYNC & SECURITY
+      title: 多服务器双向同步与 QUIC + TLS 1.3
+      desc: 上线 24860 端口 QUIC + TLS 1.3 传输栈、Ed25519 签名校验、零弹窗密钥隔离以及 30 秒 Mac ⇄ Windows ⇄ Mac 自动同步。
+    - category: DESIGN & LICENSING
+      title: 全新双云/机架图标与个人单服免费体系
+      desc: 在全平台启用重塑的双云客户端图标与 3×1U 机架服务器图标，并正式确立个人单服务器永久免费政策。
+start:
+  badge: 五章完整用户手册
+  title: JinyDrive 使用手册与快速入门
+  subtitle: 从 60 秒安装配对到多服务器同步与 QUIC + TLS 1.3 安全配置，一站式掌握。
+  full_doc_link: 查看完整技术文档（韩文详版）
+  chapters:
+  - id: getting-started
+    num: 第 1 章
+    title: 快速上手与 60 秒配对
+    desc: 在主机上启动 JinyDrive Server，添加共享目录，并用 6 位 PIN 码或二维码完成首台设备连接。
+    ko_doc_url: /start/
+    bullets:
+    - 打开 JinyDrive Server，在「概览」页一键启动服务
+    - 在「共享文件夹」页选择本地或外接 SSD 目录
+    - 生成 120 秒有效 PIN/二维码，在客户端输入即可连接
+  - id: server-manual
+    num: 第 2 章
+    title: 服务器运维指南（Mac · Windows）
+    desc: 详解 6 标签页 GUI 管理、macOS 通用版、Windows MSIX/独立版及外接硬盘保护。
+    ko_doc_url: /start/server/
+    bullets:
+    - 图形化管理启停、实时日志与逐设备读写 ACL
+    - 开启外接 SSD 断连安全守护，杜绝误删同步
+    - 支持 jinydrive-serverd 命令行无界面守护模式
+  - id: client-manual
+    num: 第 3 章
+    title: 客户端与资源管理器挂载
+    desc: 配置 Finder 侧边栏、Windows Cloud Files 虚拟盘、定时离线固定与缓存容量上限。
+    ko_doc_url: /start/client/
+    bullets:
+    - 在 macOS Finder 设置中启用「位置」侧边栏显示
+    - 右键文件或文件夹设置 1 天 / 7 天 / 30 天 / 永久离线
+    - 自定义 LRU 缓存上限，保持笔记本硬盘轻盈
+  - id: multisync-manual
+    num: 第 4 章
+    title: 多服务器双向同步
+    desc: 在 Mac1 ⇄ Windows1 ⇄ Mac2 之间配置 SHA-256 增量同步与冲突保护机制。
+    ko_doc_url: /start/multisync/
+    bullets:
+    - 按目录选择双向同步或单向镜像备份
+    - 30 秒轻量增量轮询结合 FSEvents 实时推送
+    - 自动规范化跨平台文件名差异
+  - id: security-manual
+    num: 第 5 章
+    title: 零信任安全与 QUIC + TLS 1.3
+    desc: 了解 24860 端口、Ed25519 请求签名、无弹窗隔离证书与防火墙配置。
+    ko_doc_url: /start/security/
+    bullets:
+    - 默认端口 24860（QUIC/UDP + TLS 1.3/TCP，ALPN jinydrive-v1）
+    - 逐请求 Ed25519 签名与防重放保护
+    - 丢失设备在服务器一键吊销后即时断开
+support:
+  badge: 帮助与联系
+  title: JinyDrive 技术支持中心
+  subtitle: 如需安装协助、端口配置、授权激活或企业部署支持，欢迎直接联系我们。
+  blocks:
+  - title: 官方邮件支持
+    body: 请发送邮件至 support@jiny.app，并注明你的操作系统、JinyDrive 版本号（如 v1.0.0）以及安装来源（应用商店版或独立版）。
+  - title: 常见问题快速自查
+    body: 1）确认服务器端状态显示为在线且端口 24860 正常监听；2）在 macOS/iOS 系统设置中允许「本地网络」权限；3）若 6 位 PIN 超过 120 秒过期，请重新生成。
+  - title: 授权与购买恢复
+    body: 应用商店内购可通过对应账号自动恢复。独立版混合序列号如需补发，请使用购买邮箱联系 support@jiny.app。
+terms:
+  badge: 法律条款
+  title: 服务条款
+  subtitle: JinyDrive Server 与 JinyDrive Client 的软件使用许可条款。
+  blocks:
+  - title: 1. 软件许可范围
+    body: JinyDev 授予你按照所选方案（Free、Basic、Pro、终身买断或 Client 多服务器扩展）安装与运行 JinyDrive 的非独占使用许可。
+  - title: 2. 用户数据所有权
+    body: 你在自有服务器与设备间存储、同步的所有文件 100% 归你所有，JinyDev 不对你的任何文件内容主张权利。
+  - title: 3. 更新与退款政策
+    body: 应用商店订单遵循 Apple、Microsoft 与 Google 商店退款政策；官网独立版购买在环境不兼容时享有 14 天退款保障。
+privacy:
+  badge: 零知识隐私承诺
+  title: 隐私政策
+  subtitle: 你的文件只留在你的硬盘上，绝不流向第三方广告或公有云。
+  blocks:
+  - title: 1. 零文件审查与零云端留存
+    body: JinyDrive 通过强制 TLS 1.3 加密在你自己的服务器与客户端之间传输数据，我们无法读取、索引或存储你的文件。
+  - title: 2. 最小化授权与支持信息
+    body: 我们仅处理必要的授权验证令牌或你主动发送至 support@jiny.app 的联系信息，绝不出售个人数据或嵌入广告追踪器。
+  - title: 3. 本地密钥存储
+    body: 所有配对密钥、Ed25519 签名密钥及 TLS 证书均在你的设备本地生成并隔离存储。

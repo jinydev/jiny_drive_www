@@ -1,0 +1,516 @@
+meta:
+  home:
+    title: JinyDrive — Convierte tu Mac y Windows en una nube privada ultrarrápida
+    desc: 'Nube privada nativa sin CLI ni Docker: panel GUI de 6 pestañas, montaje nativo en Finder y Explorador de Windows y sincronización multiservidor con QUIC + TLS 1.3.'
+  feature:
+    title: Funciones clave | JinyDrive
+    desc: Servidor GUI de 6 pestañas, montaje nativo en Finder y Windows Explorer, modo offline programado, sincronización multiservidor y QUIC + TLS 1.3.
+  server:
+    title: JinyDrive Server — Servidor de nube privada GUI sin CLI
+    desc: Convierte cualquier Mac (Intel · Apple Silicon) o Windows (x64 · ARM64) en tu nube privada con un clic, sincronización multiservidor y Zero-Trust.
+  client:
+    title: JinyDrive Client — Nube nativa en Finder y Explorador de Windows
+    desc: Accede a tus servidores desde macOS, Windows, iOS, iPadOS y Android. Conexión a 1 servidor gratis para siempre.
+  pricing:
+    title: Precios y licencias (Personal · Empresa) | JinyDrive
+    desc: 1 servidor gratis para siempre en las 5 plataformas cliente. Escala para equipos multiservidor con Server Pro y Client Multiservidor.
+  pricing_server:
+    title: Licencias de Servidor (Free · Basic · Pro · Vitalicia) | JinyDrive
+    desc: Prueba Pro de 30 días sin tarjeta. Elige Free ($0), Basic ($14.99/año), Pro ($29.99/año) o Vitalicia ($79.99 / $99.99).
+  pricing_client:
+    title: Licencias de Cliente (1 Servidor Gratis · Multiservidor) | JinyDrive
+    desc: 1 servidor gratis para siempre en los 5 sistemas. Desbloquea múltiples servidores simultáneos por $9.99/año o $19.99 vitalicia.
+  download:
+    title: Centro de descargas (Tiendas e Independiente) | JinyDrive
+    desc: Descarga JinyDrive Server y Client v1.0.0 para macOS, Windows (Microsoft Store y Setup/ZIP), iOS, iPadOS y Android.
+  changelog:
+    title: Notas de versión | JinyDrive
+    desc: Historial de versiones y mejoras de JinyDrive Server y Client.
+  start:
+    title: Manual de usuario e inicio rápido | JinyDrive
+    desc: 'Manual en 5 capítulos: vinculación, servidor GUI, Finder y Explorador, sincronización multiservidor y seguridad QUIC + TLS 1.3.'
+  support:
+    title: Soporte y ayuda | JinyDrive
+    desc: Asistencia técnica, solución de problemas y soporte de licencias para JinyDrive.
+  terms:
+    title: Términos de servicio | JinyDrive
+    desc: Condiciones de licencia y uso del software JinyDrive.
+  privacy:
+    title: Política de privacidad | JinyDrive
+    desc: 'Privacidad Zero-Knowledge: JinyDrive nunca almacena, inspecciona ni comercializa tus archivos.'
+home:
+  badge: SERVIDOR GUI SIN CLI · SINCRONIZACIÓN MULTISERVIDOR · QUIC + TLS 1.3
+  title: Convierte tu Mac y Windows en una nube privada ultrarrápida.
+  subtitle: Sin Docker, sin comandos de terminal y sin cuotas mensuales de nube pública. Controla tu servidor con un panel GUI de 6 pestañas y monta Mac ⇄ Windows ⇄ Mac directamente en Finder y el Explorador de Windows.
+  cta_primary: Descargar v1.0.0
+  cta_secondary: Ver precios
+  cta_manual: Leer manual
+  pair_title: JinyDrive Server  ⇄  JinyDrive Client
+  pair_sub: macOS · Windows · iOS · iPadOS · Android · Puerto 24860
+  highlights_kicker: POR QUÉ JINYDRIVE
+  highlights_title: Fácil para principiantes, potente para equipos multiservidor
+  highlights_desc: Integración nativa con tu sistema operativo y cifrado Zero-Trust directamente en tu propio hardware.
+  highlights:
+  - title: Servidor GUI de 6 pestañas (sin CLI)
+    desc: Inicia, agrega carpetas, aprueba PIN/QR de 6 dígitos y revisa registros en vivo solo con el ratón.
+    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+  - title: Nativo en Finder y Explorador de Windows
+    desc: Aparece en la barra lateral de Finder (File Provider) y Windows Explorer (Cloud Files API) con transmisión bajo demanda.
+    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+  - title: Offline programado (1–365 días)
+    desc: Fija carpetas para 1, 7 o 30 días sin conexión; al vencer, libera automáticamente el espacio en tu SSD.
+    img: /assets/img/visuals/feat_02_timed_offline.jpg
+  - title: Sincronización multiservidor cada 30 s
+    desc: 'Conecta Mac #1, Windows #1 y Mac #2 a la vez y mantén carpetas sincronizadas bidireccionalmente sin sobrescrituras.'
+    img: /assets/img/visuals/feat_03_multisync.jpg
+  - title: Seguridad QUIC + TLS 1.3 Zero-Trust
+    desc: Puerto 24860 UDP/TCP con cifrado TLS 1.3 obligatorio, firmas Ed25519 y cero ventanas emergentes de Llavero.
+    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+  - title: Protección para SSD y USB externos
+    desc: 'Comparte discos externos de varios TB con seguridad: si se desconectan, la compartición se pausa sin borrar archivos remotos.'
+    img: /assets/img/visuals/feat_05_external_ssd.jpg
+  server_card:
+    tag: APP SERVIDOR (macOS · Windows)
+    title: JinyDrive Server
+    desc: Instálalo en cualquier Mac (Intel / Apple Silicon) o PC Windows (x64 / ARM64) para alojar tu almacenamiento.
+    bullets:
+    - Consola GUI nativa de 6 pestañas (con daemon CLI opcional)
+    - Vinculación PIN/QR de 6 dígitos, ACL por carpeta y revocación inmediata
+    - Free ($0), Basic ($14.99/año), Pro ($29.99/año) o Vitalicia ($79.99)
+    btn_more: Explorar Servidor
+    btn_price: Precios Servidor
+  client_card:
+    tag: APP CLIENTE (5 PLATAFORMAS · 1 SERVIDOR GRATIS)
+    title: JinyDrive Client
+    desc: 'Accede de forma nativa desde macOS, Windows, iOS, iPadOS y Android: gratis para siempre con 1 servidor.'
+    bullets:
+    - Unidad virtual bajo demanda en Finder y Explorador de Windows
+    - 1 servidor gratis para siempre ($0) en dispositivos personales ilimitados
+    - Conecta 2+ servidores a la vez con Client Multiservidor o Server Pro
+    btn_more: Explorar Cliente
+    btn_price: Precios Cliente
+  cta_band_title: Crea tu nube privada en 3 minutos
+  cta_band_desc: Prueba Pro gratis durante 30 días sin tarjeta de crédito, o quédate gratis para siempre con 1 servidor.
+feature:
+  badge: ARQUITECTURA Y CAPACIDADES
+  title: Seis tecnologías clave detrás de JinyDrive
+  subtitle: Desde gestión gráfica sin terminal hasta transporte multiplexado QUIC + TLS 1.3.
+  sections:
+  - kicker: 01 · GESTIÓN SIN CLI
+    title: Panel de servidor GUI de 6 pestañas
+    desc: Sin Docker ni scripts complejos. Resumen, Carpetas, Dispositivos ACL, Monitor, Registros y Ajustes en una sola ventana.
+    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+    bullets:
+    - Iniciar, detener y monitorear velocidad con un clic
+    - Permisos de solo lectura o lectura/escritura por carpeta
+    - Revocación instantánea de equipos perdidos o robados
+    short_label: GUI 6 Tabs
+  - kicker: 02 · UNIDAD VIRTUAL NATIVA
+    title: Integración real con Finder y Explorador de Windows
+    desc: Abre terabytes desde tus aplicaciones favoritas sin llenar el disco local.
+    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    bullets:
+    - Extensión Apple File Provider en macOS
+    - Windows Cloud Files API (CfApi) en la barra lateral
+    - Integración nativa con Archivos en iOS/iPadOS y SAF en Android
+    short_label: Montaje OS
+  - kicker: 03 · CACHÉ INTELIGENTE
+    title: Retención offline programada y limpieza automática
+    desc: Fija proyectos por 1, 7 o 30 días antes de viajar y recupera espacio automáticamente al terminar.
+    img: /assets/img/visuals/feat_02_timed_offline.jpg
+    bullets:
+    - Control de caché LRU para proteger portátiles con SSD pequeño
+    - Salto diferencial SHA-256 para archivos sin cambios
+    - Ramas de conflicto seguras ante ediciones simultáneas
+    short_label: Offline
+  - kicker: 04 · TOPOLOGÍA MULTISERVIDOR
+    title: Sincronización simultánea Mac ⇄ Windows ⇄ Mac
+    desc: Monta tu Mac en casa, tu estación Windows y tu oficina a la vez con sincronización cada 30 segundos.
+    img: /assets/img/visuals/feat_03_multisync.jpg
+    bullets:
+    - Etiquetas independientes por servidor sin colisión de rutas
+    - Sincronización bidireccional o respaldo unidireccional por carpeta
+    - Normalización automática de nombres entre macOS y Windows
+    short_label: Multiservidor
+  - kicker: 05 · TRANSPORTE Y SEGURIDAD
+    title: ¿Qué son QUIC y TLS 1.3?
+    desc: QUIC elimina los bloqueos de TCP mediante UDP multiplexado, mientras TLS 1.3 cifra cada paquete con estándares modernos.
+    img: /assets/img/visuals/doc_quic_multistream.jpg
+    bullets:
+    - Cambio fluido entre Wi-Fi y 5G sin interrumpir transferencias
+    - Almacén TLS aislado sin ventanas molestas de contraseña
+    - Firmas Ed25519 por solicitud con protección anti-replay
+    short_label: QUIC+TLS
+  - kicker: 06 · VINCULACIÓN EN 60 S Y ACL
+    short_label: PIN/QR y ACL
+    title: Emparejamiento por PIN/QR y revocación instantánea
+    desc: Olvida direcciones IP y cuentas complejas. Vincula equipos en 60 segundos con PIN o QR de 120 s, asigna permisos por carpeta y bloquea equipos perdidos con un clic.
+    img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
+    bullets:
+    - Detección local mDNS automática + PIN/QR de un solo uso (120 s)
+    - Permisos de Lectura/Escritura, Solo lectura o Bloqueado por dispositivo
+    - Revocación REVOKED inmediata que desconecta y limpia el cliente
+  - kicker: 07 · PROTECCIÓN SSD Y CERO PÉRDIDAS
+    short_label: Protección SSD
+    title: Protección contra desconexión de SSD y papelera de 30 días
+    desc: 'Comparte discos NVMe/USB externos con total tranquilidad: la vigilancia por Volume UUID detiene propagaciones al desconectar el cable y guarda borrados durante 30 días.'
+    img: /assets/img/visuals/feat_05_external_ssd.jpg
+    bullets:
+    - Bloqueo OFFLINE_VOLUME inmediato si se desconecta un disco externo
+    - Bóveda .jinydrive_trash de 30 días con limpieza automática cada 30 min
+    - Optimistic Locking conserva copias de conflicto en ediciones simultáneas
+  - kicker: 08 · 5 PLATAFORMAS 100 % NATIVAS
+    short_label: 5 OS Nativos
+    title: Rendimiento nativo desde Intel Mac hasta Windows ARM64 y móvil
+    desc: 'Sin pesados contenedores Electron: reutiliza un Intel Mac como servidor silencioso y accede a terabytes desde iPhone, iPad y Android.'
+    img: /assets/img/visuals/platform_mobile_devices.jpg
+    bullets:
+    - Binario universal macOS para Intel y Apple Silicon (M1–M4)
+    - Windows Microsoft Store (MSIX) más Setup.exe y Portable ZIP
+    - Subidas atómicas por bloques y FSEvents evitan archivos corruptos
+server:
+  badge: JINYDRIVE SERVER · macOS & WINDOWS
+  title: Un servidor en la nube que cualquiera gestiona con el ratón.
+  subtitle: Sin terminal ni Docker. Convierte tu Mac o PC Windows en un centro privado Zero-Trust con sincronización multiservidor.
+  cta_download: Descargar Servidor
+  cta_pricing: Licencias Servidor
+  sections:
+  - id: gui-dashboard
+    kicker: GESTIÓN GUI INTUITIVA
+    title: Consola GUI de 6 pestañas (CLI opcional)
+    desc: Todo configurable gráficamente, además del demonio jinydrive-serverd para servidores sin pantalla.
+    img: /assets/img/visuals/doc_macos_universal.jpg
+    bullets:
+    - Binario Universal macOS (Intel y Apple Silicon)
+    - Windows vía Microsoft Store (MSIX) e instalador independiente
+    - Compatible con ejecución headless vía SSH o PowerShell
+  - id: multi-server
+    kicker: SINCRONIZACIÓN MULTISERVIDOR
+    title: Replica carpetas entre sedes cada 30 segundos
+    desc: Vincula tu servidor de casa con el de la oficina para respaldo automático continuo.
+    img: /assets/img/visuals/feat_03_multisync.jpg
+    bullets:
+    - Topologías mixtas Mac ⇄ Windows ⇄ Mac
+    - Protección segura ante desconexión de SSD/USB externos
+    - Papelera y recuperación de versiones
+  - id: zero-trust
+    kicker: SEGURIDAD ZERO-TRUST
+    title: QUIC + TLS 1.3 obligatorio y revocación inmediata
+    desc: Todo el tráfico en el puerto 24860 está cifrado con TLS 1.3 y claves Ed25519 por dispositivo.
+    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+    bullets:
+    - PIN de 6 dígitos y QR con caducidad de 120 segundos
+    - ACL de lectura/escritura por dispositivo y carpeta
+    - Cero servidores externos viendo tus archivos en claro
+client:
+  badge: JINYDRIVE CLIENT · 5 PLATAFORMAS NATIVAS
+  title: Todos tus servidores privados dentro de Finder y Explorador.
+  subtitle: Conecta 1 servidor gratis para siempre en macOS, Windows, iOS, iPadOS y Android.
+  cta_download: Descargar Cliente
+  cta_pricing: Precios Cliente
+  sections:
+  - kicker: INTEGRACIÓN DE ESCRITORIO
+    title: Como una unidad nativa del sistema
+    desc: Explora tus servidores a velocidad LAN gigabit sin cuotas mensuales.
+    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    bullets:
+    - Estado rápido en la barra de menús y bandeja del sistema
+    - Menú contextual para fijar offline 1, 7, 30 días o siempre
+    - Compatible con Adobe, Xcode, VS Code y Office
+  - kicker: MÓVIL Y TABLET
+    title: Acceso total en iPhone, iPad y Android
+    desc: Escanea el código QR una vez para ver fotos, PDFs y vídeos desde cualquier lugar.
+    img: /assets/img/visuals/platform_mobile_devices.jpg
+    bullets:
+    - Integrado con la app Archivos de iOS/iPadOS
+    - Conexión LAN prioritaria con respaldo por relé cifrado
+    - Bloqueo biométrico y credenciales aisladas
+  - kicker: PERSONAL GRATIS VS. EQUIPOS
+    title: 1 servidor gratis para siempre · Amplía para equipos
+    desc: Los usuarios particulares con un solo servidor nunca pagan por el cliente; las empresas con múltiples servidores escalan de forma flexible.
+    img: /assets/img/visuals/2d/2d_ecosystem_hub.jpg
+    bullets:
+    - '1 servidor: $0 para siempre en dispositivos ilimitados'
+    - '2+ servidores simultáneos: $9.99/año o $19.99 vitalicia (incluido en Server Pro)'
+    - Cambia entre Casa, Estudio y Oficina en una sola barra lateral
+pricing:
+  badge: PRECIOS TRANSPARENTES · PERSONAL GRATIS · MULTISERVIDOR EMPRESA
+  title: 1 servidor gratis para siempre. Escala con justicia para equipos.
+  subtitle: 'La mayoría de usuarios personales usan un servidor: el cliente es 100 % gratis para siempre. Prueba Server Pro 30 días sin tarjeta.'
+  audience_kicker: DISEÑADO PARA TU FLUJO REAL
+  audience_title: Uso Personal vs. Empresas y Equipos Multiservidor
+  audience_desc: Adopción sin fricción para uso doméstico y licencias claras para entornos profesionales.
+  personal:
+    tag: PERSONAL · NUBE EN CASA
+    title: 1 Servidor — Gratis para siempre
+    desc: Instala JinyDrive Client en todos tus Mac, PC, iPhone, iPad y Android sin costo.
+    bullets:
+    - 'Cliente para 1 servidor: $0 para siempre'
+    - 'Server Free ($0): 1 carpeta, 2 dispositivos, 2 GB/mes Relay'
+    - Server Basic ($14.99/año) para 5 carpetas y 5 dispositivos
+  enterprise:
+    tag: EMPRESAS · EQUIPOS · MULTISERVIDOR
+    title: Múltiples servidores y escala ilimitada
+    desc: Conecta oficinas y estudios a la vez con sincronización cada 30 s y ACL avanzada.
+    bullets:
+    - 'Server Pro ($29.99/año): carpetas/equipos ilimitados y sync multiservidor'
+    - Server Pro Vitalicia ($79.99 un SO / $99.99 All-Platform hasta 3 servidores)
+    - Client Multiservidor ($9.99/año o $19.99 vitalicia)
+  catalog_kicker: CATÁLOGO DE LICENCIAS
+  catalog_title: Explora cada tipo de licencia
+  catalog:
+  - title: 🖥️ Licencias de Servidor
+    price: $0 – $29.99/año
+    desc: Compara Free, Basic, Pro, prueba de 30 días y Relay Unlimited.
+    btn: Ver planes Servidor
+    url: /pricing-server.html
+    gold: false
+  - title: 💻 Licencias de Cliente
+    price: $0 (1 Servidor)
+    desc: 1 servidor gratis siempre y expansión multiservidor ($9.99/año · $19.99 vitalicia).
+    btn: Ver planes Cliente
+    url: /pricing-client.html
+    gold: false
+  - title: 👑 Pase Vitalicio Pro
+    price: $79.99 / $99.99
+    desc: Pago único sin suscripción. Un SO ($79.99) o All-Platform para 3 servidores ($99.99).
+    btn: Ver licencia vitalicia
+    url: /pricing-server.html#lifetime
+    gold: true
+  stores:
+    title: Tiendas oficiales
+    desc: Actualizaciones automáticas y facturación oficial de Apple, Microsoft y Google.
+    bullets:
+    - Mac App Store y App Store de iOS / iPadOS
+    - Microsoft Store (Windows 10/11 MSIX)
+    - Google Play Store (Android)
+  direct:
+    title: Instalador independiente y clave híbrida
+    desc: Para empresas sin conexión, uso portátil y compra directa.
+    bullets:
+    - Windows Setup.exe y Portable ZIP + DMG notarizado para macOS
+    - Clave híbrida Ed25519 verificable sin internet
+    - Transferible entre equipos
+pricing_server:
+  badge: LICENCIAS DE SERVIDOR · 30 DÍAS PRO SIN TARJETA
+  title: Planes de JinyDrive Server
+  subtitle: Prueba Pro completa durante 30 días sin tarjeta; luego continúa en Free o elige Basic, Pro o Vitalicia.
+  cta_start: Descargar gratis
+  tiers:
+  - tag: INICIAL
+    name: Server Free
+    price: $0 / siempre
+    desc: Perfecto para probar o compartir una carpeta personal.
+    featured: false
+    bullets:
+    - 1 carpeta compartida · hasta 2 dispositivos
+    - Panel GUI completo de 6 pestañas
+    - Velocidad LAN ilimitada con QUIC + TLS 1.3
+    - 2 GB/mes de Relay cifrado
+  - tag: HOGAR
+    name: Server Basic
+    price: $14.99 / año
+    desc: Ideal para usuarios con SSD externos y varios equipos.
+    featured: false
+    bullets:
+    - Hasta 5 carpetas · 5 dispositivos
+    - Protección de desconexión SSD/USB
+    - Offline programado (1–30 días)
+    - 10 GB/mes de Relay cifrado
+  - tag: MÁS POPULAR · EQUIPOS
+    name: Server Pro
+    price: $29.99 / año
+    desc: Capacidad ilimitada, sincronización multiservidor cada 30 s y ACL.
+    featured: true
+    bullets:
+    - Carpetas y dispositivos ilimitados
+    - Sync multiservidor bidireccional cada 30 s
+    - Offline 1–365 días y ACL granular
+    - Demonio CLI headless + 30 GB/mes Relay
+  lifetime:
+    tag: PAGO ÚNICO · SIN SUSCRIPCIÓN
+    title: Licencia Vitalicia Server Pro
+    desc: Paga una sola vez y conserva Server Pro para siempre con todas las actualizaciones v1.x.
+    single_label: Un sistema operativo (macOS o Windows)
+    all_label: Pase All-Platform (hasta 3 servidores)
+    relay_note: 'Opcional: Relay Unlimited ($2.99/mes o $24.99/año) para alto tráfico remoto.'
+    bullets:
+    - Incluye todas las funciones Pro sin cuotas recurrentes
+    - All-Platform cubre hasta 3 servidores Mac/Windows
+    - Los clientes conectados reciben acceso multiservidor incluido
+pricing_client:
+  badge: LICENCIAS DE CLIENTE · 5 PLATAFORMAS
+  title: Planes de JinyDrive Client
+  subtitle: 1 servidor es gratis para siempre. Solo pagas si montas 2 o más servidores simultáneamente.
+  cta_btn: Descargar Cliente
+  tiers:
+  - tag: PERSONAL · GRATIS SIEMPRE
+    name: Client Free (1 Servidor)
+    price: $0 / siempre
+    desc: Cliente nativo completo para conectarte a 1 JinyDrive Server.
+    featured: false
+    bullets:
+    - 1 conexión simultánea de servidor gratis para siempre
+    - Instalación ilimitada en Mac, Windows, iOS, iPadOS y Android
+    - Unidad virtual nativa y máxima velocidad LAN
+    - Sin anuncios, rastreadores ni límites de velocidad
+  - tag: EQUIPOS Y AVANZADOS
+    name: Client Multiservidor
+    price: $9.99/año · $19.99 Vitalicia
+    desc: Monta y sincroniza 2 o más servidores en la misma barra lateral.
+    featured: true
+    bullets:
+    - Servidores simultáneos ilimitados (Casa + Estudio + Oficina)
+    - Arrastrar y soltar entre servidores y monitor unificado
+    - Disponible por separado ($9.99/año o $19.99 vitalicia)
+    - Incluido gratis al conectarse a un servidor Pro / Vitalicia
+download:
+  badge: VERSIÓN v1.0.0 · BINARIOS NATIVOS
+  title: Centro de descargas de JinyDrive
+  subtitle: Selecciona tu sistema operativo para descargar Server o Client.
+  platforms:
+  - id: macos
+    tag: macOS 14+ UNIVERSAL (INTEL Y APPLE SILICON)
+    title: macOS Server y Client
+    desc: Binario universal optimizado para Apple Silicon (M1–M4) e Intel.
+    btn_guide: Guía de inicio
+    btn_license: Ver precios
+    bullets:
+    - JinyDrive Server (GUI + jinydrive-serverd)
+    - JinyDrive Client (Apple File Provider en Finder)
+    - Mac App Store y DMG notarizado
+  - id: windows
+    tag: WINDOWS 10 / 11 (x64 Y ARM64)
+    title: Windows Server y Client
+    desc: Integración nativa Cloud Files API vía Microsoft Store o instalador independiente.
+    btn_guide: Guía de inicio
+    btn_license: Ver precios
+    bullets:
+    - Microsoft Store (MSIX) con actualización automática
+    - Setup.exe independiente y Portable ZIP
+    - Montaje directo en el Explorador de archivos
+  - id: mobile
+    tag: iOS 17+ · iPadOS 17+
+    title: Cliente iPhone y iPad
+    desc: Accede desde la app Archivos nativa de Apple.
+    btn_guide: Vinculación
+    btn_license: 1 Servidor Gratis
+    bullets:
+    - Emparejamiento instantáneo por QR
+    - Fijación offline para viajes
+    - 1 servidor gratis para siempre
+  - id: android
+    tag: ANDROID 11+
+    title: Cliente Android
+    desc: Cliente rápido sobre QUIC compatible con Storage Access Framework.
+    btn_guide: Vinculación
+    btn_license: 1 Servidor Gratis
+    bullets:
+    - Continuidad Wi-Fi ⇄ 5G gracias a QUIC
+    - Respaldo automático de fotos opcional
+    - 1 servidor gratis para siempre
+changelog:
+  badge: HISTORIAL DE VERSIONES
+  title: Notas de versión de JinyDrive
+  subtitle: Hitos principales y novedades en Server y Client.
+  releases:
+  - version: 1.0.0
+    date: '2026-04-01'
+    title: Lanzamiento multiplataforma y servidor GUI de 6 pestañas
+    articles:
+    - category: SERVER
+      title: Panel de servidor GUI sin comandos
+      desc: Servidores nativos para macOS Universal y Windows (MSIX/Standalone) con gestión visual de carpetas, PIN/QR y ACL.
+    - category: CLIENT
+      title: Unidades virtuales nativas en Finder y Explorer
+      desc: Apple File Provider y Windows Cloud Files API con modo offline programado (1–365 días) y caché LRU.
+    - category: SYNC & SECURITY
+      title: Sincronización multiservidor y QUIC + TLS 1.3
+      desc: Puerto 24860 QUIC + TLS 1.3, firmas Ed25519, almacén TLS sin popups y sincronización Mac ⇄ Windows ⇄ Mac cada 30 s.
+    - category: DESIGN & LICENSING
+      title: Nuevos iconos y modelo gratuito para 1 servidor
+      desc: Icono de doble nube para Client y rack 3×1U para Server, junto con licencia permanente gratuita para 1 servidor.
+start:
+  badge: MANUAL DE 5 CAPÍTULOS
+  title: Manual de usuario de JinyDrive
+  subtitle: Guía completa desde la vinculación en 60 segundos hasta la seguridad Zero-Trust.
+  full_doc_link: Abrir referencia técnica detallada (KO)
+  chapters:
+  - id: getting-started
+    num: CAPÍTULO 1
+    title: Inicio rápido y vinculación en 60 s
+    desc: Inicia el servidor, agrega una carpeta y vincula tu primer cliente con PIN de 6 dígitos o QR.
+    ko_doc_url: /start/
+    bullets:
+    - Abre JinyDrive Server y pulsa Iniciar en Resumen
+    - Añade carpetas locales o SSD externos en Carpetas compartidas
+    - Genera un PIN/QR válido 120 s e introdúcelo en Client
+  - id: server-manual
+    num: CAPÍTULO 2
+    title: Operación del servidor (macOS y Windows)
+    desc: Panel GUI de 6 pestañas, macOS Universal, Windows MSIX/Standalone y protección SSD.
+    ko_doc_url: /start/server/
+    bullets:
+    - Control visual de estado, registros y ACL por dispositivo
+    - Protección contra desconexión accidental de discos externos
+    - Modo headless opcional con jinydrive-serverd
+  - id: client-manual
+    num: CAPÍTULO 3
+    title: Cliente y montaje nativo
+    desc: Barra lateral de Finder, Windows Cloud Files, offline programado y caché LRU.
+    ko_doc_url: /start/client/
+    bullets:
+    - Activa JinyDrive en Ajustes de Finder → Barra lateral
+    - Clic derecho para fijar offline 1, 7, 30 días o siempre
+    - Ajusta el límite de caché LRU en tu portátil
+  - id: multisync-manual
+    num: CAPÍTULO 4
+    title: Sincronización bidireccional multiservidor
+    desc: 'Mac #1 ⇄ Windows #1 ⇄ Mac #2 con verificación SHA-256 y protección de conflictos.'
+    ko_doc_url: /start/multisync/
+    bullets:
+    - Elige sincronización bidireccional o copia unidireccional
+    - Sondeo diferencial cada 30 s + eventos FSEvents
+    - Normalización de nombres entre macOS y Windows
+  - id: security-manual
+    num: CAPÍTULO 5
+    title: Seguridad Zero-Trust y QUIC + TLS 1.3
+    desc: Puerto 24860, firmas Ed25519, certificados aislados y firewall.
+    ko_doc_url: /start/security/
+    bullets:
+    - Puerto 24860 (QUIC/UDP + TLS 1.3/TCP, ALPN jinydrive-v1)
+    - Firmas Ed25519 y protección anti-replay
+    - Desconexión inmediata al revocar dispositivos
+support:
+  badge: AYUDA Y CONTACTO
+  title: Centro de soporte de JinyDrive
+  subtitle: ¿Necesitas ayuda con la instalación, puertos o licencias? Escríbenos directamente.
+  blocks:
+  - title: Soporte por correo electrónico
+    body: Escríbenos a support@jiny.app indicando tu sistema operativo, versión de JinyDrive (ej. v1.0.0) y edición (Store o Standalone).
+  - title: Lista rápida de verificación
+    body: 1) Comprueba que JinyDrive Server esté en línea en el puerto 24860. 2) Activa el permiso Red local en macOS/iOS. 3) Si el PIN venció tras 120 s, genera uno nuevo.
+  - title: Recuperación de licencias
+    body: Las compras en tiendas se restauran con tu cuenta. Para claves Standalone, contacta a support@jiny.app desde tu correo de compra.
+terms:
+  badge: LEGAL
+  title: Términos de servicio
+  subtitle: Condiciones claras de licencia para JinyDrive Server y Client.
+  blocks:
+  - title: 1. Licencia de software
+    body: JinyDev te otorga una licencia no exclusiva para usar JinyDrive conforme al plan elegido (Free, Basic, Pro, Vitalicia o Client Multiservidor).
+  - title: 2. Propiedad de tus datos
+    body: Conservas el 100 % de la propiedad sobre los archivos almacenados y sincronizados en tus servidores.
+  - title: 3. Actualizaciones y reembolsos
+    body: Las compras en tiendas siguen las políticas de Apple, Microsoft y Google. Las compras directas Standalone cuentan con garantía de reembolso de 14 días.
+privacy:
+  badge: PRIVACIDAD ZERO-KNOWLEDGE
+  title: Política de privacidad
+  subtitle: Tus archivos permanecen únicamente en tus discos.
+  blocks:
+  - title: 1. Cero inspección o almacenamiento de archivos
+    body: JinyDrive transfiere tus archivos directamente entre tus propios equipos con cifrado TLS 1.3 obligatorio.
+  - title: 2. Datos mínimos de licencia y soporte
+    body: Solo procesamos tokens de verificación de licencia o tu correo cuando escribes a support@jiny.app. Jamás vendemos datos ni incluimos rastreadores publicitarios.
+  - title: 3. Credenciales locales
+    body: Todas las claves de emparejamiento, Ed25519 y certificados TLS se guardan localmente en tus dispositivos.

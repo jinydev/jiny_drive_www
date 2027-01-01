@@ -1,0 +1,516 @@
+meta:
+  home:
+    title: JinyDrive — Mac・Windowsを超高速プライベートクラウドへ
+    desc: CLIやDocker不要の6タブGUIサーバーでMac・Windowsを個人クラウド化。FinderとWindowsエクスプローラーにネイティブマウントし、QUIC + TLS 1.3で安全に同期します。
+  feature:
+    title: 主な機能 | JinyDrive
+    desc: GUIサーバー管理、Finder・Windowsエクスプローラー統合、期限付きオフライン保持、マルチサーバー双方向同期、QUIC + TLS 1.3セキュリティを紹介します。
+  server:
+    title: JinyDrive Server — CLI不要の6タブGUI個人クラウドサーバー
+    desc: macOS（Intel・Apple Silicon）およびWindows（x64・ARM64）をマウス操作だけでプライベートクラウドサーバー化。マルチサーバー同期とゼロトラスト対応。
+  client:
+    title: JinyDrive Client — Finder・エクスプローラー標準統合クライアント
+    desc: macOS・Windows・iOS・iPadOS・Androidから自宅や職場のサーバーへネイティブ接続。サーバー1台接続は永久無料。
+  pricing:
+    title: 料金・ライセンス体系（個人・法人）| JinyDrive
+    desc: 個人向けサーバー1台接続は5プラットフォームすべて永久無料。複数サーバー運用のチーム・法人向けにはServer ProやClientマルチサーバープランをご用意。
+  pricing_server:
+    title: サーバーライセンス（Free・Basic・Pro・買い切り）| JinyDrive
+    desc: クレジットカード不要の30日間Pro無料体験。Free ($0)・Basic ($14.99/年)・Pro ($29.99/年)・永久ライセンス ($79.99〜) から選択できます。
+  pricing_client:
+    title: クライアントライセンス（1台永久無料・マルチサーバー）| JinyDrive
+    desc: サーバー1台接続は全プラットフォームで永久無料。2台以上の同時接続は $9.99/年 または $19.99 買い切りで拡張可能です。
+  download:
+    title: ダウンロードセンター | JinyDrive
+    desc: macOS・Windows（Microsoft Store / 独立版）・iOS・iPadOS・Android向け JinyDrive v1.0.0 をダウンロード。
+  changelog:
+    title: 更新履歴・リリースノート | JinyDrive
+    desc: JinyDrive Server および Client のバージョン履歴とアップデート内容。
+  start:
+    title: ユーザーマニュアル・クイックスタート | JinyDrive
+    desc: 導入・ペアリング、GUIサーバー運用、Finder・エクスプローラー連携、マルチサーバー同期、QUIC + TLS 1.3の5章構成マニュアル。
+  support:
+    title: サポート・お問い合わせ | JinyDrive
+    desc: JinyDriveのセットアップ支援、トラブルシューティング、ライセンスのお問い合わせ窓口。
+  terms:
+    title: 利用規約 | JinyDrive
+    desc: JinyDrive Server および Client ソフトウェアの利用規約。
+  privacy:
+    title: プライバシーポリシー | JinyDrive
+    desc: ユーザーのファイルを一切収集・閲覧しないゼロトラスト設計のプライバシーポリシー。
+home:
+  badge: CLI不要GUIサーバー · マルチサーバー同期 · QUIC + TLS 1.3
+  title: お持ちのMac・Windowsを、超高速プライベートクラウドへ。
+  subtitle: Dockerもコマンド入力も月額クラウド料金も不要。直感的な6タブGUIダッシュボードでサーバーを管理し、FinderとWindowsエクスプローラーからMac ⇄ Windows ⇄ Macをネイティブにマウントします。
+  cta_primary: v1.0.0 ダウンロード
+  cta_secondary: 料金プランを見る
+  cta_manual: マニュアルを見る
+  pair_title: JinyDrive Server  ⇄  JinyDrive Client
+  pair_sub: macOS · Windows · iOS · iPadOS · Android · ポート 24860
+  highlights_kicker: JINYDRIVE の強み
+  highlights_title: 初心者でも簡単、プロ用途にも対応するネイティブ設計
+  highlights_desc: OS標準の仮想ドライブ統合とゼロポップアップ暗号化により、所有するハードウェアをそのまま高速クラウドに変えます。
+  highlights:
+  - title: CLI不要の6タブGUIサーバー
+    desc: 起動・停止、共有フォルダ追加、6桁PIN/QR承認、リアルタイムログ監視までマウス操作だけで完結。初心者でも迷いません。
+    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+  - title: Finder・エクスプローラー標準統合
+    desc: macOS Finderの「場所」やWindowsエクスプローラーのナビゲーションに常駐し、オンデマンドストリーミングで容量を節約します。
+    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+  - title: 期限付きオフライン保持（1〜365日）
+    desc: 出張やフライト前にフォルダを1日・7日・30日だけオフライン固定。期限後は自動でクラウド状態へ戻しSSD容量を解放します。
+    img: /assets/img/visuals/feat_02_timed_offline.jpg
+  - title: マルチサーバー双方向自動同期
+    desc: Mac1・Windows1・Mac2を同時接続し、30秒ごとの差分チェックと衝突回避機能で複数拠点のファイルを最新に保ちます。
+    img: /assets/img/visuals/feat_03_multisync.jpg
+  - title: QUIC + TLS 1.3 ゼロトラスト
+    desc: ポート24860でUDP/TCP両対応。TLS 1.3必須暗号化、Ed25519署名、キーチェーンパスワード連続ポップアップなしの快適な接続。
+    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+  - title: 外付けSSD・USB安全保護
+    desc: 大容量外付けドライブをそのまま共有。ケーブル抜去時は即座に共有を一時停止し、誤削除の伝播を完全に防ぎます。
+    img: /assets/img/visuals/feat_05_external_ssd.jpg
+  server_card:
+    tag: サーバーアプリ（macOS · Windows）
+    title: JinyDrive Server
+    desc: Mac（Intel / Apple Silicon）やWindows PC（x64 / ARM64）にインストールするだけでプライベートクラウドを構築。
+    bullets:
+    - 直感的な6タブネイティブGUI（ヘッドレスCLIデーモンも併用可）
+    - 6桁PIN・QRペアリング、フォルダ別ACL権限、紛失端末の即時剥奪
+    - Free ($0) · Basic ($14.99/年) · Pro ($29.99/年) · 買い切り ($79.99)
+    btn_more: サーバー詳細
+    btn_price: サーバー料金
+  client_card:
+    tag: クライアント（5プラットフォーム · 1台永久無料）
+    title: JinyDrive Client
+    desc: macOS・Windows・iOS・iPadOS・Androidに対応。サーバー1台との接続は台数無制限で永久無料です。
+    bullets:
+    - Finder・Windowsエクスプローラーのオンデマンド仮想ドライブ
+    - サーバー1台接続は個人利用・台数無制限で永久無料 ($0)
+    - 2台以上の同時接続はマルチサーバー拡張またはServer Proで解放
+    btn_more: クライアント詳細
+    btn_price: クライアント料金
+  cta_band_title: 3分で自分専用の高速クラウドを開始
+  cta_band_desc: クレジットカード不要でPro全機能を30日間無料体験。個人1台サーバー接続ならその後もずっと無料で使えます。
+feature:
+  badge: アーキテクチャ & 機能
+  title: JinyDriveを支えるコア技術
+  subtitle: 初心者でも扱えるGUIサーバー管理から、QUIC + TLS 1.3高速転送まで全層をネイティブ実装しました。
+  sections:
+  - kicker: 01 · ノーCLIサーバー運用
+    title: 誰でも使える6タブGUIサーバーコンソール
+    desc: 複雑なターミナル操作やDocker設定は一切不要。概要・共有フォルダ・接続機器・コンソール監視・活動ログ・設定を1画面で操作できます。
+    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+    bullets:
+    - ワンクリックでサーバー起動・停止・再起動と稼働状況を可視化
+    - 共有フォルダごとに読み取り専用／読み書き権限を細かく設定
+    - 紛失したノートPCやスマホの接続権限を1クリックで即時無効化
+    short_label: 6タブGUI
+  - kicker: 02 · OS標準仮想ドライブ
+    title: Finder・Windowsエクスプローラーにそのまま表示
+    desc: ブラウザ経由のアップロード不要。数TBのサーバーデータもローカル容量を圧迫せず、いつものアプリから直接開けます。
+    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    bullets:
+    - macOS Apple File Provider拡張で純正クラウド同様の操作感
+    - Windows Cloud Files API (CfApi) によるシームレスなエクスプローラー統合
+    - iOS/iPadOS「ファイル」アプリおよびAndroid SAF対応
+    short_label: OS統合
+  - kicker: 03 · スマート容量管理
+    title: 期限付きオフライン固定 & 自動キャッシュ解放
+    desc: 右クリックで1日・7日・30日だけオフライン保持を指定可能。期限切れ後は自動でプレースホルダーへ戻りSSDを圧迫しません。
+    img: /assets/img/visuals/feat_02_timed_offline.jpg
+    bullets:
+    - LRU自動キャッシュ制御でノートPCの空き容量を常に確保
+    - SHA-256ハッシュ比較により未変更ファイルの重複転送をスキップ
+    - 同時編集時は安全にコンフリクト分岐を作成しデータ消失を防止
+    short_label: 期限オフライン
+  - kicker: 04 · マルチサーバー同期
+    title: Mac ⇄ Windows ⇄ Mac 複数拠点の自動同期
+    desc: 自宅Mac・スタジオWindows・オフィスMacを同時マウントし、重要フォルダを30秒間隔で自動同期できます。
+    img: /assets/img/visuals/feat_03_multisync.jpg
+    bullets:
+    - サーバーごとの独立タグ表示でパス競合を防止
+    - 双方向同期・片方向バックアップをフォルダ単位で選択
+    - OS間のファイル名・正規化（NFC/NFD）差異を自動吸収
+    short_label: マルチ同期
+  - kicker: 05 · 高速転送 & セキュリティ
+    title: QUIC + TLS 1.3 とは？
+    desc: QUICはTCPの遅延（Head-of-Line Blocking）を解消するUDPベースの次世代転送方式、TLS 1.3は全通信を保護する最新暗号規格です。
+    img: /assets/img/visuals/doc_quic_multistream.jpg
+    bullets:
+    - Wi-Fiから5Gへ切り替わっても転送が途切れにくいコネクション移行
+    - macOSキーチェーンのパスワード確認ポップアップを排除した隔離TLS
+    - 全リクエストにEd25519電子署名とリプレイ攻撃防御を適用
+    short_label: QUIC+TLS
+  - kicker: 06 · 60秒ペアリング & ACL
+    short_label: PIN/QR・ACL
+    title: 6桁PIN・QRコード接続 & 紛失端末の即時剥奪
+    desc: 複雑なアカウント登録やIP手入力は不要。120秒で失効する6桁PINまたはQRで60秒以内に安全接続し、フォルダ別権限と即時遮断をGUIで完結できます。
+    img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
+    bullets:
+    - mDNS自動検出＋120秒有効なワンタイムPIN・QRペアリング
+    - 端末×フォルダごとに読み書き／読み取り専用／拒否を細かく設定
+    - 紛失時は1クリックでREVOKED遮断し、クライアント登録も自動削除
+  - kicker: 07 · 外付けSSD保護 & 無損失ガード
+    short_label: 外付けSSD保護
+    title: 外付けSSD抜去ガード & 30日間安全ゴミ箱
+    desc: 大容量外付けNVMe/USBドライブを安心して共有。Volume UUID監視でケーブル抜去時の誤削除伝播を防ぎ、削除ファイルは30日間安全保管します。
+    img: /assets/img/visuals/feat_05_external_ssd.jpg
+    bullets:
+    - ケーブル抜去を検知した瞬間にOFFLINE_VOLUMEで削除伝播を完全凍結
+    - .jinydrive_trash 30日間保管庫と30分周期の自動ガベージコレクション
+    - 同時編集時は上書きせず衝突コピーとして双方の編集内容を保全
+  - kicker: 08 · 5プラットフォーム完全ネイティブ
+    short_label: 5大OS対応
+    title: 旧Intel MacからWindows ARM64・モバイルまで100%ネイティブ
+    desc: 重いElectronを使わず各OSネイティブ技術で実装。使わなくなったIntel Macを静音サーバーとして再生し、スマホから大容量データを快適再生できます。
+    img: /assets/img/visuals/platform_mobile_devices.jpg
+    bullets:
+    - Intel & Apple Silicon（M1〜M4）両対応のmacOS Universalアプリ
+    - Windows Microsoft Store (MSIX) ＋ 独立Setup.exe / Portable ZIP
+    - アトミックチャンク転送とFSEvents監視で破損ファイルをゼロに
+server:
+  badge: JINYDRIVE SERVER · macOS & WINDOWS
+  title: コマンド不要。マウス操作だけで動く高速プライベートサーバー。
+  subtitle: ポート開放やDocker知識なしで、お手持ちのMacやWindows PCを24時間稼働のゼロトラスト・クラウドサーバーへ変えます。
+  cta_download: サーバーをダウンロード
+  cta_pricing: サーバー料金を見る
+  sections:
+  - id: gui-dashboard
+    kicker: かんたんGUI運用
+    title: 6タブGUI管理画面（CLI運用も選択可）
+    desc: 起動状態・共有フォルダ・接続端末ACL・ライブ監視をすべてネイティブGUIで完結。上級者向けヘッドレスCLIデーモンも同梱。
+    img: /assets/img/visuals/doc_macos_universal.jpg
+    bullets:
+    - macOS Universalバイナリ（Intel / Apple Silicon 両ネイティブ対応）
+    - Windows版はMicrosoft Store (MSIX) と独立Setup.exe/ZIPの両形式
+    - SSH / PowerShellからのヘッドレス自動起動もサポート
+  - id: multi-server
+    kicker: マルチサーバー同期
+    title: 拠点間サーバーを30秒間隔で自動ミラーリング
+    desc: 自宅サーバーと職場サーバーを連携させ、プロジェクト資産をリアルタイムに二重化します。
+    img: /assets/img/visuals/feat_03_multisync.jpg
+    bullets:
+    - Mac ⇄ Windows ⇄ Mac 混在構成に完全対応
+    - 外付けSSD・USB抜去時の誤削除防止ガード機能
+    - ゴミ箱・履歴保護により誤操作から迅速に復旧
+  - id: zero-trust
+    kicker: ゼロトラスト保護
+    title: QUIC + TLS 1.3 必須暗号化 & 即時アクセス剥奪
+    desc: ポート24860の通信は常にTLS 1.3とEd25519鍵で保護され、承認を取り消した端末は即座に遮断されます。
+    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+    bullets:
+    - 120秒で自動失効するワンタイム6桁PIN・QRコード認証
+    - 端末ごと・フォルダごとの読み取り／書き込みACL制御
+    - 第三者クラウドに平文データが一切残らない完全私有設計
+client:
+  badge: JINYDRIVE CLIENT · 5プラットフォーム対応
+  title: すべての私有サーバーを、Finderとエクスプローラーから直接操作。
+  subtitle: サーバー1台への接続は5プラットフォームすべて永久無料。オンデマンド閲覧から複数サーバーの同時マウントまで快適にこなします。
+  cta_download: クライアントをダウンロード
+  cta_pricing: クライアント料金を見る
+  sections:
+  - kicker: デスクトップ標準統合
+    title: Finder・Windowsエクスプローラーの左サイドバーに常駐
+    desc: OneDriveやiCloud Driveと同じ感覚で、自宅やオフィスの大容量ストレージへギガビット級LAN速度でアクセスできます。
+    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    bullets:
+    - メニューバー／タスクトレイから転送状況をワンクリック確認
+    - 右クリックメニューで1日・7日・30日・常時オフライン保持を切替
+    - 動画編集・デザイン・IDEなど既存アプリからそのままファイル保存
+  - kicker: モバイル & タブレット
+    title: iPhone・iPad・Androidでもシームレスに活用
+    desc: QRコードを読み取るだけで接続完了。外出先から自宅サーバーの写真・資料・動画を安全にストリーミング再生できます。
+    img: /assets/img/visuals/platform_mobile_devices.jpg
+    bullets:
+    - iOS/iPadOS「ファイル」アプリ標準連携でSplit View作業も快適
+    - LAN優先の直接接続＋外出時は暗号化リレーへ自動切替
+    - 生体認証ロックと安全なローカル鍵管理
+  - kicker: 個人無料 vs 法人マルチサーバー
+    title: 1台接続は永久無料・複数サーバーは柔軟に拡張
+    desc: 個人ユーザーの多くが利用する「1台サーバー構成」は永年無料。複数サーバーを扱うチーム・企業向けに拡張ライセンスを用意しています。
+    img: /assets/img/visuals/2d/2d_ecosystem_hub.jpg
+    bullets:
+    - サーバー1台接続：全OS・端末台数無制限で永久無料 ($0)
+    - 2台以上の同時接続：$9.99/年 または $19.99 買い切り（Server Pro付属）
+    - 自宅・スタジオ・オフィスを一つのサイドバーで自在に切替
+pricing:
+  badge: 個人1台永久無料 · 法人マルチサーバー拡張
+  title: 個人利用は永久無料。複数サーバー運用に合わせて賢く拡張。
+  subtitle: サーバー1台へのクライアント接続はずっと無料。クレジットカード不要の30日間Pro体験で全機能をお試しいただけます。
+  audience_kicker: 利用スタイルに合わせた明快な体系
+  audience_title: 個人ユーザーと法人・マルチサーバーチームの比較
+  audience_desc: 個人クラウド導入のハードルをゼロにしながら、複数サーバー・チーム運用に最適な拡張プランを提供します。
+  personal:
+    tag: 個人・ホームクラウド
+    title: サーバー1台接続 — 永久無料
+    desc: Mac・Windows・iPhone・iPad・Androidの何台に入れてもクライアント料金は一切かかりません。
+    bullets:
+    - クライアント（サーバー1台接続）：永久無料 ($0)
+    - Server Free ($0)：1共有フォルダ・2端末・Relay 2 GB/月
+    - Server Basic ($14.99/年) で最大5フォルダ・5端末へ拡張
+  enterprise:
+    tag: 法人・チーム・パワーユーザー
+    title: 複数サーバー & 無制限スケール
+    desc: 複数拠点のサーバーを同時接続し、30秒自動同期と細密ACLで安全にチーム共有します。
+    bullets:
+    - Server Pro ($29.99/年)：フォルダ・端末無制限＆マルチサーバー同期
+    - Server Pro 買い切り（単一OS $79.99 / All-Platform 3台 $99.99）
+    - Client マルチサーバー（$9.99/年・買い切り $19.99）で2台以上接続
+  catalog_kicker: ライセンス別詳細ページ
+  catalog_title: 用途別の詳細料金を確認
+  catalog:
+  - title: 🖥️ サーバーライセンス
+    price: $0 – $29.99/年
+    desc: Free・Basic・Proの詳細比較、30日無料体験、Relay無制限オプション。
+    btn: サーバー料金を見る
+    url: /pricing-server.html
+    gold: false
+  - title: 💻 クライアントライセンス
+    price: $0（1台無料）
+    desc: 1台接続永久無料と、複数サーバー同時接続（$9.99/年・買い切り $19.99）。
+    btn: クライアント料金を見る
+    url: /pricing-client.html
+    gold: false
+  - title: 👑 永久買い切りパス
+    price: $79.99 / $99.99
+    desc: サブスク不要の1回払い。単一OS ($79.99) または3台対応All-Platform ($99.99)。
+    btn: 買い切りを見る
+    url: /pricing-server.html#lifetime
+    gold: true
+  stores:
+    title: 公式アプリストア配布
+    desc: 自動アップデートと各OSストア標準の安全な決済に対応しています。
+    bullets:
+    - Mac App Store・iOS / iPadOS App Store
+    - Microsoft Store（Windows 10/11 MSIX）
+    - Google Play ストア（Android）
+  direct:
+    title: スタンドアロン版 & シリアルキー
+    desc: オフライン環境・社内配布・ポータブル運用に最適な独立インストーラー。
+    bullets:
+    - Windows Setup.exe / Portable ZIP・macOS 直接配布DMG
+    - Ed25519署名検証によりオフライン環境でも動作するハイブリッドキー
+    - 機器買い替え時のライセンス移行に対応
+pricing_server:
+  badge: サーバーライセンス · 30日間カード不要Pro体験
+  title: JinyDrive Server 料金プラン
+  subtitle: まずは30日間、カード登録なしでServer Pro全機能を体験。その後Free・Basic・Pro・買い切りから選べます。
+  cta_start: 無料で始める
+  tiers:
+  - tag: 入門
+    name: Server Free
+    price: $0 / 永久無料
+    desc: 個人1フォルダ共有や動作検証に最適な無料プラン。
+    featured: false
+    bullets:
+    - 共有フォルダ 1個 · 接続機器 2台まで
+    - 6タブGUIサーバー管理画面をフル利用
+    - QUIC + TLS 1.3 LAN内無制限スピード
+    - 暗号化リモートRelay 2 GB/月
+  - tag: 個人ホームサーバー
+    name: Server Basic
+    price: $14.99 / 年
+    desc: 外付けSSDや複数デバイスを持つ個人ユーザーに最適。
+    featured: false
+    bullets:
+    - 共有フォルダ 5個 · 接続機器 5台まで
+    - 外付けSSD・USB安全抜去ガード
+    - 期限付きオフライン保持（1〜30日）
+    - 暗号化リモートRelay 10 GB/月
+  - tag: 一番人気 · マルチサーバー
+    name: Server Pro
+    price: $29.99 / 年
+    desc: 無制限共有・30秒マルチサーバー同期・細密ACLをフル解放。
+    featured: true
+    bullets:
+    - 共有フォルダ無制限 · 接続機器無制限
+    - 30秒マルチサーバー双方向同期（Mac ⇄ Win）
+    - 1〜365日期限オフライン保持＆細密ACL
+    - ヘッドレスCLI＋暗号化Relay 30 GB/月
+  lifetime:
+    tag: 1回払い・サブスク不要
+    title: Server Pro 永久買い切りライセンス
+    desc: 一度のご購入でServer Proを永続利用できます。v1.xアップデートとマルチサーバー同期込み。
+    single_label: 単一OS版（macOS または Windows）
+    all_label: All-Platformパス（サーバー最大3台）
+    relay_note: オプション：大容量外部アクセス向け Relay Unlimited（$2.99/月 または $24.99/年）
+    bullets:
+    - 追加の月額・年額なしでServer Pro全機能を永久利用
+    - All-PlatformパスはMac/Windows混在で最大3台まで運用可能
+    - Pro/買い切りサーバー接続時はクライアントのマルチサーバー機能も有効
+pricing_client:
+  badge: クライアントライセンス · 5プラットフォーム
+  title: JinyDrive Client 料金プラン
+  subtitle: サーバー1台接続は全OSで永久無料。2台以上のサーバーを同時接続する場合のみ拡張ライセンスが必要です。
+  cta_btn: クライアントをダウンロード
+  tiers:
+  - tag: 個人 · 永久無料
+    name: Client Free（サーバー1台）
+    price: $0 / 永久無料
+    desc: 1台のJinyDrive Serverに接続する個人ユーザー向けの完全無料プラン。
+    featured: false
+    bullets:
+    - サーバー1台との同時接続が永久無料
+    - Mac・Windows・iPhone・iPad・Android 何台でもインストール無料
+    - Finder・エクスプローラー仮想ドライブ＆LAN最大速度
+    - 広告・トラッキング・速度制限一切なし
+  - tag: 法人・パワーユーザー
+    name: Client マルチサーバー
+    price: $9.99/年 · $19.99 買い切り
+    desc: 自宅・スタジオ・オフィスなど2台以上のサーバーを同時マウント・連携します。
+    featured: true
+    bullets:
+    - 同時接続できるサーバー台数が無制限
+    - 複数サーバー間のドラッグ＆ドロップと統合転送モニター
+    - 単体購入（$9.99/年 または $19.99 永久買い切り）
+    - Server Pro / 買い切りサーバー利用時は追加費用なしで自動適用
+download:
+  badge: リリース v1.0.0 · ネイティブアプリ
+  title: JinyDrive ダウンロードセンター
+  subtitle: お使いのOSに合わせてサーバーまたはクライアントを入手してください。
+  platforms:
+  - id: macos
+    tag: macOS 14+ UNIVERSAL（INTEL & APPLE SILICON）
+    title: macOS サーバー & クライアント
+    desc: Apple Silicon（M1〜M4）とIntel Macの両方に最適化されたUniversalアプリ。
+    btn_guide: 導入ガイド
+    btn_license: 料金を見る
+    bullets:
+    - JinyDrive Server（6タブGUI＋jinydrive-serverd）
+    - JinyDrive Client（Finder標準 File Provider拡張）
+    - Mac App Store および公証済みDMGで提供
+  - id: windows
+    tag: WINDOWS 10 / 11（x64 & ARM64）
+    title: Windows サーバー & クライアント
+    desc: Microsoft Store版とスタンドアロン版の2系統でネイティブ動作。
+    btn_guide: 導入ガイド
+    btn_license: 料金を見る
+    bullets:
+    - Microsoft Store (MSIX) 自動アップデート対応
+    - 独立 Setup.exe / Portable ZIP（オフライン・法人向け）
+    - Windowsエクスプローラー Cloud Files API 標準マウント
+  - id: mobile
+    tag: iOS 17+ · iPadOS 17+
+    title: iPhone & iPad クライアント
+    desc: 純正「ファイル」アプリから自宅サーバーへダイレクト接続。
+    btn_guide: ペアリング手順
+    btn_license: 1台永久無料
+    bullets:
+    - QRコード読み取りだけで60秒ペアリング
+    - オフライン固定で飛行機内でもファイル閲覧
+    - サーバー1台接続は永久無料
+  - id: android
+    tag: ANDROID 11+
+    title: Android クライアント
+    desc: QUIC高速転送とStorage Access Frameworkに対応したモバイルアプリ。
+    btn_guide: ペアリング手順
+    btn_license: 1台永久無料
+    bullets:
+    - Wi-Fi ⇄ 5G切替でも途切れにくいQUIC転送
+    - バックグラウンド写真バックアップ対応
+    - サーバー1台接続は永久無料
+changelog:
+  badge: リリース履歴
+  title: JinyDrive 更新履歴
+  subtitle: サーバーおよびクライアントの主要アップデート記録です。
+  releases:
+  - version: 1.0.0
+    date: '2026-04-01'
+    title: 正式マルチプラットフォーム公開 & 6タブGUIサーバー
+    articles:
+    - category: SERVER
+      title: CLI不要の6タブGUIサーバーダッシュボード
+      desc: macOS UniversalおよびWindows（MSIX / 独立版）で、マウス操作だけで共有設定・PIN/QR承認・ACL剥奪ができるGUIコンソールを実装。
+    - category: CLIENT
+      title: Finder・Windowsエクスプローラー標準仮想ドライブ
+      desc: Apple File ProviderとWindows Cloud Files APIをネイティブ統合し、1〜365日の期限付きオフライン保持とLRU自動解放を追加。
+    - category: SYNC & SECURITY
+      title: マルチサーバー双方向同期 & QUIC + TLS 1.3
+      desc: ポート24860のQUIC + TLS 1.3通信、Ed25519署名、ゼロポップアップ隔離TLS、30秒間隔のMac ⇄ Windows ⇄ Mac同期を搭載。
+    - category: DESIGN & LICENSING
+      title: 新アプリアイコン & 個人1台永久無料ライセンス
+      desc: 二重クラウドのクライアントアイコンと3×1Uラックサーバーアイコンを全OSへ展開し、個人1台接続の永久無料モデルを導入。
+start:
+  badge: 5章構成ユーザーマニュアル
+  title: JinyDrive ユーザーマニュアル
+  subtitle: 導入・ペアリングからGUIサーバー運用、マルチサーバー同期、セキュリティ設定までを体系的に案内します。
+  full_doc_link: 詳細技術リファレンスを開く（韓国語）
+  chapters:
+  - id: getting-started
+    num: 第1章
+    title: はじめに & 60秒ペアリング
+    desc: サーバーを起動し、共有フォルダを選択して6桁PINまたはQRコードでクライアントを接続します。
+    ko_doc_url: /start/
+    bullets:
+    - JinyDrive Serverを起動し「概要」タブでサーバーを開始
+    - 「共有フォルダ」タブで内蔵ディスクまたは外付けSSDを追加
+    - 120秒有効な6桁PIN・QRを発行しクライアントへ入力
+  - id: server-manual
+    num: 第2章
+    title: サーバー運用マニュアル（Mac・Windows）
+    desc: 6タブGUI管理、macOS Universal、Windows MSIX/独立版、外付けSSD保護の設定方法。
+    ko_doc_url: /start/server/
+    bullets:
+    - GUI上で起動・停止・接続端末ACL・活動ログをリアルタイム監視
+    - 外付けドライブ抜去時の安全一時停止ガード
+    - SSH / PowerShell向けヘッドレスデーモン（jinydrive-serverd）
+  - id: client-manual
+    num: 第3章
+    title: クライアント & エクスプローラー統合
+    desc: Finder左サイドバー、Windows Cloud Filesマウント、期限付きオフライン保持の使い方。
+    ko_doc_url: /start/client/
+    bullets:
+    - Finder設定 → サイドバー「場所」でJinyDriveを表示
+    - 右クリックで1日・7日・30日・常時オフライン保持を選択
+    - LRUキャッシュ上限を設定してノートPC容量を最適化
+  - id: multisync-manual
+    num: 第4章
+    title: マルチサーバー双方向同期
+    desc: Mac1 ⇄ Windows1 ⇄ Mac2間の自動同期、SHA-256差分検出、衝突保護。
+    ko_doc_url: /start/multisync/
+    bullets:
+    - フォルダごとに双方向同期または片方向バックアップを設定
+    - 30秒差分同期＋FSEventsリアルタイムプッシュ
+    - macOS / Windows間のファイル名正規化フィルター
+  - id: security-manual
+    num: 第5章
+    title: ゼロトラスト & QUIC + TLS 1.3
+    desc: ポート24860、Ed25519署名、ゼロポップアップ隔離証明書、ファイアウォール構成。
+    ko_doc_url: /start/security/
+    bullets:
+    - 標準ポート24860（QUIC/UDP + TLS 1.3/TCP, ALPN jinydrive-v1）
+    - リクエスト毎のEd25519署名とリプレイ攻撃防止
+    - 紛失デバイスのリアルタイム即時切断
+support:
+  badge: ヘルプ & お問い合わせ
+  title: JinyDrive サポートセンター
+  subtitle: 導入相談・トラブル解決・ライセンス発行についてお気軽にご連絡ください。
+  blocks:
+  - title: メールサポート
+    body: support@jiny.app までご連絡ください。OSバージョン、アプリバージョン（例：v1.0.0）、ストア版／スタンドアロン版の別を添えていただくと迅速にご案内できます。
+  - title: トラブル確認チェックリスト
+    body: 1) JinyDrive Serverがポート24860でオンラインか確認。2) macOS/iOSの「ローカルネットワーク」権限を許可。3) PINの有効期限（120秒）が切れた場合は再発行してください。
+  - title: ライセンス復元
+    body: 各公式ストアでの購入はアカウントから自動復元されます。スタンドアロン版シリアルキーの再発行は購入メールアドレスから support@jiny.app へご連絡ください。
+terms:
+  badge: 規約
+  title: 利用規約
+  subtitle: JinyDrive Server および Client ソフトウェアの利用条件です。
+  blocks:
+  - title: 1. ソフトウェアライセンス
+    body: JinyDevは、ご選択のプラン（Free・Basic・Pro・買い切り・Clientマルチサーバー）の範囲内でJinyDriveをインストール・使用する非独占的権利を許諾します。
+  - title: 2. ユーザーデータの所有権
+    body: サーバーに保存・同期される全ファイルの権利は100%お客様に帰属します。当社がお客様のファイルへ権利を主張することはありません。
+  - title: 3. アップデートおよび返金
+    body: アプリストア購入は各ストアの返金規定に準拠します。直接購入のスタンドアロン版は環境不適合時に14日間の返金保証を提供します。
+privacy:
+  badge: ゼロナレッジ・プライバシー
+  title: プライバシーポリシー
+  subtitle: あなたのファイルはあなたのディスクだけに保存されます。
+  blocks:
+  - title: 1. ファイル内容の不収集・非閲覧
+    body: JinyDriveはお客様のサーバーとクライアント間をTLS 1.3で直接暗号化通信します。当社サーバーにお客様のファイルを保存・解析することはありません。
+  - title: 2. 最小限のライセンス・サポート情報
+    body: ライセンス検証トークンおよびサポートお問い合わせ時のメールアドレスのみを必要最小限で処理し、第三者への販売や広告トラッキングは行いません。
+  - title: 3. ローカル鍵管理
+    body: ペアリング鍵、Ed25519署名鍵、TLS証明書はすべてお客様の端末内にローカル保存されます。

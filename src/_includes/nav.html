@@ -1,24 +1,14 @@
 {% assign current_url = page.url | url_decode %}
 {% assign url_parts = current_url | split: '/' %}
 {% assign top_dir = url_parts[1] %}
+{% assign second_dir = url_parts[2] %}
 
-{% assign section_data = site.data.navigation %}
+{% assign section_data = site.data.start %}
 {% if top_dir == "pricing.html" or top_dir == "terms.html" or top_dir == "privacy.html" or top_dir == "support.html" or top_dir == "download.html" %}
   {% assign section_data = site.data.pricing %}
-{% elsif top_dir == "start" %}
-  {% assign section_data = site.data.start %}
-{% elsif top_dir == "server" %}
-  {% assign section_data = site.data.server %}
-{% elsif top_dir == "client" %}
-  {% assign section_data = site.data.client %}
-{% elsif top_dir == "multisync" %}
-  {% assign section_data = site.data.multisync %}
-{% elsif top_dir == "security" %}
-  {% assign section_data = site.data.security %}
 {% endif %}
 
-{% assign part_data = section_data.main %}
-{% assign section_heading = section_data.title | default: "JinyDrive 공식 가이드" %}
+{% assign section_heading = section_data.title | default: "사용자 매뉴얼" %}
 
 <style>
   #bd-docs-nav a.bd-links-link {
@@ -44,36 +34,58 @@
 
 <nav class="bd-links w-100" id="bd-docs-nav" aria-label="문서 탐색">
   <ul class="bd-links-nav list-unstyled mb-0 pb-3 pb-md-2 pe-lg-2">
-    <li class="bd-links-group py-2">
-      <strong class="bd-links-heading d-flex w-100 align-items-center fw-semibold mb-2">
-        {{ section_heading }}
-      </strong>
-      <ul class="list-unstyled fw-normal pb-2 small">
-        {% for item in part_data %}
-        {% assign is_current = false %}
-        {% if current_url == item.url %}{% assign is_current = true %}{% endif %}
-        <li>
-          <a href="{{ item.url | relative_url }}"
-            title="{{ item.title | escape }}"
-            class="bd-links-link d-inline-block rounded {% if is_current %}active{% endif %}"
-            {% if is_current %}aria-current="page"{% endif %}>
-            {{ item.title }}
-          </a>
-        </li>
-        {% endfor %}
-      </ul>
-    </li>
+    {% if section_data.groups %}
+      {% for grp in section_data.groups %}
+      <li class="bd-links-group py-2">
+        <strong class="bd-links-heading d-flex w-100 align-items-center fw-semibold mb-2">
+          {{ grp.heading }}
+        </strong>
+        <ul class="list-unstyled fw-normal pb-1 small">
+          {% for item in grp.items %}
+          {% assign is_current = false %}
+          {% if current_url == item.url %}{% assign is_current = true %}{% endif %}
+          <li>
+            <a href="{{ item.url | relative_url }}"
+              title="{{ item.title | escape }}"
+              class="bd-links-link d-inline-block rounded {% if is_current %}active{% endif %}"
+              {% if is_current %}aria-current="page"{% endif %}>
+              {{ item.title }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    {% else %}
+      <li class="bd-links-group py-2">
+        <strong class="bd-links-heading d-flex w-100 align-items-center fw-semibold mb-2">
+          {{ section_heading }}
+        </strong>
+        <ul class="list-unstyled fw-normal pb-2 small">
+          {% for item in section_data.main %}
+          {% assign is_current = false %}
+          {% if current_url == item.url %}{% assign is_current = true %}{% endif %}
+          <li>
+            <a href="{{ item.url | relative_url }}"
+              title="{{ item.title | escape }}"
+              class="bd-links-link d-inline-block rounded {% if is_current %}active{% endif %}"
+              {% if is_current %}aria-current="page"{% endif %}>
+              {{ item.title }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </li>
+    {% endif %}
 
     <li class="jd-sidebar-divider" aria-hidden="true"></li>
 
     <li class="bd-links-group py-1">
-      <div class="jd-sidebar-subhead">전체 문서 허브</div>
+      <div class="jd-sidebar-subhead">빠른 바로가기</div>
       <ul class="list-unstyled fw-normal pb-2 small">
-        <li><a href="{{ '/start/' | relative_url }}" class="bd-links-link rounded {% if top_dir == 'start' %}active{% endif %}">시작하기 &amp; 페어링</a></li>
-        <li><a href="{{ '/server/' | relative_url }}" class="bd-links-link rounded {% if top_dir == 'server' %}active{% endif %}">서버 운영 (Mac · Win)</a></li>
-        <li><a href="{{ '/client/' | relative_url }}" class="bd-links-link rounded {% if top_dir == 'client' %}active{% endif %}">클라이언트 &amp; 탐색기</a></li>
-        <li><a href="{{ '/multisync/' | relative_url }}" class="bd-links-link rounded {% if top_dir == 'multisync' %}active{% endif %}">멀티 서버 동기화</a></li>
-        <li><a href="{{ '/security/' | relative_url }}" class="bd-links-link rounded {% if top_dir == 'security' %}active{% endif %}">보안 · QUIC/TLS 1.3</a></li>
+        <li><a href="{{ '/server/' | relative_url }}" class="bd-links-link rounded">JinyDrive Server 소개</a></li>
+        <li><a href="{{ '/client/' | relative_url }}" class="bd-links-link rounded">JinyDrive Client 소개</a></li>
+        <li><a href="{{ '/download.html' | relative_url }}" class="bd-links-link rounded">다운로드 센터</a></li>
         <li><a href="{{ '/support.html' | relative_url }}" class="bd-links-link rounded {% if top_dir == 'support.html' %}active{% endif %}">고객 지원 &amp; FAQ</a></li>
       </ul>
     </li>
