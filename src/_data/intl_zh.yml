@@ -120,6 +120,20 @@ home:
   - macOS Finder 侧边栏 (File Provider) + ~/JinyDrive
   - Windows 资源管理器 Cloud Files API 按需流式加载
   - iOS/iPadOS 文件 App 与 Android SAF 相册自动备份
+  beyond_smb:
+    kicker: 超越 SAMBA · NFS 与系统共享文件夹
+    title: 为什么选择 JinyDrive，而不是繁琐的 Samba / NFS？
+    desc: 告别易断连的网络映射盘与复杂的系统共享权限，像主流云盘一样稳定顺手。
+    cards:
+    - tag: 01 · 服务端离线依然稳定
+      title: 告别 Samba/NFS 断连，客户端始终保有本地副本
+      desc: 传统 Samba(SMB) 或 NFS 一旦服务器休眠或停机就无法读写。JinyDrive 在客户端安全保留本地缓存/离线副本，即使服务器暂时关闭也能流畅编辑，恢复在线后自动同步。
+    - tag: 02 · 无需系统网络共享
+      title: 不用配置 OS 网络共享文件夹，上手零门槛
+      desc: 无需开启 macOS 文件共享或 Windows 共享文件夹，无需输入 smb:// IP 或排查权限报错，仅凭 6 位 PIN 码或二维码 1 分钟即可连接。
+    - tag: 03 · 极简部署 · 原生云盘体验
+      title: 轻松安装启动服务器，无缝融入 Finder 与资源管理器
+      desc: 像普通软件一样安装并一键启动服务器；客户端像 iCloud Drive 或 OneDrive 一样原生集成在 Finder 和 Windows 资源管理器中。
 feature:
   badge: 核心技术与架构
   title: JinyDrive 六大关键能力

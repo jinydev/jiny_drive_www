@@ -3,7 +3,30 @@
     background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
     border-top: 1px solid #e2e8f0;
     border-bottom: 1px solid #e2e8f0;
-    padding: 4rem 0;
+    padding: 4.25rem 0;
+  }
+  .jd-why-card {
+    background: #ffffff;
+    border: 1px solid #dbe4f0;
+    border-radius: 16px;
+    padding: 1.45rem 1.5rem;
+    height: 100%;
+    box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.16);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .jd-why-card:hover {
+    transform: translateY(-3px);
+    border-color: #93c5fd;
+  }
+  .jd-why-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.75rem;
   }
   .jd-compare-table {
     width: 100%;
@@ -38,53 +61,96 @@
 <section class="jd-compare-band my-5">
   <div class="container">
     <div class="text-center mb-4">
-      <span class="jd-pill-tag mb-2" style="background: #dbeafe; color: #1e40af;">COMPARISON</span>
-      <h2 class="fw-bold text-dark">퍼블릭 클라우드 · 전통 NAS와 무엇이 다른가요?</h2>
-      <p class="text-secondary mx-auto mb-0" style="max-width: 680px;">
-        기존 Mac/Windows PC와 외장 SSD를 그대로 활용하므로 추가 하드웨어 구매나 매달 늘어나는 용량 요금 부담이 없습니다.
+      <span class="jd-pill-tag mb-2" style="background: #dbeafe; color: #1e40af;">BEYOND SAMBA · NFS · OS SHARED FOLDERS</span>
+      <h2 class="fw-bold text-dark">왜 어려운 삼바(SMB)·NFS 대신 JinyDrive인가요?</h2>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 740px;">
+        기존 네트워크 공유(Samba · NFS)의 불안정함과 복잡한 OS 설정을 모두 없애고,
+        누구나 익숙한 <strong>클라우드 드라이브 방식</strong>으로 내 Mac·Windows를 가장 안정적으로 연결합니다.
       </p>
     </div>
 
-    <div class="jd-table-wrap shadow-sm" tabindex="0" role="region" aria-label="퍼블릭 클라우드, 전통 NAS, JinyDrive 비교표">
+    <!-- 3 Core Differentiator Pillars -->
+    <div class="row g-4 mb-5">
+      <div class="col-lg-4">
+        <div class="jd-why-card">
+          <span class="jd-why-badge" style="background: #dcfce7; color: #15803d;">01 · 서버가 꺼져도 안정적</span>
+          <h3 class="h5 fw-bold text-dark mb-2">삼바·NFS와 달리, 클라이언트에 항상 복사본 유지</h3>
+          <p class="small text-secondary mb-0" style="line-height: 1.7;">
+            기존 삼바(Samba/SMB)나 NFS는 서버가 꺼지거나 네트워크가 잠깐만 끊겨도 드라이브가 멈추고 파일을 열 수 없습니다.
+            <strong>JinyDrive는 클라이언트에 로컬 복사본(캐시·오프라인 유지)을 안전하게 보관</strong>하므로 서버가 일시 중단되어도 작업이 끊기지 않고, 서버가 다시 켜지면 변경 내용이 자동 동기화됩니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="jd-why-card">
+          <span class="jd-why-badge" style="background: #dbeafe; color: #1d4ed8;">02 · OS 네트워크 공유 불필요</span>
+          <h3 class="h5 fw-bold text-dark mb-2">복잡한 OS 공유 폴더 설정 없이 쉽게 연결</h3>
+          <p class="small text-secondary mb-0" style="line-height: 1.7;">
+            macOS 파일 공유나 Windows 네트워크 공유 폴더, <code>smb://192.168.x.x</code> 주소 입력, 워크그룹·계정 권한 오류와 씨름할 필요가 전혀 없습니다.
+            OS 네트워크 공유 기능을 켜지 않고도 <strong>6자리 PIN · QR 코드</strong>만으로 1분 만에 안전하게 연결됩니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="jd-why-card">
+          <span class="jd-why-badge" style="background: #ede9fe; color: #6d28d9;">03 · 간편 설치 · 클라우드 UX</span>
+          <h3 class="h5 fw-bold text-dark mb-2">간단한 서버 실행 &amp; Finder·탐색기 자연 통합</h3>
+          <p class="small text-secondary mb-0" style="line-height: 1.7;">
+            복잡한 서버 구축 대신 일반 앱처럼 설치하고 GUI에서 <strong>「서버 시작」</strong>만 누르면 바로 가동됩니다.
+            클라이언트는 iCloud Drive · OneDrive처럼 <strong>Finder 좌측 사이드바와 Windows 파일 탐색기</strong>에 자연스럽게 통합되어 누구나 즉시 사용할 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="jd-table-wrap shadow-sm" tabindex="0" role="region" aria-label="퍼블릭 클라우드, 삼바·NFS·전통 NAS, JinyDrive 비교표">
       <table class="jd-compare-table">
         <thead>
           <tr>
             <th scope="col" style="width: 22%;">비교 항목</th>
-            <th scope="col" style="width: 25%;">퍼블릭 클라우드 (iCloud · Google Drive)</th>
-            <th scope="col" style="width: 25%;">전통 NAS (Synology · Docker)</th>
-            <th scope="col" class="jd-col-highlight" style="width: 28%;">JinyDrive</th>
+            <th scope="col" style="width: 24%;">퍼블릭 클라우드<br><span class="fw-normal small text-secondary">iCloud · Google Drive · OneDrive</span></th>
+            <th scope="col" style="width: 25%;">삼바(SMB) · NFS · 전통 NAS<br><span class="fw-normal small text-secondary">OS 네트워크 공유 · Docker</span></th>
+            <th scope="col" class="jd-col-highlight" style="width: 29%;">JinyDrive</th>
           </tr>
         </thead>
         <tbody>
           <tr>
+            <th scope="row">서버 중단·절전 시 안정성</th>
+            <td>오프라인 캐시 지원 (클라우드 종속)</td>
+            <td>서버 중단·절전 시 즉시 연결 끊김 · 작업 불가</td>
+            <td class="jd-col-highlight">클라이언트에 로컬 복사본 유지 → 서버 중단 시에도 안정적 작업 후 자동 재동기화</td>
+          </tr>
+          <tr>
+            <th scope="row">OS 네트워크 공유 설정</th>
+            <td>불필요</td>
+            <td>OS 파일 공유 · SMB/NFS · IP·권한 수동 설정 필수</td>
+            <td class="jd-col-highlight">OS 공유 폴더 사용 안 함 · 6자리 PIN/QR 1분 연결</td>
+          </tr>
+          <tr>
+            <th scope="row">서버 설치 &amp; 실행 난이도</th>
+            <td>해당 없음 (외부 서버)</td>
+            <td>포트포워딩 · DDNS · CLI · Docker 설정 복잡</td>
+            <td class="jd-col-highlight">앱 설치 → GUI 「서버 시작」 클릭으로 초보자도 즉시 실행</td>
+          </tr>
+          <tr>
+            <th scope="row">탐색기 통합 방식</th>
+            <td>Finder · 탐색기 클라우드 통합</td>
+            <td>불안정한 네트워크 드라이브 마운트</td>
+            <td class="jd-col-highlight">기존 클라우드 드라이브처럼 Finder 위치 · Windows 탐색기 네이티브 통합</td>
+          </tr>
+          <tr>
             <th scope="row">월간 용량 구독료</th>
-            <td>2TB~10TB 기준 매달 고정 비용 발생</td>
-            <td>초기 NAS 본체 + 하드디스크 고비용</td>
-            <td class="jd-col-highlight">$0 (보유 Mac·PC·외장 SSD 그대로 사용)</td>
+            <td>2TB~10TB 매월 고정 구독료</td>
+            <td>전용 NAS 본체 + 하드디스크 초기 고비용</td>
+            <td class="jd-col-highlight">$0 (보유 Mac · PC · 외장 SSD 그대로 사용)</td>
           </tr>
           <tr>
-            <th scope="row">초기 구축 난이도</th>
-            <td>계정 로그인만으로 쉬움</td>
-            <td>포트포워딩·DDNS·Docker·SMB 설정 필요</td>
-            <td class="jd-col-highlight">앱 설치 → 폴더 선택 → 6자리 PIN / QR 10초 연결</td>
-          </tr>
-          <tr>
-            <th scope="row">OS 탐색기 네이티브 마운트</th>
-            <td>지원 (단일 클라우드 계정)</td>
-            <td>SMB 마운트 (외부 망·절전 복구 시 끊김 잦음)</td>
-            <td class="jd-col-highlight">Finder 위치 · Windows Cloud Files · 복수 서버 동시 마운트</td>
-          </tr>
-          <tr>
-            <th scope="row">외장 SSD 분리 안전성</th>
-            <td>해당 없음</td>
-            <td>외장 연결 해제 시 동기화 충돌 위험</td>
-            <td class="jd-col-highlight">Volume UUID 감지 → OFFLINE_VOLUME 자동 보호</td>
-          </tr>
-          <tr>
-            <th scope="row">데이터 주권 &amp; 보안</th>
-            <td>외부 제3자 데이터센터에 원본 저장</td>
-            <td>직접 관리 (인증서·리버스 프록시 수동 관리)</td>
-            <td class="jd-col-highlight">100% 내 디스크 보관 · 무팝업 QUIC+TLS 1.3 · Ed25519</td>
+            <th scope="row">외장 SSD 보호 &amp; 보안</th>
+            <td>외부 데이터센터 보관</td>
+            <td>분리 시 동기화 오류 · 인증서 수동 관리</td>
+            <td class="jd-col-highlight">100% 내 디스크 · OFFLINE_VOLUME 보호 · QUIC+TLS 1.3</td>
           </tr>
         </tbody>
       </table>

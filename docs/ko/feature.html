@@ -816,39 +816,39 @@
   .jdf-hero {
     background-color: #0b1120;
     background-image:
-      radial-gradient(ellipse 68% 72% at 50% 48%, rgba(11, 17, 32, 0.78) 0%, rgba(11, 17, 32, 0.58) 68%, rgba(11, 17, 32, 0.86) 100%),
+      radial-gradient(ellipse 68% 72% at 50% 48%, rgba(11, 17, 32, 0.78) 0%, rgba(11, 17, 32, 0.58) 68%, rgba(11, 17, 32, 0.88) 100%),
       linear-gradient(180deg, rgba(11, 17, 32, 0.45) 0%, rgba(11, 17, 32, 0.4) 55%, rgba(11, 17, 32, 0.92) 100%),
       url("/assets/img/visuals/hero_ecosystem.jpg");
     background-size: cover;
     background-position: center center;
     color: #f8fafc;
-    padding: 5.1rem 0 4.5rem;
+    padding: 4.8rem 0 4.2rem;
   }
   .jdf-kicker {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.36rem 1rem;
+    padding: 0.34rem 0.95rem;
     border-radius: 999px;
     background: rgba(56, 189, 248, 0.16);
     border: 1px solid rgba(56, 189, 248, 0.48);
     color: #7dd3fc;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.05em;
   }
   .jdf-h1 {
-    font-size: clamp(2.05rem, 4.2vw, 3.18rem);
+    font-size: clamp(2rem, 4.1vw, 3.05rem);
     font-weight: 800;
-    line-height: 1.2;
+    line-height: 1.22;
     letter-spacing: -0.028em;
     color: #ffffff;
   }
   .jdf-lead {
-    font-size: 1.07rem;
+    font-size: 1.04rem;
     color: #e2e8f0;
-    line-height: 1.72;
-    max-width: 740px;
+    line-height: 1.68;
+    max-width: 700px;
   }
   .jdf-stat-card {
     background: rgba(15, 23, 42, 0.68);
@@ -856,7 +856,7 @@
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 14px;
-    padding: 0.95rem 1.05rem;
+    padding: 0.9rem 1rem;
     height: 100%;
   }
   .jdf-jump {
@@ -872,22 +872,22 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.4rem;
   }
   .jdf-jump-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.42rem 0.5rem;
+    gap: 0.38rem 0.45rem;
   }
   .jdf-jump-pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: auto;
-    padding: 0.38rem 0.92rem;
+    padding: 0.34rem 0.82rem;
     border-radius: 999px;
-    font-size: 0.8rem;
+    font-size: 0.77rem;
     font-weight: 600;
     color: #334155;
     background: #f1f5f9;
@@ -903,7 +903,7 @@
     transform: translateY(-1px);
   }
   .jdf-sec {
-    padding: 5.1rem 0;
+    padding: 4.15rem 0;
     scroll-margin-top: 158px;
   }
   .jdf-sec-white { background: #ffffff; }
@@ -932,39 +932,75 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.28rem 0.85rem;
+    padding: 0.26rem 0.8rem;
     border-radius: 999px;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.7rem;
   }
   .jdf-title {
-    font-size: clamp(1.6rem, 2.85vw, 2.32rem);
+    font-size: clamp(1.5rem, 2.7vw, 2.15rem);
     font-weight: 800;
-    line-height: 1.26;
-    letter-spacing: -0.024em;
-    margin-bottom: 0.85rem;
+    line-height: 1.28;
+    letter-spacing: -0.022em;
+    margin-bottom: 0.7rem;
   }
-  .jdf-story-lead {
-    font-size: 1.02rem;
-    line-height: 1.76;
+  .jdf-brief {
+    font-size: 0.99rem;
+    line-height: 1.68;
     color: #475569;
   }
-  .jdf-sec-dark .jdf-story-lead {
-    color: #cbd5e1;
+  .jdf-sec-dark .jdf-brief { color: #cbd5e1; }
+  /* Compact Difference Micro-Strip (Old Way vs JinyDrive) */
+  .jdf-diff-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 575.98px) {
+    .jdf-diff-strip { grid-template-columns: 1fr; }
+  }
+  .jdf-diff-old {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    padding: 0.72rem 0.9rem;
+    font-size: 0.83rem;
+    color: #7f1d1d;
+    line-height: 1.5;
+  }
+  .jdf-diff-new {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 0.72rem 0.9rem;
+    font-size: 0.83rem;
+    color: #1e3a8a;
+    line-height: 1.5;
+  }
+  .jdf-sec-dark .jdf-diff-old {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(248, 113, 113, 0.35);
+    color: #fecaca;
+  }
+  .jdf-sec-dark .jdf-diff-new {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(125, 211, 252, 0.42);
+    color: #e0f2fe;
   }
   .jdf-frame {
-    border-radius: 20px;
+    border-radius: 18px;
     overflow: hidden;
     border: 1px solid #dbe4f0;
     background: #0f172a;
-    box-shadow: 0 22px 48px -22px rgba(15, 23, 42, 0.26);
+    box-shadow: 0 20px 44px -22px rgba(15, 23, 42, 0.25);
   }
   .jdf-sec-dark .jdf-frame {
     border-color: rgba(255, 255, 255, 0.16);
-    box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 26px 56px -18px rgba(0, 0, 0, 0.65);
   }
   .jdf-frame img {
     width: 100%;
@@ -975,16 +1011,15 @@
   .jdf-mini-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 16px;
+    border-radius: 15px;
     overflow: hidden;
     height: 100%;
-    box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.18);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    box-shadow: 0 8px 22px -16px rgba(15, 23, 42, 0.16);
+    transition: transform 0.16s ease, border-color 0.16s ease;
   }
   .jdf-mini-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     border-color: #93c5fd;
-    box-shadow: 0 18px 34px -18px rgba(37, 99, 235, 0.24);
   }
   .jdf-mini-card .jdf-mini-img {
     aspect-ratio: 16 / 9;
@@ -1001,7 +1036,7 @@
   .jdf-mini-card-dark {
     background: rgba(15, 23, 42, 0.68);
     border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 16px;
+    border-radius: 15px;
     overflow: hidden;
     height: 100%;
   }
@@ -1020,59 +1055,46 @@
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 14px;
-    padding: 1rem 1.15rem;
+    padding: 0.95rem 1.05rem;
     height: 100%;
   }
   .jdf-sec-white .jdf-point { background: #f8fafc; }
-  .jdf-point-dark {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 14px;
-    padding: 1.05rem 1.2rem;
-    height: 100%;
-  }
   .jdf-tab-chip {
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-left: 4px solid #2563eb;
     border-radius: 12px;
-    padding: 0.9rem 1.05rem;
+    padding: 0.85rem 1rem;
     height: 100%;
   }
   .jdf-step-badge {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-weight: 800;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     background: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
     color: #ffffff;
     flex: none;
   }
-  .jdf-callout {
-    background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
-    border: 1px solid #bfdbfe;
-    border-left: 4px solid #2563eb;
-    border-radius: 14px;
-    padding: 1.1rem 1.3rem;
-  }
   .jdf-scenario-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    padding: 1.5rem;
+    border-radius: 16px;
+    padding: 1.35rem;
     height: 100%;
-    box-shadow: 0 12px 28px -18px rgba(15, 23, 42, 0.18);
+    box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.16);
   }
   .jdf-before-after {
     background: #f8fafc;
     border: 1px dashed #cbd5e1;
-    border-radius: 12px;
-    padding: 0.85rem 1rem;
-    font-size: 0.85rem;
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.83rem;
+    line-height: 1.55;
   }
   .jdf-compare-table {
     border-radius: 16px;
@@ -1083,9 +1105,9 @@
   }
   .jdf-compare-table th,
   .jdf-compare-table td {
-    padding: 0.88rem 1rem;
+    padding: 0.82rem 0.95rem;
     vertical-align: middle;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
   .jdf-compare-table thead th {
     background: #0f172a;
@@ -1101,25 +1123,22 @@
   .jdf-cta-band {
     background: radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.26) 0%, transparent 45%),
                 linear-gradient(135deg, #0b132b 0%, #172554 55%, #1e3a8a 100%);
-    border-radius: 24px;
-    padding: 3.1rem 2rem;
+    border-radius: 22px;
+    padding: 2.75rem 1.8rem;
     color: #ffffff;
-    box-shadow: 0 26px 56px -22px rgba(15, 23, 42, 0.45);
   }
 </style>
 
 <!-- Full-Bleed Visual Hero -->
 <section class="jdf-hero text-center">
   <div class="container">
-    <div class="jdf-kicker mb-3">DEEP DIVE · 10 CORE CAPABILITIES · JINYDRIVE v1.0</div>
+    <div class="jdf-kicker mb-3">WHAT MAKES JINYDRIVE DIFFERENT · v1.0</div>
     <h1 class="jdf-h1 mb-3">
-      내 컴퓨터가 초고속 클라우드가 되는 순간,<br />JinyDrive의 모든 기술을 펼쳐봅니다
+      어려운 삼바·NFS와는 완전히 다릅니다.<br />기존 방식과 비교하며 보는 JinyDrive 핵심 기능
     </h1>
     <p class="jdf-lead mx-auto mb-4">
-      복잡한 터미널·Docker 없이 초보자도 마우스로 운영하는 <strong>6탭 GUI 서버</strong>부터,
-      Finder·Windows 탐색기 네이티브 마운트, <strong>1~365일 기간 지정 오프라인 유지</strong>,
-      <strong>맥1 ⇄ 윈도우1 ⇄ 맥2 멀티 서버 동기화</strong>, 그리고 <strong>QUIC + TLS 1.3 제로트러스트 보안</strong>까지 —
-      스크롤하며 JinyDrive가 어떻게 일상의 파일 작업을 완전히 바꾸는지 천천히 살펴보세요.
+      OS 네트워크 공유 설정 없이, 서버가 꺼져도 클라이언트 복사본으로 안정적으로,
+      클라우드 드라이브처럼 Finder·탐색기에서 바로 쓰는 차이점을 섹션별로 가볍게 살펴보세요.
     </p>
     <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
       <a href="/ko/download.html" class="btn btn-lg rounded-pill px-4 fw-bold" style="background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; border: none;">
@@ -1130,77 +1149,121 @@
       </a>
     </div>
 
-    <div class="row g-3 justify-content-center mx-auto" style="max-width: 880px;">
+    <div class="row g-3 justify-content-center mx-auto" style="max-width: 860px;">
+      <div class="col-6 col-md-3">
+        <div class="jdf-stat-card">
+          <div class="fw-bold text-white fs-5">로컬 복사본 유지</div>
+          <div class="small text-white-50">서버 중단 시에도 안정적</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="jdf-stat-card">
+          <div class="fw-bold text-white fs-5">OS 공유 0회</div>
+          <div class="small text-white-50">삼바·NFS 설정 불필요</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="jdf-stat-card">
+          <div class="fw-bold text-white fs-5">CLI 0회 GUI</div>
+          <div class="small text-white-50">간단한 설치 · 원클릭 시작</div>
+        </div>
+      </div>
       <div class="col-6 col-md-3">
         <div class="jdf-stat-card">
           <div class="fw-bold text-white fs-5">1대 영구 무료</div>
-          <div class="small text-white-50">5대 OS 클라이언트</div>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="jdf-stat-card">
-          <div class="fw-bold text-white fs-5">CLI 0회</div>
-          <div class="small text-white-50">초보자용 6탭 GUI 서버</div>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="jdf-stat-card">
-          <div class="fw-bold text-white fs-5">포트 24860</div>
-          <div class="small text-white-50">QUIC + TLS 1.3 듀얼</div>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="jdf-stat-card">
-          <div class="fw-bold text-white fs-5">1~365일 지정</div>
-          <div class="small text-white-50">기간 오프라인 자동 회수</div>
+          <div class="small text-white-50">5대 OS 네이티브 통합</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Sticky 2-Row Jump Navigation (Content-Fitted Pill Widths, No Scrollbar) -->
+<!-- Sticky 2-Row Jump Bar (Natural Content Widths, No Scrollbar) -->
 <nav class="jdf-jump py-2" aria-label="기능 섹션 바로가기">
   <div class="container">
     <div class="jdf-jump-rows">
       <div class="jdf-jump-row">
-        <a href="#gui-server" class="jdf-jump-pill">1. 6탭 GUI 서버</a>
-        <a href="#mount" class="jdf-jump-pill">2. 탐색기 마운트</a>
-        <a href="#pin" class="jdf-jump-pill">3. 기간 지정 오프라인</a>
-        <a href="#multisync" class="jdf-jump-pill">4. 멀티 서버 동기화</a>
-        <a href="#quic-tls" class="jdf-jump-pill">5. QUIC + TLS 1.3</a>
+        <a href="#diff-smb" class="jdf-jump-pill">1. 삼바·NFS와 차이</a>
+        <a href="#gui-server" class="jdf-jump-pill">2. 간편 GUI 서버</a>
+        <a href="#gui-tabs" class="jdf-jump-pill">3. 6탭 제어 구성</a>
+        <a href="#mount" class="jdf-jump-pill">4. Finder·탐색기 통합</a>
+        <a href="#pin" class="jdf-jump-pill">5. 기간 지정 오프라인</a>
+        <a href="#cache" class="jdf-jump-pill">6. 스마트 SSD 캐시</a>
+        <a href="#multisync" class="jdf-jump-pill">7. 멀티 서버 동기화</a>
       </div>
       <div class="jdf-jump-row">
-        <a href="#pairing-acl" class="jdf-jump-pill">6. 60초 페어링·ACL</a>
-        <a href="#storage" class="jdf-jump-pill">7. 외장 SSD·무손실</a>
-        <a href="#cross-platform" class="jdf-jump-pill">8. 5대 OS 생태계</a>
-        <a href="#scenarios" class="jdf-jump-pill">9. 실전 활용 시나리오</a>
-        <a href="#compare" class="jdf-jump-pill">10. 한눈에 비교</a>
+        <a href="#quic-tls" class="jdf-jump-pill">8. QUIC + TLS 1.3</a>
+        <a href="#zero-trust" class="jdf-jump-pill">9. 무팝업 Zero-Trust</a>
+        <a href="#pairing-acl" class="jdf-jump-pill">10. 60초 PIN·ACL</a>
+        <a href="#storage" class="jdf-jump-pill">11. 외장 SSD 보호</a>
+        <a href="#cross-platform" class="jdf-jump-pill">12. 5대 OS 네이티브</a>
+        <a href="#scenarios" class="jdf-jump-pill">13. 실전 시나리오</a>
+        <a href="#compare" class="jdf-jump-pill">14. 한눈에 비교</a>
       </div>
     </div>
   </div>
 </nav>
 
 <!-- ===================================================================== -->
-<!-- CHAPTER 01: BEGINNER-FRIENDLY 6-TAB GUI SERVER                        -->
+<!-- SECTION 01: DIFFERENCE VS SAMBA / NFS / OS NETWORK SHARES             -->
+<!-- ===================================================================== -->
+<section id="diff-smb" class="jdf-sec jdf-sec-sky">
+  <div class="container">
+    <div class="text-center mx-auto mb-4" style="max-width: 720px;">
+      <span class="jdf-eyebrow" style="background: #dbeafe; color: #1d4ed8;">DIFFERENCE 01 · BEYOND SAMBA &amp; NFS</span>
+      <h2 class="jdf-title text-dark">삼바(SMB)·NFS와 근본적으로 다른 3가지</h2>
+      <p class="jdf-brief mb-0">
+        어려운 네트워크 파일 공유 대신, 기존 클라우드 드라이브처럼 안정적이고 쉽게 쓰도록 설계했습니다.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="jdf-point h-100">
+          <span class="badge rounded-pill text-bg-success mb-2">차이점 1 · 중단 없는 안정성</span>
+          <h3 class="h5 fw-bold text-dark mb-2">서버가 꺼져도 클라이언트 복사본으로 계속 작업</h3>
+          <div class="jdf-diff-old mb-2"><strong>삼바 · NFS:</strong> 서버가 절전·중단되면 드라이브가 즉시 멈추고 파일을 열 수 없음</div>
+          <div class="jdf-diff-new"><strong>JinyDrive:</strong> 클라이언트에 로컬 복사본을 보관해 끊김 없이 작업하고, 서버 복귀 시 자동 동기화</div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="jdf-point h-100">
+          <span class="badge rounded-pill text-bg-primary mb-2">차이점 2 · OS 공유 설정 0회</span>
+          <h3 class="h5 fw-bold text-dark mb-2">OS 네트워크 공유 폴더를 쓰지 않고 쉽게 연결</h3>
+          <div class="jdf-diff-old mb-2"><strong>기존 방식:</strong> OS 파일 공유 활성화, <code>smb://IP</code> 입력, 워크그룹·계정 권한 오류 해결</div>
+          <div class="jdf-diff-new"><strong>JinyDrive:</strong> OS 네트워크 공유 폴더 불필요 · 6자리 PIN 또는 QR 코드로 60초 연결</div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="jdf-point h-100">
+          <span class="badge rounded-pill text-bg-dark mb-2">차이점 3 · 클라우드 드라이브 경험</span>
+          <h3 class="h5 fw-bold text-dark mb-2">간단한 서버 실행 · Finder·탐색기 자연 통합</h3>
+          <div class="jdf-diff-old mb-2"><strong>기존 방식:</strong> 복잡한 NAS·Docker 구축 또는 매번 웹 브라우저로 수동 업로드</div>
+          <div class="jdf-diff-new"><strong>JinyDrive:</strong> 앱 설치 후 원클릭 실행 · iCloud/OneDrive처럼 Finder·탐색기에 바로 통합</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SECTION 02: EASY GUI SERVER (DIFF VS CLI / DOCKER)                    -->
 <!-- ===================================================================== -->
 <section id="gui-server" class="jdf-sec jdf-sec-white">
   <div class="container">
-    <div class="row g-4 g-lg-5 align-items-center mb-5">
+    <div class="row g-4 g-lg-5 align-items-center mb-4">
       <div class="col-lg-6">
-        <span class="jdf-eyebrow" style="background: #eef2ff; color: #3730a3;">CHAPTER 01 · ZERO-CLI GUI SERVER</span>
-        <h2 class="jdf-title text-dark">터미널 명령어 0줄.<br />마우스 클릭만으로 끝나는 6탭 GUI 서버</h2>
-        <p class="jdf-story-lead mb-3">
-          개인 클라우드를 직접 구축하려고 NAS나 Docker, 리눅스 서버에 도전했다가 끝없는 명령어와 포트포워딩, 인증서 오류 앞에서 포기해 보신 적 있으신가요?
-          <strong>JinyDrive Server는 서버를 CLI로 직접 기동하지 않고, macOS SwiftUI · Windows WinUI 3 전용 네이티브 GUI 창에서 모든 운영을 끝내도록 설계되었습니다.</strong>
+        <span class="jdf-eyebrow" style="background: #eef2ff; color: #3730a3;">DIFFERENCE 02 · SIMPLE GUI SERVER</span>
+        <h2 class="jdf-title text-dark">터미널 명령어 0줄.<br />일반 앱처럼 설치하고 버튼으로 실행</h2>
+        <p class="jdf-brief mb-2">
+          macOS SwiftUI · Windows WinUI 3 전용 GUI 창에서 클릭만으로 서버를 켜고 끕니다.
+          원격 자동화가 필요한 분은 <code>jinydrive-serverd</code> CLI 데몬도 함께 쓸 수 있습니다.
         </p>
-        <p class="text-secondary small mb-3" style="line-height: 1.75;">
-          앱을 켜고 <strong>「서버 시작」</strong> 버튼을 누르면 즉시 로컬 네트워크에 안전하게 공개됩니다.
-          내장 SSD 폴더든 외장 8TB 드라이브든 탐색기 창에서 골라 추가하면 끝이고, Windows에서는 번거로운 방화벽 규칙도 버튼 한 번으로 자동 등록됩니다.
-          물론 SSH·PowerShell 자동화가 필요한 전문가를 위해 <code>jinydrive-serverd</code> 헤드리스 CLI 데몬도 로컬 IPC로 완벽히 연동됩니다.
-        </p>
-        <div class="jdf-callout small text-dark">
-          <strong>💡 초보자도 안심하는 설계:</strong> 상단 메뉴바(macOS)와 시스템 트레이(Windows)에 실시간 서버 상태(초록=온라인 · 노랑=재시작 · 빨강=중지)가 표시되어, 창을 닫아두어도 백그라운드에서 조용히 24시간 가동됩니다.
+        <div class="jdf-diff-strip">
+          <div class="jdf-diff-old"><strong>기존 서버:</strong> SSH 접속 · YAML 편집 · 수동 방화벽</div>
+          <div class="jdf-diff-new"><strong>JinyDrive:</strong> 앱 실행 → 「서버 시작」 클릭 1회로 완료</div>
         </div>
       </div>
       <div class="col-lg-6">
@@ -1210,81 +1273,37 @@
       </div>
     </div>
 
-    <!-- 6 Tabs Breakdown Grid -->
-    <div class="mb-4">
-      <h3 class="h5 fw-bold text-dark mb-3">한눈에 보는 JinyDrive Server 6개 GUI 탭 구성</h3>
-      <div class="row g-3">
-        <div class="col-md-6 col-lg-4">
-          <div class="jdf-tab-chip">
-            <div class="fw-bold text-dark small mb-1">1. 개요 (Overview)</div>
-            <p class="small text-secondary mb-0">원클릭 시작·정지·재시작, 현재 바인딩 포트(<code>24860</code>), 실시간 업타임·연결 기기 수·LAN IP를 한 화면에서 확인합니다.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="jdf-tab-chip" style="border-left-color: #0ea5e9;">
-            <div class="fw-bold text-dark small mb-1">2. 공유 폴더 (Shared Folders)</div>
-            <p class="small text-secondary mb-0">내장 디스크·외장 SSD 폴더를 OS 파일 선택창으로 추가하고, 용량·마운트 상태·동기화 규칙을 즉시 편집합니다.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="jdf-tab-chip" style="border-left-color: #10b981;">
-            <div class="fw-bold text-dark small mb-1">3. 연결 기기 &amp; 권한 (ACL)</div>
-            <p class="small text-secondary mb-0">6자리 PIN·QR 페어링 발급, 기기별 <code>읽기/쓰기 · 읽기 전용 · 차단</code> 드롭다운 설정, 분실 기기 즉시 회수(<code>REVOKED</code>).</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="jdf-tab-chip" style="border-left-color: #8b5cf6;">
-            <div class="fw-bold text-dark small mb-1">4. 콘솔 모니터 (Console Monitor)</div>
-            <p class="small text-secondary mb-0">데몬 프로세스의 실시간 스트림 전송 속도, QUIC/TCP 세션 상태, 메모리 사용량을 터미널 없이 시각적으로 모니터링합니다.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="jdf-tab-chip" style="border-left-color: #f59e0b;">
-            <div class="fw-bold text-dark small mb-1">5. 활동 로그 (Activity Logs)</div>
-            <p class="small text-secondary mb-0">어느 기기가 언제 어떤 파일을 열람·수정·삭제했는지 감사 로그를 필터링하고 검색할 수 있습니다.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="jdf-tab-chip" style="border-left-color: #ef4444;">
-            <div class="fw-bold text-dark small mb-1">6. 설정 (Settings)</div>
-            <p class="small text-secondary mb-0">로그인 시 자동 실행, 서버 이름 태그, 원클릭 방화벽 등록, 휴지통 보관 기간(30일), 라이선스 관리를 한곳에서 제어합니다.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3 Unique 2D Vector Story Cards -->
-    <div class="row g-3 mt-2">
+    <div class="row g-3">
       <div class="col-md-4">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
             <img src="/assets/img/visuals/2d/2d_macos_6tab_dashboard.jpg" alt="macOS 6탭 네이티브 GUI 대시보드" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">macOS SwiftUI 네이티브 6탭 창</div>
-            <p class="small text-secondary mb-0">macOS 시스템 디자인에 완벽히 녹아든 사이드바 탐색 구조로 초보자도 10초 만에 익힙니다.</p>
+            <div class="fw-bold small text-dark mb-1">macOS 네이티브 GUI 창</div>
+            <p class="small text-secondary mb-0">익숙한 macOS 사이드바 구성으로 초보자도 바로 적응합니다.</p>
           </div>
         </div>
       </div>
       <div class="col-md-4">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_server_start_power.jpg" alt="원클릭 서버 기동 및 온라인 전환" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_server_start_power.jpg" alt="원클릭 서버 기동 및 자동 실행" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">원클릭 기동 &amp; 부팅 시 자동 실행</div>
-            <p class="small text-secondary mb-0">복잡한 <code>launchctl</code>이나 서비스 스크립트 등록 없이 스위치 하나로 24시간 상시 운영을 시작합니다.</p>
+            <div class="fw-bold small text-dark mb-1">원클릭 시작 &amp; 부팅 자동 실행</div>
+            <p class="small text-secondary mb-0">메뉴바·트레이에 상주하며 창을 닫아도 조용히 가동됩니다.</p>
           </div>
         </div>
       </div>
       <div class="col-md-4">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_windows_server.jpg" alt="Windows Server GUI 및 원클릭 방화벽" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_windows_server.jpg" alt="Windows GUI 및 원클릭 방화벽" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">Windows GUI &amp; 원클릭 방화벽</div>
-            <p class="small text-secondary mb-0">Windows Defender 방화벽 포트 24860 허용까지 앱 안에서 버튼 1회로 안전하게 마무리합니다.</p>
+            <div class="fw-bold small text-dark mb-1">Windows 원클릭 방화벽</div>
+            <p class="small text-secondary mb-0">포트 24860 허용 규칙도 앱 내 버튼 1회로 자동 등록됩니다.</p>
           </div>
         </div>
       </div>
@@ -1293,68 +1312,114 @@
 </section>
 
 <!-- ===================================================================== -->
-<!-- CHAPTER 02: NATIVE OS EXPLORER MOUNT                                  -->
+<!-- SECTION 03: 6-TAB SERVER CONTROL BREAKDOWN (SPLIT FOR READABILITY)    -->
 <!-- ===================================================================== -->
-<section id="mount" class="jdf-sec jdf-sec-slate">
+<section id="gui-tabs" class="jdf-sec jdf-sec-slate">
   <div class="container">
-    <div class="row g-4 g-lg-5 align-items-center mb-5">
+    <div class="text-center mx-auto mb-4" style="max-width: 680px;">
+      <span class="jdf-eyebrow" style="background: #e0e7ff; color: #3730a3;">SERVER UI · 6 INTUITIVE TABS</span>
+      <h2 class="jdf-title text-dark">복잡한 설정 파일 대신, 6개 GUI 탭으로 한눈에</h2>
+      <p class="jdf-brief mb-0">서버 상태 확인부터 폴더 공유, 기기 권한 차단까지 모든 기능이 6개 탭에 깔끔히 정리되어 있습니다.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4">
+        <div class="jdf-tab-chip">
+          <div class="fw-bold text-dark small mb-1">1. 개요 (Overview)</div>
+          <p class="small text-secondary mb-0">시작·정지·재시작 버튼과 포트(<code>24860</code>)·LAN IP·접속 기기 수 표시.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="jdf-tab-chip" style="border-left-color: #0ea5e9;">
+          <div class="fw-bold text-dark small mb-1">2. 공유 폴더 (Shared Folders)</div>
+          <p class="small text-secondary mb-0">로컬·외장 SSD 폴더를 탐색기 창에서 골라 즉시 공유 목록에 추가.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="jdf-tab-chip" style="border-left-color: #10b981;">
+          <div class="fw-bold text-dark small mb-1">3. 연결 기기 &amp; 권한 (ACL)</div>
+          <p class="small text-secondary mb-0">6자리 PIN·QR 발급, 폴더별 읽기/쓰기 설정, 분실 기기 즉시 <code>REVOKED</code>.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="jdf-tab-chip" style="border-left-color: #8b5cf6;">
+          <div class="fw-bold text-dark small mb-1">4. 콘솔 모니터 (Monitor)</div>
+          <p class="small text-secondary mb-0">실시간 전송 속도, QUIC/TCP 연결 상태, 데몬 메모리 사용량 시각화.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="jdf-tab-chip" style="border-left-color: #f59e0b;">
+          <div class="fw-bold text-dark small mb-1">5. 활동 로그 (Activity Logs)</div>
+          <p class="small text-secondary mb-0">어느 기기가 언제 어떤 파일을 열람·수정·삭제했는지 감사 로그 검색.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="jdf-tab-chip" style="border-left-color: #ef4444;">
+          <div class="fw-bold text-dark small mb-1">6. 설정 (Settings)</div>
+          <p class="small text-secondary mb-0">자동 실행, 서버 이름 태그, 원클릭 방화벽, 휴지통 기간 및 라이선스 제어.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SECTION 04: NATIVE FINDER & WINDOWS EXPLORER INTEGRATION              -->
+<!-- ===================================================================== -->
+<section id="mount" class="jdf-sec jdf-sec-white">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center mb-4">
       <div class="col-lg-6">
         <div class="jdf-frame">
           <img src="/assets/img/visuals/feat_01_explorer_mount.jpg" alt="Finder 및 Windows 탐색기 네이티브 클라우드 드라이브 마운트" loading="lazy" />
         </div>
       </div>
       <div class="col-lg-6">
-        <span class="jdf-eyebrow" style="background: #dbeafe; color: #1d4ed8;">CHAPTER 02 · NATIVE VIRTUAL DRIVE</span>
-        <h2 class="jdf-title text-dark">웹 브라우저 업로드 시대는 끝.<br />Finder와 Windows 탐색기에 직접 녹아듭니다</h2>
-        <p class="jdf-story-lead mb-3">
-          기존 개인 클라우드나 NAS는 매번 웹 브라우저를 열어 파일을 올리고 내려받아야 했습니다.
-          <strong>JinyDrive Client</strong>는 iCloud Drive·OneDrive와 동일한 운영체제 공식 가상 파일 시스템 API를 사용해,
-          수 테라바이트의 서버 데이터를 내 노트북 SSD 용량을 거의 쓰지 않고도 일반 로컬 폴더처럼 바로 열어 작업합니다.
+        <span class="jdf-eyebrow" style="background: #dbeafe; color: #1d4ed8;">DIFFERENCE 03 · CLOUD-DRIVE EXPLORER UX</span>
+        <h2 class="jdf-title text-dark">네트워크 드라이브가 아닌,<br />클라우드 드라이브처럼 Finder·탐색기에 통합</h2>
+        <p class="jdf-brief mb-2">
+          iCloud Drive · OneDrive와 동일한 OS 공식 API를 사용해 평소 쓰던 앱에서 바로 열고 저장합니다.
+          로컬 복사본을 유지하므로 서버가 꺼져도 안정적입니다.
         </p>
-        <p class="text-secondary small mb-3" style="line-height: 1.75;">
-          Premiere Pro, Final Cut, Photoshop, Xcode, VS Code, 한글/Office 어떤 앱에서도 <strong>「파일 → 열기」</strong> 창 좌측의 <strong>JinyDrive</strong>를 눌러
-          원본을 직접 열고 저장하면, 저장하는 순간 수정된 청크만 서버로 스트리밍됩니다.
-          터미널 사용자나 스크립트를 위해 macOS 홈 디렉터리에 <code>~/JinyDrive</code> 심볼릭 링크도 자동 생성됩니다.
-        </p>
-        <div class="d-flex flex-wrap gap-2">
-          <a href="/ko/client/" class="btn btn-primary rounded-pill px-4">JinyDrive Client 자세히 보기 →</a>
-          <a href="/ko/start/client/" class="btn btn-outline-secondary rounded-pill px-4">탐색기 마운트 매뉴얼</a>
+        <div class="jdf-diff-strip mb-3">
+          <div class="jdf-diff-old"><strong>기존 공유:</strong> <code>smb://</code> 재연결 반복 · 절전 후 끊김</div>
+          <div class="jdf-diff-new"><strong>JinyDrive:</strong> Finder 위치 · 탐색기 영구 등록 · 로컬 복사본</div>
         </div>
+        <a href="/ko/client/" class="fw-bold text-decoration-none small">JinyDrive Client 자세히 보기 →</a>
       </div>
     </div>
 
-    <!-- 3 Unique 2D Deep Cards -->
     <div class="row g-3">
       <div class="col-md-4">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_explorer_mount.jpg" alt="Finder 좌측 위치 및 Windows 탐색기 사이드바 마운트" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_explorer_mount.jpg" alt="macOS Finder 좌측 위치 및 ~/JinyDrive" loading="lazy" />
           </div>
           <div class="p-3">
             <div class="fw-bold small text-dark mb-1">macOS File Provider &amp; <code>~/JinyDrive</code></div>
-            <p class="small text-secondary mb-0">Apple 공식 <code>NSFileProviderReplicatedExtension</code>으로 Finder 좌측 「위치」에 정식 등록되며, 구름 아이콘·다운로드 배지를 네이티브로 표시합니다.</p>
+            <p class="small text-secondary mb-0">Finder 좌측 「위치」 정식 등록 + 홈 심볼릭 링크 자동 생성.</p>
           </div>
         </div>
       </div>
       <div class="col-md-4">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_win_cloud_hydration.jpg" alt="Windows Cloud Files API 1MB 온디맨드 하이드레이션" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_win_cloud_hydration.jpg" alt="Windows Cloud Files API 1MB 하이드레이션" loading="lazy" />
           </div>
           <div class="p-3">
             <div class="fw-bold small text-dark mb-1">Windows Cloud Files API (CfApi)</div>
-            <p class="small text-secondary mb-0">Windows 10/11 탐색기 좌측에 Sync Root를 등록하고, 파일을 더블클릭할 때만 1MB 단위로 초고속 온디맨드 하이드레이션합니다.</p>
+            <p class="small text-secondary mb-0">탐색기 좌측 Sync Root 등록 및 1MB 단위 온디맨드 스트리밍.</p>
           </div>
         </div>
       </div>
       <div class="col-md-4">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_macos_menubar_status.jpg" alt="상단 메뉴바 실시간 전송 및 서버 상태" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_macos_menubar_status.jpg" alt="메뉴바 및 트레이 실시간 전송 상태" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">메뉴바 · 트레이 실시간 상태 HUD</div>
-            <p class="small text-secondary mb-0">현재 연결된 서버들의 LAN/원격 지연시간(ms), 업로드·다운로드 진행률, 일시정지 제어를 상단 아이콘에서 즉시 확인합니다.</p>
+            <div class="fw-bold small text-dark mb-1">메뉴바 · 트레이 실시간 HUD</div>
+            <p class="small text-secondary mb-0">서버별 지연시간(ms)과 전송 진행률을 상단에서 즉시 확인.</p>
           </div>
         </div>
       </div>
@@ -1363,71 +1428,82 @@
 </section>
 
 <!-- ===================================================================== -->
-<!-- CHAPTER 03: TIMED OFFLINE PINNING & SMART SSD CACHE                   -->
+<!-- SECTION 05: TIMED OFFLINE PINNING (1-365 DAYS)                        -->
 <!-- ===================================================================== -->
-<section id="pin" class="jdf-sec jdf-sec-white">
+<section id="pin" class="jdf-sec jdf-sec-slate">
   <div class="container">
-    <div class="row g-4 g-lg-5 align-items-center mb-5">
+    <div class="row g-4 g-lg-5 align-items-center mb-4">
       <div class="col-lg-6 order-lg-2">
         <div class="jdf-frame">
           <img src="/assets/img/visuals/feat_02_timed_offline.jpg" alt="기간 지정 오프라인 유지 및 자동 클라우드 전환" loading="lazy" />
         </div>
       </div>
       <div class="col-lg-6 order-lg-1">
-        <span class="jdf-eyebrow" style="background: #dcfce7; color: #15803d;">CHAPTER 03 · TIMED OFFLINE &amp; SMART CACHE</span>
-        <h2 class="jdf-title text-dark">"이번 출장 7일 동안만 오프라인 보관."<br />기간이 끝나면 SSD 용량을 스스로 비워줍니다</h2>
-        <p class="jdf-story-lead mb-3">
-          기존 클라우드 드라이브는 "항상 이 기기에 유지"를 한 번 눌러두면 까먹고 방치되어 몇 달 뒤 노트북 512GB SSD가 가득 차는 불편이 있었습니다.
-          <strong>JinyDrive의 기간 지정 오프라인 유지</strong>는 파일이나 폴더를 우클릭해 <strong>24시간 · 7일 · 30일 · 90일 · 1~365일(직접 날짜 선택)</strong> 중 원하는 기한을 딱 정해둘 수 있습니다.
+        <span class="jdf-eyebrow" style="background: #dcfce7; color: #15803d;">DIFFERENCE 04 · TIMED OFFLINE KEEP</span>
+        <h2 class="jdf-title text-dark">"7일 출장 동안만 로컬 보관."<br />만료되면 SSD 용량을 알아서 회수</h2>
+        <p class="jdf-brief mb-2">
+          우클릭으로 1~365일 오프라인 보관 기간을 지정합니다.
+          서버가 꺼져 있거나 기내 오프라인 상태에서도 복사본으로 작업하고, 만료 후엔 동기화 완료된 파일만 자동 비워줍니다.
         </p>
-        <p class="text-secondary small mb-3" style="line-height: 1.75;">
-          비행기 안이나 인터넷이 없는 강의실에서도 로컬 원본처럼 끊김 없이 작업할 수 있고, 지정한 만료 시각이 지나면 백그라운드 정리기가 자동으로 클라우드 전용(플레이스홀더) 상태로 되돌려 SSD 공간을 깔끔하게 회수합니다.
-          <strong>물론 아직 서버에 업로드되지 않은 수정본이 남아 있다면 절대 삭제하지 않고 동기화가 끝날 때까지 안전하게 보호합니다.</strong>
-        </p>
+        <div class="jdf-diff-strip">
+          <div class="jdf-diff-old"><strong>기존 클라우드:</strong> 수동 해제 잊으면 노트북 SSD 가득 참</div>
+          <div class="jdf-diff-new"><strong>JinyDrive:</strong> 만료일 자동 클라우드 전환 · 미동기화본은 절대 보호</div>
+        </div>
       </div>
     </div>
 
-    <!-- 4-Step Visual Journey Timeline -->
-    <div class="row g-3 mb-4">
+    <div class="row g-3">
       <div class="col-sm-6 col-lg-3">
         <div class="jdf-point">
-          <div class="d-flex align-items-center gap-2 mb-2">
+          <div class="d-flex align-items-center gap-2 mb-1">
             <span class="jdf-step-badge">1</span>
             <strong class="small text-dark">우클릭 기간 지정</strong>
           </div>
-          <p class="small text-secondary mb-0">Finder·탐색기에서 출장 폴더를 우클릭해 <strong>「7일 동안 오프라인 유지」</strong> 또는 날짜 선택기로 만료일 지정.</p>
+          <p class="small text-secondary mb-0">24시간·7일·30일·직접 날짜 선택.</p>
         </div>
       </div>
       <div class="col-sm-6 col-lg-3">
         <div class="jdf-point">
-          <div class="d-flex align-items-center gap-2 mb-2">
+          <div class="d-flex align-items-center gap-2 mb-1">
             <span class="jdf-step-badge">2</span>
-            <strong class="small text-dark">오프라인 완벽 작업</strong>
+            <strong class="small text-dark">오프라인 안정 작업</strong>
           </div>
-          <p class="small text-secondary mb-0">기내·KTX·외근지 등 인터넷이 완전히 끊긴 환경에서도 문서·PDF·영상 원본을 100% 로컬 속도로 편집.</p>
+          <p class="small text-secondary mb-0">서버 중단·기내에서도 로컬 복사본 편집.</p>
         </div>
       </div>
       <div class="col-sm-6 col-lg-3">
         <div class="jdf-point">
-          <div class="d-flex align-items-center gap-2 mb-2">
+          <div class="d-flex align-items-center gap-2 mb-1">
             <span class="jdf-step-badge">3</span>
             <strong class="small text-dark">복귀 시 자동 업로드</strong>
           </div>
-          <p class="small text-secondary mb-0">Wi-Fi나 핫스팟에 다시 연결되는 즉시 변경된 파일만 골라 SHA-256 검증 후 서버로 안전하게 반영.</p>
+          <p class="small text-secondary mb-0">재연결 즉시 변경분만 SHA-256 검증 반영.</p>
         </div>
       </div>
       <div class="col-sm-6 col-lg-3">
         <div class="jdf-point">
-          <div class="d-flex align-items-center gap-2 mb-2">
+          <div class="d-flex align-items-center gap-2 mb-1">
             <span class="jdf-step-badge">4</span>
             <strong class="small text-dark">만료 후 SSD 자동 회수</strong>
           </div>
-          <p class="small text-secondary mb-0">7일이 지나면 동기화 완료된 로컬 캐시만 클라우드 전용으로 자동 전환되어 노트북 여유 공간을 회복.</p>
+          <p class="small text-secondary mb-0">기한 경과 시 플레이스홀더로 자동 전환.</p>
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- 3 Unique 2D Cards -->
+<!-- ===================================================================== -->
+<!-- SECTION 06: SMART SSD CACHE & HIERARCHY (SPLIT FROM #PIN)             -->
+<!-- ===================================================================== -->
+<section id="cache" class="jdf-sec jdf-sec-white">
+  <div class="container">
+    <div class="text-center mx-auto mb-4" style="max-width: 680px;">
+      <span class="jdf-eyebrow" style="background: #dcfce7; color: #15803d;">SMART CACHE · ZERO SSD BLOAT</span>
+      <h2 class="jdf-title text-dark">프리셋 · 폴더 상속 · LRU 상한으로 깔끔한 용량 관리</h2>
+      <p class="jdf-brief mb-0">512GB 노트북에서도 테라바이트급 서버를 부담 없이 다루는 3가지 세부 제어입니다.</p>
+    </div>
+
     <div class="row g-3">
       <div class="col-md-4">
         <div class="jdf-mini-card">
@@ -1435,19 +1511,19 @@
             <img src="/assets/img/visuals/2d/2d_offline_presets_calendar.jpg" alt="오프라인 유지 프리셋 및 캘린더 지정" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">프리셋 + 정확한 만료 일시(DatePicker)</div>
-            <p class="small text-secondary mb-0">자주 쓰는 1일·7일·30일 버튼은 물론, 프로젝트 마감일 오후 6시처럼 원하는 시각까지 정확히 지정합니다.</p>
+            <div class="fw-bold small text-dark mb-1">프리셋 + 정확한 만료 일시</div>
+            <p class="small text-secondary mb-0">자주 쓰는 기간 버튼 외에 마감 날짜·시각까지 직접 지정.</p>
           </div>
         </div>
       </div>
       <div class="col-md-4">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_offline_hierarchy.jpg" alt="상위 폴더 기간 유지 상속 및 예외 규칙" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_offline_hierarchy.jpg" alt="폴더 계층 상속 및 하위 파일 우선 규칙" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">폴더 계층 상속 &amp; 하위 파일 우선 규칙</div>
-            <p class="small text-secondary mb-0">프로젝트 루트를 30일 유지로 묶고, 그 안의 핵심 계약서 파일만 「영구 유지」로 개별 지정할 수 있습니다.</p>
+            <div class="fw-bold small text-dark mb-1">폴더 상속 &amp; 개별 예외 지정</div>
+            <p class="small text-secondary mb-0">상위 폴더는 30일 유지, 핵심 계약서만 영구 유지로 예외 설정.</p>
           </div>
         </div>
       </div>
@@ -1457,8 +1533,8 @@
             <img src="/assets/img/visuals/2d/2d_lru_cache_slider.jpg" alt="LRU 자동 캐시 상한 슬라이더" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">LRU 스마트 캐시 상한 슬라이더</div>
-            <p class="small text-secondary mb-0">일반 열람 캐시는 5GB~100GB 상한을 두어, 오래 안 열어본 임시 파일부터 자동 정리해 디스크 부족을 예방합니다.</p>
+            <div class="fw-bold small text-dark mb-1">LRU 캐시 상한 슬라이더</div>
+            <p class="small text-secondary mb-0">5GB~100GB 상한 내에서 오래 안 연 임시 캐시부터 자동 정리.</p>
           </div>
         </div>
       </div>
@@ -1467,54 +1543,50 @@
 </section>
 
 <!-- ===================================================================== -->
-<!-- CHAPTER 04: MULTI-SERVER BIDIRECTIONAL SYNC                           -->
+<!-- SECTION 07: MULTI-SERVER BIDIRECTIONAL SYNC                           -->
 <!-- ===================================================================== -->
 <section id="multisync" class="jdf-sec jdf-sec-sky">
   <div class="container">
-    <div class="row g-4 g-lg-5 align-items-center mb-5">
+    <div class="row g-4 g-lg-5 align-items-center mb-4">
       <div class="col-lg-6">
         <div class="jdf-frame">
           <img src="/assets/img/visuals/feat_03_multisync.jpg" alt="맥1 윈도우1 맥2 다중 서버 양방향 동기화" loading="lazy" />
         </div>
       </div>
       <div class="col-lg-6">
-        <span class="jdf-eyebrow" style="background: #ede9fe; color: #6d28d9;">CHAPTER 04 · MULTI-SERVER TOPOLOGY</span>
-        <h2 class="jdf-title text-dark">맥1 ⇄ 윈도우1 ⇄ 맥2.<br />여러 대의 내 컴퓨터를 하나의 거대한 클라우드로</h2>
-        <p class="jdf-story-lead mb-3">
-          집에는 오래된 Intel Mac, 작업실에는 대용량 Windows 11 PC, 사무실에는 Apple Silicon Mac mini를 두고 계신가요?
-          JinyDrive는 단일 서버에 머물지 않고 <strong>여러 대의 서버를 동시에 연결·마운트</strong>하고,
-          지정한 폴더 쌍을 <strong>30초 주기의 경량 델타 엔진</strong>으로 양방향(<code>⇄</code>) 또는 단방향 백업(<code>→</code>) 동기화합니다.
+        <span class="jdf-eyebrow" style="background: #ede9fe; color: #6d28d9;">DIFFERENCE 05 · MULTI-SERVER SYNC</span>
+        <h2 class="jdf-title text-dark">단일 NAS 한계를 넘어,<br />맥1 ⇄ 윈도우1 ⇄ 맥2 동시 연결·자동 동기화</h2>
+        <p class="jdf-brief mb-2">
+          집·작업실·사무실의 여러 서버를 동시에 마운트하고 30초마다 변경분만 교차 동기화합니다.
+          macOS(NFD)와 Windows(NFC) 간 한글 자모 분리 충돌도 자동 차단합니다.
         </p>
-        <p class="text-secondary small mb-3" style="line-height: 1.75;">
-          집에서 밤늦게 작업하고 저장해 둔 영상·문서가 다음 날 아침 사무실 서버에 이미 복제되어 있습니다.
-          특히 macOS와 Windows를 섞어 쓸 때 가장 골치 아픈 <strong>한글 자모 분리(NFD vs NFC)</strong>와 OS별 금지 문자까지
-          전송 엔진 내부에서 자동으로 정규화하여 중복 파일 폭탄을 원천 차단합니다.
-        </p>
-        <a href="/ko/server/#multi-server" class="btn btn-outline-dark rounded-pill px-4">멀티 서버 아키텍처 보기 →</a>
+        <div class="jdf-diff-strip">
+          <div class="jdf-diff-old"><strong>기존 방식:</strong> 기기마다 따로 백업 · 한글 파일 중복 복제</div>
+          <div class="jdf-diff-new"><strong>JinyDrive:</strong> 30초 양방향/단방향 동기화 · NFC 자동 정규화</div>
+        </div>
       </div>
     </div>
 
-    <!-- 4 Unique 2D Cards -->
     <div class="row g-3">
       <div class="col-sm-6 col-lg-3">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_multisync_flow.jpg" alt="멀티 서버 30초 자동 동기화 흐름" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_multisync_flow.jpg" alt="30초 주기 교차 동기화 흐름" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">30초 주기 교차 동기화</div>
-            <p class="small text-secondary mb-0">서버 간 메타데이터 리비전만 초경량 비교해 변경분만 즉시 복제합니다.</p>
+            <div class="fw-bold small text-dark mb-1">30초 교차 델타 동기화</div>
+            <p class="small text-secondary mb-0">리비전 메타데이터만 경량 비교해 변경분 즉시 복제.</p>
           </div>
         </div>
       </div>
       <div class="col-sm-6 col-lg-3">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_sync_modes_compare.jpg" alt="양방향 동기화 vs 단방향 백업 비교" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_sync_modes_compare.jpg" alt="양방향 동기화 vs 단방향 백업" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">양방향(⇄) · 단방향(→) 선택</div>
-            <p class="small text-secondary mb-0">협업 프로젝트는 양방향 동기화, 원본 아카이브는 단방향 안전 백업으로 폴더별 맞춤 설정.</p>
+            <div class="fw-bold small text-dark mb-1">양방향(⇄) · 단방향(→)</div>
+            <p class="small text-secondary mb-0">협업은 양방향, 원본 아카이브는 단방향 백업으로 지정.</p>
           </div>
         </div>
       </div>
@@ -1524,19 +1596,19 @@
             <img src="/assets/img/visuals/2d/2d_nfc_unicode_filter.jpg" alt="한글 NFC 유니코드 정규화 필터" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">한글 NFC 유니코드 자동 정규화</div>
-            <p class="small text-secondary mb-0">macOS(NFD)와 Windows(NFC) 간 <code>보고서.pdf</code>가 두 개로 복제되는 고질병을 근본 해결합니다.</p>
+            <div class="fw-bold small text-dark mb-1">한글 NFC 자동 정규화</div>
+            <p class="small text-secondary mb-0">macOS·Windows 간 한글 자모 분리 충돌 원천 해결.</p>
           </div>
         </div>
       </div>
       <div class="col-sm-6 col-lg-3">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_sha256_zero_skip.jpg" alt="SHA-256 동일 해시 제로 전송 스킵" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_sha256_zero_skip.jpg" alt="SHA-256 동일 해시 제로 스킵" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">SHA-256 멱등성 제로 스킵</div>
-            <p class="small text-secondary mb-0">내용이 동일한 파일은 메타데이터만 맞추고 네트워크 전송량 0바이트로 건너뜁니다.</p>
+            <div class="fw-bold small text-dark mb-1">SHA-256 제로 전송 스킵</div>
+            <p class="small text-secondary mb-0">내용이 같은 파일은 네트워크 전송 0바이트로 통과.</p>
           </div>
         </div>
       </div>
@@ -1545,73 +1617,73 @@
 </section>
 
 <!-- ===================================================================== -->
-<!-- CHAPTER 05: QUIC + TLS 1.3 DEEP DIVE (DARK CINEMA BAND)               -->
+<!-- SECTION 08: QUIC + TLS 1.3 TRANSPORT (DARK CINEMA BAND)               -->
 <!-- ===================================================================== -->
 <section id="quic-tls" class="jdf-sec jdf-sec-dark">
   <div class="container">
-    <div class="row g-4 g-lg-5 align-items-center mb-5">
+    <div class="row g-4 g-lg-5 align-items-center">
       <div class="col-lg-6 order-lg-2">
         <div class="jdf-frame">
-          <img src="/assets/img/visuals/feat_04_zerotrust_security.jpg" alt="QUIC TLS 1.3 및 Ed25519 제로트러스트 보안 방패" loading="lazy" />
+          <img src="/assets/img/visuals/feat_04_zerotrust_security.jpg" alt="QUIC TLS 1.3 제로트러스트 전송" loading="lazy" />
         </div>
       </div>
       <div class="col-lg-6 order-lg-1">
-        <span class="jdf-eyebrow" style="background: rgba(56, 189, 248, 0.16); color: #7dd3fc;">CHAPTER 05 · QUIC + TLS 1.3 ZERO-TRUST</span>
-        <h2 class="jdf-title text-white">QUIC + TLS 1.3 심층 해부.<br />왜 기존 SMB·FTP보다 압도적으로 빠르고 안전할까요?</h2>
-        <p class="jdf-story-lead mb-3">
-          네트워크 드라이브를 써보신 분이라면 <strong>"작은 파일 1,000개 복사할 때 멈춘 듯 느려지는 SMB"</strong>,
-          <strong>"노트북 덮개를 열 때마다 연결이 끊기는 답답함"</strong>, <strong>"카페 Wi-Fi에서 내 파일이 털릴까 불안한 마음"</strong>을 잘 아실 겁니다.
-          JinyDrive는 처음부터 차세대 웹 표준인 <strong>QUIC + TLS 1.3 (ALPN <code>jinydrive-v1</code>, 단일 포트 <code>24860</code>)</strong> 위로 프로토콜을 바닥부터 설계했습니다.
+        <span class="jdf-eyebrow" style="background: rgba(56, 189, 248, 0.16); color: #7dd3fc;">DIFFERENCE 06 · QUIC + TLS 1.3</span>
+        <h2 class="jdf-title text-white">느린 SMB/FTP 대신,<br />QUIC + TLS 1.3 차세대 고속 프로토콜</h2>
+        <p class="jdf-brief mb-2">
+          단일 포트 <code>24860</code>(ALPN <code>jinydrive-v1</code>)에서 HTTP/3 기반 QUIC 다중 스트림과 강제 TLS 1.3 암호화를 결합했습니다.
         </p>
-        <div class="row g-3 mt-1">
-          <div class="col-sm-6">
-            <div class="jdf-point-dark">
-              <div class="fw-bold small text-info mb-1">⚡ QUIC — 차세대 고속 전송 엔진</div>
-              <p class="small text-white-50 mb-0">HTTP/3의 기반인 UDP 다중 스트림 전송입니다. 한 파일에서 패킷 손실이 생겨도 다른 파일 전송이 멈추지 않으며(HoL Blocking 제거), Wi-Fi ↔ 5G 전환 시에도 연결 ID를 유지해 끊김 없이 이어받습니다.</p>
-            </div>
-          </div>
-          <div class="col-sm-6">
-            <div class="jdf-point-dark">
-              <div class="fw-bold small text-warning mb-1">🔒 TLS 1.3 — 타협 없는 최신 암호화</div>
-              <p class="small text-white-50 mb-0">QUIC 핸드셰이크에 내장된 AEAD 암호화 + 서버 인증서 지문 핀닝으로 공용 Wi-Fi 도청과 중간자 공격(MITM)을 원천 차단하며, 평문(HTTP/비암호화) 다운그레이드를 영구 금지합니다.</p>
-            </div>
-          </div>
+        <div class="jdf-diff-strip">
+          <div class="jdf-diff-old"><strong>기존 SMB/TCP:</strong> 소파일 다량 복사 시 병목 · Wi-Fi 전환 시 끊김</div>
+          <div class="jdf-diff-new"><strong>QUIC + TLS 1.3:</strong> 병렬 다중 스트림 · Wi-Fi↔5G 즉시 이어받기</div>
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- 4 Unique 2D Dark Deep-Dive Cards -->
+<!-- ===================================================================== -->
+<!-- SECTION 09: ZERO-TRUST SECURITY DEEP CARDS (SPLIT FROM #QUIC-TLS)     -->
+<!-- ===================================================================== -->
+<section id="zero-trust" class="jdf-sec jdf-sec-dark" style="border-top: 1px solid rgba(148, 163, 184, 0.16); padding-top: 3.4rem;">
+  <div class="container">
+    <div class="text-center mx-auto mb-4" style="max-width: 700px;">
+      <span class="jdf-eyebrow" style="background: rgba(251, 191, 36, 0.16); color: #fcd34d;">SECURITY DETAILS · ZERO POPUP</span>
+      <h2 class="jdf-title text-white">키체인 암호 팝업 없는 Zero-Trust 4중 방어</h2>
+      <p class="jdf-brief mb-0">평문 다운그레이드를 영구 금지하고, 모든 요청을 기기 고유 키로 검증합니다.</p>
+    </div>
+
     <div class="row g-3 mb-4">
       <div class="col-sm-6 col-lg-3">
         <div class="jdf-mini-card-dark">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_smb_vs_quic_compare.jpg" alt="기존 SMB vs JinyDrive QUIC 속도 비교" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_smb_vs_quic_compare.jpg" alt="SMB 대비 QUIC 다중 파일 전송 속도" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-white mb-1">SMB 대비 압도적 다중 파일 처리</div>
-            <p class="small text-white-50 mb-0">수천 개 소스코드·사진을 병렬 스트림으로 한꺼번에 밀어 넣어 LAN 대역폭을 끝까지 활용합니다.</p>
+            <div class="fw-bold small text-white mb-1">SMB 대비 고속 다중 전송</div>
+            <p class="small text-white-50 mb-0">수천 개 소스코드·사진을 병렬 스트림으로 한꺼번에 처리.</p>
           </div>
         </div>
       </div>
       <div class="col-sm-6 col-lg-3">
         <div class="jdf-mini-card-dark">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_quic_streams.jpg" alt="QUIC 다중 독립 스트림 및 0-RTT 재연결" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_quic_streams.jpg" alt="QUIC 독립 스트림 및 절전 복구" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-white mb-1">독립 스트림 &amp; 절전 즉시 복구</div>
-            <p class="small text-white-50 mb-0">대용량 4K 영상을 내려받는 도중에도 문서 목록 조회와 작은 파일 저장이 전혀 버벅이지 않습니다.</p>
+            <div class="fw-bold small text-white mb-1">독립 스트림 &amp; 0-RTT 복구</div>
+            <p class="small text-white-50 mb-0">4K 영상 다운로드 중에도 문서 탐색이 버벅이지 않음.</p>
           </div>
         </div>
       </div>
       <div class="col-sm-6 col-lg-3">
         <div class="jdf-mini-card-dark">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_ed25519_nonce_replay.jpg" alt="Ed25519 요청별 전자서명 및 리플레이 공격 방어" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_ed25519_nonce_replay.jpg" alt="Ed25519 서명 및 리플레이 공격 방어" loading="lazy" />
           </div>
           <div class="p-3">
             <div class="fw-bold small text-white mb-1">Ed25519 서명 · 리플레이 방어</div>
-            <p class="small text-white-50 mb-0">모든 RPC 요청에 기기 고유 Ed25519 서명, ±60초 타임스탬프, 2분 Nonce 검증과 IDOR 차단을 강제합니다.</p>
+            <p class="small text-white-50 mb-0">요청마다 서명 · ±60초 타임스탬프 · 2분 Nonce 강제.</p>
           </div>
         </div>
       </div>
@@ -1622,30 +1694,27 @@
           </div>
           <div class="p-3">
             <div class="fw-bold small text-white mb-1">무팝업 격리 TLS 키 저장소</div>
-            <p class="small text-white-50 mb-0">macOS 키체인 비밀번호 팝업 지옥을 없앤 앱 전용 격리 저장소와 Windows DPAPI 보호를 적용했습니다.</p>
+            <p class="small text-white-50 mb-0">macOS 키체인 암호 팝업 지옥 제거 · Windows DPAPI 암호화.</p>
           </div>
         </div>
       </div>
     </div>
 
     <div class="text-center">
-      <a href="/ko/server/#zero-trust" class="btn btn-outline-info rounded-pill px-4">Zero-Trust 보안 아키텍처 상세 보기 →</a>
+      <a href="/ko/server/#zero-trust" class="btn btn-outline-info rounded-pill px-4">Zero-Trust 보안 아키텍처 보기 →</a>
     </div>
   </div>
 </section>
 
 <!-- ===================================================================== -->
-<!-- CHAPTER 06: 60-SECOND PIN/QR PAIRING & GRANULAR ACL                   -->
+<!-- SECTION 10: 60-SECOND PIN/QR PAIRING & GRANULAR ACL                   -->
 <!-- ===================================================================== -->
 <section id="pairing-acl" class="jdf-sec jdf-sec-white">
   <div class="container">
-    <div class="text-center mx-auto mb-5" style="max-width: 760px;">
-      <span class="jdf-eyebrow" style="background: #fce7f3; color: #be185d;">CHAPTER 06 · 60-SECOND PAIRING &amp; ACL</span>
-      <h2 class="jdf-title text-dark">복잡한 계정·비밀번호 대신 6자리 PIN과 QR.<br />분실한 기기는 클릭 한 번으로 즉시 차단</h2>
-      <p class="jdf-story-lead mb-0">
-        IP 주소 외우기, 계정 생성, 방화벽 예외 검색은 모두 과거의 방식입니다.
-        JinyDrive는 서버에서 <strong>120초 뒤 자동 폐기되는 일회용 6자리 PIN 또는 QR 코드</strong>를 띄우고, 클라이언트에서 입력·스캔하는 것만으로 암호화 키 교환이 끝납니다.
-      </p>
+    <div class="text-center mx-auto mb-4" style="max-width: 720px;">
+      <span class="jdf-eyebrow" style="background: #fce7f3; color: #be185d;">DIFFERENCE 07 · 60-SECOND PAIRING &amp; ACL</span>
+      <h2 class="jdf-title text-dark">계정·IP 입력 대신 6자리 PIN · QR.<br />분실 기기는 클릭 1회로 즉시 차단</h2>
+      <p class="jdf-brief mb-0">mDNS 자동 탐색 + 120초 일회용 PIN으로 연결하고, 기기×폴더 권한을 실시간 제어합니다.</p>
     </div>
 
     <div class="row g-4">
@@ -1654,40 +1723,34 @@
           <div class="jdf-mini-img">
             <img src="/assets/img/visuals/2d/2d_pairing_pin_qr.jpg" alt="6자리 PIN 및 QR 코드 60초 페어링" loading="lazy" />
           </div>
-          <div class="p-4">
-            <span class="badge rounded-pill text-bg-primary mb-2">STEP 1 · 60초 연결</span>
-            <h3 class="h5 fw-bold text-dark mb-2">일회용 6자리 PIN · QR 코드 페어링</h3>
-            <p class="small text-secondary mb-0" style="line-height: 1.68;">
-              mDNS로 같은 네트워크의 서버를 자동 탐색하고, 120초 유효한 일회용 PIN을 입력하면 Ed25519 공개키와 TLS 지문이 자동 바인딩됩니다.
-            </p>
+          <div class="p-3">
+            <span class="badge rounded-pill text-bg-primary mb-2">STEP 1 · 60초 페어링</span>
+            <h3 class="h6 fw-bold text-dark mb-1">120초 일회용 PIN · QR 코드</h3>
+            <p class="small text-secondary mb-0">IP 외우기 없이 PIN 입력만으로 Ed25519 키·인증서 지문 자동 결합.</p>
           </div>
         </div>
       </div>
       <div class="col-md-4">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_acl_matrix.jpg" alt="기기별 공유 폴더 세밀 ACL 권한 매트릭스" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_acl_matrix.jpg" alt="기기별 공유 폴더 세밀 ACL 권한" loading="lazy" />
           </div>
-          <div class="p-4">
-            <span class="badge rounded-pill text-bg-success mb-2">STEP 2 · 폴더별 권한</span>
-            <h3 class="h5 fw-bold text-dark mb-2">기기 × 공유 폴더 세밀 권한(ACL)</h3>
-            <p class="small text-secondary mb-0" style="line-height: 1.68;">
-              내 맥북에는 전체 폴더 <code>읽기/쓰기</code>, 아이패드에는 강의 자료만 <code>읽기 전용</code>, 가족 폰에는 사진 폴더만 허용하도록 드롭다운으로 즉시 제어합니다.
-            </p>
+          <div class="p-3">
+            <span class="badge rounded-pill text-bg-success mb-2">STEP 2 · 폴더별 ACL</span>
+            <h3 class="h6 fw-bold text-dark mb-1">읽기/쓰기 · 읽기 전용 · 차단</h3>
+            <p class="small text-secondary mb-0">내 맥북은 전체 쓰기, 가족·외주 기기는 지정 폴더만 허용.</p>
           </div>
         </div>
       </div>
       <div class="col-md-4">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_revoked_remote_wipe.jpg" alt="연결 회수 시 클라이언트 즉각 차단 및 연결 삭제" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_revoked_remote_wipe.jpg" alt="회수 시 즉시 차단 및 클라이언트 연결 삭제" loading="lazy" />
           </div>
-          <div class="p-4">
+          <div class="p-3">
             <span class="badge rounded-pill text-bg-danger mb-2">STEP 3 · 원격 즉시 차단</span>
-            <h3 class="h5 fw-bold text-dark mb-2">회수(<code>REVOKED</code>) 즉시 연결 삭제</h3>
-            <p class="small text-secondary mb-0" style="line-height: 1.68;">
-              노트북을 분실했거나 외주 협업이 끝났을 때 서버에서 <strong>회수</strong>를 누르면 해당 기기의 모든 세션이 밀리초 만에 차단되고 클라이언트 목록에서도 자동 제거됩니다.
-            </p>
+            <h3 class="h6 fw-bold text-dark mb-1">회수(<code>REVOKED</code>) 즉시 삭제</h3>
+            <p class="small text-secondary mb-0">분실 기기 회수 즉시 세션을 끊고 클라이언트 연결 목록도 자동 제거.</p>
           </div>
         </div>
       </div>
@@ -1696,28 +1759,26 @@
 </section>
 
 <!-- ===================================================================== -->
-<!-- CHAPTER 07: EXTERNAL SSD PROTECTION & 3-LAYER LOSSLESS GUARD          -->
+<!-- SECTION 11: EXTERNAL SSD PROTECTION & 3-LAYER LOSSLESS GUARD          -->
 <!-- ===================================================================== -->
 <section id="storage" class="jdf-sec jdf-sec-amber">
   <div class="container">
-    <div class="row g-4 g-lg-5 align-items-center mb-5">
+    <div class="row g-4 g-lg-5 align-items-center mb-4">
       <div class="col-lg-6">
         <div class="jdf-frame">
           <img src="/assets/img/visuals/feat_05_external_ssd.jpg" alt="외장 NVMe SSD 분리 보호 및 무손실 안전 저장" loading="lazy" />
         </div>
       </div>
       <div class="col-lg-6">
-        <span class="jdf-eyebrow" style="background: #fef3c7; color: #b45309;">CHAPTER 07 · LOSSLESS STORAGE GUARD</span>
-        <h2 class="jdf-title text-dark">실수로 SSD 케이블이 빠져도,<br />두 곳에서 동시에 고쳐도 원본은 안전합니다</h2>
-        <p class="jdf-story-lead mb-3">
-          개인 클라우드에서 가장 무서운 사고는 "외장 하드가 잠깐 빠졌는데 동기화 앱이 폴더가 비었다고 착각해 다른 컴퓨터 파일까지 싹 지워버리는 참사"입니다.
-          JinyDrive는 데이터를 지키는 <strong>3중 무손실 안전장치</strong>를 코어 레벨에 내장했습니다.
+        <span class="jdf-eyebrow" style="background: #fef3c7; color: #b45309;">DIFFERENCE 08 · 3-LAYER LOSSLESS GUARD</span>
+        <h2 class="jdf-title text-dark">외장 SSD가 빠져도, 동시에 고쳐도.<br />데이터를 지키는 3중 안전장치</h2>
+        <p class="jdf-brief mb-2">
+          외장 드라이브 분리 시 "파일 0개" 오인 삭제 참사를 원천 차단하고, 삭제·충돌 사고까지 자동 방어합니다.
         </p>
-        <p class="text-secondary small mb-3" style="line-height: 1.75;">
-          외장 드라이브의 <code>Volume UUID</code>를 실시간 감시해 분리되는 순간 <code>OFFLINE_VOLUME</code> 잠금을 걸고,
-          삭제 명령은 30일간 <code>.jinydrive_trash</code> 안전 금고에 격리하며, 동시 수정 충돌은 덮어쓰지 않고 사본으로 분기합니다.
-        </p>
-        <a href="/ko/start/server/03-%EA%B3%B5%EC%9C%A0%ED%8F%B4%EB%8D%94-%EC%99%B8%EC%9E%A5%EB%94%94%EC%8A%A4%ED%81%AC%EB%B3%B4%ED%98%B8.html" class="btn btn-outline-dark rounded-pill px-4">외장 디스크 보호 가이드 →</a>
+        <div class="jdf-diff-strip">
+          <div class="jdf-diff-old"><strong>기존 동기화:</strong> USB 뽑힘 → 빈 폴더 인식 → 전체 삭제 사고</div>
+          <div class="jdf-diff-new"><strong>JinyDrive:</strong> Volume UUID 감시 → 즉시 <code>OFFLINE_VOLUME</code> 동결</div>
+        </div>
       </div>
     </div>
 
@@ -1728,8 +1789,8 @@
             <img src="/assets/img/visuals/2d/2d_external_ssd.jpg" alt="외장 SSD 분리 시 OFFLINE_VOLUME 보호" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">안전장치 1 · <code>OFFLINE_VOLUME</code> 잠금</div>
-            <p class="small text-secondary mb-0">외장 NVMe/USB 케이블이 빠지면 즉시 읽기/삭제 전파를 동결하고, 다시 꽂으면 별도 재설정 없이 자동 복구됩니다.</p>
+            <div class="fw-bold small text-dark mb-1">1. <code>OFFLINE_VOLUME</code> 보호</div>
+            <p class="small text-secondary mb-0">케이블 분리 즉시 삭제 전파 동결, 재연결 시 자동 복구.</p>
           </div>
         </div>
       </div>
@@ -1739,19 +1800,19 @@
             <img src="/assets/img/visuals/2d/2d_trash_vault.jpg" alt="30일 안전 삭제 금고 및 자동 GC" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">안전장치 2 · 30일 <code>.jinydrive_trash</code> 금고</div>
-            <p class="small text-secondary mb-0">원격 기기에서 실수로 삭제해도 서버에서 즉시 파기하지 않고 30일간 보관하며, 만료분만 30분 주기 GC로 정리합니다.</p>
+            <div class="fw-bold small text-dark mb-1">2. 30일 <code>.jinydrive_trash</code> 금고</div>
+            <p class="small text-secondary mb-0">실수로 삭제해도 30일간 서버 금고에 보관 후 30분 주기 GC.</p>
           </div>
         </div>
       </div>
       <div class="col-md-4">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/2d/2d_conflict_branch.jpg" alt="Optimistic Locking 동시 편집 충돌 사본 분기" loading="lazy" />
+            <img src="/assets/img/visuals/2d/2d_conflict_branch.jpg" alt="동시 편집 충돌 사본 분기" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">안전장치 3 · Optimistic Locking 충돌 분기</div>
-            <p class="small text-secondary mb-0">같은 문서를 맥북과 윈도우에서 동시에 고쳐도 덮어쓰지 않고 <code>파일명 (충돌 사본 - 기기명 시각)</code>으로 양쪽 모두 지킵니다.</p>
+            <div class="fw-bold small text-dark mb-1">3. Optimistic Locking 충돌 분기</div>
+            <p class="small text-secondary mb-0">동시 수정 시 덮어쓰지 않고 충돌 사본으로 양쪽 모두 보존.</p>
           </div>
         </div>
       </div>
@@ -1760,84 +1821,75 @@
 </section>
 
 <!-- ===================================================================== -->
-<!-- CHAPTER 08: 5-PLATFORM NATIVE ECOSYSTEM & ENGINE RELIABILITY          -->
+<!-- SECTION 12: 5-PLATFORM NATIVE ECOSYSTEM                               -->
 <!-- ===================================================================== -->
 <section id="cross-platform" class="jdf-sec jdf-sec-white">
   <div class="container">
-    <div class="text-center mx-auto mb-5" style="max-width: 780px;">
-      <span class="jdf-eyebrow" style="background: #e0f2fe; color: #0369a1;">CHAPTER 08 · 5-PLATFORM NATIVE ECOSYSTEM</span>
-      <h2 class="jdf-title text-dark">구형 Intel Mac부터 최신 M4, Windows ARM64, 모바일 UX까지.<br />웹 래퍼 없는 100% 네이티브 엔진</h2>
-      <p class="jdf-story-lead mb-0">
-        Electron이나 무거운 크로스플랫폼 웹뷰 대신 각 운영체제의 네이티브 언어와 프레임워크로 직접 구현해 메모리 점유율을 극도로 낮추고 반응 속도를 끌어올렸습니다.
-      </p>
+    <div class="text-center mx-auto mb-4" style="max-width: 720px;">
+      <span class="jdf-eyebrow" style="background: #e0f2fe; color: #0369a1;">DIFFERENCE 09 · 100% NATIVE ENGINE</span>
+      <h2 class="jdf-title text-dark">웹 래퍼 없는 5대 OS 네이티브 속도.<br />구형 Intel Mac도 서버로 재활용</h2>
+      <p class="jdf-brief mb-0">각 OS 네이티브 언어로 직접 구현해 메모리 점유율은 낮추고 대용량 전송 안정성은 극대화했습니다.</p>
     </div>
 
-    <div class="row g-4 mb-4">
+    <div class="row g-3 mb-3">
       <div class="col-lg-4">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/doc_macos_universal.jpg" alt="macOS Intel 및 Apple Silicon Universal 앱" loading="lazy" />
+            <img src="/assets/img/visuals/doc_macos_universal.jpg" alt="macOS Intel 및 Apple Silicon Universal" loading="lazy" />
           </div>
-          <div class="p-4">
-            <span class="badge rounded-pill text-bg-dark mb-2">macOS UNIVERSAL</span>
-            <h3 class="h5 fw-bold text-dark mb-2">구형 Intel Mac도 새 생명을 얻습니다</h3>
-            <p class="small text-secondary mb-0" style="line-height: 1.66;">
-              단일 Universal Binary로 Intel Mac과 Apple Silicon(M1~M4)을 모두 네이티브 지원합니다. 서랍 속 구형 Intel 맥북·맥 미니를 저전력 개인 클라우드 서버로 재활용해 보세요.
-            </p>
+          <div class="p-3">
+            <span class="badge rounded-pill text-bg-dark mb-1">macOS UNIVERSAL</span>
+            <h3 class="h6 fw-bold text-dark mb-1">Intel · Apple Silicon 단일 앱</h3>
+            <p class="small text-secondary mb-0">구형 Intel Mac을 저전력 서버로, M1~M4 맥북을 클라이언트로.</p>
           </div>
         </div>
       </div>
       <div class="col-lg-4">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/platform_windows_dual.jpg" alt="Windows Microsoft Store 및 독립 설치판" loading="lazy" />
+            <img src="/assets/img/visuals/platform_windows_dual.jpg" alt="Windows Store 및 독립 설치판" loading="lazy" />
           </div>
-          <div class="p-4">
-            <span class="badge rounded-pill text-bg-primary mb-2">WINDOWS x64 · ARM64</span>
-            <h3 class="h5 fw-bold text-dark mb-2">Microsoft Store + 독립형 / Portable ZIP</h3>
-            <p class="small text-secondary mb-0" style="line-height: 1.66;">
-              개인용은 Microsoft Store(MSIX)로 자동 업데이트를 받고, 사내 폐쇄망·오프라인 PC나 USB 이동식 환경은 독립형 <code>Setup.exe</code>와 무설치 <code>Portable ZIP</code>으로 바로 실행합니다.
-            </p>
+          <div class="p-3">
+            <span class="badge rounded-pill text-bg-primary mb-1">WINDOWS x64 · ARM64</span>
+            <h3 class="h6 fw-bold text-dark mb-1">Store(MSIX) + 독립 Setup / ZIP</h3>
+            <p class="small text-secondary mb-0">자동 업데이트 스토어판과 폐쇄망·USB용 무설치 포터블 동시 제공.</p>
           </div>
         </div>
       </div>
       <div class="col-lg-4">
         <div class="jdf-mini-card">
           <div class="jdf-mini-img">
-            <img src="/assets/img/visuals/platform_mobile_devices.jpg" alt="iPhone, iPad, Android 모바일 클라이언트" loading="lazy" />
+            <img src="/assets/img/visuals/platform_mobile_devices.jpg" alt="iOS, iPadOS, Android 모바일 클라이언트" loading="lazy" />
           </div>
-          <div class="p-4">
-            <span class="badge rounded-pill text-bg-success mb-2">iOS · iPadOS · Android</span>
-            <h3 class="h5 fw-bold text-dark mb-2">주머니 속 테라바이트 스트리밍 &amp; 사진 백업</h3>
-            <p class="small text-secondary mb-0" style="line-height: 1.66;">
-              iPad에서 Split View로 서버 PDF에 바로 필기하고, 집에 돌아와 Wi-Fi에 붙으면 스마트폰으로 찍은 원본 사진·동영상이 내 서버로 자동 백업됩니다.
-            </p>
+          <div class="p-3">
+            <span class="badge rounded-pill text-bg-success mb-1">iOS · iPadOS · Android</span>
+            <h3 class="h6 fw-bold text-dark mb-1">모바일 스트리밍 &amp; 사진 자동 백업</h3>
+            <p class="small text-secondary mb-0">Apple 파일 앱 통합, Wi-Fi 복귀 시 원본 사진·영상 자동 업로드.</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 2 Engine Reliability Highlights -->
     <div class="row g-3">
       <div class="col-md-6">
         <div class="jdf-mini-card d-flex flex-column flex-sm-row align-items-stretch">
-          <div style="flex: 0 0 42%; min-height: 160px; overflow: hidden;">
-            <img src="/assets/img/visuals/2d/2d_fsevents_realtime_watch.jpg" alt="FSEvents 실시간 파일 변경 감지 및 디바운스" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
+          <div style="flex: 0 0 38%; min-height: 130px; overflow: hidden;">
+            <img src="/assets/img/visuals/2d/2d_fsevents_realtime_watch.jpg" alt="FSEvents 실시간 감시" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
           </div>
           <div class="p-3 d-flex flex-column justify-content-center">
-            <div class="fw-bold small text-dark mb-1">실시간 FSEvents / ReadDirectoryChanges 감시</div>
-            <p class="small text-secondary mb-0">폴더를 주기적으로 스캔해 배터리를 낭비하지 않고, OS 커널 파일 변경 이벤트를 디바운스 처리해 저장 즉시 다른 기기에 알립니다.</p>
+            <div class="fw-bold small text-dark mb-1">커널 FSEvents 실시간 감시</div>
+            <p class="small text-secondary mb-0">주기 스캔 배터리 낭비 없이 저장 즉시 변경 이벤트를 전파.</p>
           </div>
         </div>
       </div>
       <div class="col-md-6">
         <div class="jdf-mini-card d-flex flex-column flex-sm-row align-items-stretch">
-          <div style="flex: 0 0 42%; min-height: 160px; overflow: hidden;">
-            <img src="/assets/img/visuals/2d/2d_atomic_chunk_upload.jpg" alt="원자적 청크 업로드 및 손상 방지" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
+          <div style="flex: 0 0 38%; min-height: 130px; overflow: hidden;">
+            <img src="/assets/img/visuals/2d/2d_atomic_chunk_upload.jpg" alt="원자적 청크 업로드" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
           </div>
           <div class="p-3 d-flex flex-column justify-content-center">
-            <div class="fw-bold small text-dark mb-1">원자적(Atomic) 청크 업로드 &amp; 깨짐 방지</div>
-            <p class="small text-secondary mb-0">10GB 영상 전송 도중 와이파이가 끊겨도 임시 스테이징 영역에서 검증 후 원자적으로 교체하므로 깨진 반쪽짜리 파일이 절대 남지 않습니다.</p>
+            <div class="fw-bold small text-dark mb-1">원자적(Atomic) 청크 업로드</div>
+            <p class="small text-secondary mb-0">10GB 전송 중 끊겨도 깨진 반쪽 파일이 절대 남지 않음.</p>
           </div>
         </div>
       </div>
@@ -1846,32 +1898,27 @@
 </section>
 
 <!-- ===================================================================== -->
-<!-- CHAPTER 09: 4 REAL-WORLD USE CASE SCENARIOS                           -->
+<!-- SECTION 13: 4 REAL-WORLD BEFORE -> AFTER SCENARIOS                    -->
 <!-- ===================================================================== -->
 <section id="scenarios" class="jdf-sec jdf-sec-slate">
   <div class="container">
-    <div class="text-center mx-auto mb-5" style="max-width: 760px;">
-      <span class="jdf-eyebrow" style="background: #dbeafe; color: #1d4ed8;">CHAPTER 09 · REAL-WORLD STORIES</span>
-      <h2 class="jdf-title text-dark">"내 일상에서는 이렇게 씁니다"<br />사용자 유형별 실전 활용 시나리오 4선</h2>
-      <p class="jdf-story-lead mb-0">
-        JinyDrive는 단순한 기능 나열이 아니라, 실제 창작자·개발자·가족·소규모 팀이 매일 겪는 저장공간과 동기화 고민을 해결하기 위해 만들어졌습니다.
-      </p>
+    <div class="text-center mx-auto mb-4" style="max-width: 700px;">
+      <span class="jdf-eyebrow" style="background: #dbeafe; color: #1d4ed8;">REAL-WORLD DIFFERENCE · BEFORE &amp; AFTER</span>
+      <h2 class="jdf-title text-dark">일상에서 체감하는 4가지 변화</h2>
+      <p class="jdf-brief mb-0">창작자·개발자·가족·소규모 팀이 기존 방식에서 JinyDrive로 바꿨을 때의 차이입니다.</p>
     </div>
 
-    <div class="row g-4">
+    <div class="row g-3">
       <div class="col-md-6">
         <div class="jdf-scenario-card">
           <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="fw-bold text-primary small">🎬 SCENARIO 01 · 영상 편집자 &amp; 포토그래퍼</span>
-            <span class="badge rounded-pill text-bg-light border text-secondary">Server Basic / Pro</span>
+            <span class="fw-bold text-primary small">🎬 영상 편집자 · 포토그래퍼</span>
+            <span class="badge rounded-pill text-bg-light border text-secondary">Basic / Pro</span>
           </div>
-          <h3 class="h5 fw-bold text-dark mb-2">작업실 8TB 외장 SSD를 카페 맥북에서 그대로 편집</h3>
-          <p class="small text-secondary mb-3" style="line-height: 1.68;">
-            작업실 데스크톱에 8TB NVMe SSD를 꽂아 JinyDrive Server로 공유해 둡니다. 외근 전 편집할 프로젝트 폴더만 <strong>「7일 오프라인 유지」</strong>로 핀 고정해 카페로 나가고, 작업이 끝나면 자동 동기화 후 일주일 뒤 맥북 용량이 알아서 비워집니다.
-          </p>
+          <h3 class="h6 fw-bold text-dark mb-2">작업실 8TB SSD를 카페 맥북에서 7일 오프라인 편집</h3>
           <div class="jdf-before-after">
-            <div class="text-muted mb-1"><strong>Before:</strong> 외장 하드를 매번 들고 다니다 분실 위험 + 2TB 클라우드 월 구독료 부담</div>
-            <div class="text-dark"><strong>After:</strong> 작업실 원본은 안전하게 두고, 필요한 프로젝트만 기한 한정 로컬 편집</div>
+            <div class="text-muted mb-1"><strong>기존:</strong> 외장 하드 휴대 분실 위험 + 매월 클라우드 용량 구독</div>
+            <div class="text-dark"><strong>JinyDrive:</strong> 필요한 프로젝트만 7일 로컬 복사본 편집 후 자동 회수</div>
           </div>
         </div>
       </div>
@@ -1879,16 +1926,13 @@
       <div class="col-md-6">
         <div class="jdf-scenario-card">
           <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="fw-bold text-indigo small" style="color: #6d28d9;">💻 SCENARIO 02 · 개발자 · 멀티 OS 파워유저</span>
-            <span class="badge rounded-pill text-bg-light border text-secondary">Server Pro / Lifetime</span>
+            <span class="fw-bold small" style="color: #6d28d9;">💻 개발자 · 멀티 OS 사용자</span>
+            <span class="badge rounded-pill text-bg-light border text-secondary">Pro / Lifetime</span>
           </div>
-          <h3 class="h5 fw-bold text-dark mb-2">집 Mac + 사무실 Windows + 출장 노트북 30초 동기화</h3>
-          <p class="small text-secondary mb-3" style="line-height: 1.68;">
-            집 Intel Mac과 사무실 Windows 11을 모두 JinyDrive Server로 켜두고, 디자인 에셋·연구 논문·강의 자료 폴더를 <strong>양방향 멀티 서버 동기화</strong>로 묶습니다. 한글 파일명이 깨지지 않고, 두 컴퓨터 어느 쪽에 앉아도 항상 최신 상태입니다.
-          </p>
+          <h3 class="h6 fw-bold text-dark mb-2">집 Mac ⇄ 사무실 Windows 11 30초 양방향 동기화</h3>
           <div class="jdf-before-after">
-            <div class="text-muted mb-1"><strong>Before:</strong> Git에 넣기 애매한 대용량 바이너리·PDF를 USB나 메신저로 수동 전송</div>
-            <div class="text-dark"><strong>After:</strong> Finder·탐색기 사이드바에서 맥1 ⇄ 윈도우1 실시간 자동 동기화</div>
+            <div class="text-muted mb-1"><strong>기존:</strong> 삼바 마운트 끊김 · 한글 자모 분리 · 대용량 수동 전송</div>
+            <div class="text-dark"><strong>JinyDrive:</strong> OS 공유 설정 없이 양쪽 컴퓨터 항상 최신 유지</div>
           </div>
         </div>
       </div>
@@ -1896,16 +1940,13 @@
       <div class="col-md-6">
         <div class="jdf-scenario-card">
           <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="fw-bold text-success small">👨‍👩‍👧‍👦 SCENARIO 03 · 가족 홈 클라우드</span>
-            <span class="badge rounded-pill text-bg-success">클라이언트 1대 영구 무료</span>
+            <span class="fw-bold text-success small">👨‍👩‍👧‍👦 가족 홈 클라우드</span>
+            <span class="badge rounded-pill text-bg-success">1대 영구 무료</span>
           </div>
-          <h3 class="h5 fw-bold text-dark mb-2">가족 4명의 스마트폰 사진·영상, 월 구독료 없이 자동 백업</h3>
-          <p class="small text-secondary mb-3" style="line-height: 1.68;">
-            거실에 둔 PC 또는 Mac 1대에 JinyDrive Server를 켜고 가족 구성원별 폴더 ACL을 분리합니다. 가족 모두 <strong>서버 1대 연결 영구 무료 클라이언트</strong>를 스마트폰에 설치하면, 집에 들어올 때마다 아이 사진과 4K 영상이 원본 그대로 차곡차곡 저장됩니다.
-          </p>
+          <h3 class="h6 fw-bold text-dark mb-2">가족 4명 스마트폰 사진, 월 구독료 없이 자동 백업</h3>
           <div class="jdf-before-after">
-            <div class="text-muted mb-1"><strong>Before:</strong> 매년 늘어나는 가족용 iCloud/Google One 요금과 용량 부족 경고</div>
-            <div class="text-dark"><strong>After:</strong> 내 집 디스크에 무제한 원본 보관 + 가족 간 사생활 완벽 분리(ACL)</div>
+            <div class="text-muted mb-1"><strong>기존:</strong> 가족용 클라우드 월 요금 누적 + 용량 부족 경고</div>
+            <div class="text-dark"><strong>JinyDrive:</strong> 거실 PC 1대로 무제한 원본 보관 + 가족별 폴더 ACL 분리</div>
           </div>
         </div>
       </div>
@@ -1913,16 +1954,13 @@
       <div class="col-md-6">
         <div class="jdf-scenario-card">
           <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="fw-bold text-warning small" style="color: #b45309;">🏢 SCENARIO 04 · 소규모 스튜디오 · 디자인 팀</span>
-            <span class="badge rounded-pill text-bg-dark">Server Pro + Client Multi</span>
+            <span class="fw-bold small" style="color: #b45309;">🏢 소규모 스튜디오 · 팀</span>
+            <span class="badge rounded-pill text-bg-dark">Pro + Multi</span>
           </div>
-          <h3 class="h5 fw-bold text-dark mb-2">외주·팀원별 권한 분리 &amp; 프로젝트 종료 즉시 회수</h3>
-          <p class="small text-secondary mb-3" style="line-height: 1.68;">
-            외부 퍼블릭 클라우드에 민감한 클라이언트 원본을 올리지 않고, 사내 서버 폴더별로 팀원·외주 인력에게 필요한 권한만 6자리 PIN으로 부여합니다. 계약이 종료되면 GUI에서 <strong>회수(<code>REVOKED</code>)</strong>를 눌러 즉시 접근을 차단합니다.
-          </p>
+          <h3 class="h6 fw-bold text-dark mb-2">팀원·외주 권한 분리 &amp; 종료 즉시 원클릭 회수</h3>
           <div class="jdf-before-after">
-            <div class="text-muted mb-1"><strong>Before:</strong> 인원별 Seat 과금 폭증 + 외부 링크 유출 통제 불가</div>
-            <div class="text-dark"><strong>After:</strong> 사내 하드웨어 기반 Zero-Trust 보관 + 활동 로그 감사 및 즉시 차단</div>
+            <div class="text-muted mb-1"><strong>기존:</strong> 인원별 Seat 과금 폭증 + 외부 공유 링크 통제 불가</div>
+            <div class="text-dark"><strong>JinyDrive:</strong> 사내 디스크 Zero-Trust 보관 + 계약 종료 즉시 <code>REVOKED</code></div>
           </div>
         </div>
       </div>
@@ -1931,16 +1969,14 @@
 </section>
 
 <!-- ===================================================================== -->
-<!-- CHAPTER 10: COMPARISON TABLE & CLOSING CTA BAND                       -->
+<!-- SECTION 14: SIDE-BY-SIDE COMPARISON TABLE & CTA                       -->
 <!-- ===================================================================== -->
 <section id="compare" class="jdf-sec jdf-sec-white">
   <div class="container">
-    <div class="text-center mx-auto mb-4" style="max-width: 760px;">
-      <span class="jdf-eyebrow" style="background: #eef2ff; color: #3730a3;">CHAPTER 10 · SIDE-BY-SIDE COMPARISON</span>
-      <h2 class="jdf-title text-dark">공용 클라우드 vs 전통 NAS vs JinyDrive</h2>
-      <p class="jdf-story-lead mb-0">
-        왜 많은 사용자가 월간 스토리지 구독과 복잡한 NAS 대신 JinyDrive로 정착하는지 한눈에 비교해 보세요.
-      </p>
+    <div class="text-center mx-auto mb-4" style="max-width: 720px;">
+      <span class="jdf-eyebrow" style="background: #eef2ff; color: #3730a3;">SUMMARY · SIDE-BY-SIDE</span>
+      <h2 class="jdf-title text-dark">공용 클라우드 vs 삼바·NFS vs JinyDrive</h2>
+      <p class="jdf-brief mb-0">핵심 차이점을 표 한 장으로 정리했습니다.</p>
     </div>
 
     <div class="table-responsive jdf-compare-table mb-5">
@@ -1948,80 +1984,78 @@
         <thead>
           <tr>
             <th style="width: 22%;">비교 항목</th>
-            <th style="width: 24%;">공용 클라우드<br /><span class="fw-normal small text-white-50">iCloud · Google Drive · Dropbox</span></th>
-            <th style="width: 24%;">전통 NAS / SMB<br /><span class="fw-normal small text-white-50">Synology · TrueNAS · Docker</span></th>
+            <th style="width: 24%;">공용 클라우드<br /><span class="fw-normal small text-white-50">iCloud · Google Drive · OneDrive</span></th>
+            <th style="width: 24%;">삼바(SMB) · NFS · 전통 NAS<br /><span class="fw-normal small text-white-50">OS 네트워크 공유 · Docker</span></th>
             <th style="width: 30%; background: #1d4ed8;">JinyDrive<br /><span class="fw-normal small text-info">내 Mac · Windows 네이티브 클라우드</span></th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="fw-bold text-dark">초기 설치 · 운영 난이도</td>
-            <td class="text-secondary">쉬움 (계정 가입)</td>
-            <td class="text-secondary">높음 (전용 장비 구매 · 포트포워딩 · CLI)</td>
-            <td class="col-jd">매우 쉬움 (6탭 GUI 원클릭 · CLI 0회 · 기존 PC 활용)</td>
+            <td class="fw-bold text-dark">서버 중단 · 절전 시 안정성</td>
+            <td class="text-secondary">오프라인 캐시 (클라우드 종속)</td>
+            <td class="text-secondary">서버 중단 즉시 연결 끊김 · 작업 불가</td>
+            <td class="col-jd">클라이언트에 로컬 복사본 유지 → 서버 꺼져도 안정적 작업 후 자동 재동기화</td>
           </tr>
           <tr>
-            <td class="fw-bold text-dark">대용량(4~16TB) 유지 비용</td>
-            <td class="text-secondary">매월 수만~수십만 원 영구 구독</td>
-            <td class="text-secondary">초기 NAS 본체 + 하드 수십~백만 원</td>
-            <td class="col-jd">보유 PC + 외장 SSD 그대로 활용 (연 $0~$29.99 / 평생 $79.99)</td>
+            <td class="fw-bold text-dark">OS 네트워크 공유 폴더</td>
+            <td class="text-secondary">불필요</td>
+            <td class="text-secondary">OS 파일 공유 · SMB/NFS · IP 수동 설정</td>
+            <td class="col-jd">OS 공유 폴더 사용 안 함 · 6자리 PIN/QR 60초 연결</td>
           </tr>
           <tr>
-            <td class="fw-bold text-dark">클라이언트 비용</td>
-            <td class="text-secondary">용량 초과 시 전원 유료</td>
-            <td class="text-secondary">무료이나 외부 접속 설정 복잡</td>
-            <td class="col-jd">서버 1대 연결 5대 OS 영구 무료 ($0) · 다중 서버만 확장</td>
+            <td class="fw-bold text-dark">서버 설치 · 실행 난이도</td>
+            <td class="text-secondary">외부 서버 (계정 가입)</td>
+            <td class="text-secondary">높음 (포트포워딩 · CLI · Docker)</td>
+            <td class="col-jd">매우 쉬움 (간단한 앱 설치 · 6탭 GUI 원클릭 실행)</td>
           </tr>
           <tr>
-            <td class="fw-bold text-dark">OS 탐색기 통합 &amp; 속도</td>
-            <td class="text-secondary">인터넷 대역폭 제한 · 클라우드 경유</td>
-            <td class="text-secondary">SMB 다중 소파일 지연 · 절전 시 끊김</td>
-            <td class="col-jd">Finder/탐색기 공식 API + QUIC LAN 기가비트 풀스피드</td>
+            <td class="fw-bold text-dark">탐색기 통합 &amp; 전송 속도</td>
+            <td class="text-secondary">인터넷 대역폭 제한</td>
+            <td class="text-secondary">불안정한 네트워크 드라이브 · SMB 지연</td>
+            <td class="col-jd">클라우드 드라이브처럼 Finder·탐색기 통합 + QUIC LAN 풀스피드</td>
           </tr>
           <tr>
             <td class="fw-bold text-dark">기간 지정 오프라인 유지</td>
-            <td class="text-secondary">영구 유지/해제만 수동 가능</td>
+            <td class="text-secondary">영구 유지/수동 해제만</td>
             <td class="text-secondary">미지원 또는 제한적</td>
-            <td class="col-jd">1~365일 만료 지정 + 만료 시 자동 SSD 용량 회수</td>
+            <td class="col-jd">1~365일 만료 지정 + 만료 시 SSD 자동 회수</td>
           </tr>
           <tr>
-            <td class="fw-bold text-dark">외장 SSD 분리 보호</td>
-            <td class="text-secondary">해당 없음</td>
-            <td class="text-secondary">USB 분리 시 동기화 오류 위험</td>
-            <td class="col-jd">Volume UUID 감시로 <code>OFFLINE_VOLUME</code> 즉시 동결 보호</td>
+            <td class="fw-bold text-dark">대용량(4~16TB) 비용</td>
+            <td class="text-secondary">매월 고정 구독료 부담</td>
+            <td class="text-secondary">초기 NAS 본체 + 하드 고비용</td>
+            <td class="col-jd">보유 PC·외장 SSD 활용 (클라이언트 1대 영구 무료 · 서버 연 $0~$29.99)</td>
           </tr>
           <tr>
-            <td class="fw-bold text-dark">데이터 프라이버시</td>
-            <td class="text-secondary">외부 빅테크 서버에 원본 보관</td>
-            <td class="text-secondary">로컬 보관 (보안 설정 직접 책임)</td>
-            <td class="col-jd">100% 내 디스크 보관 + 강제 TLS 1.3 · Ed25519 제로트러스트</td>
+            <td class="fw-bold text-dark">외장 SSD 보호 &amp; 보안</td>
+            <td class="text-secondary">외부 빅테크 서버 보관</td>
+            <td class="text-secondary">분리 시 삭제 사고 · 보안 수동 관리</td>
+            <td class="col-jd">100% 내 디스크 · <code>OFFLINE_VOLUME</code> 보호 · 강제 TLS 1.3 · Ed25519</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <!-- Closing CTA Band -->
     <div class="jdf-cta-band text-center">
       <div class="d-inline-flex align-items-center gap-3 mb-3 px-3 py-2 rounded-pill" style="background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(125, 211, 252, 0.3);">
         <img src="/assets/img/jinydrive_server_icon.png?v=3" alt="JinyDrive Server" width="36" height="36" style="border-radius: 9px;" />
         <span style="color: #7dd3fc; font-weight: 800;">⇄</span>
         <img src="/assets/img/jinydrive_icon.png?v=3" alt="JinyDrive Client" width="36" height="36" style="border-radius: 9px;" />
-        <span class="small fw-semibold text-white">30일 무카드 Pro 무료 체험 · 1대 서버 클라이언트 영구 무료</span>
+        <span class="small fw-semibold text-white">30일 무카드 Pro 체험 · 1대 서버 클라이언트 영구 무료</span>
       </div>
-      <h2 class="h2 fw-bold text-white mb-2">지금 보유한 Mac · Windows로 3분 만에 시작해 보세요</h2>
-      <p class="mx-auto mb-4" style="color: #cbd5e1; max-width: 640px;">
-        신용카드 등록 없이 30일간 Server Pro의 멀티 서버 동기화와 무제한 기능을 체험하고,
-        내 환경에 딱 맞는 Free · Basic · Pro · 평생 구매 플랜을 선택할 수 있습니다.
+      <h2 class="h3 fw-bold text-white mb-2">지금 보유한 Mac · Windows로 3분 만에 시작해 보세요</h2>
+      <p class="mx-auto mb-4 small" style="color: #cbd5e1; max-width: 580px;">
+        어려운 삼바·NFS 설정 없이, 지금 쓰는 컴퓨터를 가장 안정적인 개인 클라우드 드라이브로 바꿔 보세요.
       </p>
       <div class="d-flex flex-wrap justify-content-center gap-2">
         <a href="/ko/download.html" class="btn btn-lg rounded-pill px-4 fw-bold" style="background: linear-gradient(135deg, #38bdf8, #7dd3fc); color: #0f172a; border: none;">
           다운로드 센터 이동 ↓
         </a>
         <a href="/ko/pricing.html" class="btn btn-lg btn-outline-light rounded-pill px-4">
-          가격 정책 자세히 보기 →
+          가격 정책 보기 →
         </a>
         <a href="/ko/start/" class="btn btn-lg btn-outline-info rounded-pill px-4">
-          사용자 매뉴얼 읽기
+          사용자 매뉴얼
         </a>
       </div>
     </div>

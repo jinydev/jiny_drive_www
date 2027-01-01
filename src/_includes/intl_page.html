@@ -106,7 +106,30 @@
     </div>
   </section>
 
+  {% if h.beyond_smb %}
   <section class="jdi-section">
+    <div class="container">
+      <div class="text-center mx-auto mb-4" style="max-width:760px;">
+        <div class="jdi-kicker">{{ h.beyond_smb.kicker }}</div>
+        <h2>{{ h.beyond_smb.title }}</h2>
+        <p class="jdi-sublead mx-auto mb-0">{{ h.beyond_smb.desc }}</p>
+      </div>
+      <div class="row g-4">
+        {% for card in h.beyond_smb.cards %}
+        <div class="col-lg-4">
+          <div class="jdi-card">
+            <span class="jdi-badge-green mb-2">{{ card.tag }}</span>
+            <h3 class="h5 fw-bold text-dark mt-1 mb-2">{{ card.title }}</h3>
+            <p class="small text-secondary mb-0" style="line-height:1.68;">{{ card.desc }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="jdi-section jdi-section-alt">
     <div class="container">
       <div class="jdi-kicker">{{ h.highlights_kicker }}</div>
       <h2>{{ h.highlights_title }}</h2>

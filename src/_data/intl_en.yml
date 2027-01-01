@@ -120,6 +120,20 @@ home:
   - macOS Finder Locations (Apple File Provider) + ~/JinyDrive
   - Windows Explorer Cloud Files API (1MB on-demand hydration)
   - iOS/iPadOS Files app & Android SAF + Wi-Fi photo backup
+  beyond_smb:
+    kicker: BEYOND SAMBA · NFS · OS SHARED FOLDERS
+    title: Why JinyDrive Instead of Complex Samba or NFS?
+    desc: No brittle network mounts, no OS file-sharing permissions, and uninterrupted work even if your server goes offline.
+    cards:
+    - tag: 01 · RESILIENT WHEN SERVER STOPS
+      title: Unlike Samba/NFS, Clients Always Keep Local Copies
+      desc: With traditional Samba (SMB) or NFS, the moment your server sleeps or reboots, Finder/Explorer freezes and work stops. JinyDrive keeps safe local copies on your client so you keep working smoothly and auto-sync when the server returns.
+    - tag: 02 · NO OS NETWORK SHARES
+      title: Zero OS Shared Folder Configuration Needed
+      desc: Never touch macOS File Sharing, Windows Network Shared Folders, smb:// IP paths, or workgroup credential errors. Pair devices securely in 60 seconds using only a 6-digit PIN or QR code.
+    - tag: 03 · SIMPLE INSTALL · CLOUD UX
+      title: One-Click Server & Native Cloud Drive Integration
+      desc: Install JinyDrive Server like a normal app and click Start. On every client, it integrates directly into Finder and Windows Explorer just like iCloud Drive or OneDrive.
 feature:
   badge: ARCHITECTURE & CAPABILITIES
   title: Six Core Technologies Behind JinyDrive

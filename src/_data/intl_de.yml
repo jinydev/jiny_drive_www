@@ -120,6 +120,20 @@ home:
   - macOS Finder-Seitenleiste (File Provider) + ~/JinyDrive
   - Windows Explorer Cloud Files API (On-Demand-Streaming)
   - iOS/iPadOS Dateien-App & Android SAF Foto-Backup
+  beyond_smb:
+    kicker: BESSER ALS SAMBA · NFS · OS-FREIGABEN
+    title: Warum JinyDrive statt kompliziertem Samba oder NFS?
+    desc: Keine anfälligen Netzlaufwerke, keine OS-Freigabeeinstellungen – stabil wie ein Cloud-Drive.
+    cards:
+    - tag: 01 · STABIL AUCH OHNE SERVER
+      title: 'Anders als Samba/NFS: Lokale Kopien auf dem Client'
+      desc: Bei Samba (SMB) oder NFS bricht die Arbeit sofort ab, sobald der Server schläft oder stoppt. JinyDrive hält lokale Kopien auf dem Client bereit, sodass Sie unterbrechungsfrei weiterarbeiten und später automatisch synchronisieren.
+    - tag: 02 · KEINE OS-NETZWERKFREIGABEN
+      title: Einfach nutzbar ohne OS-Freigabeordner
+      desc: Kein macOS-Dateifreigabe-Setup, keine Windows-Netzwerkordner, kein smb://-Gefummel. Ein 6-stelliger PIN oder QR-Code genügt für die sichere Verbindung.
+    - tag: 03 · EINFACHE INSTALLATION · CLOUD-UX
+      title: Server per Klick starten & nativ im Finder/Explorer nutzen
+      desc: Einfach wie eine normale App installieren und starten – auf jedem Client integriert sich JinyDrive direkt in Finder und Windows-Explorer wie iCloud oder OneDrive.
 feature:
   badge: ARCHITEKTUR & FUNKTIONEN
   title: Die sechs Kerntechnologien von JinyDrive
