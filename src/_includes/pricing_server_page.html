@@ -310,19 +310,19 @@
           <div class="row g-3">
             <div class="col-md-6">
               <div class="jdps-bundle-card is-gold d-flex flex-column">
-                <div class="small fw-bold text-warning mb-1">SINGLE OS · 가장 인기</div>
-                <h3 class="h5 fw-bold text-white mb-2">Pro 평생회원 (단일 OS)</h3>
+                <div class="small fw-bold text-warning mb-1">POLAR DIRECT · macOS + Windows 공용</div>
+                <h3 class="h5 fw-bold text-white mb-2">Pro 평생회원 (Polar 직구)</h3>
                 <div class="d-flex align-items-baseline gap-2 mb-1">
                   <span class="fw-bold text-white" style="font-size: 2.1rem; line-height: 1;">$79.99</span>
                   <span class="small text-white-50">1회 결제</span>
                 </div>
-                <div class="small text-white-50 mb-3">약 ₩109,000 · macOS 또는 Windows</div>
+                <div class="small text-warning mb-3">₩119,000 · 플랫폼 구분 없음 (Mac/Win 공용)</div>
                 <ul class="list-unstyled small text-white-50 mb-4 flex-grow-1">
-                  <li class="mb-1">• Mac App Store / Microsoft Store / 독립형 선택</li>
-                  <li class="mb-1">• 동일 OS 계정 또는 최대 2대 서버 활성화</li>
-                  <li>• Pro 전체 기능 + 오프라인 영구 검증</li>
+                  <li class="mb-1">• <strong>하나의 <code>JDSP-</code> 키로 macOS · Windows 공용</strong></li>
+                  <li class="mb-1">• 독립 설치판(DMG / EXE) 즉시 영구 인증</li>
+                  <li>• Polar 고객 포털에서 기기 교체·이전 지원</li>
                 </ul>
-                <a href="{{ '/ko/download.html' | relative_url }}" class="btn jdps-btn-gold rounded-pill py-2 w-100">평생회원 시작하기 →</a>
+                <a href="{{ site.data.stores.standalone.server.polar_checkout_url }}" target="_blank" rel="noopener" class="btn jdps-btn-gold rounded-pill py-2 w-100">🔑 Polar에서 평생 구매 ↗</a>
               </div>
             </div>
 
@@ -351,6 +351,9 @@
           </div>
         </div>
       </div>
+    </div>
+    <div class="mt-4">
+      {% include polar_license_guide.html %}
     </div>
   </div>
 </section>

@@ -218,18 +218,18 @@
           <h3 class="h4 fw-bold text-dark mb-1">Client Multi-Server 평생</h3>
           <div class="d-flex align-items-baseline gap-2 mb-1">
             <span class="jdpc-price">$19.99</span>
-            <span class="small text-secondary">1회 결제 (약 ₩27,000)</span>
+            <span class="small text-secondary">1회 결제 · ₩29,000</span>
           </div>
-          <p class="small text-secondary mb-0">연간 2년 비용으로 다중 서버 클라이언트를 평생 소유</p>
+          <p class="small text-secondary mb-0">macOS + Windows 공용 · 최대 5대 기기 평생 사용</p>
           <ul class="jdpc-list">
             <li><span>✅</span><span><strong>Client Multi-Server 모든 기능 영구 잠금 해제</strong></span></li>
-            <li><span>✅</span><span><strong>자동 갱신 · 추가 구독료 0원</strong></span></li>
+            <li><span>✅</span><span><strong>플랫폼 무관 <code>JDCM-</code> 키로 Mac · Windows 최대 5대 활성화</strong></span></li>
             <li><span>✅</span><span>본사·지사·집·작업실 서버 <strong>대수 제한 없이 동시 마운트</strong></span></li>
             <li><span>✅</span><span>서버 간 양방향(⇄) · 단방향(→) 30초 자동 동기화 규칙 제어</span></li>
-            <li><span>✅</span><span>완전 오프라인 LAN 환경에서도 영구 로컬 라이선스 검증</span></li>
+            <li><span>✅</span><span>Polar 고객 포털에서 영수증 및 기기 교체 자유 관리</span></li>
             <li><span>✅</span><span>팀·기업 대량 기기 도입 시 볼륨 할인 (<a href="mailto:support@jiny.app" class="fw-semibold">문의</a>)</span></li>
           </ul>
-          <a href="{{ '/ko/download.html' | relative_url }}" class="btn btn-primary rounded-pill py-2 fw-bold">평생 다중 서버 시작하기 →</a>
+          <a href="{{ site.data.stores.standalone.client.polar_checkout_url }}" target="_blank" rel="noopener" class="btn btn-primary rounded-pill py-2 fw-bold">🔑 Polar에서 평생 구매 (₩29,000) ↗</a>
         </div>
       </div>
     </div>
@@ -241,6 +241,9 @@
         별도 중복 부담 없이 멀티 서버 30초 양방향 동기화와 기업용 ACL 환경을 통합 관리할 수 있습니다.
       </div>
       <a href="{{ '/ko/pricing-server.html' | relative_url }}" class="btn btn-sm btn-outline-dark rounded-pill px-3 fw-semibold flex-shrink-0">서버용 요금제 보기 →</a>
+    </div>
+    <div class="mt-4">
+      {% include polar_license_guide.html %}
     </div>
   </div>
 </section>

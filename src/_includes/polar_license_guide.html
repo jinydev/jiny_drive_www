@@ -1,0 +1,344 @@
+{%- assign decoded_url = page.url | url_decode -%}
+{%- assign first_seg = decoded_url | split: '/' | slice: 1 | first -%}
+{%- assign site_lang = "en" -%}
+{%- assign lang_prefix = "" -%}
+{%- if first_seg == "ko" or first_seg == "jp" or first_seg == "fr" or first_seg == "de" or first_seg == "es" or first_seg == "zh" -%}
+  {%- assign site_lang = first_seg -%}
+  {%- assign lang_prefix = "/" | append: first_seg -%}
+{%- endif -%}
+{%- assign sd = site.data.stores.standalone -%}
+{%- assign srv = sd.server -%}
+{%- assign cli = sd.client -%}
+
+{%- if site_lang == "ko" -%}
+  {%- assign p_kicker = "POLAR.SH DIRECT PURCHASE · 구독 없는 평생 라이선스 · MACOS & WINDOWS 공용" -%}
+  {%- assign p_title = "Polar.sh 평생 라이선스 소개 및 구매·인증 방법" -%}
+  {%- assign p_desc = "독립 설치판(Standalone)은 구독제 없이 Polar.sh(글로벌 MoR)에서 단 1회 결제로 평생 소유하는 방식입니다. 발급된 키는 macOS와 Windows 플랫폼을 구분하지 않고 공용으로 사용할 수 있습니다." -%}
+  {%- assign p_portal = "Polar 고객 포털 (키 재조회 · 영수증 · 기기 관리) ↗" -%}
+  {%- assign p_srv_tag = "서버용 평생 사용권 · 1대 서버 (Mac/Win 공용)" -%}
+  {%- assign p_srv_title = "👑 JinyDrive Server 평생 라이선스" -%}
+  {%- assign p_srv_desc = "공유 폴더·연결 기기 무제한, 세밀 ACL, 맞춤 만료(1~365일), 헤드리스 CLI, v1.x 업데이트 평생 포함 · Prefix: JDSP-" -%}
+  {%- assign p_srv_btn = "🔑 Polar에서 Server 평생 구매 ↗" -%}
+  {%- assign p_cli_tag = "클라이언트 평생 사용권 · 최대 5대 기기 (Mac/Win 공용)" -%}
+  {%- assign p_cli_title = "👑 JinyDrive Client Multi-Server 평생" -%}
+  {%- assign p_cli_desc = "서버 1대는 영구 무료! 2대 이상 무제한 서버 동시 마운트, 서버 간 교차 복사, 30초 자동 동기화 · Prefix: JDCM-" -%}
+  {%- assign p_cli_btn = "🔑 Polar에서 Client 평생 구매 ↗" -%}
+  {%- assign p_steps_title = "Polar 평생 라이선스 구매 및 앱 인증 4단계" -%}
+  {%- assign s1_t = "독립 설치판 설치 & 30일 무료 체험" -%}
+  {%- assign s1_d = "다운로드 센터에서 macOS(.dmg) 또는 Windows 독립 설치판을 내려받아 카드 등록 없이 30일간 무료 체험합니다." -%}
+  {%- assign s2_t = "Polar.sh 1회 결제 (USD / KRW)" -%}
+  {%- assign s2_d = "위 구매 버튼으로 Polar 결제 페이지에서 원화(₩) 또는 달러($)로 1회 결제합니다. 세금·영수증이 자동 발행됩니다." -%}
+  {%- assign s3_t = "라이선스 키 즉시 발급 (JDSP- / JDCM-)" -%}
+  {%- assign s3_d = "결제 완료 화면과 이메일, Polar 고객 포털에서 플랫폼 무관 평생 라이선스 키가 즉시 발급됩니다." -%}
+  {%- assign s4_t = "앱 좌측 하단 배지 클릭 → 키 입력 인증" -%}
+  {%- assign s4_d = "독립 실행 앱 좌측 사이드바 하단의 구독/라이선스 배지를 눌러 키를 입력하면 즉시 영구 활성화됩니다. 기기 교체 시 앱 또는 포털에서 자유롭게 해제·이전할 수 있습니다." -%}
+  {%- assign p_note = "안내: 앱스토어(Mac App Store · Microsoft Store) 버전은 스토어 인앱결제 전용이며, 독립 실행 버전(DMG/EXE)은 라이선스 키 입력 전용입니다." -%}
+{%- elsif site_lang == "jp" -%}
+  {%- assign p_kicker = "POLAR.SH DIRECT PURCHASE · 買い切り永久ライセンス · MACOS & WINDOWS 共通" -%}
+  {%- assign p_title = "Polar.sh 永久ライセンスのご案内と購入・認証手順" -%}
+  {%- assign p_desc = "スタンドアロン版はサブスクリプション不要で、Polar.sh（グローバルMoR）での1回買い切り永久ライセンス専用です。発行されたキーは macOS・Windows 共通で利用できます。" -%}
+  {%- assign p_portal = "Polar カスタマーポータル（キー確認・領収書・端末管理） ↗" -%}
+  {%- assign p_srv_tag = "サーバー永久ライセンス · 1台 (Mac/Win 共通)" -%}
+  {%- assign p_srv_title = "👑 JinyDrive Server 永久ライセンス" -%}
+  {%- assign p_srv_desc = "共有フォルダ・端末無制限、詳細ACL、カスタム期限、CLIデーモン、v1.xアップデート永久含 · Prefix: JDSP-" -%}
+  {%- assign p_srv_btn = "🔑 PolarでServer永久版を購入 ↗" -%}
+  {%- assign p_cli_tag = "クライアント永久ライセンス · 最大5台 (Mac/Win 共通)" -%}
+  {%- assign p_cli_title = "👑 JinyDrive Client Multi-Server 永久版" -%}
+  {%- assign p_cli_desc = "1台接続は永久無料。2台以上の無制限サーバー同時マウント・30秒自動同期に対応 · Prefix: JDCM-" -%}
+  {%- assign p_cli_btn = "🔑 PolarでClient永久版を購入 ↗" -%}
+  {%- assign p_steps_title = "Polar.sh 購入からアプリ認証までの4ステップ" -%}
+  {%- assign s1_t = "スタンドアロン版をインストール＆30日無料体験" -%}
+  {%- assign s1_d = "macOS(.dmg) または Windows 独立版をインストールし、カード登録なしで30日間体験します。" -%}
+  {%- assign s2_t = "Polar.sh で1回払い決済 (USD / KRW)" -%}
+  {%- assign s2_d = "上の購入ボタンからPolar決済ページへ進み、1回払いで完了します（請求書・税務自動処理）。" -%}
+  {%- assign s3_t = "ライセンスキー即時発行 (JDSP- / JDCM-)" -%}
+  {%- assign s3_d = "決済完了画面・メール・PolarポータルにOS共通の永久キーが即座に表示されます。" -%}
+  {%- assign s4_t = "アプリ左下バッジ → キー入力で永久有効化" -%}
+  {%- assign s4_d = "アプリ左下のライセンス表示をクリックしキーを貼り付けて認証します。機種変更時はいつでも解除・移行可能です。" -%}
+  {%- assign p_note = "補足：App Store / Microsoft Store版はストア内課金専用、スタンドアロン版はライセンスキー認証専用です。" -%}
+{%- elsif site_lang == "zh" -%}
+  {%- assign p_kicker = "POLAR.SH 官方直购 · 一次性买断终身授权 · MACOS & WINDOWS 通用" -%}
+  {%- assign p_title = "Polar.sh 终身许可证介绍与购买激活指南" -%}
+  {%- assign p_desc = "独立安装版（Standalone）无需订阅，仅通过 Polar.sh（全球 MoR 支付平台）一次买断永久使用。同一个密钥同时支持 macOS 与 Windows 跨平台激活。" -%}
+  {%- assign p_portal = "Polar 客户门户（查询密钥 · 发票 · 设备管理） ↗" -%}
+  {%- assign p_srv_tag = "服务器终身授权 · 1台服务器 (Mac/Win 通用)" -%}
+  {%- assign p_srv_title = "👑 JinyDrive Server 终身许可证" -%}
+  {%- assign p_srv_desc = "无限共享文件夹与设备、精细 ACL、自定义到期、CLI 后台服务及 v1.x 永久更新 · 前缀: JDSP-" -%}
+  {%- assign p_srv_btn = "🔑 前往 Polar 购买 Server 终身版 ↗" -%}
+  {%- assign p_cli_tag = "客户端终身授权 · 最多 5 台设备 (Mac/Win 通用)" -%}
+  {%- assign p_cli_title = "👑 JinyDrive Client Multi-Server 终身版" -%}
+  {%- assign p_cli_desc = "单服务器永久免费！买断即可无限多服务器同时挂载、跨服务器复制与 30 秒同步 · 前缀: JDCM-" -%}
+  {%- assign p_cli_btn = "🔑 前往 Polar 购买 Client 终身版 ↗" -%}
+  {%- assign p_steps_title = "Polar.sh 购买与激活 4 步流程" -%}
+  {%- assign s1_t = "下载独立版并开始 30 天免费试用" -%}
+  {%- assign s1_d = "从下载中心安装 macOS(.dmg) 或 Windows 独立版，无需绑卡即可试用 30 天。" -%}
+  {%- assign s2_t = "通过 Polar.sh 一次性付款 (USD / KRW)" -%}
+  {%- assign s2_d = "点击上方按钮进入 Polar 结账页，一次付款并自动开具税务发票。" -%}
+  {%- assign s3_t = "即时获取密钥 (JDSP- / JDCM-)" -%}
+  {%- assign s3_d = "支付完成后，页面、邮件与 Polar 客户门户将立即显示跨平台终身密钥。" -%}
+  {%- assign s4_t = "在应用左下角徽章输入密钥永久激活" -%}
+  {%- assign s4_d = "点击独立版左侧边栏底部的授权徽章，粘贴密钥并验证即可永久生效；换机时可随时解绑迁移。" -%}
+  {%- assign p_note = "说明：App Store / Microsoft Store 版本仅使用商店内购，独立安装版仅使用许可证密钥激活。" -%}
+{%- elsif site_lang == "de" -%}
+  {%- assign p_kicker = "POLAR.SH DIREKTKAUF · EINMALIGE LIFETIME-LIZENZ · MACOS & WINDOWS" -%}
+  {%- assign p_title = "Polar.sh Lifetime-Lizenz & Kaufanleitung" -%}
+  {%- assign p_desc = "Die Standalone-Edition nutzt kein Abo: Einmalige Zahlung über Polar.sh (Merchant of Record) mit dauerhafter Nutzung auf macOS und Windows mit demselben Schlüssel." -%}
+  {%- assign p_portal = "Polar Kundenportal (Schlüssel · Rechnung · Geräte) ↗" -%}
+  {%- assign p_srv_tag = "Server Lifetime · 1 Server (macOS & Windows)" -%}
+  {%- assign p_srv_title = "👑 JinyDrive Server Lifetime-Lizenz" -%}
+  {%- assign p_srv_desc = "Unbegrenzte Ordner & Geräte, feines ACL, CLI-Daemon und alle v1.x-Updates inklusive · Präfix: JDSP-" -%}
+  {%- assign p_srv_btn = "🔑 Server Lifetime über Polar kaufen ↗" -%}
+  {%- assign p_cli_tag = "Client Lifetime · bis zu 5 Geräte (macOS & Windows)" -%}
+  {%- assign p_cli_title = "👑 JinyDrive Client Multi-Server Lifetime" -%}
+  {%- assign p_cli_desc = "1 Server immer kostenlos. Unbegrenzte gleichzeitige Server, Cross-Copy & 30s-Sync · Präfix: JDCM-" -%}
+  {%- assign p_cli_btn = "🔑 Client Lifetime über Polar kaufen ↗" -%}
+  {%- assign p_steps_title = "In 4 Schritten kaufen & aktivieren" -%}
+  {%- assign s1_t = "Standalone installieren & 30 Tage testen" -%}
+  {%- assign s1_d = "Laden Sie das macOS(.dmg)- oder Windows-Paket herunter und testen Sie 30 Tage ohne Kreditkarte." -%}
+  {%- assign s2_t = "Einmalzahlung über Polar.sh (USD / KRW)" -%}
+  {%- assign s2_d = "Wählen Sie Server oder Client oben; Steuern und MwSt.-Rechnung werden automatisch erstellt." -%}
+  {%- assign s3_t = "Sofortiger Lizenzschlüssel (JDSP- / JDCM-)" -%}
+  {%- assign s3_d = "Ihr plattformübergreifender Schlüssel erscheint sofort nach dem Kauf, per E-Mail und im Polar-Portal." -%}
+  {%- assign s4_t = "Im App-Badge eingeben & dauerhaft freischalten" -%}
+  {%- assign s4_d = "Klicken Sie unten links in der App auf den Lizenz-Status, fügen Sie den Schlüssel ein und aktivieren Sie ihn." -%}
+  {%- assign p_note = "Hinweis: App-Store-Builds nutzen Store-In-App-Käufe; Standalone-Builds nutzen ausschließlich Lizenzschlüssel." -%}
+{%- elsif site_lang == "fr" -%}
+  {%- assign p_kicker = "ACHAT DIRECT POLAR.SH · LICENCE À VIE SANS ABONNEMENT · MACOS & WINDOWS" -%}
+  {%- assign p_title = "Licence à vie Polar.sh et guide d'achat" -%}
+  {%- assign p_desc = "L'édition autonome (Standalone) fonctionne sans abonnement : un paiement unique via Polar.sh (Merchant of Record) débloque à vie macOS et Windows avec la même clé." -%}
+  {%- assign p_portal = "Portail client Polar (Clés · Factures · Appareils) ↗" -%}
+  {%- assign p_srv_tag = "Serveur à vie · 1 serveur (macOS & Windows)" -%}
+  {%- assign p_srv_title = "👑 Licence à vie JinyDrive Server" -%}
+  {%- assign p_srv_desc = "Dossiers & appareils illimités, ACL granulaire, démon CLI et mises à jour v1.x incluses · Préfixe : JDSP-" -%}
+  {%- assign p_srv_btn = "🔑 Acheter Server à vie sur Polar ↗" -%}
+  {%- assign p_cli_tag = "Client à vie · jusqu'à 5 appareils (macOS & Windows)" -%}
+  {%- assign p_cli_title = "👑 JinyDrive Client Multi-Server à vie" -%}
+  {%- assign p_cli_desc = "1 serveur toujours gratuit. Multi-serveurs illimités, copie croisée et synchro 30 s · Préfixe : JDCM-" -%}
+  {%- assign p_cli_btn = "🔑 Acheter Client à vie sur Polar ↗" -%}
+  {%- assign p_steps_title = "Achat et activation en 4 étapes" -%}
+  {%- assign s1_t = "Installer l'édition autonome & essayer 30 jours" -%}
+  {%- assign s1_d = "Téléchargez l'installeur macOS (.dmg) ou Windows et essayez gratuitement pendant 30 jours sans carte." -%}
+  {%- assign s2_t = "Paiement unique sur Polar.sh (USD / KRW)" -%}
+  {%- assign s2_d = "Cliquez sur le bouton ci-dessus ; Polar gère automatiquement la TVA et la facture." -%}
+  {%- assign s3_t = "Clé délivrée instantanément (JDSP- / JDCM-)" -%}
+  {%- assign s3_d = "Votre clé multi-OS s'affiche aussitôt après paiement, par e-mail et sur le portail Polar." -%}
+  {%- assign s4_t = "Saisir la clé dans le badge en bas à gauche" -%}
+  {%- assign s4_d = "Cliquez sur le badge de licence dans la barre latérale de l'app et validez. Transfert d'appareil possible à tout moment." -%}
+  {%- assign p_note = "Note : les versions App Store utilisent l'achat intégré ; les versions autonomes utilisent uniquement les clés de licence." -%}
+{%- elsif site_lang == "es" -%}
+  {%- assign p_kicker = "COMPRA DIRECTA POLAR.SH · LICENCIA VITALICIA SIN SUSCRIPCIÓN · MACOS Y WINDOWS" -%}
+  {%- assign p_title = "Licencia vitalicia Polar.sh y cómo comprar" -%}
+  {%- assign p_desc = "La edición independiente (Standalone) no usa suscripciones: un único pago en Polar.sh (Merchant of Record) desbloquea de por vida macOS y Windows con la misma clave." -%}
+  {%- assign p_portal = "Portal de clientes Polar (Claves · Facturas · Dispositivos) ↗" -%}
+  {%- assign p_srv_tag = "Servidor vitalicio · 1 servidor (macOS y Windows)" -%}
+  {%- assign p_srv_title = "👑 Licencia vitalicia JinyDrive Server" -%}
+  {%- assign p_srv_desc = "Carpetas y dispositivos ilimitados, ACL granular, demonio CLI y actualizaciones v1.x · Prefijo: JDSP-" -%}
+  {%- assign p_srv_btn = "🔑 Comprar Server vitalicio en Polar ↗" -%}
+  {%- assign p_cli_tag = "Cliente vitalicio · hasta 5 dispositivos (macOS y Windows)" -%}
+  {%- assign p_cli_title = "👑 JinyDrive Client Multi-Server vitalicio" -%}
+  {%- assign p_cli_desc = "1 servidor siempre gratis. Múltiples servidores simultáneos, copia cruzada y sincronización 30 s · Prefijo: JDCM-" -%}
+  {%- assign p_cli_btn = "🔑 Comprar Client vitalicio en Polar ↗" -%}
+  {%- assign p_steps_title = "Compra y activación en 4 pasos" -%}
+  {%- assign s1_t = "Instala Standalone y prueba 30 días gratis" -%}
+  {%- assign s1_d = "Descarga el instalador de macOS (.dmg) o Windows y prueba todas las funciones 30 días sin tarjeta." -%}
+  {%- assign s2_t = "Pago único en Polar.sh (USD / KRW)" -%}
+  {%- assign s2_d = "Usa el botón de compra arriba; Polar gestiona impuestos y factura automáticamente." -%}
+  {%- assign s3_t = "Clave instantánea (JDSP- / JDCM-)" -%}
+  {%- assign s3_d = "Recibirás tu clave multiplataforma al instante en pantalla, por correo y en el portal de Polar." -%}
+  {%- assign s4_t = "Introduce la clave en la barra lateral de la app" -%}
+  {%- assign s4_d = "Haz clic en el indicador de licencia inferior izquierdo de la app y activa. Puedes liberar y transferir dispositivos en cualquier momento." -%}
+  {%- assign p_note = "Nota: las apps de App Store / Microsoft Store usan compras integradas; las versiones independientes solo usan claves de licencia." -%}
+{%- else -%}
+  {%- assign p_kicker = "POLAR.SH DIRECT PURCHASE · ONE-TIME LIFETIME LICENSE · MACOS & WINDOWS" -%}
+  {%- assign p_title = "Polar.sh Lifetime Licensing & How to Buy" -%}
+  {%- assign p_desc = "Standalone builds have zero subscriptions—pay once via Polar.sh (Merchant of Record) and own JinyDrive forever. Every key is cross-platform and works on both macOS and Windows." -%}
+  {%- assign p_portal = "Polar Customer Portal (Keys · Invoices · Devices) ↗" -%}
+  {%- assign p_srv_tag = "Server Lifetime · 1 Server (macOS & Windows)" -%}
+  {%- assign p_srv_title = "👑 JinyDrive Server Lifetime License" -%}
+  {%- assign p_srv_desc = "Unlimited shared folders & devices, granular ACL, custom expiry, headless CLI, and all v1.x updates · Prefix: JDSP-" -%}
+  {%- assign p_srv_btn = "🔑 Buy Server Lifetime on Polar ↗" -%}
+  {%- assign p_cli_tag = "Client Lifetime · Up to 5 Devices (macOS & Windows)" -%}
+  {%- assign p_cli_title = "👑 JinyDrive Client Multi-Server Lifetime" -%}
+  {%- assign p_cli_desc = "1 server is free forever. Unlock unlimited simultaneous servers, cross-server copy & 30s auto-sync · Prefix: JDCM-" -%}
+  {%- assign p_cli_btn = "🔑 Buy Client Lifetime on Polar ↗" -%}
+  {%- assign p_steps_title = "4 Simple Steps to Buy & Activate" -%}
+  {%- assign s1_t = "Install Standalone & Start 30-Day Free Trial" -%}
+  {%- assign s1_d = "Download the macOS (.dmg) or Windows standalone installer and evaluate all features for 30 days—no card required." -%}
+  {%- assign s2_t = "One-Time Checkout via Polar.sh (USD / KRW)" -%}
+  {%- assign s2_d = "Click a purchase button above. Polar.sh securely handles global cards, local taxes/VAT, and instant invoices." -%}
+  {%- assign s3_t = "Receive Your License Key Instantly (JDSP- / JDCM-)" -%}
+  {%- assign s3_d = "Your cross-platform lifetime key appears right on the confirmation screen, in your email, and in the Polar Customer Portal." -%}
+  {%- assign s4_t = "Click the Sidebar Badge → Enter Key to Activate" -%}
+  {%- assign s4_d = "Open the Standalone app, click the bottom-left license badge, paste your key, and activate. Deactivate anytime to move devices." -%}
+  {%- assign p_note = "Note: Mac App Store & Microsoft Store editions use native Store In-App Purchases, while Standalone editions use license keys only." -%}
+{%- endif -%}
+
+<style>
+.jd-polar-box {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 22px;
+  padding: 2rem;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, 0.22);
+}
+@media (max-width: 767.98px) {
+  .jd-polar-box { padding: 1.35rem 1.15rem; }
+}
+.jd-polar-sku {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.35rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.jd-polar-sku.is-featured {
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+  border: 2px solid #f59e0b;
+}
+.jd-polar-cta-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #0f172a !important;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-decoration: none !important;
+  box-shadow: 0 10px 20px -10px rgba(217, 119, 6, 0.55);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.jd-polar-cta-gold:hover { transform: translateY(-1px); filter: brightness(1.06); color: #0f172a !important; }
+.jd-polar-cta-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%);
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none !important;
+  box-shadow: 0 10px 20px -10px rgba(37, 99, 235, 0.5);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.jd-polar-cta-blue:hover { transform: translateY(-1px); filter: brightness(1.06); color: #ffffff !important; }
+.jd-polar-step {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  height: 100%;
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.58;
+}
+.jd-polar-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  margin-right: 6px;
+}
+</style>
+
+<div id="polar-license" class="jd-polar-box" style="scroll-margin-top: 90px;">
+  <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+    <div style="max-width: 720px;">
+      <span class="badge rounded-pill mb-2 px-3 py-2" style="background: #fef3c7; color: #92400e; font-size: 0.72rem; letter-spacing: 0.03em;">
+        {{ p_kicker }}
+      </span>
+      <h3 class="h4 fw-bold text-dark mb-2">{{ p_title }}</h3>
+      <p class="small text-secondary mb-0" style="line-height: 1.68;">{{ p_desc }}</p>
+    </div>
+    <a href="{{ srv.polar_portal_url }}" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold">
+      {{ p_portal }}
+    </a>
+  </div>
+
+  <!-- 2개 Polar 평생 라이선스 직접 구매 카드 -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-6">
+      <div class="jd-polar-sku is-featured">
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+          <span class="badge rounded-pill" style="background: #fef3c7; color: #92400e;">{{ p_srv_tag }}</span>
+          <span class="fw-bold text-dark" style="font-size: 1.15rem;">{{ srv.lifetime_price }}</span>
+        </div>
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <img src="{{ '/assets/img/jinydrive_server_icon.png' | relative_url }}?v=3" alt="JinyDrive Server" width="34" height="34" class="rounded-2">
+          <h4 class="h5 fw-bold text-dark mb-0">{{ p_srv_title }}</h4>
+        </div>
+        <p class="small text-secondary flex-grow-1 mb-3" style="line-height: 1.6;">{{ p_srv_desc }}</p>
+        <a href="{{ srv.polar_checkout_url }}" target="_blank" rel="noopener" class="jd-polar-cta-gold w-100">
+          {{ p_srv_btn }}
+        </a>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="jd-polar-sku">
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+          <span class="badge rounded-pill" style="background: #dbeafe; color: #1d4ed8;">{{ p_cli_tag }}</span>
+          <span class="fw-bold text-dark" style="font-size: 1.15rem;">{{ cli.lifetime_price }}</span>
+        </div>
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}?v=3" alt="JinyDrive Client" width="34" height="34" class="rounded-2">
+          <h4 class="h5 fw-bold text-dark mb-0">{{ p_cli_title }}</h4>
+        </div>
+        <p class="small text-secondary flex-grow-1 mb-3" style="line-height: 1.6;">{{ p_cli_desc }}</p>
+        <a href="{{ cli.polar_checkout_url }}" target="_blank" rel="noopener" class="jd-polar-cta-blue w-100">
+          {{ p_cli_btn }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4단계 구매 및 인증 방법 -->
+  <h4 class="h6 fw-bold text-dark mb-3">{{ p_steps_title }}</h4>
+  <div class="row g-2 mb-3">
+    <div class="col-md-6 col-lg-3">
+      <div class="jd-polar-step">
+        <div class="fw-bold text-dark mb-1"><span class="jd-polar-step-num">1</span>{{ s1_t }}</div>
+        <div>{{ s1_d }}</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="jd-polar-step">
+        <div class="fw-bold text-dark mb-1"><span class="jd-polar-step-num">2</span>{{ s2_t }}</div>
+        <div>{{ s2_d }}</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="jd-polar-step">
+        <div class="fw-bold text-dark mb-1"><span class="jd-polar-step-num">3</span>{{ s3_t }}</div>
+        <div>{{ s3_d }}</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="jd-polar-step">
+        <div class="fw-bold text-dark mb-1"><span class="jd-polar-step-num">4</span>{{ s4_t }}</div>
+        <div>{{ s4_d }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="small text-secondary pt-2 border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <span>ℹ️ {{ p_note }}</span>
+    <a href="{{ lang_prefix | append: '/download.html#macos' | relative_url }}" class="fw-semibold text-decoration-none">
+      ⬇️ {% if site_lang == "ko" %}독립 설치판 다운로드 센터로 이동 →{% else %}Go to Standalone Download Center →{% endif %}
+    </a>
+  </div>
+</div>
