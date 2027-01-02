@@ -1,4 +1,4 @@
-a5a07218ce7aadb339c95ec02133fb02fee6491dcc3e9ed552ccfabe75f5da10  ./JinyDrive-1.0.0-Standalone-arm64.dmg
-997a6d461e162bc3a166a088098291986b21ebb8e9fa8845b0b98f59e3aaf183  ./JinyDrive-1.0.0-Standalone-x86_64.dmg
-c9c9a6eac787a90d94c4b6238953f25baef8c231a25258390730f41d6de7aa3f  ./JinyDriveServer-1.0.0-Standalone-arm64.dmg
-1f8107a5c0f69c0a83d830a8afb7badb0b38da7e45233ec5aac6fde084f60633  ./JinyDriveServer-1.0.0-Standalone-x86_64.dmg
+f79be157d731a5eb2dccea30a1e1030407ae43924efb3fb2c886c444a0967a62  ./JinyDrive-1.0.0-Standalone-arm64.dmg
+b055217604312d8df89034e472ed46e602e5c75aa792bc9d8bcd9f38051a59d0  ./JinyDrive-1.0.0-Standalone-x86_64.dmg
+d7a598f374a99d22eadf0875b853630247cd7a361c07d4199d21e808070dbd8f  ./JinyDriveServer-1.0.0-Standalone-arm64.dmg
+c93f6a8b737fca54ba01116dfba19fca2ad67f3cbf16f2d82d96aa26ae29e4ce  ./JinyDriveServer-1.0.0-Standalone-x86_64.dmg
