@@ -53,22 +53,22 @@ home:
   highlights:
   - title: 6-Tab GUI Server (No CLI Needed)
     desc: Start, stop, add shared folders, approve 6-digit PIN/QR pairings, and inspect live logs with mouse clicks alone—no Linux or Docker skills required.
-    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+    img: /assets/img/screenshots/en/srv_01_overview.webp
   - title: Native Finder & Explorer Sidebar
     desc: Appears directly under Finder Locations (File Provider) and Windows Explorer Navigation Pane (Cloud Files API) with on-demand streaming.
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/en/cli_01_dashboard.webp
   - title: Timed Offline Keep (1–365 Days)
     desc: Pin folders for 1 day, 7 days, 30 days, or forever. Expired local caches automatically dehydrate back to cloud placeholders to reclaim SSD space.
-    img: /assets/img/visuals/feat_02_timed_offline.jpg
+    img: /assets/img/screenshots/en/cli_02_files.webp
   - title: Multi-Server Bidirectional Sync
     desc: 'Connect Mac #1, Windows #1, and Mac #2 simultaneously and keep folders automatically synchronized every 30 seconds with conflict protection.'
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/en/cli_04_multisync.webp
   - title: QUIC + TLS 1.3 Zero-Trust Security
     desc: Built-in UDP/TCP port 24860 dual listener with mandatory TLS 1.3, Ed25519 per-request signatures, and zero macOS Keychain popup prompts.
-    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+    img: /assets/img/screenshots/en/srv_03_devices.webp
   - title: External SSD & USB Safe Protection
     desc: Share multi-terabyte external drives safely. Unplugging a drive pauses shares immediately without ever triggering accidental remote deletions.
-    img: /assets/img/visuals/feat_05_external_ssd.jpg
+    img: /assets/img/screenshots/en/srv_02_shares.webp
   server_card:
     tag: SERVER APP (macOS · Windows)
     title: JinyDrive Server
@@ -142,7 +142,7 @@ feature:
   - kicker: 01 · ZERO-CLI SERVER MANAGEMENT
     title: Beginner-Friendly 6-Tab GUI Server Dashboard
     desc: Unlike NAS or Docker tools that demand SSH commands and YAML config files, JinyDrive Server puts every operation inside a crisp native window.
-    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+    img: /assets/img/screenshots/en/srv_01_overview.webp
     bullets:
     - One-click Start, Stop, Restart, and live CPU/network telemetry
     - Visual folder picker with instant Read-Only or Read/Write toggles
@@ -151,7 +151,7 @@ feature:
   - kicker: 02 · NATIVE OS VIRTUAL DRIVE
     title: Direct Finder & Windows Explorer Integration
     desc: No web browser uploads or clunky third-party browsers. Open terabytes of server files inside standard OS file dialogs while consuming near-zero local disk.
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/en/cli_01_dashboard.webp
     bullets:
     - macOS Apple File Provider Extension with native cloud status badges
     - Windows Cloud Files API (CfApi) virtual drive with Explorer sidebar entry
@@ -160,7 +160,7 @@ feature:
   - kicker: 03 · SMART DISK MANAGEMENT
     title: Timed Offline Keep & Automatic Cache Dehydration
     desc: Right-click any project folder to pin it offline for 24 hours, 7, 30, 90 days, or custom 1–365 days—perfect for flights and client visits.
-    img: /assets/img/visuals/feat_02_timed_offline.jpg
+    img: /assets/img/screenshots/en/cli_15_files_custom_pin_sheet.webp
     bullets:
     - Automatic LRU cache eviction keeps small laptop SSDs clean
     - SHA-256 delta skip avoids re-transferring unchanged files
@@ -169,7 +169,7 @@ feature:
   - kicker: 04 · MULTI-SERVER TOPOLOGY
     title: Simultaneous Mac ⇄ Windows ⇄ Mac Sync
     desc: Mount your home Mac mini, studio Windows workstation, and office MacBook at once—and sync designated folders automatically every 30 seconds.
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/en/cli_04_multisync.webp
     bullets:
     - Per-server badges and isolated namespaces prevent path collisions
     - Bidirectional sync and one-way backup profiles configurable per folder
@@ -178,7 +178,7 @@ feature:
   - kicker: 05 · TRANSPORT & SECURITY
     title: QUIC + TLS 1.3 Explained Simply
     desc: QUIC is a modern UDP-based transport that eliminates TCP head-of-line blocking, while TLS 1.3 enforces modern AEAD encryption on every byte.
-    img: /assets/img/visuals/doc_quic_multistream.jpg
+    img: /assets/img/screenshots/en/srv_05_console.webp
     bullets:
     - Seamless Wi-Fi to 5G connection migration without dropping transfers
     - Zero-popup isolated TLS keystore avoids macOS Keychain password loops
@@ -188,7 +188,7 @@ feature:
     short_label: PIN/QR & ACL
     title: 6-Digit PIN/QR Pairing & Instant Device Revocation
     desc: Skip manual IP setup and complex accounts. Pair new devices in 60 seconds using a 5-minute (300s) one-time PIN or QR code, set per-folder Read/Write ACL, and revoke lost laptops in one click.
-    img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
+    img: /assets/img/screenshots/en/srv_04_pairing_qr.webp
     bullets:
     - Automatic mDNS local discovery + 5-minute (300s) expiring PIN/QR code
     - Timed access approval (unlimited, 1h–90d, or custom 1–365d) with live extension & 15s auto-revoke
@@ -198,7 +198,7 @@ feature:
     short_label: SSD Protection
     title: External SSD Hot-Unplug Guard & 30-Day Safe Trash
     desc: Share multi-terabyte external NVMe/USB drives without fearing accidental sync wipes. JinyDrive monitors Volume UUIDs continuously and isolates deletions in a 30-day safety vault.
-    img: /assets/img/visuals/feat_05_external_ssd.jpg
+    img: /assets/img/screenshots/en/srv_02_shares.webp
     bullets:
     - Immediate OFFLINE_VOLUME freeze when an external SSD cable is unplugged
     - .jinydrive_trash 30-day safety vault with automated 30-minute background GC
@@ -207,7 +207,7 @@ feature:
     short_label: 5 Native OS
     title: True Native Performance from Intel Mac to Windows ARM64 & Mobile
     desc: 'Built without heavy Electron web wrappers: revive older Intel Macs as quiet home servers, deploy Windows via Store or Portable ZIP, and stream terabytes on iPhone, iPad, and Android.'
-    img: /assets/img/visuals/platform_mobile_devices.jpg
+    img: /assets/img/screenshots/en/cli_06_conflicts.webp
     bullets:
     - macOS Universal Binary optimized natively for Intel & Apple Silicon (M1–M4)
     - Windows Microsoft Store (MSIX) plus offline Standalone Setup.exe & Portable ZIP
@@ -223,7 +223,7 @@ server:
     kicker: EASY GUI OPERATIONS
     title: 6-Tab Native GUI Dashboard (CLI Optional)
     desc: Manage Overview, Shared Folders, Connected Devices & ACL, Console Monitor, Activity Logs, and Settings through a clean native interface.
-    img: /assets/img/visuals/doc_macos_universal.jpg
+    img: /assets/img/screenshots/en/srv_01_overview.webp
     bullets:
     - Universal macOS binary runs natively on both Intel and Apple Silicon Macs
     - Windows Server ships via Microsoft Store (MSIX) and Standalone Setup/ZIP
@@ -232,7 +232,7 @@ server:
     kicker: MULTI-SERVER SYNC
     title: Sync Multiple Servers Automatically Across Locations
     desc: Link your home server and office server together so critical project folders stay mirrored across both machines every 30 seconds.
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/en/srv_02_shares.webp
     bullets:
     - 'Supports mixed topologies: Mac ⇄ Windows ⇄ Mac'
     - Safe external SSD/USB hot-unplug guard prevents accidental deletions
@@ -241,7 +241,7 @@ server:
     kicker: ZERO-TRUST SECURITY
     title: Mandatory QUIC + TLS 1.3 & Instant Device Revocation
     desc: Every connection on port 24860 uses TLS 1.3 encryption and device-pinned Ed25519 keys. Revoking a lost device disconnects it immediately.
-    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+    img: /assets/img/screenshots/en/srv_03_devices.webp
     bullets:
     - 6-digit PIN & QR pairing expires automatically after 5 minutes (300s)
     - Granular Read/Write ACL per device and per shared folder
@@ -256,7 +256,7 @@ client:
   - kicker: DESKTOP INTEGRATION
     title: Feels Built Into macOS Finder and Windows Explorer
     desc: Browse server directories just like OneDrive or iCloud Drive—with zero monthly storage fees and LAN speeds up to gigabit wire rate.
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/en/cli_01_dashboard.webp
     bullets:
     - Menu bar & system tray quick status with instant transfer monitor
     - Right-click context menu for 24h, 7-day, 30-day, 90-day, custom (1–365d), or permanent offline keep
@@ -264,7 +264,7 @@ client:
   - kicker: MOBILE & TABLET
     title: Full Access on iPhone, iPad, and Android
     desc: Scan the server's QR code once to stream photos, PDFs, and videos directly from your home Mac or Windows PC anywhere you travel.
-    img: /assets/img/visuals/platform_mobile_devices.jpg
+    img: /assets/img/screenshots/en/cli_02_files.webp
     bullets:
     - Native iOS / iPadOS Files app provider for seamless Split View workflows
     - Automatic LAN-first discovery with encrypted remote relay fallback
@@ -272,7 +272,7 @@ client:
   - kicker: PERSONAL FREE VS MULTI-SERVER
     title: Free Forever for 1 Server · Expand Anytime for Teams
     desc: Individual users connecting to a single home server never pay for the client app. Teams connecting 2+ servers simultaneously can add Client Multi-Server or use Server Pro.
-    img: /assets/img/visuals/2d/2d_ecosystem_hub.jpg
+    img: /assets/img/screenshots/en/cli_04_multisync.webp
     bullets:
     - '1 Server Connection: $0 Forever across unlimited personal devices'
     - '2+ Simultaneous Servers: $9.99/yr or $19.99 Lifetime (included in Server Pro)'

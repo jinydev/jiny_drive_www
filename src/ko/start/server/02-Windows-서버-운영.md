@@ -21,13 +21,18 @@ macOS 서버와 100% 동일한 **`jinydrive.v1`** 프로토콜을 구현하며, 
 
 자동 업데이트가 편리한 Microsoft Store(MSIX)와 헤드리스 콘솔 데몬·무설치 포터블을 지원하는 독립 설치판 중 운영 환경에 맞게 선택할 수 있습니다.
 
-| 구분 | Microsoft Store Edition (MSIX) | Standalone Edition (독립 설치판) |
-| :--- | :--- | :--- |
-| **패키지 형태** | Microsoft Store MSIX 번들 (`x64` + `ARM64`) | Inno Setup 6 설치 마법사 (`JinyDriveServer_Setup_1.0.0_<arch>.exe`) 및 무설치 `Portable.zip` |
-| **설치 권한 & 데이터 보존** | Microsoft Store 원클릭 설치·자동 업데이트 | **비관리자 설치(`PrivilegesRequired=lowest`)** 지원 · 기존 설치 감지 시 업데이트/제거 선택 · 제거 시 공유 폴더/DB/키/라이선스 안전 보존 |
-| **헤드리스 CLI 데몬** | GUI 앱 내장 엔진 중심 | 단일 실행 파일 **`jinydrive-serverd.exe`** 기본 동봉 (PowerShell/자동화 제어) |
-| **Windows 로그인 자동 시작** | MSIX `StartupTask` (`JinyDriveServerStartup`) | 레지스트리 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 자동 등록 |
-| **라이선스 체계** | Microsoft Store 인앱 결제 (`Basic` / `Pro` 연간 · `Pro 평생 소유`) | **3-트랙 하이브리드 라이선스** (오프라인 P-256 키 `JDS1-...` · Polar · JinyActivate `JDRV-...`, DPAPI 암호화 저장) |
+- **Microsoft Store Edition (MSIX)**
+  - **패키지 형태:** Microsoft Store MSIX 번들 (`x64` + `ARM64`)
+  - **설치 권한 & 데이터 보존:** Microsoft Store 원클릭 설치 및 자동 업데이트 지원
+  - **헤드리스 CLI 데몬:** GUI 앱 내장 엔진 중심
+  - **Windows 로그인 자동 시작:** MSIX `StartupTask` (`JinyDriveServerStartup`)
+  - **라이선스 체계:** Microsoft Store 인앱 결제 (`Basic` / `Pro` 연간 · `Pro 평생 소유`)
+- **Standalone Edition (독립 설치판)**
+  - **패키지 형태:** Inno Setup 6 설치 마법사 (`JinyDriveServer_Setup_1.0.0_<arch>.exe`) 및 무설치 `Portable.zip`
+  - **설치 권한 & 데이터 보존:** **비관리자 설치(`PrivilegesRequired=lowest`)** 지원 · 기존 설치 감지 시 업데이트/제거 선택 · 제거 시 공유 폴더/DB/키/라이선스 안전 보존
+  - **헤드리스 CLI 데몬:** 단일 실행 파일 **`jinydrive-serverd.exe`** 기본 동봉 (PowerShell/자동화 제어)
+  - **Windows 로그인 자동 시작:** 레지스트리 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 자동 등록
+  - **라이선스 체계:** **3-트랙 하이브리드 라이선스** (오프라인 P-256 키 `JDS1-...` · Polar · JinyActivate `JDRV-...`, DPAPI 암호화 저장)
 
 </div>
 
@@ -127,7 +132,7 @@ Windows 서버는 별도의 Bonjour 추가 설치 없이도 macOS·Windows·모�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_license_pass.jpg' | relative_url }}" alt="Microsoft Store 또는 Setup.exe로 Windows 서버 설치" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_08_license_standalone.webp' | relative_url }}" alt="Microsoft Store 또는 Setup.exe로 Windows 서버 설치" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -145,7 +150,7 @@ Windows 서버는 별도의 Bonjour 추가 설치 없이도 macOS·Windows·모�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_server_settings_panel.jpg' | relative_url }}" alt="Windows 서버 설정 및 하이브리드 라이선스 관리" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_07_settings.webp' | relative_url }}" alt="Windows 서버 설정 및 하이브리드 라이선스 관리" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -165,7 +170,7 @@ Windows 서버는 별도의 Bonjour 추가 설치 없이도 macOS·Windows·모�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_share_folder_bookmark.jpg' | relative_url }}" alt="로컬 드라이브 및 외장 SSD 공유 폴더 지정" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_02_shares.webp' | relative_url }}" alt="로컬 드라이브 및 외장 SSD 공유 폴더 지정" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -203,7 +208,7 @@ Windows 서버는 별도의 Bonjour 추가 설치 없이도 macOS·Windows·모�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_pairing_pin_qr.jpg' | relative_url }}" alt="QR 및 PIN 페어링 승인과 기기별 폴더 ACL 제어" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_04_pairing_qr.webp' | relative_url }}" alt="QR 및 PIN 페어링 승인과 기기별 폴더 ACL 제어" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -224,21 +229,19 @@ Windows 서버는 별도의 Bonjour 추가 설치 없이도 macOS·Windows·모�
 ## 4. 6탭 WinUI 3 Fluent 대시보드 상세 구성
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_macos_6tab_dashboard.jpg' | relative_url }}" alt="6탭 WinUI 3 Fluent 관리 대시보드" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_01_overview.webp' | relative_url }}" alt="6탭 WinUI 3 Fluent 관리 대시보드" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
 
 2초 주기 깜빡임 방지(in-place diffing) 갱신과 좌측 하단 상시 제어 패널(`서버 시작`/`서버 정지`, 포트·업타임, 버전)을 제공합니다.
 
-| 탭 | 주요 확인 정보 및 조작 기능 |
-| :--- | :--- |
-| **1. 개요** | `방화벽 허용` / `실행` / `정지` / `재시작`, `PID` 배지, 프로토콜(`QUIC_TLS + TCP_TLS`), `LAN IP`, 방화벽 실시간 상태, 4개 KPI(공유 폴더, 등록 기기/활성 세션, 다운로드·업로드 속도, 절전 보호), 배포 에디션·플랜·아키텍처(`x64`/`ARM64`)·`Server ID`·Named Pipe IPC 경로·데이터 경로 |
-| **2. 공유 폴더** | `+ 공유 폴더 지정`, 온라인/외장 디스크 보호(`OFFLINE_VOLUME`) 상태, 항목 수·용량·인덱싱 진행률, `열기`, `별칭 변경`, `재인덱싱`, `해제` |
-| **3. 연결 기기 & 권한** | `방화벽 허용`, `+ 새 기기 연결 (QR/PIN)` 티켓 패널(`새 코드 재발급` / `QR 데이터 복사`), 승인 대기 요청 **접속 허용 기간 선택(`무기한`·`1시간`~`90일`·`1~365일 직접 지정`)** 및 `연결 승인`/`거절`, 등록 기기별 남은 허용 기간 표시·`허용 기간` 변경 대화상자, 폴더 ACL 드롭다운, `접근 회수 (Revoke)`, `목록에서 삭제` |
-| **4. 콘솔 모니터** | 실시간 로그 뷰어(최대 40,000자 유지), 로그 파일 경로(`%LOCALAPPDATA%\JinyDriveServer\logs\serverd.log`), `로그 복사`, `로그 폴더 열기`, PowerShell CLI 명령 가이드 |
-| **5. 활동 로그** | 카테고리 필터(`전체`, `SYSTEM`, `AUTH`, `FILE`, `SYNC`, `CONFLICT`, `WARNING`) + 실시간 검색(`로그 검색...`), 최근 200건 증분 표시 |
-| **6. 설정** | 서버 표시 이름, 수신 포트(`0` = `24860` 자동 우선 · `기본 포트 (24860)`), Windows 로그인 자동 시작, 절전 정책(`SetThreadExecutionState`), 파일 삭제 정책, 외부 망 업로드 대역폭 제한, 플랜/라이선스 관리(`Basic / Pro / 평생회원 업그레이드` 또는 `시리얼 키 입력 / 관리`, `라이선스 상태 새로고침`), 버전 정보 복사 |
+- **1. 개요**: `방화벽 허용` / `실행` / `정지` / `재시작`, `PID` 배지, 프로토콜(`QUIC_TLS + TCP_TLS`), `LAN IP`, 방화벽 실시간 상태, 4개 KPI(공유 폴더, 등록 기기/활성 세션, 다운로드·업로드 속도, 절전 보호), 배포 에디션·플랜·아키텍처(`x64`/`ARM64`)·`Server ID`·Named Pipe IPC 경로·데이터 경로를 확인하고 제어합니다.
+- **2. 공유 폴더**: `+ 공유 폴더 지정`, 온라인/외장 디스크 보호(`OFFLINE_VOLUME`) 상태, 항목 수·용량·인덱싱 진행률, `열기`, `별칭 변경`, `재인덱싱`, `해제`를 관리합니다.
+- **3. 연결 기기 & 권한**: `방화벽 허용`, `+ 새 기기 연결 (QR/PIN)` 티켓 패널(`새 코드 재발급` / `QR 데이터 복사`), 승인 대기 요청 **접속 허용 기간 선택(`무기한`·`1시간`~`90일`·`1~365일 직접 지정`)** 및 `연결 승인`/`거절`, 등록 기기별 남은 허용 기간 표시·`허용 기간` 변경 대화상자, 폴더 ACL 드롭다운, `접근 회수 (Revoke)`, `목록에서 삭제`를 제공합니다.
+- **4. 콘솔 모니터**: 실시간 로그 뷰어(최대 40,000자 유지), 로그 파일 경로(`%LOCALAPPDATA%\JinyDriveServer\logs\serverd.log`), `로그 복사`, `로그 폴더 열기`, PowerShell CLI 명령 가이드를 제공합니다.
+- **5. 활동 로그**: 카테고리 필터(`전체`, `SYSTEM`, `AUTH`, `FILE`, `SYNC`, `CONFLICT`, `WARNING`)와 실시간 검색(`로그 검색...`)으로 최근 200건을 증분 표시합니다.
+- **6. 설정**: 서버 표시 이름, 수신 포트(`0` = `24860` 자동 우선 · `기본 포트 (24860)`), Windows 로그인 자동 시작, 절전 정책(`SetThreadExecutionState`), 파일 삭제 정책, 외부 망 업로드 대역폭 제한, 플랜/라이선스 관리(`Basic / Pro / 평생회원 업그레이드` 또는 `시리얼 키 입력 / 관리`, `라이선스 상태 새로고침`), 버전 정보 복사를 설정합니다.
 
 </div>
 
@@ -258,25 +261,23 @@ Windows 서버는 별도의 Bonjour 추가 설치 없이도 macOS·Windows·모�
 
 **공통 글로벌 옵션:** `--data-dir <경로>` (기본 `%LOCALAPPDATA%\JinyDriveServer`), `--name <이름>`, `--port <번호>`, `--no-tls` (테스트 전용), `-v`/`--version`, `-h`/`--help`
 
-| 명령어 | 설명 |
-| :--- | :--- |
-| `jinydrive-serverd.exe [run] [--name <이름>] [--port <포트>] [--data-dir <경로>] [--no-tls]` | 포그라운드 콘솔 서버 실행 (`Ctrl+C`로 안전 종료) |
-| `jinydrive-serverd.exe status` | 실행 상태, PID, 서버명, 아키텍처, 플랜, 포트/트랜스포트, 공유 폴더 수, 활성 기기 수 출력 |
-| `jinydrive-serverd.exe stop` | 실행 중인 서버 안전 종료 |
-| `jinydrive-serverd.exe pair` | 5분 유효 1회용 6자리 PIN 및 `jinydrive://pair?...` QR 문자열 발급 |
-| `jinydrive-serverd.exe pending` | 승인 대기 중인 페어링 요청 목록 조회 |
-| `jinydrive-serverd.exe devices` | 등록 기기 목록, 상태(`ACTIVE`/`REVOKED`) 및 남은 접속 허용 기간 조회 |
-| `jinydrive-serverd.exe approve <request-id> [--readonly] [--expires-hours <N> \| --expires-days <N>]` | 페어링 요청 승인 (기본 `READ_WRITE`·`무기한`, `--readonly` 시 `READ`, 시간/일 단위 허용 기한 지정) |
-| `jinydrive-serverd.exe set-expiry <device-id> [--hours <N> \| --days <N> \| --unlimited]` | 활성 기기의 접속 허용 기간 연장·변경 또는 무기한 전환 |
-| `jinydrive-serverd.exe reject <request-id>` | 페어링 요청 거절 |
-| `jinydrive-serverd.exe revoke <device-id>` | 기기 접근 즉시 회수(`REVOKED`) 및 활성 세션 절단 |
-| `jinydrive-serverd.exe remove-device <device-id>` | 기기 레코드 및 ACL 완전 삭제 |
-| `jinydrive-serverd.exe acl <device-id> <share-id> <NONE\|READ\|READ_WRITE>` | 기기의 특정 공유 폴더 ACL 권한 실시간 변경 |
-| `jinydrive-serverd.exe share list` | 공유 폴더 목록·상태·항목 수 조회 |
-| `jinydrive-serverd.exe share add <폴더경로> [--alias <별칭>]` | 공유 폴더 등록 및 인덱싱 시작 |
-| `jinydrive-serverd.exe share rename <share-id> <새별칭>` | 공유 폴더 별칭 변경 |
-| `jinydrive-serverd.exe share reindex <share-id>` | 공유 폴더 수동 재인덱싱 |
-| `jinydrive-serverd.exe share remove <share-id>` | 공유 폴더 공유 해제 |
+- **`jinydrive-serverd.exe [run] [--name <이름>] [--port <포트>] [--data-dir <경로>] [--no-tls]`**: 포그라운드 콘솔 서버를 실행합니다(`Ctrl+C`로 안전 종료).
+- **`jinydrive-serverd.exe status`**: 실행 상태, PID, 서버명, 아키텍처, 플랜, 포트/트랜스포트, 공유 폴더 수, 활성 기기 수를 출력합니다.
+- **`jinydrive-serverd.exe stop`**: 실행 중인 서버를 안전하게 종료합니다.
+- **`jinydrive-serverd.exe pair`**: 5분 유효 1회용 6자리 PIN 및 `jinydrive://pair?...` QR 문자열을 발급합니다.
+- **`jinydrive-serverd.exe pending`**: 승인 대기 중인 페어링 요청 목록을 조회합니다.
+- **`jinydrive-serverd.exe devices`**: 등록 기기 목록, 상태(`ACTIVE`/`REVOKED`) 및 남은 접속 허용 기간을 조회합니다.
+- **`jinydrive-serverd.exe approve <request-id> [--readonly] [--expires-hours <N> | --expires-days <N>]`**: 페어링 요청을 승인합니다(기본 `READ_WRITE`·`무기한`, `--readonly` 시 `READ`, 시간/일 단위 허용 기한 지정).
+- **`jinydrive-serverd.exe set-expiry <device-id> [--hours <N> | --days <N> | --unlimited]`**: 활성 기기의 접속 허용 기간을 연장·변경하거나 무기한으로 전환합니다.
+- **`jinydrive-serverd.exe reject <request-id>`**: 페어링 요청을 거절합니다.
+- **`jinydrive-serverd.exe revoke <device-id>`**: 기기 접근을 즉시 회수(`REVOKED`)하고 활성 세션을 절단합니다.
+- **`jinydrive-serverd.exe remove-device <device-id>`**: 기기 레코드 및 ACL을 완전히 삭제합니다.
+- **`jinydrive-serverd.exe acl <device-id> <share-id> <NONE|READ|READ_WRITE>`**: 기기의 특정 공유 폴더 ACL 권한을 실시간 변경합니다.
+- **`jinydrive-serverd.exe share list`**: 공유 폴더 목록·상태·항목 수를 조회합니다.
+- **`jinydrive-serverd.exe share add <폴더경로> [--alias <별칭>]`**: 공유 폴더를 등록하고 인덱싱을 시작합니다.
+- **`jinydrive-serverd.exe share rename <share-id> <새별칭>`**: 공유 폴더 별칭을 변경합니다.
+- **`jinydrive-serverd.exe share reindex <share-id>`**: 공유 폴더를 수동 재인덱싱합니다.
+- **`jinydrive-serverd.exe share remove <share-id>`**: 공유 폴더의 공유를 해제합니다.
 
 ```powershell
 # 1) Windows 서버를 '윈도우1' 이름으로 실행 (기본 포트 24860, QUIC_TLS + TCP_TLS)

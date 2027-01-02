@@ -27,7 +27,7 @@ Microsoft Store(MSIX)는 `StorageProviderSyncRootManager`로, 직접 다운로�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_explorer_mount.jpg' | relative_url }}" alt="Windows 파일 탐색기 좌측 OneDrive 바로 아래 통합 JinyDrive 마운트" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_01_dashboard.webp' | relative_url }}" alt="Windows 파일 탐색기 좌측 OneDrive 바로 아래 통합 JinyDrive 마운트" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -46,7 +46,7 @@ Microsoft Store(MSIX)는 `StorageProviderSyncRootManager`로, 직접 다운로�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_server_naming_multi.jpg' | relative_url }}" alt="맥1, 윈도우1, 맥2 여러 서버를 Windows 탐색기에 동시 마운트" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_04_multisync.webp' | relative_url }}" alt="맥1, 윈도우1, 맥2 여러 서버를 Windows 탐색기에 동시 마운트" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -117,7 +117,7 @@ Microsoft Store(MSIX)는 `StorageProviderSyncRootManager`로, 직접 다운로�
 ## 3. 오프라인 유지 · 공간 확보 · 안전한 연결 해제 & 크로스 OS 호환
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_timed_offline.jpg' | relative_url }}" alt="Windows 탐색기 우클릭 오프라인 유지 및 공간 확보" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_02_files.webp' | relative_url }}" alt="Windows 탐색기 우클릭 오프라인 유지 및 공간 확보" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">

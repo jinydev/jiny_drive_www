@@ -933,6 +933,20 @@
     flex-shrink: 0;
     margin: 0;
   }
+  .jd-doc-article-media:has(img[src*="/assets/img/screenshots/"]) {
+    width: 340px;
+  }
+  .jd-doc-section-media img[src*="/assets/img/screenshots/"] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    max-height: 580px;
+    object-fit: contain;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
   .jd-doc-article-media img {
     width: 100%;
     aspect-ratio: 16 / 10;
@@ -941,6 +955,15 @@
     border-radius: 12px;
     border: 1px solid #e2e8f0;
     background: #f8fafc;
+  }
+  .jd-doc-article-media img[src*="/assets/img/screenshots/"] {
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    padding: 0;
   }
   .jd-doc-article-body {
     flex: 1 1 0%;
@@ -976,6 +999,25 @@
   }
   .jd-doc-article-wide {
     margin-top: 0.95rem;
+  }
+  .jd-doc-article-wide ul,
+  .jd-doc-article-wide ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .jd-doc-article-wide li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.48rem;
+  }
+  .jd-doc-article-wide li ul,
+  .jd-doc-section-intro li ul {
+    margin-top: 0.3rem;
+    margin-bottom: 0.25rem;
+  }
+  .jd-doc-article-wide > :last-child {
+    margin-bottom: 0;
   }
   @media (max-width: 767.98px) {
     .jd-doc-section-media img {
@@ -1512,7 +1554,7 @@
   <h2 id="section">1. 페어링 절차 (30초 완료)</h2>
 
   <figure class="jd-doc-section-media">
-<img src="/assets/img/visuals/2d/2d_pairing_pin_qr.jpg" alt="6자리 PIN 및 QR 코드 30초 기기 페어링 흐름" loading="lazy" />
+<img src="/assets/img/screenshots/ko/srv_04_pairing_qr.webp" alt="6자리 PIN 및 QR 코드 30초 기기 페어링 흐름" loading="lazy" />
 </figure>
 
   <div class="jd-doc-section-intro">
@@ -1527,7 +1569,7 @@
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="/assets/img/visuals/2d/2d_firewall_ports.jpg" alt="서버 페어링 코드 발급 및 방화벽 포트 개방" loading="lazy" />
+<img src="/assets/img/screenshots/ko/srv_19_pairing_consumed.webp" alt="서버 페어링 코드 발급 및 방화벽 포트 개방" loading="lazy" />
 </figure>
 <div class="jd-doc-article-body">
 
@@ -1549,7 +1591,7 @@
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="/assets/img/visuals/2d/2d_local_network_perm.jpg" alt="동일 LAN 자동 탐색 및 클라이언트 연결 요청" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_03_pairing.webp" alt="동일 LAN 자동 탐색 및 클라이언트 연결 요청" loading="lazy" />
 </figure>
 <div class="jd-doc-article-body">
 
@@ -1572,7 +1614,7 @@
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="/assets/img/visuals/2d/2d_acl_matrix.jpg" alt="서버 관리자 명시적 승인 및 자동 마운트" loading="lazy" />
+<img src="/assets/img/screenshots/ko/srv_03_devices.webp" alt="서버 관리자 명시적 승인 및 자동 마운트" loading="lazy" />
 </figure>
 <div class="jd-doc-article-body">
 
@@ -1595,7 +1637,7 @@
   <h2 id="section-4">2. 페어링 보안 및 문제 해결</h2>
 
   <figure class="jd-doc-section-media">
-<img src="/assets/img/visuals/2d/2d_tls_keychain.jpg" alt="1회용 티켓 보안과 무팝업 TLS 키체인 보호" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_20_pairing_qr_mode.webp" alt="1회용 티켓 보안과 무팝업 TLS 키체인 보호" loading="lazy" />
 </figure>
 
   <div class="jd-doc-section-intro">
@@ -1615,39 +1657,34 @@
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="/assets/img/visuals/2d/2d_finder_ext_toggle.jpg" alt="방화벽, VLAN 및 Finder 확장 문제 해결" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_23_settings_endpoint_sheet.webp" alt="방화벽, VLAN 및 Finder 확장 문제 해결" loading="lazy" />
 </figure>
 <div class="jd-doc-article-body">
 
-        <p>LAN 자동 탐색이 차단된 공용 Wi-Fi나 최초 Windows 방화벽 설정 시 아래 표를 확인해 즉시 해결할 수 있습니다.</p>
+        <p>LAN 자동 탐색이 차단된 공용 Wi-Fi나 최초 Windows 방화벽 설정 시 아래 목록을 확인해 즉시 해결할 수 있습니다.</p>
 
       </div>
 </div>
 
     <div class="jd-doc-article-wide">
 
-      <table>
-        <thead>
-          <tr>
-            <th style="text-align: left">증상</th>
-            <th style="text-align: left">확인 및 해결 방법</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="text-align: left">Windows 서버가 Mac 클라이언트에서 자동 탐색되지 않음</td>
-            <td style="text-align: left">Windows 서버 <strong><code class="language-plaintext highlighter-rouge">개요</code></strong> 또는 <strong><code class="language-plaintext highlighter-rouge">연결 기기 &amp; 권한</code></strong> 탭에서 <strong><code class="language-plaintext highlighter-rouge">방화벽 허용</code></strong> 클릭 (UDP/TCP <code class="language-plaintext highlighter-rouge">24860</code>, UDP <code class="language-plaintext highlighter-rouge">24861</code> 개방) 후 클라이언트에서 새로고침</td>
-          </tr>
-          <tr>
-            <td style="text-align: left">공용 Wi-Fi / VLAN 환경에서 멀티캐스트가 차단됨</td>
-            <td style="text-align: left">서버 <strong><code class="language-plaintext highlighter-rouge">개요</code></strong> 탭에 표시된 <code class="language-plaintext highlighter-rouge">LAN IP:24860</code> 주소를 클라이언트 수동 입력 칸에 직접 입력해 연결</td>
-          </tr>
-          <tr>
-            <td style="text-align: left">macOS Finder 사이드바에 드라이브가 보이지 않음</td>
-            <td style="text-align: left"><strong><code class="language-plaintext highlighter-rouge">시스템 설정 → 일반 → 로그인 항목 및 확장 프로그램 → 파일 제공업체</code></strong>에서 <code class="language-plaintext highlighter-rouge">JinyDrive</code> 1회 활성화</td>
-          </tr>
-        </tbody>
-      </table>
+      <ul>
+        <li><strong>Windows 서버가 Mac 클라이언트에서 자동 탐색되지 않음</strong>
+          <ul>
+            <li>Windows 서버 <strong><code class="language-plaintext highlighter-rouge">개요</code></strong> 또는 <strong><code class="language-plaintext highlighter-rouge">연결 기기 &amp; 권한</code></strong> 탭에서 <strong><code class="language-plaintext highlighter-rouge">방화벽 허용</code></strong> 클릭 (UDP/TCP <code class="language-plaintext highlighter-rouge">24860</code>, UDP <code class="language-plaintext highlighter-rouge">24861</code> 개방) 후 클라이언트에서 새로고침하세요.</li>
+          </ul>
+        </li>
+        <li><strong>공용 Wi-Fi / VLAN 환경에서 멀티캐스트가 차단됨</strong>
+          <ul>
+            <li>서버 <strong><code class="language-plaintext highlighter-rouge">개요</code></strong> 탭에 표시된 <code class="language-plaintext highlighter-rouge">LAN IP:24860</code> 주소를 클라이언트 수동 입력 칸에 직접 입력해 연결하세요.</li>
+          </ul>
+        </li>
+        <li><strong>macOS Finder 사이드바에 드라이브가 보이지 않음</strong>
+          <ul>
+            <li><strong><code class="language-plaintext highlighter-rouge">시스템 설정 → 일반 → 로그인 항목 및 확장 프로그램 → 파일 제공업체</code></strong>에서 <code class="language-plaintext highlighter-rouge">JinyDrive</code>를 1회 활성화하세요.</li>
+          </ul>
+        </li>
+      </ul>
 
     </div>
 
@@ -2015,8 +2052,179 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      // Accessible Retina Screenshot Lightbox (<dialog closedby="any"> + Safari fallback)
+      var shotDialog = document.getElementById('jdShotLightbox');
+      var shotImg = document.getElementById('jdShotLightboxImg');
+      var shotCaption = document.getElementById('jdShotLightboxCaption');
+      var shotClose = document.getElementById('jdShotLightboxClose');
+      if (shotDialog && shotImg && shotCaption) {
+        document.querySelectorAll('img[src*="/assets/img/screenshots/"]').forEach(function (img) {
+          img.setAttribute('tabindex', '0');
+          img.setAttribute('role', 'button');
+          img.title = (img.alt || 'Screenshot') + ' (Click to zoom)';
+          var openShot = function () {
+            shotImg.src = img.currentSrc || img.src;
+            shotImg.alt = img.alt || '';
+            shotCaption.textContent = img.getAttribute('data-caption') || img.alt || '';
+            shotDialog.showModal();
+          };
+          img.addEventListener('click', openShot);
+          img.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              openShot();
+            }
+          });
+        });
+
+        if (shotClose) {
+          shotClose.addEventListener('click', function () { shotDialog.close(); });
+        }
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          shotDialog.addEventListener('click', function (event) {
+            if (event.target !== shotDialog) return;
+            var rect = shotDialog.getBoundingClientRect();
+            var inside = (
+              rect.top <= event.clientY &&
+              event.clientY <= rect.top + rect.height &&
+              rect.left <= event.clientX &&
+              event.clientX <= rect.left + rect.width
+            );
+            if (!inside) shotDialog.close();
+          });
+        }
+      }
     })();
   </script>
+
+  <style>
+    img[src*="/assets/img/screenshots/"] {
+      object-fit: contain !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    img[src*="/assets/img/screenshots/"]:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: none !important;
+    }
+    /* Show native macOS window screenshots directly without outer card/frame boxes */
+    .jdf-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jds-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jdc-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jdi-visual-frame:has(> img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .jdf-frame > img[src*="/assets/img/screenshots/"],
+    .jds-frame > img[src*="/assets/img/screenshots/"],
+    .jdc-frame > img[src*="/assets/img/screenshots/"],
+    .jdi-visual-frame > img[src*="/assets/img/screenshots/"] {
+      aspect-ratio: auto !important;
+      height: auto !important;
+      width: 100%;
+    }
+    .jdf-mini-card:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]),
+    .jdf-mini-card-dark:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .jdf-mini-card .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]),
+    .jdf-mini-card-dark .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]),
+    .jd-strength-media:has(> img[src*="/assets/img/screenshots/"]),
+    .jd-plat-thumb:has(> img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border-bottom: none !important;
+      overflow: visible !important;
+    }
+    .jdf-mini-card .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]) {
+      aspect-ratio: auto;
+    }
+    .jdf-mini-card:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) .p-3,
+    .jdf-mini-card-dark:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) .p-3 {
+      padding: 0.45rem 0.35rem 0 !important;
+    }
+    dialog#jdShotLightbox {
+      border: 0;
+      border-radius: 18px;
+      padding: 0;
+      max-width: min(94vw, 1320px);
+      max-height: 92vh;
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 32px 72px -12px rgba(2, 6, 23, 0.78);
+      overflow: hidden;
+    }
+    dialog#jdShotLightbox::backdrop {
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .jd-lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.15rem;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .jd-lb-caption {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin: 0;
+    }
+    .jd-lb-close {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 0.3rem 0.72rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .jd-lb-close:hover { background: #334155; }
+    .jd-lb-body {
+      padding: 0.9rem;
+      background: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .jd-lb-body img {
+      max-width: 100%;
+      max-height: calc(92vh - 78px);
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      background: transparent !important;
+      padding: 0 !important;
+      cursor: default !important;
+      transform: none !important;
+    }
+  </style>
+  <dialog id="jdShotLightbox" closedby="any" aria-labelledby="jdShotLightboxCaption">
+    <div class="jd-lb-header">
+      <p id="jdShotLightboxCaption" class="jd-lb-caption"></p>
+      <button type="button" id="jdShotLightboxClose" class="jd-lb-close" aria-label="Close">✕</button>
+    </div>
+    <div class="jd-lb-body">
+      <img id="jdShotLightboxImg" alt="">
+    </div>
+  </dialog>
 </body>
 
 </html>

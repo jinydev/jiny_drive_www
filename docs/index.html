@@ -1424,7 +1424,7 @@
         <div class="col-md-6 col-lg-4">
           <div class="jdi-card">
             <div class="mb-3 rounded-3 overflow-hidden border" style="aspect-ratio:16/9;background:#f1f5f9;">
-              <img src="/assets/img/visuals/feat_06_cli_daemon.jpg" alt="6-Tab GUI Server (No CLI Needed)" style="width:100%;height:100%;object-fit:cover;" />
+              <img src="/assets/img/screenshots/en/srv_01_overview.webp" alt="6-Tab GUI Server (No CLI Needed)" style="width:100%;height:100%;object-fit:cover;" />
             </div>
             <h3 class="h5 fw-bold text-dark mb-2">6-Tab GUI Server (No CLI Needed)</h3>
             <p class="small text-secondary mb-0" style="line-height:1.65;">Start, stop, add shared folders, approve 6-digit PIN/QR pairings, and inspect live logs with mouse clicks alone—no Linux or Docker skills required.</p>
@@ -1434,7 +1434,7 @@
         <div class="col-md-6 col-lg-4">
           <div class="jdi-card">
             <div class="mb-3 rounded-3 overflow-hidden border" style="aspect-ratio:16/9;background:#f1f5f9;">
-              <img src="/assets/img/visuals/feat_01_explorer_mount.jpg" alt="Native Finder &amp; Explorer Sidebar" style="width:100%;height:100%;object-fit:cover;" />
+              <img src="/assets/img/screenshots/en/cli_01_dashboard.webp" alt="Native Finder &amp; Explorer Sidebar" style="width:100%;height:100%;object-fit:cover;" />
             </div>
             <h3 class="h5 fw-bold text-dark mb-2">Native Finder &amp; Explorer Sidebar</h3>
             <p class="small text-secondary mb-0" style="line-height:1.65;">Appears directly under Finder Locations (File Provider) and Windows Explorer Navigation Pane (Cloud Files API) with on-demand streaming.</p>
@@ -1444,7 +1444,7 @@
         <div class="col-md-6 col-lg-4">
           <div class="jdi-card">
             <div class="mb-3 rounded-3 overflow-hidden border" style="aspect-ratio:16/9;background:#f1f5f9;">
-              <img src="/assets/img/visuals/feat_02_timed_offline.jpg" alt="Timed Offline Keep (1–365 Days)" style="width:100%;height:100%;object-fit:cover;" />
+              <img src="/assets/img/screenshots/en/cli_02_files.webp" alt="Timed Offline Keep (1–365 Days)" style="width:100%;height:100%;object-fit:cover;" />
             </div>
             <h3 class="h5 fw-bold text-dark mb-2">Timed Offline Keep (1–365 Days)</h3>
             <p class="small text-secondary mb-0" style="line-height:1.65;">Pin folders for 1 day, 7 days, 30 days, or forever. Expired local caches automatically dehydrate back to cloud placeholders to reclaim SSD space.</p>
@@ -1454,7 +1454,7 @@
         <div class="col-md-6 col-lg-4">
           <div class="jdi-card">
             <div class="mb-3 rounded-3 overflow-hidden border" style="aspect-ratio:16/9;background:#f1f5f9;">
-              <img src="/assets/img/visuals/feat_03_multisync.jpg" alt="Multi-Server Bidirectional Sync" style="width:100%;height:100%;object-fit:cover;" />
+              <img src="/assets/img/screenshots/en/cli_04_multisync.webp" alt="Multi-Server Bidirectional Sync" style="width:100%;height:100%;object-fit:cover;" />
             </div>
             <h3 class="h5 fw-bold text-dark mb-2">Multi-Server Bidirectional Sync</h3>
             <p class="small text-secondary mb-0" style="line-height:1.65;">Connect Mac #1, Windows #1, and Mac #2 simultaneously and keep folders automatically synchronized every 30 seconds with conflict protection.</p>
@@ -1464,7 +1464,7 @@
         <div class="col-md-6 col-lg-4">
           <div class="jdi-card">
             <div class="mb-3 rounded-3 overflow-hidden border" style="aspect-ratio:16/9;background:#f1f5f9;">
-              <img src="/assets/img/visuals/feat_04_zerotrust_security.jpg" alt="QUIC + TLS 1.3 Zero-Trust Security" style="width:100%;height:100%;object-fit:cover;" />
+              <img src="/assets/img/screenshots/en/srv_03_devices.webp" alt="QUIC + TLS 1.3 Zero-Trust Security" style="width:100%;height:100%;object-fit:cover;" />
             </div>
             <h3 class="h5 fw-bold text-dark mb-2">QUIC + TLS 1.3 Zero-Trust Security</h3>
             <p class="small text-secondary mb-0" style="line-height:1.65;">Built-in UDP/TCP port 24860 dual listener with mandatory TLS 1.3, Ed25519 per-request signatures, and zero macOS Keychain popup prompts.</p>
@@ -1474,7 +1474,7 @@
         <div class="col-md-6 col-lg-4">
           <div class="jdi-card">
             <div class="mb-3 rounded-3 overflow-hidden border" style="aspect-ratio:16/9;background:#f1f5f9;">
-              <img src="/assets/img/visuals/feat_05_external_ssd.jpg" alt="External SSD &amp; USB Safe Protection" style="width:100%;height:100%;object-fit:cover;" />
+              <img src="/assets/img/screenshots/en/srv_02_shares.webp" alt="External SSD &amp; USB Safe Protection" style="width:100%;height:100%;object-fit:cover;" />
             </div>
             <h3 class="h5 fw-bold text-dark mb-2">External SSD &amp; USB Safe Protection</h3>
             <p class="small text-secondary mb-0" style="line-height:1.65;">Share multi-terabyte external drives safely. Unplugging a drive pauses shares immediately without ever triggering accidental remote deletions.</p>
@@ -1894,8 +1894,179 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      // Accessible Retina Screenshot Lightbox (<dialog closedby="any"> + Safari fallback)
+      var shotDialog = document.getElementById('jdShotLightbox');
+      var shotImg = document.getElementById('jdShotLightboxImg');
+      var shotCaption = document.getElementById('jdShotLightboxCaption');
+      var shotClose = document.getElementById('jdShotLightboxClose');
+      if (shotDialog && shotImg && shotCaption) {
+        document.querySelectorAll('img[src*="/assets/img/screenshots/"]').forEach(function (img) {
+          img.setAttribute('tabindex', '0');
+          img.setAttribute('role', 'button');
+          img.title = (img.alt || 'Screenshot') + ' (Click to zoom)';
+          var openShot = function () {
+            shotImg.src = img.currentSrc || img.src;
+            shotImg.alt = img.alt || '';
+            shotCaption.textContent = img.getAttribute('data-caption') || img.alt || '';
+            shotDialog.showModal();
+          };
+          img.addEventListener('click', openShot);
+          img.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              openShot();
+            }
+          });
+        });
+
+        if (shotClose) {
+          shotClose.addEventListener('click', function () { shotDialog.close(); });
+        }
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          shotDialog.addEventListener('click', function (event) {
+            if (event.target !== shotDialog) return;
+            var rect = shotDialog.getBoundingClientRect();
+            var inside = (
+              rect.top <= event.clientY &&
+              event.clientY <= rect.top + rect.height &&
+              rect.left <= event.clientX &&
+              event.clientX <= rect.left + rect.width
+            );
+            if (!inside) shotDialog.close();
+          });
+        }
+      }
     })();
   </script>
+
+  <style>
+    img[src*="/assets/img/screenshots/"] {
+      object-fit: contain !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    img[src*="/assets/img/screenshots/"]:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: none !important;
+    }
+    /* Show native macOS window screenshots directly without outer card/frame boxes */
+    .jdf-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jds-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jdc-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jdi-visual-frame:has(> img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .jdf-frame > img[src*="/assets/img/screenshots/"],
+    .jds-frame > img[src*="/assets/img/screenshots/"],
+    .jdc-frame > img[src*="/assets/img/screenshots/"],
+    .jdi-visual-frame > img[src*="/assets/img/screenshots/"] {
+      aspect-ratio: auto !important;
+      height: auto !important;
+      width: 100%;
+    }
+    .jdf-mini-card:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]),
+    .jdf-mini-card-dark:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .jdf-mini-card .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]),
+    .jdf-mini-card-dark .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]),
+    .jd-strength-media:has(> img[src*="/assets/img/screenshots/"]),
+    .jd-plat-thumb:has(> img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border-bottom: none !important;
+      overflow: visible !important;
+    }
+    .jdf-mini-card .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]) {
+      aspect-ratio: auto;
+    }
+    .jdf-mini-card:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) .p-3,
+    .jdf-mini-card-dark:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) .p-3 {
+      padding: 0.45rem 0.35rem 0 !important;
+    }
+    dialog#jdShotLightbox {
+      border: 0;
+      border-radius: 18px;
+      padding: 0;
+      max-width: min(94vw, 1320px);
+      max-height: 92vh;
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 32px 72px -12px rgba(2, 6, 23, 0.78);
+      overflow: hidden;
+    }
+    dialog#jdShotLightbox::backdrop {
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .jd-lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.15rem;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .jd-lb-caption {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin: 0;
+    }
+    .jd-lb-close {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 0.3rem 0.72rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .jd-lb-close:hover { background: #334155; }
+    .jd-lb-body {
+      padding: 0.9rem;
+      background: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .jd-lb-body img {
+      max-width: 100%;
+      max-height: calc(92vh - 78px);
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      background: transparent !important;
+      padding: 0 !important;
+      cursor: default !important;
+      transform: none !important;
+    }
+  </style>
+  <dialog id="jdShotLightbox" closedby="any" aria-labelledby="jdShotLightboxCaption">
+    <div class="jd-lb-header">
+      <p id="jdShotLightboxCaption" class="jd-lb-caption"></p>
+      <button type="button" id="jdShotLightboxClose" class="jd-lb-close" aria-label="Close">✕</button>
+    </div>
+    <div class="jd-lb-body">
+      <img id="jdShotLightboxImg" alt="">
+    </div>
+  </dialog>
 </body>
 
 </html>

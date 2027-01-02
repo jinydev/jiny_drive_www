@@ -1,0 +1,163 @@
+{%- comment -%}
+  Reusable 7-language Real macOS App Screenshot Gallery (Server 10 screens + Client 11 screens)
+  Params:
+    - scope: "server" | "client" | "all" (default "all")
+    - lang: optional explicit lang ("ko", "en", "jp", "zh", "de", "fr", "es")
+{%- endcomment -%}
+{%- assign decoded_u = page.url | url_decode -%}
+{%- assign seg = decoded_u | split: '/' | slice: 1 | first -%}
+{%- assign g_lang = include.lang | default: "" -%}
+{%- if g_lang == "" -%}
+  {%- if seg == "ko" or seg == "jp" or seg == "zh" or seg == "de" or seg == "es" or seg == "fr" -%}
+    {%- assign g_lang = seg -%}
+  {%- else -%}
+    {%- assign g_lang = "en" -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign sc_scope = include.scope | default: "all" -%}
+{%- assign gd = site.data.screenshots -%}
+{%- assign labels = gd.ui[g_lang] | default: gd.ui.en -%}
+
+<style>
+  .jd-shot-gallery {
+    padding: 3.4rem 0;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .jd-shot-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .jd-shot-img-wrap {
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+  }
+  .jd-shot-img-wrap img {
+    width: 100%;
+    height: auto;
+    object-fit: contain !important;
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+  .jd-shot-meta {
+    padding: 0.45rem 0.35rem 0.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1 1 auto;
+  }
+  .jd-shot-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+  }
+  .jd-shot-tag.is-client {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+  }
+  .jd-shot-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0.1rem 0 0;
+  }
+  .jd-shot-desc {
+    font-size: 0.84rem;
+    line-height: 1.58;
+    color: #475569;
+    margin: 0;
+  }
+</style>
+
+<section class="jd-shot-gallery" id="real-app-screenshots">
+  <div class="container">
+    <div class="text-center mx-auto mb-4" style="max-width:780px;">
+      <span class="d-inline-block px-3 py-1 rounded-pill fw-bold mb-2" style="font-size:0.74rem;letter-spacing:0.06em;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;">
+        {{ labels.kicker }}
+      </span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size:clamp(1.45rem,2.6vw,2rem);letter-spacing:-0.02em;">
+        {% if sc_scope == "server" %}{{ labels.server_title }}{% elsif sc_scope == "client" %}{{ labels.client_title }}{% else %}{{ labels.all_title }}{% endif %}
+      </h2>
+      <p class="text-secondary mb-0" style="font-size:0.95rem;line-height:1.68;">
+        {{ labels.subtitle }}
+      </p>
+    </div>
+
+    {% if sc_scope == "server" or sc_scope == "all" %}
+    {% if sc_scope == "all" %}
+    <div class="d-flex align-items-center gap-2 mb-3 mt-4">
+      <img src="{{ '/assets/img/jinydrive_server_icon.png' | relative_url }}?v=3" alt="" width="28" height="28" style="border-radius:7px;">
+      <h3 class="h5 fw-bold text-dark mb-0">{{ labels.server_group }}</h3>
+    </div>
+    {% endif %}
+    <div class="row g-3 g-lg-4">
+      {% for item in gd.server %}
+      {% assign tr = item[g_lang] | default: item.en %}
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="{{ '/assets/img/screenshots/' | append: g_lang | append: '/' | append: item.file | relative_url }}"
+                 alt="{{ tr.title }}"
+                 data-caption="{{ tr.title }} — {{ tr.desc }}"
+                 loading="lazy">
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">{{ item.badge }}</span>
+            <h4 class="jd-shot-title">{{ tr.title }}</h4>
+            <p class="jd-shot-desc">{{ tr.desc }}</p>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if sc_scope == "client" or sc_scope == "all" %}
+    {% if sc_scope == "all" %}
+    <div class="d-flex align-items-center gap-2 mb-3 mt-5">
+      <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}?v=3" alt="" width="28" height="28" style="border-radius:7px;">
+      <h3 class="h5 fw-bold text-dark mb-0">{{ labels.client_group }}</h3>
+    </div>
+    {% endif %}
+    <div class="row g-3 g-lg-4">
+      {% for item in gd.client %}
+      {% assign tr = item[g_lang] | default: item.en %}
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="{{ '/assets/img/screenshots/' | append: g_lang | append: '/' | append: item.file | relative_url }}"
+                 alt="{{ tr.title }}"
+                 data-caption="{{ tr.title }} — {{ tr.desc }}"
+                 loading="lazy">
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">{{ item.badge }}</span>
+            <h4 class="jd-shot-title">{{ tr.title }}</h4>
+            <p class="jd-shot-desc">{{ tr.desc }}</p>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>

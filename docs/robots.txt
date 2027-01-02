@@ -1,1 +1,1 @@
-Sitemap: https://drive.jiny.app/sitemap.xml
+Sitemap: http://localhost:4001/sitemap.xml

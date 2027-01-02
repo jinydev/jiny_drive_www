@@ -12,7 +12,7 @@ title: "3.1 macOS Finder 마운트 & 홈 폴더 링크"
 ## 1. 최초 1회 Finder 확장 활성화
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_finder_ext_toggle.jpg' | relative_url }}" alt="macOS Finder 좌측 위치 사이드바 파일 제공업체 확장 활성화" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_12_dashboard_empty.webp' | relative_url }}" alt="macOS Finder 좌측 위치 사이드바 파일 제공업체 확장 활성화" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -34,7 +34,7 @@ title: "3.1 macOS Finder 마운트 & 홈 폴더 링크"
 ## 2. Finder 좌측 `위치` 마운트 & `~/JinyDrive` 홈 폴더 링크
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_explorer_mount.jpg' | relative_url }}" alt="Finder 좌측 위치 마운트와 OneDrive 방식 ~/JinyDrive 홈 폴더 링크" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_01_dashboard.webp' | relative_url }}" alt="Finder 좌측 위치 마운트와 OneDrive 방식 ~/JinyDrive 홈 폴더 링크" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -49,7 +49,7 @@ Finder 좌측 사이드바 마운트와 함께 사용자 홈 폴더에 `~/JinyDr
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_win_cloud_hydration.jpg' | relative_url }}" alt="Finder 좌측 위치에 마운트된 JinyDrive 클라우드 드라이브" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_02_files.webp' | relative_url }}" alt="Finder 좌측 위치에 마운트된 JinyDrive 클라우드 드라이브" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -68,7 +68,7 @@ Finder 좌측 사이드바 마운트와 함께 사용자 홈 폴더에 `~/JinyDr
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_home_symlink_folder.jpg' | relative_url }}" alt="~/JinyDrive 홈 폴더 링크와 연결 해제 시 작업 파일 안전 보존" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_13_dashboard_paused_update.webp' | relative_url }}" alt="~/JinyDrive 홈 폴더 링크와 연결 해제 시 작업 파일 안전 보존" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -90,18 +90,16 @@ Finder 좌측 사이드바 마운트와 함께 사용자 홈 폴더에 `~/JinyDr
 ## 3. Finder 우클릭(컨텍스트 메뉴) 오프라인 · 공간 관리
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_finder_menu.jpg' | relative_url }}" alt="Finder 우클릭 컨텍스트 메뉴 — 항상 유지, 일정 기간 유지, 클라우드 전환" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_15_files_custom_pin_sheet.webp' | relative_url }}" alt="Finder 우클릭 컨텍스트 메뉴 — 항상 유지, 일정 기간 유지, 클라우드 전환" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
 
 Finder에서 JinyDrive 내 파일, 폴더 또는 공유 폴더를 **마우스 오른쪽 버튼(우클릭)**하면 JinyDrive 전용 동작 3가지가 표시됩니다.
 
-| Finder 우클릭 메뉴 | 동작 설명 |
-| :--- | :--- |
-| **항상 이 기기에 유지** | 선택한 파일·폴더(하위 항목 전체 포함)를 무기한 오프라인 보관 대상으로 고정하고 로컬에 다운로드·동기화합니다. |
-| **일정 기간 이 기기에 유지 (자동 클라우드 전환)** | `캐시 및 설정`에서 지정한 기본 기간(기본 **7일**, 24시간/7일/30일/90일 변경 가능) 동안 로컬에 유지한 뒤, 기간이 만료되면 자동으로 클라우드 전용으로 전환해 디스크 공간을 확보합니다. |
-| **클라우드 전용으로 전환 (공간 확보)** | 오프라인 유지를 해제하고 로컬 복사본을 비워 클라우드 플레이스홀더로 복귀시킵니다. 서버 원본은 그대로 보존됩니다. |
+- **항상 이 기기에 유지**: 선택한 파일·폴더(하위 항목 전체 포함)를 무기한 오프라인 보관 대상으로 고정하고 로컬에 다운로드·동기화합니다.
+- **일정 기간 이 기기에 유지 (자동 클라우드 전환)**: `캐시 및 설정`에서 지정한 기본 기간(기본 **7일**, 24시간/7일/30일/90일 변경 가능) 동안 로컬에 유지한 뒤, 기간이 만료되면 자동으로 클라우드 전용으로 전환해 디스크 공간을 확보합니다.
+- **클라우드 전용으로 전환 (공간 확보)**: 오프라인 유지를 해제하고 로컬 복사본을 비워 클라우드 플레이스홀더로 복귀시킵니다. 서버 원본은 그대로 보존됩니다.
 
 > **상세 기간 지정:** 특정 파일이나 폴더에 `24시간 / 7일 / 30일 / 90일` 외에 원하는 일수(`1~365일`)나 정확한 만료 날짜·시각을 지정하고 싶다면 `JinyDrive.app` 내 파일 브라우저에서 우클릭 → **`이 기기에 유지 (기간 선택)`**을 사용하세요. 자세한 내용은 [3.3 오프라인 유지(기간 지정) · 로컬 캐시 · 충돌 해결 센터](./03-오프라인핀-캐시-충돌해결.md)를 참고하세요.
 
@@ -114,7 +112,7 @@ Finder에서 JinyDrive 내 파일, 폴더 또는 공유 폴더를 **마우스 �
 ## 4. 앱 내 대시보드 · 파일 브라우저 · 상단 메뉴바
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_macos_6tab_dashboard.jpg' | relative_url }}" alt="JinyDrive macOS 앱 내 대시보드, 파일 브라우저 및 상단 메뉴바" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_16_files_new_folder_sheet.webp' | relative_url }}" alt="JinyDrive macOS 앱 내 대시보드, 파일 브라우저 및 상단 메뉴바" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -129,7 +127,7 @@ Finder 통합과 더불어 전용 대시보드와 상단 메뉴바를 통해 연
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_client_dashboard_latency.jpg' | relative_url }}" alt="실시간 LAN 경로, TLS Pinning 및 응답 지연 모니터링" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_17_files_new_file_sheet.webp' | relative_url }}" alt="실시간 LAN 경로, TLS Pinning 및 응답 지연 모니터링" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -148,7 +146,7 @@ Finder 통합과 더불어 전용 대시보드와 상단 메뉴바를 통해 연
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_client_file_browser.jpg' | relative_url }}" alt="공유 폴더 상태 캡슐 및 앱 내 파일 브라우저" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_18_files_rename_sheet.webp' | relative_url }}" alt="공유 폴더 상태 캡슐 및 앱 내 파일 브라우저" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -166,7 +164,7 @@ Finder 통합과 더불어 전용 대시보드와 상단 메뉴바를 통해 연
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_macos_menubar_status.jpg' | relative_url }}" alt="macOS 상단 메뉴바 4색 상태 아이콘 및 원클릭 제어" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_19_files_move_sheet.webp' | relative_url }}" alt="macOS 상단 메뉴바 4색 상태 아이콘 및 원클릭 제어" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -188,7 +186,7 @@ Finder 통합과 더불어 전용 대시보드와 상단 메뉴바를 통해 연
 ## 5. 미연결(고아) 드라이브 안전 정리 & App Group 구조
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_unpair_local_keep.jpg' | relative_url }}" alt="고아 Finder 드라이브 안전 정리 및 App Group 공유 저장소" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_24_settings_bottom.webp' | relative_url }}" alt="고아 Finder 드라이브 안전 정리 및 App Group 공유 저장소" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">

@@ -263,6 +263,7 @@
     </div>
   </section>
   {% endfor %}
+  {% include screenshot_gallery.html scope="all" lang=lang_code %}
   <section class="jdi-section">
     <div class="container">
       <div class="jdi-cta-band text-center">
@@ -310,13 +311,14 @@
         </div>
         <div class="col-lg-6">
           <div class="jdi-visual-frame">
-            <img src="{{ sec.img | relative_url }}" alt="{{ sec.title }}">
+            <img src="{{ sec.img | relative_url }}" alt="{{ sec.title }}" loading="lazy">
           </div>
         </div>
       </div>
     </div>
   </section>
   {% endfor %}
+  {% include screenshot_gallery.html scope="server" lang=lang_code %}
 
 {% elsif pk == "client" %}
   {% assign c = d.client %}
@@ -352,13 +354,14 @@
         </div>
         <div class="col-lg-6">
           <div class="jdi-visual-frame">
-            <img src="{{ sec.img | relative_url }}" alt="{{ sec.title }}">
+            <img src="{{ sec.img | relative_url }}" alt="{{ sec.title }}" loading="lazy">
           </div>
         </div>
       </div>
     </div>
   </section>
   {% endfor %}
+  {% include screenshot_gallery.html scope="client" lang=lang_code %}
 
 {% elsif pk == "pricing" %}
   {% assign p = d.pricing %}
@@ -502,6 +505,20 @@
           </div>
         </div>
       </div>
+      <div class="row g-4 mt-4">
+        <div class="col-lg-6">
+          <div>
+            <div class="small fw-bold text-dark mb-2 text-center">Mac App Store — StoreKit 2 Plans</div>
+            <img src="{{ '/assets/img/screenshots/' | append: lang_code | append: '/srv_10_license_store.webp' | relative_url }}" alt="JinyDrive Server App Store Plans" class="w-100" loading="lazy">
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div>
+            <div class="small fw-bold text-dark mb-2 text-center">Standalone — Polar / Serial Key Activation</div>
+            <img src="{{ '/assets/img/screenshots/' | append: lang_code | append: '/srv_08_license_standalone.webp' | relative_url }}" alt="JinyDrive Server Standalone License Key" class="w-100" loading="lazy">
+          </div>
+        </div>
+      </div>
       <div class="mt-4">
         {% include polar_license_guide.html %}
       </div>
@@ -536,6 +553,20 @@
           </div>
         </div>
         {% endfor %}
+      </div>
+      <div class="row g-4 mt-4">
+        <div class="col-lg-6">
+          <div>
+            <div class="small fw-bold text-dark mb-2 text-center">Mac App Store — Free &amp; Multi-Server Plans</div>
+            <img src="{{ '/assets/img/screenshots/' | append: lang_code | append: '/cli_11_license_store.webp' | relative_url }}" alt="JinyDrive Client App Store Plans" class="w-100" loading="lazy">
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div>
+            <div class="small fw-bold text-dark mb-2 text-center">Standalone — Multi-Server Key Activation</div>
+            <img src="{{ '/assets/img/screenshots/' | append: lang_code | append: '/cli_08_license_standalone.webp' | relative_url }}" alt="JinyDrive Client Standalone License Key" class="w-100" loading="lazy">
+          </div>
+        </div>
       </div>
       <div class="mt-4">
         {% include polar_license_guide.html %}
@@ -640,10 +671,16 @@
   </section>
   <section class="jdi-section">
     <div class="container">
+      {% assign ch_shots = "srv_01_overview.webp,srv_04_pairing_qr.webp,srv_02_shares.webp,cli_01_dashboard.webp,cli_04_multisync.webp,srv_03_devices.webp" | split: "," %}
       <div class="row g-4">
         {% for ch in st.chapters %}
+        {% assign shot_idx = forloop.index0 | modulo: ch_shots.size %}
+        {% assign ch_shot = ch_shots[shot_idx] %}
         <div class="col-lg-6" id="{{ ch.id }}">
           <div class="jdi-card">
+            <div class="mb-2">
+              <img src="{{ '/assets/img/screenshots/' | append: lang_code | append: '/' | append: ch_shot | relative_url }}" alt="{{ ch.title }}" style="width:100%;height:auto;object-fit:contain;" loading="lazy">
+            </div>
             <span class="jdi-badge-blue mb-2">{{ ch.num }}</span>
             <h2 class="h4 fw-bold text-dark mt-1">{{ ch.title }}</h2>
             <p class="small text-secondary">{{ ch.desc }}</p>
@@ -659,6 +696,7 @@
       </div>
     </div>
   </section>
+  {% include screenshot_gallery.html scope="all" lang=lang_code %}
 
 {% elsif pk == "support" or pk == "terms" or pk == "privacy" %}
   {% assign leg = d[pk] %}

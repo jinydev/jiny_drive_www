@@ -1,0 +1,1117 @@
+ui:
+  ko:
+    kicker: REAL APP SCREENSHOTS · 46 LIVE MACOS SCREENS
+    all_title: 실제 실행 중인 JinyDrive 앱 46개 전체 화면 둘러보기
+    server_title: 실제 JinyDrive Server macOS 앱 22가지 전체 화면
+    client_title: 실제 JinyDrive Client macOS 앱 24가지 전체 화면
+    subtitle: 실제 실행 중인 macOS 네이티브 앱의 모든 탭·시트·모달·예외 상태를 7개 언어별로 직접 전환해 캡쳐했습니다. 각 이미지를 클릭하면 고해상도 Retina 원본으로 확대됩니다.
+    server_group: JinyDrive Server for macOS — 22개 실화면 (탭 · 시트 · 예외 상태)
+    client_group: JinyDrive Client for macOS — 24개 실화면 (탭 · 시트 · 동기화 상태)
+  en:
+    kicker: REAL APP SCREENSHOTS · 46 LIVE MACOS SCREENS
+    all_title: Explore All 46 Real Running JinyDrive App Screens
+    server_title: All 22 Real JinyDrive Server macOS Screens
+    client_title: All 24 Real JinyDrive Client macOS Screens
+    subtitle: Captured directly across every tab, sheet, modal, and edge state of the real running macOS native apps in 7 languages. Click any image to zoom in at Retina resolution.
+    server_group: JinyDrive Server for macOS — 22 Live Screens
+    client_group: JinyDrive Client for macOS — 24 Live Screens
+  jp:
+    kicker: REAL APP SCREENSHOTS · 46 LIVE MACOS SCREENS
+    all_title: 実際のJinyDriveアプリ全46画面ギャラリー
+    server_title: JinyDrive Server macOS 実画面 全22種
+    client_title: JinyDrive Client macOS 実画面 全24種
+    subtitle: 稼働中のmacOSネイティブアプリのすべてのタブ・シート・モーダル・状態変化を7言語で実機キャプチャしました。クリックでRetina拡大表示できます。
+    server_group: JinyDrive Server for macOS — 全22画面
+    client_group: JinyDrive Client for macOS — 全24画面
+  zh:
+    kicker: REAL APP SCREENSHOTS · 46 LIVE MACOS SCREENS
+    all_title: 真实运行中的 JinyDrive 全 46 个实机界面
+    server_title: JinyDrive Server macOS 全 22 个实机界面
+    client_title: JinyDrive Client macOS 全 24 个实机界面
+    subtitle: 涵盖 macOS 原生应用的所有标签页、弹窗、表单与异常状态，并按 7 种语言实机切换截取。点击任意图片即可放大查看 Retina 原图。
+    server_group: JinyDrive Server for macOS — 全 22 个界面
+    client_group: JinyDrive Client for macOS — 全 24 个界面
+  de:
+    kicker: REAL APP SCREENSHOTS · 46 LIVE MACOS SCREENS
+    all_title: Alle 46 echten Ansichten der JinyDrive-Apps
+    server_title: Alle 22 echten JinyDrive Server macOS-Ansichten
+    client_title: Alle 24 echten JinyDrive Client macOS-Ansichten
+    subtitle: Direkt aus allen Tabs, Dialogen, Formularen und Betriebszuständen der nativen macOS-Apps in 7 Sprachen aufgenommen. Klicken zum Vergrößern.
+    server_group: JinyDrive Server for macOS — 22 Ansichten
+    client_group: JinyDrive Client for macOS — 24 Ansichten
+  fr:
+    kicker: REAL APP SCREENSHOTS · 46 LIVE MACOS SCREENS
+    all_title: Explorez les 46 écrans réels des applications JinyDrive
+    server_title: Les 22 écrans réels de JinyDrive Server macOS
+    client_title: Les 24 écrans réels de JinyDrive Client macOS
+    subtitle: Capturés directement sur chaque onglet, fenêtre modale et état réel des apps natives macOS en 7 langues. Cliquez pour agrandir en Retina.
+    server_group: JinyDrive Server for macOS — 22 écrans
+    client_group: JinyDrive Client for macOS — 24 écrans
+  es:
+    kicker: REAL APP SCREENSHOTS · 46 LIVE MACOS SCREENS
+    all_title: Explora las 46 pantallas reales de las apps JinyDrive
+    server_title: Las 22 pantallas reales de JinyDrive Server macOS
+    client_title: Las 24 pantallas reales de JinyDrive Client macOS
+    subtitle: Capturadas directamente en cada pestaña, hoja modal y estado real de las apps nativas de macOS en 7 idiomas. Haz clic para ampliar en Retina.
+    server_group: JinyDrive Server for macOS — 22 pantallas
+    client_group: JinyDrive Client for macOS — 24 pantallas
+server:
+- file: srv_01_overview.webp
+  badge: TAB 1 · OVERVIEW
+  ko:
+    title: 서버 개요 대시보드
+    desc: 실행/정지/재시작 원클릭 제어, QUIC+TLS 듀얼 포트(24860), 전송 속도, 전원 보호 및 Universal Binary 시스템 정보를 한눈에 확인합니다.
+  en:
+    title: Server Overview Dashboard
+    desc: One-click start/stop/restart controls, QUIC+TLS dual port (24860), live throughput KPIs, sleep guard, and Universal Binary system diagnostics.
+  jp:
+    title: サーバー概要ダッシュボード
+    desc: ワンクリック起動・停止・再起動、QUIC+TLSポート(24860)、転送速度KPI、スリープ保護、システム情報を一目で確認できます。
+  zh:
+    title: 服务器概览控制台
+    desc: 一键启动/停止/重启、QUIC+TLS 双协议端口(24860)、实时速率指标、防休眠保护与系统诊断信息一目了然。
+  de:
+    title: Server-Übersicht
+    desc: Ein-Klick-Start/Stopp, QUIC+TLS-Port (24860), Live-Durchsatz-KPIs, Ruhezustandsschutz und Systemdiagnose auf einen Blick.
+  fr:
+    title: Tableau de bord Serveur
+    desc: Contrôles démarrage/arrêt en un clic, port QUIC+TLS (24860), débit en direct, anti-veille et diagnostics système.
+  es:
+    title: Panel de Resumen del Servidor
+    desc: Control de inicio/parada en un clic, puerto dual QUIC+TLS (24860), velocidad en vivo, protección de reposo y diagnóstico.
+- file: srv_02_shares.webp
+  badge: TAB 2 · SHARES & SSD SHIELD
+  ko:
+    title: 공유 폴더 관리 & 외장 SSD 분리 보호
+    desc: 내장/외장 SSD 공유 폴더의 ONLINE 상태와 외장 디스크 분리 시 대량 삭제를 차단하는 OFFLINE_VOLUME 보호 배지를 실시간 확인합니다.
+  en:
+    title: Shared Folders & External SSD Shield
+    desc: Manage internal and external SSD shares with live ONLINE status and OFFLINE_VOLUME protection that blocks mass deletion on drive unplug.
+  jp:
+    title: 共有フォルダ管理 & 外付けSSD保護
+    desc: 内蔵・外付けSSDのONLINE状態と、外付け抜去時に一括削除を防ぐOFFLINE_VOLUME保護バッジをリアルタイム監視します。
+  zh:
+    title: 共享文件夹管理与外接 SSD 保护
+    desc: 管理内置/外接 SSD 共享目录，外接盘拔出时自动触发 OFFLINE_VOLUME 保护并拦截批量误删。
+  de:
+    title: Freigaben & Externer SSD-Schutz
+    desc: Verwalten Sie interne/externe SSD-Ordner inklusive OFFLINE_VOLUME-Schutz, der Massenlöschungen beim Abziehen verhindert.
+  fr:
+    title: Dossiers partagés & Protection SSD
+    desc: Gérez vos dossiers SSD internes/externes avec protection OFFLINE_VOLUME contre toute suppression massive au débranchement.
+  es:
+    title: Carpetas Compartidas y Escudo SSD
+    desc: Gestiona carpetas internas y externas con escudo OFFLINE_VOLUME que bloquea borrados masivos al desconectar un SSD.
+- file: srv_03_devices.webp
+  badge: TAB 3 · DEVICES & ACL
+  ko:
+    title: 연결 기기 승인 대기열 · 만료 기간 · 폴더별 ACL
+    desc: 새 페어링 요청을 허용 기간 프리셋과 함께 승인/거절하고, 기기별로 공유 폴더마다 접근 차단·읽기 전용·읽기/쓰기 권한을 세밀하게 지정합니다.
+  en:
+    title: Device Approval Queue, Expiry & Per-Folder ACL
+    desc: Approve or reject incoming pairing requests with access expiry presets and set No Access / Read Only / Read-Write ACLs per folder.
+  jp:
+    title: 機器承認キュー・有効期限・フォルダ別ACL
+    desc: 新規ペアリング要求を有効期限付きで承認/拒否し、機器ごと・フォルダごとに遮断/読み取り専用/読み書き権限を制御します。
+  zh:
+    title: 设备审批队列、访问期限与分目录 ACL
+    desc: 按访问有效期审批或拒绝新设备配对，并为每台设备单独配置各共享文件夹的禁止/只读/读写权限。
+  de:
+    title: Gerätegenehmigung, Ablaufzeit & Ordner-ACL
+    desc: Genehmigen Sie Kopplungen mit Zeitlimit und vergeben Sie pro Ordner Kein Zugriff / Nur Lesen / Lesen-Schreiben.
+  fr:
+    title: Approbation, Expiration & ACL par dossier
+    desc: Approuvez les demandes avec durée d'accès et configurez les permissions Aucun / Lecture seule / Lecture-Écriture par dossier.
+  es:
+    title: Cola de Aprobación, Vigencia y ACL por Carpeta
+    desc: Aprueba solicitudes con límite de tiempo y asigna permisos Sin acceso / Solo lectura / Lectura-Escritura por carpeta.
+- file: srv_04_pairing_qr.webp
+  badge: PAIRING · QR & 6-DIGIT PIN
+  ko:
+    title: 새 기기 페어링 시트 (QR 코드 + 6자리 1회용 PIN)
+    desc: 5분 유효·1회용 QR 코드와 6자리 PIN을 발급하며, QR URI 복사 및 도착한 승인 요청 알림을 실시간으로 안내합니다.
+  en:
+    title: Device Pairing Sheet (QR Code + 6-Digit PIN)
+    desc: Issues a 5-minute single-use QR code and 6-digit PIN with one-click QR URI copy and live arrival alerts.
+  jp:
+    title: 新規機器ペアリング (QRコード + 6桁PIN)
+    desc: 5分間有効・1回限りのQRコードと6桁PINを発行し、QR URIコピーと接続要求到着通知をリアルタイム表示します。
+  zh:
+    title: 新设备配对弹窗（二维码 + 6 位一次性 PIN）
+    desc: 生成 5 分钟有效的一次性二维码与 6 位 PIN，支持一键复制 QR URI 并实时提示到达的配对请求。
+  de:
+    title: Gerätekopplung (QR-Code + 6-stellige PIN)
+    desc: Erstellt einen 5 Minuten gültigen Einmal-QR-Code samt 6-stelliger PIN, QR-URI-Kopie und Live-Benachrichtigung.
+  fr:
+    title: Association d'appareil (QR Code + PIN 6 chiffres)
+    desc: Génère un QR code et un PIN à usage unique valides 5 minutes avec copie d'URI et alerte en direct.
+  es:
+    title: Vinculación de Dispositivo (QR + PIN 6 dígitos)
+    desc: Genera un código QR y PIN de un solo uso válidos por 5 minutos con copia de URI y aviso en vivo.
+- file: srv_05_console.webp
+  badge: TAB 4 · CONSOLE MONITOR
+  ko:
+    title: 콘솔 데몬 실시간 모니터 & CLI 가이드
+    desc: jinydrive-serverd 데몬의 QUIC/TLS, Ed25519 인증, 델타 동기화 로그를 실시간 컬러 스트림으로 조회하고 하단 CLI 명령을 복사합니다.
+  en:
+    title: Live Daemon Console Monitor & CLI Guide
+    desc: Inspect real-time colorized QUIC/TLS, Ed25519 auth, and delta sync logs from jinydrive-serverd alongside quick SSH CLI commands.
+  jp:
+    title: コンソールデーモン監視 & CLIガイド
+    desc: jinydrive-serverdのQUIC/TLS・Ed25519認証・差分同期ログをリアルタイム表示し、SSH単独運用コマンドも確認できます。
+  zh:
+    title: 后台守护进程实时控制台与 CLI 指南
+    desc: 实时查看 jinydrive-serverd 的 QUIC/TLS、Ed25519 认证与增量同步彩色日志，附常用 CLI 命令参考。
+  de:
+    title: Live-Daemon-Konsole & CLI-Referenz
+    desc: Verfolgen Sie farbcodierte QUIC/TLS-, Ed25519- und Sync-Protokolle in Echtzeit inklusive Headless-CLI-Befehlen.
+  fr:
+    title: Moniteur Console & Guide CLI
+    desc: Consultez en direct les journaux colorisés QUIC/TLS, Ed25519 et synchronisation, ainsi que les commandes CLI SSH.
+  es:
+    title: Monitor de Consola en Vivo y Guía CLI
+    desc: Visualiza en vivo registros con color de QUIC/TLS, Ed25519 y sincronización junto a comandos rápidos de terminal.
+- file: srv_06_activity.webp
+  badge: TAB 5 · ACTIVITY AUDIT
+  ko:
+    title: 실시간 활동 감사 로그 (분류 필터 & 검색)
+    desc: AUTH, FILE, SYNC, WARNING, SYSTEM 카테고리별 배지로 기기 접속·파일 업로드·외장 볼륨 보호 이력을 즉시 검색합니다.
+  en:
+    title: Live Activity Audit Log (Filter & Search)
+    desc: Filter and search device logins, file uploads, sync summaries, and external volume shield warnings by category.
+  jp:
+    title: リアルタイム活動監査ログ (分類・検索)
+    desc: AUTH/FILE/SYNC/WARNING/SYSTEMのカテゴリ別に機器接続・アップロード・外付け保護履歴を即時検索できます。
+  zh:
+    title: 实时活动审计日志（分类筛选与搜索）
+    desc: 按 AUTH、FILE、SYNC、WARNING、SYSTEM 分类快速检索设备登录、文件上传及外接卷保护事件。
+  de:
+    title: Live-Aktivitätsprotokoll (Filter & Suche)
+    desc: Filtern und durchsuchen Sie Anmeldungen, Uploads, Sync-Vorgänge und Laufwerk-Warnungen nach Kategorie.
+  fr:
+    title: Journal d'activité en direct (Filtre & Recherche)
+    desc: Filtrez par catégorie les connexions, envois de fichiers, synchronisations et alertes de volumes externes.
+  es:
+    title: Registro de Actividad en Vivo (Filtros y Búsqueda)
+    desc: Filtra y busca accesos de dispositivos, subidas, sincronizaciones y alertas de discos externos por categoría.
+- file: srv_07_settings.webp
+  badge: TAB 6 · SETTINGS
+  ko:
+    title: 서버 설정 (7개 언어 · 포트 · 절전 · 안전 삭제)
+    desc: 표시 언어(7개 언어), 가상 별칭, 수신 포트(24860), 로그인 자동 시작, 절전 보호, .jinydrive_trash 안전 삭제 및 대역폭을 설정합니다.
+  en:
+    title: Server Settings (7 Languages, Port, Sleep & Trash)
+    desc: Configure display language (7 languages), virtual alias, port 24860, auto-launch, sleep guard, .jinydrive_trash, and WAN limits.
+  jp:
+    title: サーバー設定 (7言語・ポート・電源・安全削除)
+    desc: 表示言語(7言語)、仮想別名、待受ポート(24860)、自動起動、スリープ保護、.jinydrive_trash安全削除と帯域幅を設定します。
+  zh:
+    title: 服务器设置（7 国语言、端口、电源与安全删除）
+    desc: 配置 7 种界面语言、虚拟别名、监听端口(24860)、开机自启、防休眠策略、.jinydrive_trash 安全回收站及带宽限制。
+  de:
+    title: Server-Einstellungen (7 Sprachen, Port & Schutz)
+    desc: Konfigurieren Sie 7 Sprachen, Alias, Port 24860, Autostart, Ruhezustand, .jinydrive_trash und WAN-Bandbreite.
+  fr:
+    title: Réglages Serveur (7 langues, port, veille & corbeille)
+    desc: Configurez la langue (7 choix), l'alias, le port 24860, le lancement auto, la veille et .jinydrive_trash.
+  es:
+    title: Ajustes del Servidor (7 idiomas, puerto y protección)
+    desc: Configura 7 idiomas, alias virtual, puerto 24860, inicio automático, reposo, papelera .jinydrive_trash y ancho de banda.
+- file: srv_08_license_standalone.webp
+  badge: STANDALONE · LICENSE KEY
+  ko:
+    title: 독립 설치판 서버 라이선스 키 인증
+    desc: Polar.sh 평생 구매 키(JDSP-), 오프라인 서명 키(JDS1-), JinyActivate 키(JDSV-)를 간편하게 입력해 즉시 활성화합니다.
+  en:
+    title: Standalone Server License Key Activation
+    desc: Activate Polar.sh lifetime keys (JDSP-), offline P-256 keys (JDS1-), or JinyActivate keys (JDSV-) in one clean modal.
+  jp:
+    title: 独立版サーバー ライセンスキー認証
+    desc: Polar.sh買い切りキー(JDSP-)、オフライン署名キー(JDS1-)、JinyActivateキー(JDSV-)を入力して即座に有効化できます。
+  zh:
+    title: 独立版服务器许可证密钥激活
+    desc: 输入 Polar.sh 终身密钥 (JDSP-)、离线签名密钥 (JDS1-) 或 JinyActivate 在线密钥 (JDSV-) 即可一键激活。
+  de:
+    title: Standalone-Server Lizenzschlüssel-Aktivierung
+    desc: Aktivieren Sie Polar.sh-Lifetime-Schlüssel (JDSP-), Offline-Schlüssel (JDS1-) oder JinyActivate-Schlüssel (JDSV-).
+  fr:
+    title: Activation de licence Serveur (Version autonome)
+    desc: Activez votre clé Polar.sh à vie (JDSP-), clé hors ligne (JDS1-) ou clé JinyActivate (JDSV-) en un clic.
+  es:
+    title: Activación de Licencia de Servidor (Independiente)
+    desc: Activa claves vitalicias Polar.sh (JDSP-), claves offline (JDS1-) o JinyActivate (JDSV-) al instante.
+- file: srv_10_license_store.webp
+  badge: APP STORE · PLAN CARDS
+  ko:
+    title: Mac App Store 서버 플랜 비교 (Basic / Pro / 평생 / Relay Plus)
+    desc: 홈 클라우드용 Basic, 무제한 Pro, 1회 결제 평생회원, 외부망 무제한 Relay Plus를 한 화면에서 비교하고 인앱 결제합니다.
+  en:
+    title: Mac App Store Server Plans (Basic / Pro / Lifetime / Relay Plus)
+    desc: Compare Basic, Pro, one-time Lifetime, and unlimited WAN Relay Plus side by side with native StoreKit 2 in-app purchase.
+  jp:
+    title: Mac App Store サーバープラン比較
+    desc: Basic・Pro・買い切り版・外部無制限Relay Plusの4プランを比較し、StoreKit 2アプリ内課金でアップグレードできます。
+  zh:
+    title: Mac App Store 服务器方案对比（Basic / Pro / 终身 / Relay Plus）
+    desc: 同屏对比 Basic、Pro、一次性终身买断与无限外网 Relay Plus，支持原生 StoreKit 2 应用内购买。
+  de:
+    title: Mac App Store Server-Tarifvergleich
+    desc: Vergleichen Sie Basic, Pro, Einmal-Lebenslang und Relay Plus übersichtlich mit nativem StoreKit-2-In-App-Kauf.
+  fr:
+    title: Offres Mac App Store Serveur (Basic / Pro / À vie / Relay Plus)
+    desc: Comparez Basic, Pro, Licence à vie et Relay Plus côte à côte avec achat intégré StoreKit 2.
+  es:
+    title: Planes Mac App Store del Servidor
+    desc: Compara Basic, Pro, Vitalicio y Relay Plus lado a lado con compra integrada nativa StoreKit 2.
+- file: srv_09_menubar.webp
+  badge: MENUBAR · QUICK CONTROL
+  ko:
+    title: macOS 상단 메뉴바 빠른 제어 팝오버
+    desc: 대시보드 창을 닫아두어도 상단 메뉴바에서 서버 시작·정지·재시작, 전송 모드, 업타임, 활성 세션과 승인 대기를 즉시 제어합니다.
+  en:
+    title: macOS Menu Bar Quick Control Popover
+    desc: Start, stop, or restart the server and monitor transport mode, uptime, active sessions, and pending approvals right from the menu bar.
+  jp:
+    title: macOSメニューバー クイック操作ポップオーバー
+    desc: ダッシュボードを閉じたままメニューバーから起動・停止・再起動、転送モード、稼働時間、承認待ちを即確認できます。
+  zh:
+    title: macOS 顶部菜单栏快捷控制弹窗
+    desc: 关闭主窗口后仍可通过菜单栏一键启停/重启服务器，随时查看传输模式、在线会话与待审批请求。
+  de:
+    title: macOS-Menüleisten-Schnellsteuerung
+    desc: Steuern Sie Start/Stopp/Neustart sowie Übertragungsmodus, Laufzeit und aktive Sitzungen direkt aus der Menüleiste.
+  fr:
+    title: Menu rapide dans la barre des menus macOS
+    desc: Démarrez, arrêtez ou redémarrez le serveur et surveillez les sessions actives directement depuis la barre des menus.
+  es:
+    title: Control Rápido en la Barra de Menús macOS
+    desc: Inicia, detiene o reinicia el servidor y revisa sesiones activas y aprobaciones directamente desde la barra de menús.
+- file: srv_11_overview_stopped.webp
+  badge: OVERVIEW · STOPPED & UPDATE
+  ko:
+    title: 서버 중지 상태 · 승인 도착 배너 · 업데이트 알림
+    desc: 서버 중지 상태의 원클릭 실행 버튼, 상단 페어링 승인 대기 배너, 사이드바 새 버전 다운로드 페이지 이동 카드를 함께 보여줍니다.
+  en:
+    title: Server Stopped, Approval Banner & Update Card
+    desc: Shows the one-click Start control, incoming pairing approval banner, and sidebar new-version card that opens the download page.
+  jp:
+    title: サーバー停止状態・承認バナー・更新カード
+    desc: ワンクリック開始ボタン、上部のペアリング承認待ちバナー、ダウンロードページを開く新バージョン通知を表示します。
+  zh:
+    title: 服务器停止状态、配对审批横幅与更新提示
+    desc: 展示一键启动按钮、顶部新设备审批横幅，以及点击即可打开官方下载页的新版本升级卡片。
+  de:
+    title: Server gestoppt, Genehmigungsbanner & Update-Karte
+    desc: Zeigt Ein-Klick-Start, eingehendes Kopplungsbanner und die Update-Karte zum Öffnen der Download-Seite.
+  fr:
+    title: Serveur arrêté, bannière d'approbation & mise à jour
+    desc: Affiche le bouton Démarrer, la bannière d'approbation et la carte de nouvelle version ouvrant la page de téléchargement.
+  es:
+    title: Servidor detenido, aviso de aprobación y actualización
+    desc: Muestra el botón Iniciar, el aviso superior de vinculación y la tarjeta de nueva versión hacia la página de descarga.
+- file: srv_12_overview_alias_sheet.webp
+  badge: SHEET · SERVER ALIAS
+  ko:
+    title: 드라이브 공유 별칭 변경 시트
+    desc: 실제 macOS 호스트 이름은 그대로 유지한 채 클라이언트·LAN 탐색에 표시될 가상 서버 별칭만 안전하게 변경합니다.
+  en:
+    title: Rename Virtual Server Alias Sheet
+    desc: Customize the virtual server name shown to clients and LAN discovery without modifying your real macOS hostname.
+  jp:
+    title: 仮想サーバー別名の変更シート
+    desc: 実際のMac名は変更せず、LAN探索やクライアント側で表示される仮想別名だけを変更できます。
+  zh:
+    title: 修改虚拟服务器别名弹窗
+    desc: 不改动真实 macOS 主机名，仅自定义局域网发现与客户端列表中显示的共享云盘名称。
+  de:
+    title: Virtuellen Serveralias ändern
+    desc: Ändern Sie den für Clients sichtbaren Alias, ohne den echten macOS-Hostnamen anzutasten.
+  fr:
+    title: Renommer l'alias virtuel du serveur
+    desc: Personnalisez le nom affiché sur le réseau LAN et chez les clients sans modifier le nom réel du Mac.
+  es:
+    title: Cambiar alias virtual del servidor
+    desc: Personaliza el nombre visible en LAN y clientes sin alterar el nombre real de tu Mac.
+- file: srv_13_shares_empty.webp
+  badge: SHARES · FIRST RUN
+  ko:
+    title: 공유 폴더 초기 빈 상태 (최초 설치 안내)
+    desc: 처음 서버를 설치했을 때 우측 상단 [공유 폴더 지정] 버튼으로 로컬/외장 폴더를 추가하도록 안내하는 온보딩 화면입니다.
+  en:
+    title: Shared Folders — First-Run Empty State
+    desc: Clean onboarding state guiding new users to click [Add Shared Folder] for local or external drives.
+  jp:
+    title: 共有フォルダ初期画面（初回セットアップ）
+    desc: 初回インストール時に右上の [共有フォルダを追加] からローカル・外付けドライブを登録する案内画面です。
+  zh:
+    title: 共享文件夹初始空状态（首次配置引导）
+    desc: 首次安装服务器时，引导用户点击右上角 [添加共享文件夹] 指定本地或外接硬盘目录。
+  de:
+    title: Freigaben — Erststart-Ansicht
+    desc: Übersichtliche Startansicht zum Hinzufügen des ersten lokalen oder externen Freigabeordners.
+  fr:
+    title: Dossiers partagés — Premier lancement
+    desc: Écran d'accueil guidant l'ajout du premier dossier local ou SSD externe.
+  es:
+    title: Carpetas compartidas — Primer inicio
+    desc: Pantalla inicial que guía para añadir tu primera carpeta local o disco externo.
+- file: srv_14_shares_indexing.webp
+  badge: SHARES · 2-PHASE INDEXING
+  ko:
+    title: 대용량 SSD 2단계 인덱싱 & 백그라운드 해싱 진행
+    desc: 수만 개 파일이 담긴 RAID/외장 SSD를 즉시 탐색 가능하게 만든 뒤 백그라운드에서 저발열 SHA-256 해싱(63%)을 진행하는 실화면입니다.
+  en:
+    title: 2-Phase Indexing & Background SHA-256 Hashing
+    desc: Shows instant metadata indexing on a 6.84 TB SSD while low-heat background SHA-256 hashing progresses (63%).
+  jp:
+    title: 2段階高速インデックス＆バックグラウンドSHA-256計算
+    desc: 大容量RAID/SSDを即座に閲覧可能にしたまま、低発熱でバックグラウンドSHA-256ハッシュ計算(63%)を進める画面です。
+  zh:
+    title: 大容量 SSD 两阶段索引与后台 SHA-256 校验
+    desc: 6.84 TB 磁盘完成毫秒级目录扫描后，在后台低发热执行 SHA-256 内容哈希计算（63%）。
+  de:
+    title: 2-Phasen-Indizierung & Hintergrund-SHA-256
+    desc: Sofortiger Zugriff auf 6,84-TB-SSD während die sparsame SHA-256-Prüfung im Hintergrund läuft (63 %).
+  fr:
+    title: Indexation en 2 phases & hachage SHA-256
+    desc: Navigation instantanée sur SSD 6,84 To pendant le hachage SHA-256 en arrière-plan (63 %).
+  es:
+    title: Indexación en 2 fases y hash SHA-256 en segundo plano
+    desc: Acceso inmediato al SSD de 6,84 TB mientras avanza el cálculo SHA-256 en segundo plano (63 %).
+- file: srv_15_shares_rename_sheet.webp
+  badge: SHEET · SHARE ALIAS
+  ko:
+    title: 공유 폴더 별칭 변경 시트
+    desc: 실제 디스크 경로(/Volumes/NVMe_4TB/...)를 건드리지 않고 클라이언트 탐색기에 보일 폴더 이름만 원자적으로 변경합니다.
+  en:
+    title: Rename Shared Folder Alias Sheet
+    desc: Atomically update the client-visible folder display name without renaming the underlying disk path.
+  jp:
+    title: 共有フォルダ別名の変更シート
+    desc: 実際のディスクパスを変更せず、クライアント側に表示されるフォルダ別名だけを安全に更新します。
+  zh:
+    title: 修改共享文件夹别名弹窗
+    desc: 无需改动磁盘真实路径，即可原子化更新客户端显示的共享文件夹别名。
+  de:
+    title: Freigabeordner-Alias umbenennen
+    desc: Ändern Sie den Anzeigenamen für Clients atomar, ohne den echten Festplattenpfad zu verändern.
+  fr:
+    title: Renommer l'alias d'un dossier partagé
+    desc: Modifiez le nom affiché chez les clients sans renommer le dossier réel sur le disque.
+  es:
+    title: Renombrar alias de carpeta compartida
+    desc: Cambia el nombre visible para los clientes sin modificar la ruta real en el disco.
+- file: srv_16_devices_empty.webp
+  badge: DEVICES · FIRST RUN
+  ko:
+    title: 연결 기기 초기 빈 상태 (페어링 시작 안내)
+    desc: 서버 설치 직후 첫 번째 Mac·Windows·iOS·Android 클라이언트를 QR/PIN으로 등록하도록 안내하는 화면입니다.
+  en:
+    title: Paired Devices — First-Run Empty State
+    desc: Initial state before any clients are paired, guiding you to launch the QR/PIN pairing flow.
+  jp:
+    title: 接続機器の初期画面（ペアリング案内）
+    desc: 初回導入時に最初のMac・Windows・モバイル機器をQR/PINで登録するための案内画面です。
+  zh:
+    title: 已配对设备初始空状态（配对引导）
+    desc: 首次启动时引导管理员通过二维码或 6 位 PIN 注册第一台客户端设备。
+  de:
+    title: Gekoppelte Geräte — Erststart-Ansicht
+    desc: Startansicht vor der ersten Kopplung mit direktem Einstieg in den QR-/PIN-Assistenten.
+  fr:
+    title: Appareils — Premier lancement
+    desc: État initial avant l'association du premier appareil via QR code ou PIN.
+  es:
+    title: Dispositivos — Primer inicio
+    desc: Estado inicial antes de vincular tu primer dispositivo mediante QR o PIN.
+- file: srv_17_devices_revoked.webp
+  badge: DEVICES · REVOKED & EXPIRED
+  ko:
+    title: 접근 회수됨(REVOKED) & 만료 기기 관리
+    desc: 프로젝트 종료·분실 기기의 권한을 즉시 회수(REVOKED)하거나 기간 만료된 기기를 빨간 배지로 구분하고 목록에서 정리합니다.
+  en:
+    title: Revoked (REVOKED) & Expired Device Control
+    desc: Clearly marks revoked or expired client devices with red badges and lets you remove them cleanly from the registry.
+  jp:
+    title: アクセス取消(REVOKED)・期限切れ機器の管理
+    desc: プロジェクト終了や紛失機器のアクセスを即座に取消(REVOKED)し、赤いバッジで識別・一覧削除できます。
+  zh:
+    title: 已撤销 (REVOKED) 与过期设备管理
+    desc: 以红色徽章清晰标示已远程撤销或到期的外协/遗失设备，并支持一键从列表清理。
+  de:
+    title: Widerrufene (REVOKED) & abgelaufene Geräte
+    desc: Kennzeichnet widerrufene oder abgelaufene Geräte rot und erlaubt das saubere Entfernen aus der Liste.
+  fr:
+    title: Appareils révoqués (REVOKED) et expirés
+    desc: Signale clairement les appareils révoqués ou expirés et permet de les retirer de la liste.
+  es:
+    title: Gestión de dispositivos revocados (REVOKED) y vencidos
+    desc: Marca en rojo los dispositivos revocados o vencidos y permite eliminarlos limpiamente de la lista.
+- file: srv_18_devices_custom_expiry_sheet.webp
+  badge: SHEET · CUSTOM EXPIRY
+  ko:
+    title: 접속 허용 기간 직접 지정 시트 (1~365일)
+    desc: 외부 협력자나 임시 기기에 1~365일 중 원하는 일수를 입력하면 예상 만료 시각을 즉시 계산하고 만료 시 자동 회수합니다.
+  en:
+    title: Custom Access Expiry Sheet (1–365 Days)
+    desc: Grant temporary access for 1–365 days with live expiration preview and automatic server-side revocation.
+  jp:
+    title: 接続有効期限カスタム指定シート (1〜365日)
+    desc: 外部協力者などに1〜365日の範囲で許可日数を指定し、予定期限プレビューと満了時の自動取消を行います。
+  zh:
+    title: 自定义访问有效期弹窗（1~365 天）
+    desc: 为外协或临时设备精确指定 1~365 天访问期限，实时预览到期时刻并到期自动撤销权限。
+  de:
+    title: Eigene Zugriffsdauer festlegen (1–365 Tage)
+    desc: Gewähren Sie 1–365 Tage temporären Zugriff mit Ablaufvorschau und automatischem Widerruf.
+  fr:
+    title: Durée d'accès personnalisée (1–365 jours)
+    desc: Accordez un accès temporaire de 1 à 365 jours avec aperçu d'expiration et révocation automatique.
+  es:
+    title: Duración de acceso personalizada (1–365 días)
+    desc: Concede acceso temporal de 1 a 365 días con vista previa de vencimiento y revocación automática.
+- file: srv_19_pairing_consumed.webp
+  badge: PAIRING · ONE-TIME GUARD
+  ko:
+    title: 1회용 페어링 코드 안전 소비 완료 안내
+    desc: 클라이언트 요청 접수 즉시 1회용 코드가 안전하게 폐기되어 재사용·탈취를 차단하고, 관리자 승인 단계로 안내합니다.
+  en:
+    title: Single-Use Pairing Code Consumed Guard
+    desc: Once a pairing request arrives, the one-time code is immediately invalidated to block replay and guide admin approval.
+  jp:
+    title: 1回限りペアリングコード安全消費通知
+    desc: 接続要求を受信すると1回限りコードを即座に無効化し、再利用を防ぎつつ管理者承認へ誘導します。
+  zh:
+    title: 一次性配对码安全失效防护提示
+    desc: 收到客户端配对请求后立即作废一次性配对码，杜绝重放风险并引导管理员进行最终审批。
+  de:
+    title: Einmal-Kopplungscode sicher verbraucht
+    desc: Sobald eine Anfrage eingeht, wird der Einmalcode sofort entwertet und zur Genehmigung weitergeleitet.
+  fr:
+    title: Code d'association unique consommé en sécurité
+    desc: Dès réception d'une demande, le code unique est invalidé contre tout rejeu avant l'approbation.
+  es:
+    title: Código de vinculación único consumido con seguridad
+    desc: Al recibir una solicitud, el código único se invalida al instante y guía hacia la aprobación.
+- file: srv_20_activity_security_filter.webp
+  badge: ACTIVITY · AUTH AUDIT
+  ko:
+    title: 활동 로그 보안 감사 필터 (AUTH 전용 조회)
+    desc: Ed25519 인증, 페어링 요청, ACL 변경, 원격 REVOKED 회수 이력 등 보안 이벤트만 AUTH 분류로 필터링해 감사합니다.
+  en:
+    title: Security Audit Log Filtered by AUTH
+    desc: 'Filter activity history specifically to AUTH events: Ed25519 logins, pairing approvals, ACL updates, and revocations.'
+  jp:
+    title: セキュリティ監査ログ (AUTHフィルタ表示)
+    desc: Ed25519認証・ペアリング・ACL変更・REVOKED取消などのセキュリティ履歴だけをAUTHで絞り込み監査します。
+  zh:
+    title: 安全审计日志（按 AUTH 分类筛选）
+    desc: 按 AUTH 分类精准筛选 Ed25519 登录、配对审批、ACL 变更与远程撤销等全部安全审计记录。
+  de:
+    title: Sicherheits-Audit-Protokoll (AUTH-Filter)
+    desc: Filtern Sie gezielt nach AUTH-Ereignissen wie Ed25519-Logins, ACL-Änderungen und Widerrufen.
+  fr:
+    title: Journal d'audit sécurité (Filtre AUTH)
+    desc: 'Filtrez l''historique sur les événements AUTH : connexions Ed25519, ACL et révocations.'
+  es:
+    title: Registro de auditoría de seguridad (Filtro AUTH)
+    desc: 'Filtra el historial solo a eventos AUTH: accesos Ed25519, cambios de ACL y revocaciones.'
+- file: srv_21_settings_bottom.webp
+  badge: SETTINGS · TRASH & BANDWIDTH
+  ko:
+    title: 서버 상세 설정 (안전 삭제 · 120Mbps 대역폭 · 버전)
+    desc: 공유 폴더 내 .jinydrive_trash 30일 보관, 외부망 업로드 대역폭 제한(Mbps), 활성 플랜 및 버전 진단 복사를 한 화면에서 구성합니다.
+  en:
+    title: Full Server Settings (Safe Delete, Bandwidth & Version)
+    desc: Configure .jinydrive_trash 30-day retention, WAN upload bandwidth cap (120 Mbps), license status, and version info.
+  jp:
+    title: サーバー詳細設定（安全削除・帯域制限・バージョン）
+    desc: .jinydrive_trash 30日保管、外部アップロード帯域上限(Mbps)、契約プラン・バージョン情報コピーを一括管理します。
+  zh:
+    title: 服务器完整设置（安全回收站、带宽上限与版本）
+    desc: 统一配置 .jinydrive_trash 30 天安全保留、外网上传限速(Mbps)、当前授权方案及版本信息复制。
+  de:
+    title: Erweiterte Server-Einstellungen (Löschen, Bandbreite & Version)
+    desc: Konfigurieren Sie .jinydrive_trash (30 Tage), WAN-Upload-Limit (120 Mbit/s), Tarif und Versionsinfo.
+  fr:
+    title: Réglages complets (Corbeille, Bande passante & Version)
+    desc: Configurez .jinydrive_trash (30 jours), la limite WAN (120 Mbit/s), la licence et les infos de version.
+  es:
+    title: Ajustes completos (Papelera, Ancho de banda y Versión)
+    desc: Configura .jinydrive_trash (30 días), límite WAN (120 Mbps), licencia e información de versión.
+- file: srv_22_license_active.webp
+  badge: STANDALONE · PRO LIFETIME ACTIVE
+  ko:
+    title: 독립 설치판 Pro 평생회원 활성화 완료 화면
+    desc: Polar.sh 평생 라이선스 키 인증 완료 후 등록 이메일·마스킹 키·상태 재확인·이 Mac에서 해제 컨트롤이 표시됩니다.
+  en:
+    title: Standalone Pro Lifetime Activated State
+    desc: Shows active Polar.sh Pro Lifetime status with licensed email, masked key, Revalidate, and Deactivate on This Mac controls.
+  jp:
+    title: 独立版 Pro買い切りライセンス有効化完了
+    desc: Polar.sh買い切りキー認証後の登録メール・マスクキー表示、状態再確認、このMacでの解除操作を表示します。
+  zh:
+    title: 独立版 Pro 终身许可证已激活状态
+    desc: 展示 Polar.sh 终身版激活成功后的授权邮箱、脱敏密钥、重新验证与当前 Mac 解绑按钮。
+  de:
+    title: Standalone Pro Lebenslang — Aktiviert
+    desc: Zeigt den aktiven Polar.sh-Lifetime-Status samt E-Mail, maskiertem Schlüssel, Prüfung und Deaktivierung.
+  fr:
+    title: Licence autonome Pro À vie — Activée
+    desc: Affiche la licence Polar.sh active avec e-mail, clé masquée, revérification et désactivation sur ce Mac.
+  es:
+    title: Licencia Independiente Pro Vitalicia — Activada
+    desc: Muestra el estado activo de Polar.sh con correo, clave enmascarada, revalidación y desactivación.
+client:
+- file: cli_01_dashboard.webp
+  badge: CLIENT · DASHBOARD
+  ko:
+    title: 클라이언트 연결 및 동기화 대시보드
+    desc: Mac Studio·Mac mini 등 다중 서버 연결 상태(2ms LAN · QUIC TLS · Finder 활성 · TLS Pinning), 전송 진행률, 실시간 로그를 통합 관리합니다.
+  en:
+    title: Client Connection & Sync Dashboard
+    desc: Monitor multiple servers (2ms LAN, QUIC TLS, Finder active, TLS Pinning), live transfer progress, cache stats, and activity logs.
+  jp:
+    title: クライアント接続・同期ダッシュボード
+    desc: 複数サーバーの接続状態（2ms LAN・QUIC TLS・Finder統合・TLS Pinning）、転送進捗、リアルタイムログを統合管理します。
+  zh:
+    title: 客户端连接与同步总览仪表盘
+    desc: 集中监控多台服务器连接状态（2ms 局域网 · QUIC TLS · 访达已挂载 · TLS 指纹锁定）、实时传输进度与活动日志。
+  de:
+    title: Client-Verbindungs- & Sync-Dashboard
+    desc: Überwachen Sie mehrere Server (2 ms LAN, QUIC TLS, Finder aktiv, TLS Pinning), Übertragungen und Aktivitätsprotokolle.
+  fr:
+    title: Tableau de bord Client & Synchronisation
+    desc: Suivez plusieurs serveurs (LAN 2 ms, QUIC TLS, Finder actif, TLS Pinning), les transferts et les journaux en direct.
+  es:
+    title: Panel de Conexión y Sincronización del Cliente
+    desc: Supervisa múltiples servidores (LAN 2 ms, QUIC TLS, Finder activo, TLS Pinning), transferencias y registros en vivo.
+- file: cli_02_files.webp
+  badge: CLIENT · FILE BROWSER & PIN
+  ko:
+    title: 클라우드 파일 브라우저 & 기간 지정 오프라인 핀
+    desc: 항상 유지(Always Keep), 기간 지정 유지(14일 남음), 로컬 보관, 클라우드 전용 상태를 배지로 구분하고 원클릭 업로드·검색합니다.
+  en:
+    title: Cloud File Browser & Timed Offline Pinning
+    desc: Distinguish Always Keep, Timed Pin (14 days remaining), Kept Locally, and Cloud-Only states with instant search and upload.
+  jp:
+    title: クラウドファイルブラウザ & 期限付きオフライン保持
+    desc: 常時保持・期限付き保持(残り14日)・ローカル保存・クラウド専用をバッジで一目で判別し、検索・アップロードできます。
+  zh:
+    title: 云端文件浏览器与定时离线保留
+    desc: 清晰区分始终保留、定时离线保留（剩余 14 天）、本地缓存与仅云端状态，支持快速搜索与一键上传。
+  de:
+    title: Cloud-Dateibrowser & Zeitgesteuertes Offline-Pinning
+    desc: Unterscheiden Sie Immer behalten, Zeit-Pin (14 Tage), Lokal gespeichert und Nur-Cloud samt Sofortsuche.
+  fr:
+    title: Explorateur de fichiers & Épinglage hors ligne
+    desc: Distinguez Toujours conserver, Épinglage temporisé (14 j), En local et Nuage uniquement avec recherche instantanée.
+  es:
+    title: Explorador de Archivos y Fijado Offline
+    desc: Distingue Mantener siempre, Fijado temporal (14 días), Guardado local y Solo nube con búsqueda instantánea.
+- file: cli_03_pairing.webp
+  badge: CLIENT · LAN DISCOVERY & PIN
+  ko:
+    title: 새 서버 연결하기 (Bonjour LAN 자동 탐색 + 6자리 PIN)
+    desc: 동일 Wi-Fi의 JinyDrive 서버를 Bonjour/UDP로 자동 발견해 원클릭 선택하고, 6자리 PIN 또는 QR 문자열로 안전하게 페어링합니다.
+  en:
+    title: Connect New Server (Bonjour LAN Discovery + 6-Digit PIN)
+    desc: Auto-discovers JinyDrive servers on local Wi-Fi via Bonjour/UDP and pairs securely using a 6-digit PIN or QR payload.
+  jp:
+    title: 新規サーバー接続 (Bonjour自動探索 + 6桁PIN)
+    desc: 同一Wi-Fi上のサーバーをBonjour/UDPで自動検出し、6桁PINまたはQRデータ貼り付けで安全にペアリングします。
+  zh:
+    title: 连接新服务器（局域网 Bonjour 自动发现 + 6 位 PIN）
+    desc: 通过 Bonjour/UDP 自动发现同一局域网中的服务器，一键选定后输入 6 位 PIN 或粘贴二维码安全配对。
+  de:
+    title: Neuen Server verbinden (Bonjour-LAN & 6-stellige PIN)
+    desc: Erkennt JinyDrive-Server im WLAN automatisch via Bonjour/UDP und koppelt sicher per 6-stelliger PIN oder QR-Code.
+  fr:
+    title: Connecter un serveur (Découverte LAN + PIN 6 chiffres)
+    desc: Détecte automatiquement les serveurs sur le Wi-Fi local via Bonjour/UDP et associe par PIN 6 chiffres ou QR.
+  es:
+    title: Conectar Nuevo Servidor (Descubrimiento LAN + PIN)
+    desc: Detecta servidores en tu Wi-Fi vía Bonjour/UDP y vincula de forma segura con PIN de 6 dígitos o código QR.
+- file: cli_04_multisync.webp
+  badge: CLIENT · MULTI-SERVER SYNC
+  ko:
+    title: 서버 간 양방향/단방향 동기화 (Multi-Server Sync)
+    desc: Mac Studio와 Mac mini 간 공유 폴더를 양방향(⇄) 또는 단방향(→) 규칙으로 묶고, 30초 자동 동기화와 SHA-256 중복 스킵을 실행합니다.
+  en:
+    title: Server-to-Server Sync (Bidirectional & One-Way)
+    desc: Link folders across Mac Studio and Mac mini with Bidirectional (⇄) or One-Way (→) rules, 30s auto-sync, and SHA-256 skip.
+  jp:
+    title: サーバー間双方向・片方向同期 (マルチサーバー)
+    desc: Mac StudioとMac miniの共有フォルダを双方向(⇄)または片方向(→)で結び、30秒自動同期とSHA-256重複スキップを実行します。
+  zh:
+    title: 服务器间双向/单向自动同步（多服务器）
+    desc: 将 Mac Studio 与 Mac mini 共享文件夹绑定为双向(⇄)或单向(→)规则，支持 30 秒自动同步与 SHA-256 去重跳过。
+  de:
+    title: Server-zu-Server-Synchronisierung (Multi-Server)
+    desc: Verknüpfen Sie Ordner zwischen Servern bidirektional (⇄) oder einseitig (→) mit 30-Sek.-Auto-Sync und SHA-256-Skip.
+  fr:
+    title: Synchronisation inter-serveurs (Multi-Server)
+    desc: Reliez vos serveurs en mode bidirectionnel (⇄) ou unidirectionnel (→) avec synchro auto 30 s et saut SHA-256.
+  es:
+    title: Sincronización entre Servidores (Multi-Server)
+    desc: Vincula carpetas entre servidores en modo bidireccional (⇄) o unidireccional (→) con auto-sync cada 30 s.
+- file: cli_10_multisync_add.webp
+  badge: CLIENT · ADD SYNC RULE
+  ko:
+    title: 서버 간 동기화 규칙 추가 시트
+    desc: 원본 서버·폴더와 대상 서버·폴더, 동기화 방향(양방향/단방향), 30초 자동 동기화 옵션을 직관적으로 설정합니다.
+  en:
+    title: Add Server-to-Server Sync Rule Sheet
+    desc: Select source and target servers/folders, choose bidirectional or one-way mirror mode, and toggle 30-second auto-sync.
+  jp:
+    title: サーバー間同期ルール追加シート
+    desc: 同期元・同期先のサーバーとフォルダ、双方向/片方向モード、30秒自動同期オプションを直感的に設定できます。
+  zh:
+    title: 新增服务器间同步规则弹窗
+    desc: 直观选择源与目标服务器及文件夹、双向/单向同步模式，并一键开启 30 秒自动同步。
+  de:
+    title: Neue Server-Sync-Regel erstellen
+    desc: Wählen Sie Quell- und Zielserver/-ordner, Sync-Richtung und die automatische 30-Sekunden-Synchronisierung.
+  fr:
+    title: Ajouter une règle de synchronisation inter-serveurs
+    desc: Sélectionnez les serveurs et dossiers source/cible, le mode bidirectionnel ou miroir, et la synchro auto 30 s.
+  es:
+    title: Añadir Regla de Sincronización entre Servidores
+    desc: Elige servidor y carpeta de origen y destino, modo bidireccional o espejo y sincronización automática cada 30 s.
+- file: cli_05_transfers.webp
+  badge: CLIENT · TRANSFERS
+  ko:
+    title: 실시간 파일 전송 현황 (청크 업로드/다운로드)
+    desc: 대용량 4K 영상 업로드와 문서 다운로드 진행률, 전송 바이트, 완료 이력을 실시간 프로그레스 바로 모니터링합니다.
+  en:
+    title: Live Transfer Status (Chunked Upload / Download)
+    desc: Track large 4K video uploads and document downloads with real-time progress bars, byte counters, and completion history.
+  jp:
+    title: リアルタイム転送状況 (チャンク送受信)
+    desc: 大容量4K動画のアップロードや文書ダウンロードの進捗バー、転送量、完了履歴をリアルタイムで監視します。
+  zh:
+    title: 实时文件传输进度（分块上传/下载）
+    desc: 通过实时进度条监控大体积 4K 视频上传与文档下载字节数及已完成记录。
+  de:
+    title: Live-Übertragungsstatus (Chunk-Transfer)
+    desc: Verfolgen Sie große 4K-Uploads und Downloads mit Live-Fortschrittsbalken, Byte-Zählern und Verlauf.
+  fr:
+    title: Transferts en direct (Envoi / Téléchargement)
+    desc: Suivez l'avancement des gros fichiers vidéo 4K et documents avec barres de progression et compteurs d'octets.
+  es:
+    title: Estado de Transferencias en Vivo
+    desc: Sigue subidas de video 4K y descargas con barras de progreso en tiempo real, bytes transferidos e historial.
+- file: cli_06_conflicts.webp
+  badge: CLIENT · CONFLICT CENTER
+  ko:
+    title: 충돌 해결 센터 (Optimistic Locking 무손실 분기)
+    desc: 여러 기기에서 동시에 수정된 파일이 발생해도 원본을 덮어쓰지 않고 별도 충돌 사본으로 안전 보존해 검토 후 확인 완료합니다.
+  en:
+    title: Conflict Resolution Center (Optimistic Locking)
+    desc: Prevents silent overwrites on concurrent edits by branching a safe conflict copy for easy review and resolution.
+  jp:
+    title: 競合解決センター (Optimistic Locking安全分岐)
+    desc: 複数機器の同時編集でも上書きせず競合コピーとして安全に分岐保存し、確認後にワンクリックで解決できます。
+  zh:
+    title: 冲突解决中心（乐观锁无损分支）
+    desc: 多设备同时修改同一文件时绝不静默覆盖，自动生成安全冲突副本供核对并一键标记已解决。
+  de:
+    title: Konfliktlösungszentrum (Optimistic Locking)
+    desc: Verhindert stilles Überschreiben bei gleichzeitigen Änderungen durch sichere Konfliktkopien zur Überprüfung.
+  fr:
+    title: Centre de résolution de conflits (Verrouillage optimiste)
+    desc: Évite tout écrasement silencieux en créant une copie de conflit sécurisée à vérifier et valider.
+  es:
+    title: Centro de Resolución de Conflictos
+    desc: Evita sobrescrituras silenciosas creando una copia de conflicto segura para revisar y resolver fácilmente.
+- file: cli_07_settings.webp
+  badge: CLIENT · CACHE & SETTINGS
+  ko:
+    title: 캐시 및 설정 (7개 언어 · Finder · ~/JinyDrive · 캐시 한도)
+    desc: 앱 표시 언어(7개 언어), Finder FileProvider 마운트 상태, ~/JinyDrive 로컬 보존, LRU 캐시 용량 상한 및 서버 연결 정보를 관리합니다.
+  en:
+    title: Cache & Settings (7 Languages, Finder, ~/JinyDrive & LRU)
+    desc: Manage app language (7 languages), Finder FileProvider mount, ~/JinyDrive local folder, LRU cache cap, and server endpoints.
+  jp:
+    title: キャッシュと設定 (7言語・Finder・~/JinyDrive・上限)
+    desc: 表示言語(7言語)、Finder FileProvider状態、~/JinyDriveローカル保護、LRUキャッシュ上限、サーバー接続情報を管理します。
+  zh:
+    title: 缓存与设置（7 国语言、访达挂载、~/JinyDrive 与缓存上限）
+    desc: 管理 7 种语言、访达 FileProvider 挂载状态、~/JinyDrive 本地保留、LRU 缓存上限及服务器连接配置。
+  de:
+    title: Cache & Einstellungen (7 Sprachen, Finder & LRU)
+    desc: Verwalten Sie 7 Sprachen, Finder-FileProvider-Mount, ~/JinyDrive-Ordner, LRU-Cache-Limit und Server-Endpunkte.
+  fr:
+    title: Cache & Réglages (7 langues, Finder, ~/JinyDrive & LRU)
+    desc: Gérez les 7 langues, le montage Finder FileProvider, ~/JinyDrive, la limite de cache LRU et les serveurs.
+  es:
+    title: Caché y Ajustes (7 idiomas, Finder, ~/JinyDrive y LRU)
+    desc: Gestiona 7 idiomas, montaje en Finder, carpeta local ~/JinyDrive, límite de caché LRU y servidores.
+- file: cli_08_license_standalone.webp
+  badge: STANDALONE · CLIENT KEY
+  ko:
+    title: 독립 설치판 클라이언트 Multi-Server 라이선스 인증
+    desc: 서버 1대 연결은 평생 무료이며, 2대 이상 다중 서버 확장 시 Polar.sh 키(JDCM-) 또는 JDR1-/JDRV- 키를 입력해 즉시 해제합니다.
+  en:
+    title: Standalone Client Multi-Server Key Activation
+    desc: 1 server is free forever. Enter a Polar.sh (JDCM-) or JDR1-/JDRV- serial key to unlock unlimited servers and cross-server sync.
+  jp:
+    title: 独立版クライアント Multi-Server ライセンス認証
+    desc: サーバー1台は永久無料。2台以上の接続時にPolar.shキー(JDCM-)またはJDR1-/JDRV-キーを入力して即時解放します。
+  zh:
+    title: 独立版客户端 Multi-Server 许可证激活
+    desc: 连接 1 台服务器永久免费；需扩展 2 台以上多服务器同步时输入 Polar.sh (JDCM-) 或 JDR1-/JDRV- 密钥立即激活。
+  de:
+    title: Standalone-Client Multi-Server-Aktivierung
+    desc: 1 Server dauerhaft gratis. Geben Sie einen Polar.sh- (JDCM-) oder JDR1-/JDRV-Schlüssel für unbegrenzte Server ein.
+  fr:
+    title: Activation de licence Client Multi-Server (Autonome)
+    desc: 1 serveur gratuit à vie. Saisissez une clé Polar.sh (JDCM-) ou JDR1-/JDRV- pour débloquer le multi-serveurs.
+  es:
+    title: Activación Multi-Server de Cliente (Independiente)
+    desc: 1 servidor gratis para siempre. Introduce tu clave Polar.sh (JDCM-) o JDR1-/JDRV- para servidores ilimitados.
+- file: cli_11_license_store.webp
+  badge: APP STORE · CLIENT PLANS
+  ko:
+    title: Mac App Store 클라이언트 플랜 비교 (Free / 연간 / 평생)
+    desc: 서버 1대 영구 무료 플랜과 Multi-Server 연간 구독·평생회원 1회 결제를 3단 카드로 비교하고 선택합니다.
+  en:
+    title: Mac App Store Client Plans (Free / Yearly / Lifetime)
+    desc: Compare Client Free (1 server forever), Multi-Server Yearly, and Multi-Server Lifetime side by side in 3 crisp cards.
+  jp:
+    title: Mac App Store クライアントプラン比較 (無料 / 年額 / 買い切り)
+    desc: サーバー1台永久無料プランとMulti-Server年額・買い切り版を3カラムカードで比較・選択できます。
+  zh:
+    title: Mac App Store 客户端方案对比（免费 / 年付 / 终身）
+    desc: 三栏卡片清晰对比单服务器永久免费版、Multi-Server 年付订阅与一次买断终身版。
+  de:
+    title: Mac App Store Client-Tarife (Gratis / Jährlich / Lebenslang)
+    desc: Vergleichen Sie Client Free (1 Server gratis), Multi-Server Jährlich und Lebenslang in 3 übersichtlichen Karten.
+  fr:
+    title: Offres Mac App Store Client (Gratuit / Annuel / À vie)
+    desc: Comparez Client Free (1 serveur gratuit), Multi-Server Annuel et À vie en 3 cartes claires.
+  es:
+    title: Planes Mac App Store del Cliente (Gratis / Anual / Vitalicio)
+    desc: Compara Client Free (1 servidor gratis), Multi-Server Anual y Vitalicio en 3 tarjetas claras.
+- file: cli_09_menubar.webp
+  badge: MENUBAR · CLIENT STATUS
+  ko:
+    title: 클라이언트 상단 메뉴바 상태 팝오버
+    desc: 메뉴바에서 실시간 동기화·전송 상태, 연결된 서버별 지연 시간(ms), 전체 동기화 및 Finder 즉시 열기를 원클릭으로 실행합니다.
+  en:
+    title: Client Menu Bar Status Popover
+    desc: Check live sync/transfer status, per-server latency (ms), run Sync All, and jump straight into Finder from the macOS menu bar.
+  jp:
+    title: クライアント メニューバー状態ポップオーバー
+    desc: メニューバーから同期・転送状況、サーバー別応答速度(ms)、全体同期、Finderオープンをワンクリックで操作できます。
+  zh:
+    title: 客户端顶部菜单栏状态弹窗
+    desc: 在 macOS 菜单栏随时查看同步与传输状态、各服务器延迟(ms)，一键执行全部同步或打开访达。
+  de:
+    title: Client-Menüleisten-Statusmenü
+    desc: Prüfen Sie Sync-Status und Server-Latenz (ms), starten Sie Alle synchronisieren oder öffnen Sie direkt den Finder.
+  fr:
+    title: Menu d'état Client dans la barre des menus
+    desc: Vérifiez la synchro en direct, la latence (ms) par serveur, lancez Tout synchroniser ou ouvrez le Finder.
+  es:
+    title: Estado del Cliente en la Barra de Menús
+    desc: Consulta la sincronización en vivo, latencia (ms) por servidor, sincroniza todo o abre Finder en un clic.
+- file: cli_12_dashboard_empty.webp
+  badge: CLIENT · FIRST RUN DISCOVERY
+  ko:
+    title: 클라이언트 최초 실행 & LAN 서버 자동 발견
+    desc: 첫 실행 시 동일 Wi-Fi에서 자동 발견된 JinyDrive 서버 목록을 바로 표시해 원클릭으로 페어링을 시작할 수 있습니다.
+  en:
+    title: Client First-Run & Auto-Discovered LAN Servers
+    desc: Clean onboarding dashboard highlighting auto-discovered LAN servers on your Wi-Fi for one-click pairing.
+  jp:
+    title: クライアント初回起動＆LANサーバー自動検出
+    desc: 初回起動時に同一Wi-Fi上のサーバーを自動表示し、ワンクリックでペアリングを開始できます。
+  zh:
+    title: 客户端首次启动与局域网服务器自动发现
+    desc: 首次打开客户端即可看到同一 Wi-Fi 下自动发现的服务器，一键发起安全配对。
+  de:
+    title: Client-Erststart & Automatische LAN-Erkennung
+    desc: Zeigt beim ersten Start automatisch gefundene LAN-Server für die Ein-Klick-Kopplung an.
+  fr:
+    title: Premier lancement Client & découverte LAN auto
+    desc: Affiche dès l'ouverture les serveurs détectés sur le Wi-Fi local pour une association en un clic.
+  es:
+    title: Primer inicio del Cliente y descubrimiento LAN
+    desc: Muestra al instante los servidores detectados en tu Wi-Fi para vincularlos en un clic.
+- file: cli_13_dashboard_paused_update.webp
+  badge: CLIENT · PAUSED & UPDATE CARD
+  ko:
+    title: 서버 일시정지 · 로컬 보존 배지 · 업데이트 안내
+    desc: 특정 서버만 일시정지(재개 버튼)하고 ~/JinyDrive 로컬 보존 상태를 확인하며, 사이드바에서 브라우저 다운로드 페이지로 바로 이동합니다.
+  en:
+    title: Paused Server, Local Preservation & Update Card
+    desc: Pause/resume individual servers independently, verify ~/JinyDrive local preservation, and open the download page from the sidebar.
+  jp:
+    title: サーバー一時停止・ローカル保護・更新通知カード
+    desc: 特定サーバーのみ一時停止/再開し、~/JinyDriveローカル保護とサイドバーのダウンロードページ案内を確認できます。
+  zh:
+    title: 单服务器暂停、本地保留与版本更新卡片
+    desc: 支持单独暂停/恢复任意服务器，查看 ~/JinyDrive 本地保留状态，并从侧边栏直达官网下载页。
+  de:
+    title: Pausierter Server, Lokaler Schutz & Update-Karte
+    desc: Pausieren Sie einzelne Server gezielt und öffnen Sie neue Releases direkt über die Seitenleisten-Karte.
+  fr:
+    title: Serveur en pause, préservation locale & mise à jour
+    desc: Mettez en pause un serveur individuellement et ouvrez la page de téléchargement depuis la barre latérale.
+  es:
+    title: Servidor en pausa, copia local y tarjeta de actualización
+    desc: Pausa o reanuda servidores individuales y abre la página de descarga desde la barra lateral.
+- file: cli_14_files_search.webp
+  badge: FILES · FTS5 SEARCH & PATH
+  ko:
+    title: 파일 브라우저 서버 실시간 검색 & 하위 경로 탐색
+    desc: SQLite FTS5 기반 초고속 서버 검색어 필터링과 상단 브레드크럼(Projects > 01_Architecture) 계층 탐색 화면입니다.
+  en:
+    title: File Browser Live Server Search & Breadcrumbs
+    desc: Fast SQLite FTS5 server search paired with interactive nested folder breadcrumbs (Projects > 01_Architecture).
+  jp:
+    title: ファイルブラウザ高速検索＆階層パンくずナビ
+    desc: SQLite FTS5ベースの高速サーバー検索と、上部の階層パンくずナビゲーション（Projects > 01_Architecture）画面です。
+  zh:
+    title: 文件浏览器实时搜索与层级面包屑导航
+    desc: 基于 SQLite FTS5 的极速全文检索与顶部多级文件夹面包屑导航（Projects > 01_Architecture）。
+  de:
+    title: Dateibrowser Live-Suche & Ordner-Pfadnavigation
+    desc: Blitzschnelle SQLite-FTS5-Suche kombiniert mit klickbarer Pfadnavigation (Projects > 01_Architecture).
+  fr:
+    title: Recherche serveur en direct & fil d'Ariane
+    desc: Recherche rapide SQLite FTS5 associée à la navigation hiérarchique par fil d'Ariane.
+  es:
+    title: Búsqueda en vivo en el servidor y ruta de carpetas
+    desc: Búsqueda instantánea SQLite FTS5 junto con navegación jerárquica de carpetas.
+- file: cli_15_files_custom_pin_sheet.webp
+  badge: SHEET · TIMED OFFLINE PIN
+  ko:
+    title: 기간 지정 오프라인 유지 설정 시트 (1~365일 / 날짜)
+    desc: 1·3·7·14·30·90일 프리셋 또는 직접 일수·만료 날짜를 지정하면, 만료 시 미동기화 파일은 보호하면서 자동 클라우드 전환됩니다.
+  en:
+    title: Timed Offline Pin Sheet (1–365 Days / Date Picker)
+    desc: Choose 1–90 day presets, custom days (1–365), or a specific expiry date with safe auto-eviction to cloud-only.
+  jp:
+    title: 期限付きオフライン保持設定シート (1〜365日/日付)
+    desc: 1〜90日プリセット・任意日数・満了日時を指定でき、期限切れ時に未同期ファイルを保護しつつ自動でクラウド専用化します。
+  zh:
+    title: 定时离线保留设置弹窗（1~365 天 / 指定日期）
+    desc: 支持 1~90 天快捷预设、自定义天数或具体到期日，到期自动转为仅云端释放空间并保护未同步修改。
+  de:
+    title: Zeitgesteuertes Offline-Pinning (1–365 Tage / Datum)
+    desc: Wählen Sie Vorlagen, freie Tage (1–365) oder ein Ablaufdatum mit automatischer Speicherfreigabe.
+  fr:
+    title: Épinglage hors ligne temporisé (1–365 jours / Date)
+    desc: Choisissez un préréglage, un nombre de jours ou une date d'expiration avec libération automatique.
+  es:
+    title: Fijado sin conexión programado (1–365 días / Fecha)
+    desc: Elige preajustes, días personalizados o fecha exacta con liberación automática de espacio.
+- file: cli_16_files_new_folder_sheet.webp
+  badge: SHEET · NEW FOLDER
+  ko:
+    title: 클라우드 새 폴더 생성 시트
+    desc: 원격 서버 공유 폴더 안에 즉시 새 디렉터리를 생성하고 연결된 모든 기기에 실시간 동기화합니다.
+  en:
+    title: Create New Remote Folder Sheet
+    desc: Instantly create a new folder directly on the remote JinyDrive share and broadcast it to all paired devices.
+  jp:
+    title: 新規フォルダ作成シート
+    desc: リモートサーバーの共有フォルダ内に即座に新しいフォルダを作成し、全機器へリアルタイム同期します。
+  zh:
+    title: 新建云端文件夹弹窗
+    desc: 在远程服务器共享目录中即时创建新文件夹，并实时同步至所有已连接设备。
+  de:
+    title: Neuen Cloud-Ordner erstellen
+    desc: Erstellen Sie sofort neue Ordner direkt auf dem Server mit Echtzeit-Sync auf alle Geräte.
+  fr:
+    title: Créer un nouveau dossier distant
+    desc: Créez instantanément un dossier sur le serveur partagé avec synchronisation immédiate.
+  es:
+    title: Crear nueva carpeta en la nube
+    desc: Crea al instante una nueva carpeta en el servidor compartido con sincronización en vivo.
+- file: cli_17_files_new_file_sheet.webp
+  badge: SHEET · NEW FILE
+  ko:
+    title: 클라우드 새 파일 직접 생성 시트 (.md / .txt)
+    desc: 별도 앱을 열지 않고도 파일명과 초기 텍스트 내용을 입력해 서버에 새 마크다운·메모 파일을 즉시 생성합니다.
+  en:
+    title: Create New Remote File Sheet (.md / .txt)
+    desc: Create a new Markdown or text file with initial content right on your server without leaving JinyDrive.
+  jp:
+    title: 新規ファイル作成シート (.md / .txt)
+    desc: 別アプリを開かずにファイル名と初期テキストを入力して、サーバー上に新規メモ・Markdownを作成できます。
+  zh:
+    title: 直接新建云端文件弹窗 (.md / .txt)
+    desc: 无需切换外部编辑器，直接填写文件名与初始文本即可在服务器创建 Markdown 或笔记文件。
+  de:
+    title: Neue Datei direkt erstellen (.md / .txt)
+    desc: Erstellen Sie neue Markdown- oder Textdateien samt Startinhalt direkt auf Ihrem Server.
+  fr:
+    title: Créer un nouveau fichier distant (.md / .txt)
+    desc: Créez un fichier Markdown ou texte avec contenu initial directement sur le serveur.
+  es:
+    title: Crear nuevo archivo remoto (.md / .txt)
+    desc: Crea archivos Markdown o de texto con contenido inicial directamente en tu servidor.
+- file: cli_18_files_rename_sheet.webp
+  badge: SHEET · RENAME ITEM
+  ko:
+    title: 파일/폴더 이름 변경 시트 (대소문자 변경 포함)
+    desc: macOS/Windows 크로스 플랫폼 파일명 검증과 대소문자 전용 리네임까지 안전하게 처리합니다.
+  en:
+    title: Rename File or Folder Sheet
+    desc: Safely rename files and folders with cross-OS filename validation and case-only rename support.
+  jp:
+    title: ファイル・フォルダ名変更シート
+    desc: クロスOSファイル名検証や大文字/小文字のみの変更も安全に処理します。
+  zh:
+    title: 重命名文件/文件夹弹窗
+    desc: 内置跨平台文件名安全校验，并完整支持仅修改大小写的重命名操作。
+  de:
+    title: Datei oder Ordner umbenennen
+    desc: Sicheres Umbenennen mit plattformübergreifender Prüfung inklusive reiner Groß-/Kleinschreibungsänderung.
+  fr:
+    title: Renommer un fichier ou dossier
+    desc: Renommage sécurisé avec validation multi-OS, y compris changement de casse uniquement.
+  es:
+    title: Renombrar archivo o carpeta
+    desc: Renombra archivos y carpetas con validación multiplataforma e incluso cambios solo de mayúsculas.
+- file: cli_19_files_move_sheet.webp
+  badge: SHEET · MOVE ITEM
+  ko:
+    title: 파일/폴더 이동 대상 선택 시트
+    desc: 계층 트리에서 이동할 대상 폴더를 선택하거나 드래그 앤 드롭으로 재업로드 없이 서버 내부에서 즉시 이동합니다.
+  en:
+    title: Move File/Folder Destination Picker Sheet
+    desc: Pick a target folder from the share hierarchy to move items server-side instantly without re-uploading.
+  jp:
+    title: ファイル・フォルダ移動先選択シート
+    desc: 階層ツリーから移動先フォルダを選び、再アップロードなしでサーバー内部で即座に移動します。
+  zh:
+    title: 移动文件/文件夹目标选择弹窗
+    desc: 从目录层级树中选择目标文件夹，在服务器端即时原子移动，无需重新上传流量。
+  de:
+    title: Zielordner zum Verschieben auswählen
+    desc: Wählen Sie den Zielordner im Baum für sofortiges serverseitiges Verschieben ohne erneuten Upload.
+  fr:
+    title: Déplacer vers un dossier cible
+    desc: Choisissez le dossier de destination dans l'arborescence pour déplacer instantanément côté serveur.
+  es:
+    title: Mover archivo o carpeta a otro destino
+    desc: Elige la carpeta de destino en el árbol para mover elementos en el servidor sin resubir datos.
+- file: cli_20_pairing_qr_mode.webp
+  badge: CLIENT · QR URI PASTE MODE
+  ko:
+    title: 새 서버 연결 — QR 페어링 데이터 붙여넣기 모드
+    desc: 서버의 [QR URI 복사]로 복사한 jinydrive://pair?... 문자열을 붙여넣어 원격·다른 서브넷 서버도 1초 만에 연결합니다.
+  en:
+    title: Connect Server — QR Pairing URI Paste Mode
+    desc: Paste a jinydrive://pair?... URI copied from the server to pair instantly across subnets or remote networks.
+  jp:
+    title: 新規サーバー接続 — QRデータ貼り付けモード
+    desc: サーバーからコピーした jinydrive://pair?... 文字列を貼り付けて別サブネットや遠隔サーバーも即座にペアリングします。
+  zh:
+    title: 连接新服务器 — 粘贴 QR 配对数据模式
+    desc: 直接粘贴从服务端复制的 jinydrive://pair?... 链接，跨网段或远程服务器也能秒速配对。
+  de:
+    title: Server verbinden — QR-URI-Einfügemodus
+    desc: Fügen Sie eine kopierte jinydrive://pair?...-URI ein, um Server auch über Subnetze hinweg sofort zu koppeln.
+  fr:
+    title: Connecter un serveur — Mode collage d'URI QR
+    desc: Collez une URI jinydrive://pair?... copiée depuis le serveur pour associer instantanément à distance.
+  es:
+    title: Conectar servidor — Modo pegar URI QR
+    desc: Pega la URI jinydrive://pair?... copiada del servidor para vincular incluso entre subredes.
+- file: cli_21_multisync_single_server.webp
+  badge: MULTISYNC · SINGLE SERVER GUIDE
+  ko:
+    title: 서버 간 동기화 — 2번째 서버 연결 안내 상태
+    desc: 현재 서버가 1대만 연결된 경우 2번째 서버(맥2·윈도우1)를 추가해 자동 동기화를 구성하도록 친절히 안내합니다.
+  en:
+    title: Multi-Server Sync — Add 2nd Server Guide
+    desc: When only 1 server is paired, clearly guides you to connect a second Mac or Windows server to unlock automated sync rules.
+  jp:
+    title: サーバー間同期 — 2台目サーバー接続ガイド
+    desc: サーバーが1台のみ接続中の場合、2台目(Mac2・Windows1)を追加して自動同期を構成するよう分かりやすく案内します。
+  zh:
+    title: 多服务器同步 — 添加第 2 台服务器引导
+    desc: 当前仅连接 1 台服务器时，清晰引导用户添加第二台 Mac/Windows 服务器以启用跨机自动同步。
+  de:
+    title: Multi-Server-Sync — Anleitung für 2. Server
+    desc: Leitet bei nur einem verbundenen Server direkt zum Hinzufügen eines zweiten Servers für automatische Regeln an.
+  fr:
+    title: Synchro multi-serveurs — Guide 2e serveur
+    desc: Lorsqu'un seul serveur est connecté, guide vers l'ajout d'un second serveur pour créer des règles auto.
+  es:
+    title: Sincronización multiservidor — Guía 2.º servidor
+    desc: Con solo 1 servidor conectado, guía para añadir un segundo servidor y activar reglas automáticas.
+- file: cli_22_conflicts_clean.webp
+  badge: CONFLICTS · ALL CLEAR
+  ko:
+    title: 충돌 해결 센터 — 미해결 충돌 없음 클린 상태
+    desc: 모든 충돌 사본을 검토하고 확인 완료했을 때 표시되는 정상 클린 상태 화면입니다.
+  en:
+    title: Conflict Resolution Center — All Clear State
+    desc: Clean zero-conflict state shown once all concurrent edit copies have been reviewed and resolved.
+  jp:
+    title: 競合解決センター — 未解決競合なし（正常状態）
+    desc: すべての競合コピーを確認・解決した後に表示されるクリーンな正常状態です。
+  zh:
+    title: 冲突解决中心 — 无未解决冲突正常状态
+    desc: 所有并发修改冲突均已核对处理完成后的整洁状态界面。
+  de:
+    title: Konfliktlösungszentrum — Alles gelöst
+    desc: Sauberer Status ohne offene Konflikte nach Prüfung aller Konfliktkopien.
+  fr:
+    title: Centre de conflits — Aucun conflit en attente
+    desc: État propre affiché une fois toutes les copies de conflit vérifiées et résolues.
+  es:
+    title: Centro de conflictos — Sin conflictos pendientes
+    desc: Estado limpio mostrado una vez revisadas y resueltas todas las copias de conflicto.
+- file: cli_23_settings_endpoint_sheet.webp
+  badge: SHEET · SERVER ENDPOINT
+  ko:
+    title: 서버 연결 주소 · 포트 변경 시트
+    desc: 고정 IP, DDNS, 포트포워딩 또는 사용자 지정 포트를 사용하는 환경에서 서버 주소와 포트를 수정하고 즉시 연결 검증합니다.
+  en:
+    title: Edit Server Host & Port Sheet
+    desc: Update a paired server's static IP, DDNS hostname, or custom port (1–65535) with live reachability verification.
+  jp:
+    title: サーバー接続アドレス・ポート変更シート
+    desc: 固定IP・DDNS・カスタムポート利用時に接続先を修正し、その場で疎通検証できます。
+  zh:
+    title: 修改服务器连接地址与端口弹窗
+    desc: 在使用固定 IP、DDNS 或自定义端口的场景下修改连接地址并立即验证连通性。
+  de:
+    title: Serveradresse & Port bearbeiten
+    desc: Ändern Sie statische IP, DDNS oder benutzerdefinierten Port samt sofortiger Verbindungskontrolle.
+  fr:
+    title: Modifier l'adresse et le port du serveur
+    desc: Mettez à jour l'IP fixe, DDNS ou le port personnalisé avec vérification de connexion en direct.
+  es:
+    title: Editar dirección IP y puerto del servidor
+    desc: Actualiza IP fija, DDNS o puerto personalizado con verificación de conexión inmediata.
+- file: cli_24_settings_bottom.webp
+  badge: SETTINGS · FULL VIEW
+  ko:
+    title: 클라이언트 전체 설정 (오프라인 핀 · 서버 · 라이선스 · 버전)
+    desc: 캐시 정리, 오프라인 유지 항목 통합 관리, 연결된 서버별 주소 편집·해제, 구독 플랜 및 버전 진단 정보 복사를 한눈에 제공합니다.
+  en:
+    title: Full Client Settings (Cache, Pins, Servers & Version)
+    desc: Manage local LRU cache, active offline pins, per-server endpoints, license status, and diagnostic version copy in one view.
+  jp:
+    title: クライアント全体設定（キャッシュ・ピン・サーバー・バージョン）
+    desc: ローカルキャッシュ整理、オフライン保持一覧、サーバー接続管理、ライセンス・バージョン診断コピーを一覧できます。
+  zh:
+    title: 客户端完整设置（缓存、离线保留、服务器与版本）
+    desc: 集中管理本地 LRU 缓存、离线保留列表、各服务器连接地址、授权方案与版本诊断信息复制。
+  de:
+    title: Vollständige Client-Einstellungen (Cache, Pins & Version)
+    desc: Verwalten Sie LRU-Cache, aktive Offline-Pins, Server-Endpunkte, Lizenzstatus und Versionsdiagnose.
+  fr:
+    title: Réglages complets du Client (Cache, Épingles & Version)
+    desc: Gérez cache LRU, épingles actives, adresses serveur, licence et diagnostic de version.
+  es:
+    title: Ajustes completos del Cliente (Caché, Fijados y Versión)
+    desc: Gestiona caché LRU, elementos fijados, direcciones de servidor, licencia y diagnóstico de versión.

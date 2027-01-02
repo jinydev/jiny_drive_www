@@ -933,6 +933,20 @@
     flex-shrink: 0;
     margin: 0;
   }
+  .jd-doc-article-media:has(img[src*="/assets/img/screenshots/"]) {
+    width: 340px;
+  }
+  .jd-doc-section-media img[src*="/assets/img/screenshots/"] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    max-height: 580px;
+    object-fit: contain;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
   .jd-doc-article-media img {
     width: 100%;
     aspect-ratio: 16 / 10;
@@ -941,6 +955,15 @@
     border-radius: 12px;
     border: 1px solid #e2e8f0;
     background: #f8fafc;
+  }
+  .jd-doc-article-media img[src*="/assets/img/screenshots/"] {
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    padding: 0;
   }
   .jd-doc-article-body {
     flex: 1 1 0%;
@@ -976,6 +999,25 @@
   }
   .jd-doc-article-wide {
     margin-top: 0.95rem;
+  }
+  .jd-doc-article-wide ul,
+  .jd-doc-article-wide ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .jd-doc-article-wide li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.48rem;
+  }
+  .jd-doc-article-wide li ul,
+  .jd-doc-section-intro li ul {
+    margin-top: 0.3rem;
+    margin-bottom: 0.25rem;
+  }
+  .jd-doc-article-wide > :last-child {
+    margin-bottom: 0;
   }
   @media (max-width: 767.98px) {
     .jd-doc-section-media img {
@@ -1522,7 +1564,7 @@
   <h2 id="section">1. 페어링 · 서버 조회 · 자동 동기화 명령어</h2>
 
   <figure class="jd-doc-section-media">
-<img src="/assets/img/visuals/2d/2d_cli_pipeline.jpg" alt="jinydrive-cli 자동화 백업 파이프라인과 서버 간 동기화 스크립트" loading="lazy" />
+<img src="/assets/img/screenshots/ko/srv_05_console.webp" alt="jinydrive-cli 자동화 백업 파이프라인과 서버 간 동기화 스크립트" loading="lazy" />
 </figure>
 
   <div class="jd-doc-section-intro">
@@ -1537,7 +1579,7 @@
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="/assets/img/visuals/2d/2d_pairing_pin_qr.jpg" alt="CLI에서 6자리 PIN으로 다중 서버 페어링" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_03_pairing.webp" alt="CLI에서 6자리 PIN으로 다중 서버 페어링" loading="lazy" />
 </figure>
 <div class="jd-doc-article-body">
 
@@ -1568,7 +1610,7 @@ jinydrive-cli shares <span class="s2">"윈도우1"</span>
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="/assets/img/visuals/2d/2d_sha256_zero_skip.jpg" alt="CLI 명령어로 macOS와 Windows 서버 간 양방향 및 단방향 자동 동기화" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_04_multisync.webp" alt="CLI 명령어로 macOS와 Windows 서버 간 양방향 및 단방향 자동 동기화" loading="lazy" />
 </figure>
 <div class="jd-doc-article-body">
 
@@ -1596,40 +1638,14 @@ jinydrive-cli sync-servers <span class="s2">"맥1"</span> &lt;맥1_공유ID&gt; 
 
     <div class="jd-doc-article-wide">
 
-      <table>
-        <thead>
-          <tr>
-            <th style="text-align: left">명령어</th>
-            <th style="text-align: left">설명</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-cli discover</code></td>
-            <td style="text-align: left">동일 LAN의 JinyDrive 서버를 mDNS + UDP <code class="language-plaintext highlighter-rouge">24861</code> 프로브로 즉시 탐색</td>
-          </tr>
-          <tr>
-            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-cli pin &lt;서버&gt; &lt;공유ID&gt; &lt;항목ID&gt; [--days 7]</code></td>
-            <td style="text-align: left">지정 항목을 기간 지정(또는 무기한) 오프라인 로컬 유지 대상으로 고정</td>
-          </tr>
-          <tr>
-            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-cli unpin</code> / <code class="language-plaintext highlighter-rouge">expire-pins</code> / <code class="language-plaintext highlighter-rouge">evict</code></td>
-            <td style="text-align: left">오프라인 유지 해제, 만료 항목 즉시 정리 및 미고정 로컬 캐시 비우기</td>
-          </tr>
-          <tr>
-            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-cli handoff-export &lt;출력.jinydrive-handoff&gt;</code></td>
-            <td style="text-align: left">Ed25519 신원·서버 목록·TLS 핀을 암호화(PBKDF2 600k + AES-256-GCM) 내보내기</td>
-          </tr>
-          <tr>
-            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-cli handoff-import &lt;파일.jinydrive-handoff&gt;</code></td>
-            <td style="text-align: left">암호화된 <code class="language-plaintext highlighter-rouge">.jinydrive-handoff</code> 패키지로 새 PC에 재페어링 없이 연결 정보 복원</td>
-          </tr>
-          <tr>
-            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-cli disconnect &lt;서버&gt;</code></td>
-            <td style="text-align: left">서버에 <code class="language-plaintext highlighter-rouge">UnpairDevice</code> 전송 후 안전 연결 해제 (로컬 작업 파일 보존)</td>
-          </tr>
-        </tbody>
-      </table>
+      <ul>
+        <li><strong><code class="language-plaintext highlighter-rouge">jinydrive-cli discover</code></strong>: 동일 LAN의 JinyDrive 서버를 mDNS + UDP <code class="language-plaintext highlighter-rouge">24861</code> 프로브로 즉시 탐색합니다.</li>
+        <li><strong><code class="language-plaintext highlighter-rouge">jinydrive-cli pin &lt;서버&gt; &lt;공유ID&gt; &lt;항목ID&gt; [--days 7]</code></strong>: 지정 항목을 기간 지정(또는 무기한) 오프라인 로컬 유지 대상으로 고정합니다.</li>
+        <li><strong><code class="language-plaintext highlighter-rouge">jinydrive-cli unpin</code> / <code class="language-plaintext highlighter-rouge">expire-pins</code> / <code class="language-plaintext highlighter-rouge">evict</code></strong>: 오프라인 유지 해제, 만료 항목 즉시 정리 및 미고정 로컬 캐시 비우기를 실행합니다.</li>
+        <li><strong><code class="language-plaintext highlighter-rouge">jinydrive-cli handoff-export &lt;출력.jinydrive-handoff&gt;</code></strong>: Ed25519 신원·서버 목록·TLS 핀을 암호화(PBKDF2 600k + AES-256-GCM)해 내보냅니다.</li>
+        <li><strong><code class="language-plaintext highlighter-rouge">jinydrive-cli handoff-import &lt;파일.jinydrive-handoff&gt;</code></strong>: 암호화된 <code class="language-plaintext highlighter-rouge">.jinydrive-handoff</code> 패키지로 새 PC에 재페어링 없이 연결 정보를 복원합니다.</li>
+        <li><strong><code class="language-plaintext highlighter-rouge">jinydrive-cli disconnect &lt;서버&gt;</code></strong>: 서버에 <code class="language-plaintext highlighter-rouge">UnpairDevice</code> 전송 후 안전하게 연결을 해제합니다(로컬 작업 파일 보존).</li>
+      </ul>
 
     </div>
 
@@ -1997,8 +2013,179 @@ jinydrive-cli sync-servers <span class="s2">"맥1"</span> &lt;맥1_공유ID&gt; 
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      // Accessible Retina Screenshot Lightbox (<dialog closedby="any"> + Safari fallback)
+      var shotDialog = document.getElementById('jdShotLightbox');
+      var shotImg = document.getElementById('jdShotLightboxImg');
+      var shotCaption = document.getElementById('jdShotLightboxCaption');
+      var shotClose = document.getElementById('jdShotLightboxClose');
+      if (shotDialog && shotImg && shotCaption) {
+        document.querySelectorAll('img[src*="/assets/img/screenshots/"]').forEach(function (img) {
+          img.setAttribute('tabindex', '0');
+          img.setAttribute('role', 'button');
+          img.title = (img.alt || 'Screenshot') + ' (Click to zoom)';
+          var openShot = function () {
+            shotImg.src = img.currentSrc || img.src;
+            shotImg.alt = img.alt || '';
+            shotCaption.textContent = img.getAttribute('data-caption') || img.alt || '';
+            shotDialog.showModal();
+          };
+          img.addEventListener('click', openShot);
+          img.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              openShot();
+            }
+          });
+        });
+
+        if (shotClose) {
+          shotClose.addEventListener('click', function () { shotDialog.close(); });
+        }
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          shotDialog.addEventListener('click', function (event) {
+            if (event.target !== shotDialog) return;
+            var rect = shotDialog.getBoundingClientRect();
+            var inside = (
+              rect.top <= event.clientY &&
+              event.clientY <= rect.top + rect.height &&
+              rect.left <= event.clientX &&
+              event.clientX <= rect.left + rect.width
+            );
+            if (!inside) shotDialog.close();
+          });
+        }
+      }
     })();
   </script>
+
+  <style>
+    img[src*="/assets/img/screenshots/"] {
+      object-fit: contain !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    img[src*="/assets/img/screenshots/"]:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: none !important;
+    }
+    /* Show native macOS window screenshots directly without outer card/frame boxes */
+    .jdf-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jds-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jdc-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jdi-visual-frame:has(> img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .jdf-frame > img[src*="/assets/img/screenshots/"],
+    .jds-frame > img[src*="/assets/img/screenshots/"],
+    .jdc-frame > img[src*="/assets/img/screenshots/"],
+    .jdi-visual-frame > img[src*="/assets/img/screenshots/"] {
+      aspect-ratio: auto !important;
+      height: auto !important;
+      width: 100%;
+    }
+    .jdf-mini-card:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]),
+    .jdf-mini-card-dark:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .jdf-mini-card .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]),
+    .jdf-mini-card-dark .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]),
+    .jd-strength-media:has(> img[src*="/assets/img/screenshots/"]),
+    .jd-plat-thumb:has(> img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border-bottom: none !important;
+      overflow: visible !important;
+    }
+    .jdf-mini-card .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]) {
+      aspect-ratio: auto;
+    }
+    .jdf-mini-card:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) .p-3,
+    .jdf-mini-card-dark:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) .p-3 {
+      padding: 0.45rem 0.35rem 0 !important;
+    }
+    dialog#jdShotLightbox {
+      border: 0;
+      border-radius: 18px;
+      padding: 0;
+      max-width: min(94vw, 1320px);
+      max-height: 92vh;
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 32px 72px -12px rgba(2, 6, 23, 0.78);
+      overflow: hidden;
+    }
+    dialog#jdShotLightbox::backdrop {
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .jd-lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.15rem;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .jd-lb-caption {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin: 0;
+    }
+    .jd-lb-close {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 0.3rem 0.72rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .jd-lb-close:hover { background: #334155; }
+    .jd-lb-body {
+      padding: 0.9rem;
+      background: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .jd-lb-body img {
+      max-width: 100%;
+      max-height: calc(92vh - 78px);
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      background: transparent !important;
+      padding: 0 !important;
+      cursor: default !important;
+      transform: none !important;
+    }
+  </style>
+  <dialog id="jdShotLightbox" closedby="any" aria-labelledby="jdShotLightboxCaption">
+    <div class="jd-lb-header">
+      <p id="jdShotLightboxCaption" class="jd-lb-caption"></p>
+      <button type="button" id="jdShotLightboxClose" class="jd-lb-close" aria-label="Close">✕</button>
+    </div>
+    <div class="jd-lb-body">
+      <img id="jdShotLightboxImg" alt="">
+    </div>
+  </dialog>
 </body>
 
 </html>

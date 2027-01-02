@@ -12,7 +12,7 @@ JinyDrive는 단일 서버에만 묶이지 않습니다. 집의 Intel Mac, 사�
 ## 멀티 서버 아키텍처 핵심 특징
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_multisync_flow.jpg' | relative_url }}" alt="맥1, 윈도우1, 맥2 다중 서버 QUIC 양방향 동기화 아키텍처" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_04_multisync.webp' | relative_url }}" alt="맥1, 윈도우1, 맥2 다중 서버 QUIC 양방향 동기화 아키텍처" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -34,7 +34,7 @@ flowchart LR
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_sync_modes_compare.jpg' | relative_url }}" alt="맥1, 윈도우1, 맥2 독립 탐색기 마운트 및 30초 자동 동기화" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_10_multisync_add.webp' | relative_url }}" alt="맥1, 윈도우1, 맥2 독립 탐색기 마운트 및 30초 자동 동기화" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -52,7 +52,7 @@ flowchart LR
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_cli_pipeline.jpg' | relative_url }}" alt="한글 NFC 정규화, 우클릭 교차 복사 및 CLI 백업 자동화" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_05_transfers.webp' | relative_url }}" alt="한글 NFC 정규화, 우클릭 교차 복사 및 CLI 백업 자동화" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -71,7 +71,7 @@ flowchart LR
 ## 멀티 서버 가이드 목차
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_server_naming_multi.jpg' | relative_url }}" alt="멀티 서버 상세 가이드 목차" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_21_multisync_single_server.webp' | relative_url }}" alt="멀티 서버 상세 가이드 목차" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">

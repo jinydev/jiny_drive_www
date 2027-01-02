@@ -14,7 +14,7 @@ title: "서버 운영 (Server)"
 ## CLI 없이 초보자도 쉽게 운영하는 GUI 서버 관리
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_macos_6tab_dashboard.jpg' | relative_url }}" alt="터미널과 CLI 없이 6탭 GUI 대시보드에서 직관적으로 서버를 운영하는 화면" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_01_overview.webp' | relative_url }}" alt="터미널과 CLI 없이 6탭 GUI 대시보드에서 직관적으로 서버를 운영하는 화면" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -29,7 +29,7 @@ title: "서버 운영 (Server)"
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_server_start_power.jpg' | relative_url }}" alt="원클릭 서버 실행·정지 버튼과 실시간 상태 모니터링" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_11_overview_stopped.webp' | relative_url }}" alt="원클릭 서버 실행·정지 버튼과 실시간 상태 모니터링" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -47,7 +47,7 @@ title: "서버 운영 (Server)"
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_share_folder_bookmark.jpg' | relative_url }}" alt="GUI에서 클릭으로 공유 폴더 지정, 방화벽 허용 및 기기 권한 관리" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_02_shares.webp' | relative_url }}" alt="GUI에서 클릭으로 공유 폴더 지정, 방화벽 허용 및 기기 권한 관리" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -66,28 +66,48 @@ title: "서버 운영 (Server)"
 ## macOS 서버 vs Windows 서버 한눈에 비교
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_macos_server.jpg' | relative_url }}" alt="macOS 서버와 Windows 서버 아키텍처 및 기능 비교" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_03_devices.webp' | relative_url }}" alt="macOS 서버와 Windows 서버 아키텍처 및 기능 비교" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
 
 macOS와 Windows 서버는 각 운영체제의 최고 성능 네이티브 API를 활용하면서 동일한 `jinydrive.v1` 규격으로 100% 상호 연동됩니다.
 
-| 구분 | macOS 서버 (`JinyDriveServer.app`) | Windows 서버 (`JinyDrive Server`) |
-| :--- | :--- | :--- |
-| **지원 OS · 아키텍처** | `macOS 14.0+` 단일 Universal Binary (`arm64` Apple Silicon · `x86_64` Intel) | `Windows 10 (19041)+` / `Windows 11` (`.NET 8 + WinUI 3`, `x64` · `ARM64`) |
-| **배포 채널** | Mac App Store · 공증 Universal `.app`/DMG + 콘솔 데몬 `jinydrive-serverd` | **Microsoft Store (MSIX)** + **독립 설치판 (`Setup.exe` / `Portable.zip` + `jinydrive-serverd.exe`)** |
-| **실행 구조 & 로컬 IPC** | 분리형 2프로세스 (GUI + 백그라운드 데몬, 창/앱을 닫아도 데몬 상주 가능) · Unix Domain Socket (`control.sock`, `0600`) | WinUI 3 앱 내장 엔진 + Named Pipe IPC (`\\.\pipe\jinydrive_ctrl_*`, `CurrentUserOnly`) · 독립형 CLI 데몬 동봉 |
-| **전송 프로토콜 & 포트** | 단일 포트 **`QUIC_TLS + TCP_TLS` 듀얼 리스너** (`Network.framework`), 기본 포트 **`24860`** 우선 바인딩 · `WatchChanges` 제어 평면 우선 큐 | 단일 포트 **`QUIC_TLS + TCP_TLS` 듀얼 리스너** (Dual-Stack IPv6/IPv4), 기본 포트 **`24860`** 우선 바인딩 · `WatchChanges` 제어 평면 우선 큐 |
-| **LAN 자동 탐색 (3중)** | Apple Bonjour mDNS (`_jinydrive._udp` + `_jinydrive._tcp`) + **UDP `24861` 멀티캐스트/브로드캐스트 비콘 & 프로브 응답기** | 네이티브 Windows DNS-SD/mDNS (`_jinydrive._udp` + `_jinydrive._tcp`) + **UDP `24861` LAN 비콘 & 프로브 응답기** |
-| **방화벽 설정** | macOS 로컬 네트워크 권한 허용 (`NSLocalNetworkUsageDescription`) | GUI 원클릭 **`방화벽 허용`** (UAC 승인으로 포트 기반 UDP/TCP `24860`, UDP `24861` 규칙 자동 등록) |
-| **무팝업 TLS & 인증서 순환** | 앱 격리 키체인 (`jinydrive_tls.keychain-db`, `INT32_MAX` 자동잠금 해제 + `jinydrive_tls_p256.key` CDHash 자가 치유) · 만료 7일 전 갱신 & Ed25519 자동 재핀닝 | **Windows DPAPI (`CurrentUser`)** + **RSA-2048** 영구 키셋 (`UserKeySet`) · 만료 7일 전 자동 갱신 & Ed25519 자동 재핀닝 |
-| **파일 감시 · 내구성 · GC** | `FSEvents`(300ms) · `devId:inode` 이동 추적 · `F_FULLFSYNC` · **30분 주기 자동 GC** · 기기당 동시 업로드 16개 제한 · 256MB 썸네일 캐시 | `FileSystemWatcher`(300ms) · 2단계 SHA-256 · `FlushFileBuffers` · **30분 주기 자동 GC** · 기기당 동시 업로드 16개 제한 |
-| **외장 디스크 & 무손실 보호** | `NSURLVolumeUUIDStringKey` + `NSWorkspace` 실시간 감지 (`OFFLINE_VOLUME`) + **대량 삭제 보호 회로(≥50·90%)** + `EACCES`/`EIO` 보호 | `GetVolumeNameForVolumeMountPoint` **볼륨 GUID** + 시리얼 5초 감시 (`OFFLINE_VOLUME`) + **대량 삭제 보호 회로(≥50·90%)** + I/O 오류 보호 |
-| **가상 서버 별칭 변경** | OS 컴퓨터명 변경 없이 **드라이브 공유 별칭** 즉시 변경 → `SERVER_RENAMED` 실시간 푸시 전파 | OS 호스트명 변경 없이 **드라이브 공유 별칭** 즉시 변경 → `SERVER_RENAMED` 실시간 푸시 전파 |
-| **접속 허용 기간 & 자동 회수** | 승인 시 `무기한`·`1시간`~`90일`·`1~365일` 지정 & 사후 연장 + **15초 주기 만료 자동 회수(`REVOKED`)** | 승인 시 `무기한`·`1시간`~`90일`·`1~365일` 지정 & 사후 연장 + **15초 주기 만료 자동 회수(`REVOKED`)** |
-| **절전 방지 & 자동 시작** | `IOPMAssertion` (`PreventUserIdleSystemSleep`) · `SMAppService` 로그인 자동 시작 | `SetThreadExecutionState` (`ES_SYSTEM_REQUIRED`) · Store `StartupTask` / Standalone `HKCU\...\Run` |
-| **데이터 저장 경로** | `~/Library/Application Support/JinyDriveServer` | `%LOCALAPPDATA%\JinyDriveServer` |
+- **지원 OS · 아키텍처**
+  - **macOS 서버 (`JinyDriveServer.app`):** `macOS 14.0+` 단일 Universal Binary (`arm64` Apple Silicon · `x86_64` Intel)
+  - **Windows 서버 (`JinyDrive Server`):** `Windows 10 (19041)+` / `Windows 11` (`.NET 8 + WinUI 3`, `x64` · `ARM64`)
+- **배포 채널**
+  - **macOS 서버:** Mac App Store · 공증 Universal `.app`/DMG + 콘솔 데몬 `jinydrive-serverd`
+  - **Windows 서버:** **Microsoft Store (MSIX)** + **독립 설치판 (`Setup.exe` / `Portable.zip` + `jinydrive-serverd.exe`)**
+- **실행 구조 & 로컬 IPC**
+  - **macOS 서버:** 분리형 2프로세스 (GUI + 백그라운드 데몬, 창/앱을 닫아도 데몬 상주 가능) · Unix Domain Socket (`control.sock`, `0600`)
+  - **Windows 서버:** WinUI 3 앱 내장 엔진 + Named Pipe IPC (`\\.\pipe\jinydrive_ctrl_*`, `CurrentUserOnly`) · 독립형 CLI 데몬 동봉
+- **전송 프로토콜 & 포트 (공통)**
+  - 단일 포트 **`QUIC_TLS + TCP_TLS` 듀얼 리스너** (macOS `Network.framework` · Windows Dual-Stack IPv6/IPv4), 기본 포트 **`24860`** 우선 바인딩 · `WatchChanges` 제어 평면 우선 큐
+- **LAN 자동 탐색 (3중)**
+  - **macOS 서버:** Apple Bonjour mDNS (`_jinydrive._udp` + `_jinydrive._tcp`) + **UDP `24861` 멀티캐스트/브로드캐스트 비콘 & 프로브 응답기**
+  - **Windows 서버:** 네이티브 Windows DNS-SD/mDNS (`_jinydrive._udp` + `_jinydrive._tcp`) + **UDP `24861` LAN 비콘 & 프로브 응답기**
+- **방화벽 설정**
+  - **macOS 서버:** macOS 로컬 네트워크 권한 허용 (`NSLocalNetworkUsageDescription`)
+  - **Windows 서버:** GUI 원클릭 **`방화벽 허용`** (UAC 승인으로 포트 기반 UDP/TCP `24860`, UDP `24861` 규칙 자동 등록)
+- **무팝업 TLS & 인증서 순환**
+  - **macOS 서버:** 앱 격리 키체인 (`jinydrive_tls.keychain-db`, `INT32_MAX` 자동잠금 해제 + `jinydrive_tls_p256.key` CDHash 자가 치유) · 만료 7일 전 갱신 & Ed25519 자동 재핀닝
+  - **Windows 서버:** **Windows DPAPI (`CurrentUser`)** + **RSA-2048** 영구 키셋 (`UserKeySet`) · 만료 7일 전 자동 갱신 & Ed25519 자동 재핀닝
+- **파일 감시 · 내구성 · GC**
+  - **macOS 서버:** `FSEvents`(300ms) · `devId:inode` 이동 추적 · `F_FULLFSYNC` · **30분 주기 자동 GC** · 기기당 동시 업로드 16개 제한 · 256MB 썸네일 캐시
+  - **Windows 서버:** `FileSystemWatcher`(300ms) · 2단계 SHA-256 · `FlushFileBuffers` · **30분 주기 자동 GC** · 기기당 동시 업로드 16개 제한
+- **외장 디스크 & 무손실 보호**
+  - **macOS 서버:** `NSURLVolumeUUIDStringKey` + `NSWorkspace` 실시간 감지 (`OFFLINE_VOLUME`) + **대량 삭제 보호 회로(≥50·90%)** + `EACCES`/`EIO` 보호
+  - **Windows 서버:** `GetVolumeNameForVolumeMountPoint` **볼륨 GUID** + 시리얼 5초 감시 (`OFFLINE_VOLUME`) + **대량 삭제 보호 회로(≥50·90%)** + I/O 오류 보호
+- **가상 서버 별칭 변경 & 접속 허용 기간 자동 회수 (공통)**
+  - OS 컴퓨터명/호스트명 변경 없이 **드라이브 공유 별칭** 즉시 변경 → `SERVER_RENAMED` 실시간 푸시 전파
+  - 승인 시 `무기한`·`1시간`~`90일`·`1~365일` 지정 & 사후 연장 + **15초 주기 만료 자동 회수(`REVOKED`)**
+- **절전 방지 & 자동 시작**
+  - **macOS 서버:** `IOPMAssertion` (`PreventUserIdleSystemSleep`) · `SMAppService` 로그인 자동 시작
+  - **Windows 서버:** `SetThreadExecutionState` (`ES_SYSTEM_REQUIRED`) · Store `StartupTask` / Standalone `HKCU\...\Run`
+- **데이터 저장 경로**
+  - **macOS 서버:** `~/Library/Application Support/JinyDriveServer`
+  - **Windows 서버:** `%LOCALAPPDATA%\JinyDriveServer`
 
 </div>
 
@@ -98,7 +118,7 @@ macOS와 Windows 서버는 각 운영체제의 최고 성능 네이티브 API를
 ## 서버 가이드 목차
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_windows_server.jpg' | relative_url }}" alt="JinyDrive 서버 운영 가이드 목차" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_21_settings_bottom.webp' | relative_url }}" alt="JinyDrive 서버 운영 가이드 목차" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -113,3 +133,5 @@ macOS와 Windows 서버는 각 운영체제의 최고 성능 네이티브 API를
 </div>
 
 </section>
+
+{% include screenshot_gallery.html scope="server" lang="ko" %}

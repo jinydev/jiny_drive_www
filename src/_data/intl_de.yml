@@ -53,22 +53,22 @@ home:
   highlights:
   - title: 6-Tab-GUI-Server (ohne CLI)
     desc: Starten, Ordner freigeben, 6-stellige PIN/QR-Kopplung bestätigen und Live-Logs prüfen – komplett per Mausklick ohne Linux-Kenntnisse.
-    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+    img: /assets/img/screenshots/de/srv_01_overview.webp
   - title: Nativ im Finder & Windows-Explorer
     desc: Direkt in der Finder-Seitenleiste (File Provider) und im Windows-Explorer (Cloud Files API) mit On-Demand-Streaming.
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/de/cli_01_dashboard.webp
   - title: Zeitgesteuertes Offline-Pinning
     desc: Ordner für 24 Std., 7, 30, 90 Tage oder 1–365 Tage offline verfügbar halten. Nach Ablauf wird der lokale Cache automatisch freigegeben.
-    img: /assets/img/visuals/feat_02_timed_offline.jpg
+    img: /assets/img/screenshots/de/cli_02_files.webp
   - title: Bidirektionaler Multi-Server-Sync
     desc: 'Verbinden Sie Mac #1, Windows #1 und Mac #2 gleichzeitig und halten Sie Ordner im 30-Sekunden-Takt synchron.'
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/de/cli_04_multisync.webp
   - title: QUIC + TLS 1.3 Zero-Trust
     desc: Port 24860 mit obligatorischer TLS-1.3-Verschlüsselung, Ed25519-Signaturen und ohne lästige macOS-Schlüsselbund-Popups.
-    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+    img: /assets/img/screenshots/de/srv_03_devices.webp
   - title: Schutz für externe SSDs & USB
     desc: 'Externe Laufwerke sicher teilen: Wird ein Kabel getrennt, pausiert die Freigabe sofort ohne versehentliche Löschungen.'
-    img: /assets/img/visuals/feat_05_external_ssd.jpg
+    img: /assets/img/screenshots/de/srv_02_shares.webp
   server_card:
     tag: SERVER-APP (macOS · Windows)
     title: JinyDrive Server
@@ -142,7 +142,7 @@ feature:
   - kicker: 01 · KEIN CLI NÖTIG
     title: Übersichtliches 6-Tab-GUI-Server-Dashboard
     desc: Keine Docker-Dateien, keine Konsolen-Skripte. Übersicht, Freigaben, Geräte-ACL, Live-Monitor und Logs sind sofort klickbar.
-    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+    img: /assets/img/screenshots/de/srv_01_overview.webp
     bullets:
     - Ein-Klick Start, Stopp, Neustart und Live-Durchsatz
     - Ordner-Auswahl mit Lese- oder Schreibrechten pro Gerät
@@ -151,7 +151,7 @@ feature:
   - kicker: 02 · NATIVES VIRTUELLES LAUFWERK
     title: Direkt im Finder & Windows-Explorer integriert
     desc: Öffnen Sie Terabytes an Serverdaten direkt in Ihren gewohnten Apps, ohne Ihre lokale SSD zu füllen.
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/de/cli_01_dashboard.webp
     bullets:
     - macOS Apple File Provider Extension mit Cloud-Statussymbolen
     - Windows Cloud Files API (CfApi) direkt in der Explorer-Leiste
@@ -160,7 +160,7 @@ feature:
   - kicker: 03 · INTELLIGENTE SPEICHERVERWALTUNG
     title: Zeitgesteuertes Offline-Pinning & Auto-Cache
     desc: Halten Sie Projektordner gezielt für 24 Std., 7, 30, 90 Tage oder 1–365 Tage offline – ideal für Reisen und Flüge.
-    img: /assets/img/visuals/feat_02_timed_offline.jpg
+    img: /assets/img/screenshots/de/cli_15_files_custom_pin_sheet.webp
     bullets:
     - Automatische LRU-Cache-Bereinigung schont kleine Laptop-SSDs
     - SHA-256-Delta-Prüfung überspringt unveränderte Daten
@@ -169,7 +169,7 @@ feature:
   - kicker: 04 · MULTI-SERVER-TOPOLOGIE
     title: Gleichzeitige Synchronisation Mac ⇄ Windows ⇄ Mac
     desc: Binden Sie Home-Server, Studio-PC und Büro-Mac gleichzeitig ein und synchronisieren Sie alle 30 Sekunden automatisch.
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/de/cli_04_multisync.webp
     bullets:
     - Getrennte Server-Badges und Namensräume verhindern Pfadkonflikte
     - Bidirektionale Synchronisation oder Einweg-Backup pro Ordner
@@ -178,7 +178,7 @@ feature:
   - kicker: 05 · TRANSPORT & SICHERHEIT
     title: QUIC + TLS 1.3 einfach erklärt
     desc: QUIC eliminiert TCP-Blockaden über modernes UDP-Multiplexing; TLS 1.3 verschlüsselt jedes einzelne Datenpaket.
-    img: /assets/img/visuals/doc_quic_multistream.jpg
+    img: /assets/img/screenshots/de/srv_05_console.webp
     bullets:
     - Nahtloser Wechsel zwischen WLAN und 5G ohne Verbindungsabbruch
     - Isolierter Zero-Popup-Keystore ohne macOS-Schlüsselbund-Schleifen
@@ -188,7 +188,7 @@ feature:
     short_label: PIN/QR & ACL
     title: 6-stellige PIN/QR-Kopplung & Sofort-Widerruf
     desc: 'Keine manuelle IP-Konfiguration: Koppeln Sie neue Geräte per 5-Minuten-PIN (300 s) oder QR-Code, vergeben Sie Ordner-ACLs und sperren Sie verlorene Laptops mit einem Klick.'
-    img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
+    img: /assets/img/screenshots/de/srv_04_pairing_qr.webp
     bullets:
     - Automatische mDNS-Erkennung + zeitbegrenzte 5-Min.-PIN/QR-Codes (300 s)
     - Zeitbegrenzte Gerätefreigabe (unbegrenzt, 1 Std.–90 Tage, 1–365 Tage) mit Verlängerung & 15-Sek.-Auto-REVOKED
@@ -198,7 +198,7 @@ feature:
     short_label: SSD-Schutz
     title: Hot-Unplug-Schutz & 30-Tage-Papierkorb
     desc: 'Teilen Sie externe NVMe/USB-Laufwerke ohne Risiko: Volume-UUID-Überwachung friert Freigaben beim Abziehen sofort ein, und Löschungen landen 30 Tage im geschützten Papierkorb.'
-    img: /assets/img/visuals/feat_05_external_ssd.jpg
+    img: /assets/img/screenshots/de/srv_02_shares.webp
     bullets:
     - Sofortige OFFLINE_VOLUME-Sperre bei getrennter externer SSD
     - .jinydrive_trash 30-Tage-Tresor mit automatischer 30-Minuten-Bereinigung
@@ -207,7 +207,7 @@ feature:
     short_label: 5 Native OS
     title: Echte Native-Performance von Intel Mac bis Windows ARM64
     desc: 'Ohne schwerfällige Electron-Wrapper: Hauchen Sie älteren Intel Macs als Heimserver neues Leben ein und streamen Sie Terabytes auf iPhone, iPad und Android.'
-    img: /assets/img/visuals/platform_mobile_devices.jpg
+    img: /assets/img/screenshots/de/cli_06_conflicts.webp
     bullets:
     - macOS Universal Binary für Intel & Apple Silicon (M1–M4)
     - Windows Microsoft Store (MSIX) plus Standalone Setup.exe & Portable ZIP
@@ -223,7 +223,7 @@ server:
     kicker: EINFACHE GUI-VERWALTUNG
     title: 6-Tab-GUI-Konsole (CLI optional)
     desc: Alle Server-Funktionen in einer nativen Oberfläche – plus Headless-Daemon jinydrive-serverd für Profis.
-    img: /assets/img/visuals/doc_macos_universal.jpg
+    img: /assets/img/screenshots/de/srv_01_overview.webp
     bullets:
     - macOS Universal Binary für Intel und Apple Silicon
     - Windows via Microsoft Store (MSIX) und Standalone Setup/ZIP
@@ -232,7 +232,7 @@ server:
     kicker: MULTI-SERVER-SYNC
     title: Mehrere Standorte alle 30 Sekunden synchron
     desc: Verbinden Sie Heim- und Büroserver für automatische Spiegelung wichtiger Projektordner.
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/de/srv_02_shares.webp
     bullets:
     - 'Gemischte Umgebungen: Mac ⇄ Windows ⇄ Mac'
     - Hot-Unplug-Schutz für externe SSDs und USB-Laufwerke
@@ -241,7 +241,7 @@ server:
     kicker: ZERO-TRUST-SICHERHEIT
     title: Obligatorisches QUIC + TLS 1.3 & Sofort-Widerruf
     desc: Jede Verbindung auf Port 24860 nutzt TLS 1.3 und gerätegebundene Ed25519-Schlüssel.
-    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+    img: /assets/img/screenshots/de/srv_03_devices.webp
     bullets:
     - 6-stellige PIN & QR-Codes verfallen automatisch nach 5 Minuten (300 s)
     - Feingranulare Lese-/Schreib-ACL pro Gerät und Ordner
@@ -256,7 +256,7 @@ client:
   - kicker: DESKTOP-INTEGRATION
     title: Fühlt sich an wie Teil von macOS & Windows
     desc: Arbeiten Sie mit Serverdateien in LAN-Gigabit-Geschwindigkeit direkt aus jedem Programm heraus.
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/de/cli_01_dashboard.webp
     bullets:
     - Menüleisten- und Taskleisten-Monitor für Live-Transfers
     - Rechtsklick-Menü für 24 Std., 7, 30, 90 Tage, benutzerdefiniert (1–365 T.) oder dauerhaft
@@ -264,7 +264,7 @@ client:
   - kicker: MOBIL & TABLET
     title: Voller Zugriff auf iPhone, iPad & Android
     desc: Einmal den QR-Code scannen und überall sicher auf Fotos, PDFs und Videos zugreifen.
-    img: /assets/img/visuals/platform_mobile_devices.jpg
+    img: /assets/img/screenshots/de/cli_02_files.webp
     bullets:
     - Nativ in der iOS/iPadOS Dateien-App integriert
     - LAN-Direktverbindung mit automatischem verschlüsseltem Relay
@@ -272,7 +272,7 @@ client:
   - kicker: PRIVAT GRATIS VS. TEAMS
     title: 1 Server dauerhaft kostenlos · Multi-Server jederzeit erweiterbar
     desc: Privatanwender mit einem Server zahlen niemals für den Client. Teams mit 2+ Servern nutzen Client Multi-Server oder Server Pro.
-    img: /assets/img/visuals/2d/2d_ecosystem_hub.jpg
+    img: /assets/img/screenshots/de/cli_04_multisync.webp
     bullets:
     - '1 Server-Verbindung: $0 dauerhaft auf unbegrenzten Privatgeräten'
     - '2+ gleichzeitige Server: $9.99/Jahr oder $19.99 Lifetime (in Server Pro enthalten)'

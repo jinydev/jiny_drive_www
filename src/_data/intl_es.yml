@@ -53,22 +53,22 @@ home:
   highlights:
   - title: Servidor GUI de 6 pestañas (sin CLI)
     desc: Inicia, agrega carpetas, aprueba PIN/QR de 6 dígitos y revisa registros en vivo solo con el ratón.
-    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+    img: /assets/img/screenshots/es/srv_01_overview.webp
   - title: Nativo en Finder y Explorador de Windows
     desc: Aparece en la barra lateral de Finder (File Provider) y Windows Explorer (Cloud Files API) con transmisión bajo demanda.
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/es/cli_01_dashboard.webp
   - title: Offline programado (1–365 días)
     desc: Fija carpetas para 1, 7 o 30 días sin conexión; al vencer, libera automáticamente el espacio en tu SSD.
-    img: /assets/img/visuals/feat_02_timed_offline.jpg
+    img: /assets/img/screenshots/es/cli_02_files.webp
   - title: Sincronización multiservidor cada 30 s
     desc: 'Conecta Mac #1, Windows #1 y Mac #2 a la vez y mantén carpetas sincronizadas bidireccionalmente sin sobrescrituras.'
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/es/cli_04_multisync.webp
   - title: Seguridad QUIC + TLS 1.3 Zero-Trust
     desc: Puerto 24860 UDP/TCP con cifrado TLS 1.3 obligatorio, firmas Ed25519 y cero ventanas emergentes de Llavero.
-    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+    img: /assets/img/screenshots/es/srv_03_devices.webp
   - title: Protección para SSD y USB externos
     desc: 'Comparte discos externos de varios TB con seguridad: si se desconectan, la compartición se pausa sin borrar archivos remotos.'
-    img: /assets/img/visuals/feat_05_external_ssd.jpg
+    img: /assets/img/screenshots/es/srv_02_shares.webp
   server_card:
     tag: APP SERVIDOR (macOS · Windows)
     title: JinyDrive Server
@@ -142,7 +142,7 @@ feature:
   - kicker: 01 · GESTIÓN SIN CLI
     title: Panel de servidor GUI de 6 pestañas
     desc: Sin Docker ni scripts complejos. Resumen, Carpetas, Dispositivos ACL, Monitor, Registros y Ajustes en una sola ventana.
-    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+    img: /assets/img/screenshots/es/srv_01_overview.webp
     bullets:
     - Iniciar, detener y monitorear velocidad con un clic
     - Permisos de solo lectura o lectura/escritura por carpeta
@@ -151,7 +151,7 @@ feature:
   - kicker: 02 · UNIDAD VIRTUAL NATIVA
     title: Integración real con Finder y Explorador de Windows
     desc: Abre terabytes desde tus aplicaciones favoritas sin llenar el disco local.
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/es/cli_01_dashboard.webp
     bullets:
     - Extensión Apple File Provider en macOS
     - Windows Cloud Files API (CfApi) en la barra lateral
@@ -160,7 +160,7 @@ feature:
   - kicker: 03 · CACHÉ INTELIGENTE
     title: Retención offline programada y limpieza automática
     desc: Fija proyectos por 24 h, 7, 30, 90 días o 1–365 días antes de viajar y recupera espacio automáticamente al terminar.
-    img: /assets/img/visuals/feat_02_timed_offline.jpg
+    img: /assets/img/screenshots/es/cli_15_files_custom_pin_sheet.webp
     bullets:
     - Control de caché LRU para proteger portátiles con SSD pequeño
     - Salto diferencial SHA-256 para archivos sin cambios
@@ -169,7 +169,7 @@ feature:
   - kicker: 04 · TOPOLOGÍA MULTISERVIDOR
     title: Sincronización simultánea Mac ⇄ Windows ⇄ Mac
     desc: Monta tu Mac en casa, tu estación Windows y tu oficina a la vez con sincronización cada 30 segundos.
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/es/cli_04_multisync.webp
     bullets:
     - Etiquetas independientes por servidor sin colisión de rutas
     - Sincronización bidireccional o respaldo unidireccional por carpeta
@@ -178,7 +178,7 @@ feature:
   - kicker: 05 · TRANSPORTE Y SEGURIDAD
     title: ¿Qué son QUIC y TLS 1.3?
     desc: QUIC elimina los bloqueos de TCP mediante UDP multiplexado, mientras TLS 1.3 cifra cada paquete con estándares modernos.
-    img: /assets/img/visuals/doc_quic_multistream.jpg
+    img: /assets/img/screenshots/es/srv_05_console.webp
     bullets:
     - Cambio fluido entre Wi-Fi y 5G sin interrumpir transferencias
     - Almacén TLS aislado sin ventanas molestas de contraseña
@@ -188,7 +188,7 @@ feature:
     short_label: PIN/QR y ACL
     title: Emparejamiento por PIN/QR y revocación instantánea
     desc: Olvida direcciones IP y cuentas complejas. Vincula equipos en 60 segundos con PIN o QR de 5 min (300 s), asigna permisos por carpeta y bloquea equipos perdidos con un clic.
-    img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
+    img: /assets/img/screenshots/es/srv_04_pairing_qr.webp
     bullets:
     - Detección local mDNS automática + PIN/QR de un solo uso (5 min / 300 s)
     - Acceso temporal al aprobar (ilimitado, 1 h–90 días o 1–365 días) con ampliación y auto-REVOKED en 15 s
@@ -198,7 +198,7 @@ feature:
     short_label: Protección SSD
     title: Protección contra desconexión de SSD y papelera de 30 días
     desc: 'Comparte discos NVMe/USB externos con total tranquilidad: la vigilancia por Volume UUID detiene propagaciones al desconectar el cable y guarda borrados durante 30 días.'
-    img: /assets/img/visuals/feat_05_external_ssd.jpg
+    img: /assets/img/screenshots/es/srv_02_shares.webp
     bullets:
     - Bloqueo OFFLINE_VOLUME inmediato si se desconecta un disco externo
     - Bóveda .jinydrive_trash de 30 días con limpieza automática cada 30 min
@@ -207,7 +207,7 @@ feature:
     short_label: 5 OS Nativos
     title: Rendimiento nativo desde Intel Mac hasta Windows ARM64 y móvil
     desc: 'Sin pesados contenedores Electron: reutiliza un Intel Mac como servidor silencioso y accede a terabytes desde iPhone, iPad y Android.'
-    img: /assets/img/visuals/platform_mobile_devices.jpg
+    img: /assets/img/screenshots/es/cli_06_conflicts.webp
     bullets:
     - Binario universal macOS para Intel y Apple Silicon (M1–M4)
     - Windows Microsoft Store (MSIX) más Setup.exe y Portable ZIP
@@ -223,7 +223,7 @@ server:
     kicker: GESTIÓN GUI INTUITIVA
     title: Consola GUI de 6 pestañas (CLI opcional)
     desc: Todo configurable gráficamente, además del demonio jinydrive-serverd para servidores sin pantalla.
-    img: /assets/img/visuals/doc_macos_universal.jpg
+    img: /assets/img/screenshots/es/srv_01_overview.webp
     bullets:
     - Binario Universal macOS (Intel y Apple Silicon)
     - Windows vía Microsoft Store (MSIX) e instalador independiente
@@ -232,7 +232,7 @@ server:
     kicker: SINCRONIZACIÓN MULTISERVIDOR
     title: Replica carpetas entre sedes cada 30 segundos
     desc: Vincula tu servidor de casa con el de la oficina para respaldo automático continuo.
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/es/srv_02_shares.webp
     bullets:
     - Topologías mixtas Mac ⇄ Windows ⇄ Mac
     - Protección segura ante desconexión de SSD/USB externos
@@ -241,7 +241,7 @@ server:
     kicker: SEGURIDAD ZERO-TRUST
     title: QUIC + TLS 1.3 obligatorio y revocación inmediata
     desc: Todo el tráfico en el puerto 24860 está cifrado con TLS 1.3 y claves Ed25519 por dispositivo.
-    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+    img: /assets/img/screenshots/es/srv_03_devices.webp
     bullets:
     - PIN de 6 dígitos y QR con caducidad de 5 minutos (300 s)
     - ACL de lectura/escritura por dispositivo y carpeta
@@ -256,7 +256,7 @@ client:
   - kicker: INTEGRACIÓN DE ESCRITORIO
     title: Como una unidad nativa del sistema
     desc: Explora tus servidores a velocidad LAN gigabit sin cuotas mensuales.
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/es/cli_01_dashboard.webp
     bullets:
     - Estado rápido en la barra de menús y bandeja del sistema
     - Menú contextual para fijar offline 24 h, 7, 30, 90 días, personalizado (1–365 d) o siempre
@@ -264,7 +264,7 @@ client:
   - kicker: MÓVIL Y TABLET
     title: Acceso total en iPhone, iPad y Android
     desc: Escanea el código QR una vez para ver fotos, PDFs y vídeos desde cualquier lugar.
-    img: /assets/img/visuals/platform_mobile_devices.jpg
+    img: /assets/img/screenshots/es/cli_02_files.webp
     bullets:
     - Integrado con la app Archivos de iOS/iPadOS
     - Conexión LAN prioritaria con respaldo por relé cifrado
@@ -272,7 +272,7 @@ client:
   - kicker: PERSONAL GRATIS VS. EQUIPOS
     title: 1 servidor gratis para siempre · Amplía para equipos
     desc: Los usuarios particulares con un solo servidor nunca pagan por el cliente; las empresas con múltiples servidores escalan de forma flexible.
-    img: /assets/img/visuals/2d/2d_ecosystem_hub.jpg
+    img: /assets/img/screenshots/es/cli_04_multisync.webp
     bullets:
     - '1 servidor: $0 para siempre en dispositivos ilimitados'
     - '2+ servidores simultáneos: $9.99/año o $19.99 vitalicia (incluido en Server Pro)'

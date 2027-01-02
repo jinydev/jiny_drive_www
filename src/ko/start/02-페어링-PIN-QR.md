@@ -12,7 +12,7 @@ JinyDrive는 아이디/비밀번호 회원가입이나 중앙 클라우드 계�
 ## 1. 페어링 절차 (30초 완료)
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_pairing_pin_qr.jpg' | relative_url }}" alt="6자리 PIN 및 QR 코드 30초 기기 페어링 흐름" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_04_pairing_qr.webp' | relative_url }}" alt="6자리 PIN 및 QR 코드 30초 기기 페어링 흐름" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -27,7 +27,7 @@ JinyDrive는 아이디/비밀번호 회원가입이나 중앙 클라우드 계�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_firewall_ports.jpg' | relative_url }}" alt="서버 페어링 코드 발급 및 방화벽 포트 개방" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_19_pairing_consumed.webp' | relative_url }}" alt="서버 페어링 코드 발급 및 방화벽 포트 개방" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -47,7 +47,7 @@ JinyDrive는 아이디/비밀번호 회원가입이나 중앙 클라우드 계�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_local_network_perm.jpg' | relative_url }}" alt="동일 LAN 자동 탐색 및 클라이언트 연결 요청" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_03_pairing.webp' | relative_url }}" alt="동일 LAN 자동 탐색 및 클라이언트 연결 요청" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -68,7 +68,7 @@ JinyDrive는 아이디/비밀번호 회원가입이나 중앙 클라우드 계�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_acl_matrix.jpg' | relative_url }}" alt="서버 관리자 명시적 승인 및 자동 마운트" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_03_devices.webp' | relative_url }}" alt="서버 관리자 명시적 승인 및 자동 마운트" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -89,7 +89,7 @@ JinyDrive는 아이디/비밀번호 회원가입이나 중앙 클라우드 계�
 ## 2. 페어링 보안 및 문제 해결
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_tls_keychain.jpg' | relative_url }}" alt="1회용 티켓 보안과 무팝업 TLS 키체인 보호" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_20_pairing_qr_mode.webp' | relative_url }}" alt="1회용 티켓 보안과 무팝업 TLS 키체인 보호" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -107,22 +107,23 @@ JinyDrive는 아이디/비밀번호 회원가입이나 중앙 클라우드 계�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_finder_ext_toggle.jpg' | relative_url }}" alt="방화벽, VLAN 및 Finder 확장 문제 해결" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_23_settings_endpoint_sheet.webp' | relative_url }}" alt="방화벽, VLAN 및 Finder 확장 문제 해결" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
-LAN 자동 탐색이 차단된 공용 Wi-Fi나 최초 Windows 방화벽 설정 시 아래 표를 확인해 즉시 해결할 수 있습니다.
+LAN 자동 탐색이 차단된 공용 Wi-Fi나 최초 Windows 방화벽 설정 시 아래 목록을 확인해 즉시 해결할 수 있습니다.
 
 </div>
 </div>
 
 <div class="jd-doc-article-wide" markdown="1">
 
-| 증상 | 확인 및 해결 방법 |
-| :--- | :--- |
-| Windows 서버가 Mac 클라이언트에서 자동 탐색되지 않음 | Windows 서버 **`개요`** 또는 **`연결 기기 & 권한`** 탭에서 **`방화벽 허용`** 클릭 (UDP/TCP `24860`, UDP `24861` 개방) 후 클라이언트에서 새로고침 |
-| 공용 Wi-Fi / VLAN 환경에서 멀티캐스트가 차단됨 | 서버 **`개요`** 탭에 표시된 `LAN IP:24860` 주소를 클라이언트 수동 입력 칸에 직접 입력해 연결 |
-| macOS Finder 사이드바에 드라이브가 보이지 않음 | **`시스템 설정 → 일반 → 로그인 항목 및 확장 프로그램 → 파일 제공업체`**에서 `JinyDrive` 1회 활성화 |
+- **Windows 서버가 Mac 클라이언트에서 자동 탐색되지 않음**
+  - Windows 서버 **`개요`** 또는 **`연결 기기 & 권한`** 탭에서 **`방화벽 허용`** 클릭 (UDP/TCP `24860`, UDP `24861` 개방) 후 클라이언트에서 새로고침하세요.
+- **공용 Wi-Fi / VLAN 환경에서 멀티캐스트가 차단됨**
+  - 서버 **`개요`** 탭에 표시된 `LAN IP:24860` 주소를 클라이언트 수동 입력 칸에 직접 입력해 연결하세요.
+- **macOS Finder 사이드바에 드라이브가 보이지 않음**
+  - **`시스템 설정 → 일반 → 로그인 항목 및 확장 프로그램 → 파일 제공업체`**에서 `JinyDrive`를 1회 활성화하세요.
 
 </div>
 

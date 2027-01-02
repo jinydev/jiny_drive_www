@@ -933,6 +933,20 @@
     flex-shrink: 0;
     margin: 0;
   }
+  .jd-doc-article-media:has(img[src*="/assets/img/screenshots/"]) {
+    width: 340px;
+  }
+  .jd-doc-section-media img[src*="/assets/img/screenshots/"] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    max-height: 580px;
+    object-fit: contain;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
   .jd-doc-article-media img {
     width: 100%;
     aspect-ratio: 16 / 10;
@@ -941,6 +955,15 @@
     border-radius: 12px;
     border: 1px solid #e2e8f0;
     background: #f8fafc;
+  }
+  .jd-doc-article-media img[src*="/assets/img/screenshots/"] {
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    padding: 0;
   }
   .jd-doc-article-body {
     flex: 1 1 0%;
@@ -976,6 +999,25 @@
   }
   .jd-doc-article-wide {
     margin-top: 0.95rem;
+  }
+  .jd-doc-article-wide ul,
+  .jd-doc-article-wide ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .jd-doc-article-wide li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.48rem;
+  }
+  .jd-doc-article-wide li ul,
+  .jd-doc-section-intro li ul {
+    margin-top: 0.3rem;
+    margin-bottom: 0.25rem;
+  }
+  .jd-doc-article-wide > :last-child {
+    margin-bottom: 0;
   }
   @media (max-width: 767.98px) {
     .jd-doc-section-media img {
@@ -1522,7 +1564,7 @@
   <h2 id="finder--">1. 최초 1회 Finder 확장 활성화</h2>
 
   <figure class="jd-doc-section-media">
-<img src="/assets/img/visuals/2d/2d_finder_ext_toggle.jpg" alt="macOS Finder 좌측 위치 사이드바 파일 제공업체 확장 활성화" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_12_dashboard_empty.webp" alt="macOS Finder 좌측 위치 사이드바 파일 제공업체 확장 활성화" loading="lazy" />
 </figure>
 
   <div class="jd-doc-section-intro">
@@ -1548,7 +1590,7 @@
   <h2 id="finder-----jinydrive---">2. Finder 좌측 <code class="language-plaintext highlighter-rouge">위치</code> 마운트 &amp; <code class="language-plaintext highlighter-rouge">~/JinyDrive</code> 홈 폴더 링크</h2>
 
   <figure class="jd-doc-section-media">
-<img src="/assets/img/visuals/2d/2d_explorer_mount.jpg" alt="Finder 좌측 위치 마운트와 OneDrive 방식 ~/JinyDrive 홈 폴더 링크" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_01_dashboard.webp" alt="Finder 좌측 위치 마운트와 OneDrive 방식 ~/JinyDrive 홈 폴더 링크" loading="lazy" />
 </figure>
 
   <div class="jd-doc-section-intro">
@@ -1563,7 +1605,7 @@
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="/assets/img/visuals/2d/2d_win_cloud_hydration.jpg" alt="Finder 좌측 위치에 마운트된 JinyDrive 클라우드 드라이브" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_02_files.webp" alt="Finder 좌측 위치에 마운트된 JinyDrive 클라우드 드라이브" loading="lazy" />
 </figure>
 <div class="jd-doc-article-body">
 
@@ -1584,7 +1626,7 @@
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="/assets/img/visuals/2d/2d_home_symlink_folder.jpg" alt="~/JinyDrive 홈 폴더 링크와 연결 해제 시 작업 파일 안전 보존" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_13_dashboard_paused_update.webp" alt="~/JinyDrive 홈 폴더 링크와 연결 해제 시 작업 파일 안전 보존" loading="lazy" />
 </figure>
 <div class="jd-doc-article-body">
 
@@ -1608,35 +1650,18 @@
   <h2 id="finder------">3. Finder 우클릭(컨텍스트 메뉴) 오프라인 · 공간 관리</h2>
 
   <figure class="jd-doc-section-media">
-<img src="/assets/img/visuals/2d/2d_finder_menu.jpg" alt="Finder 우클릭 컨텍스트 메뉴 — 항상 유지, 일정 기간 유지, 클라우드 전환" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_15_files_custom_pin_sheet.webp" alt="Finder 우클릭 컨텍스트 메뉴 — 항상 유지, 일정 기간 유지, 클라우드 전환" loading="lazy" />
 </figure>
 
   <div class="jd-doc-section-intro">
 
     <p>Finder에서 JinyDrive 내 파일, 폴더 또는 공유 폴더를 <strong>마우스 오른쪽 버튼(우클릭)</strong>하면 JinyDrive 전용 동작 3가지가 표시됩니다.</p>
 
-    <table>
-      <thead>
-        <tr>
-          <th style="text-align: left">Finder 우클릭 메뉴</th>
-          <th style="text-align: left">동작 설명</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="text-align: left"><strong>항상 이 기기에 유지</strong></td>
-          <td style="text-align: left">선택한 파일·폴더(하위 항목 전체 포함)를 무기한 오프라인 보관 대상으로 고정하고 로컬에 다운로드·동기화합니다.</td>
-        </tr>
-        <tr>
-          <td style="text-align: left"><strong>일정 기간 이 기기에 유지 (자동 클라우드 전환)</strong></td>
-          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">캐시 및 설정</code>에서 지정한 기본 기간(기본 <strong>7일</strong>, 24시간/7일/30일/90일 변경 가능) 동안 로컬에 유지한 뒤, 기간이 만료되면 자동으로 클라우드 전용으로 전환해 디스크 공간을 확보합니다.</td>
-        </tr>
-        <tr>
-          <td style="text-align: left"><strong>클라우드 전용으로 전환 (공간 확보)</strong></td>
-          <td style="text-align: left">오프라인 유지를 해제하고 로컬 복사본을 비워 클라우드 플레이스홀더로 복귀시킵니다. 서버 원본은 그대로 보존됩니다.</td>
-        </tr>
-      </tbody>
-    </table>
+    <ul>
+      <li><strong>항상 이 기기에 유지</strong>: 선택한 파일·폴더(하위 항목 전체 포함)를 무기한 오프라인 보관 대상으로 고정하고 로컬에 다운로드·동기화합니다.</li>
+      <li><strong>일정 기간 이 기기에 유지 (자동 클라우드 전환)</strong>: <code class="language-plaintext highlighter-rouge">캐시 및 설정</code>에서 지정한 기본 기간(기본 <strong>7일</strong>, 24시간/7일/30일/90일 변경 가능) 동안 로컬에 유지한 뒤, 기간이 만료되면 자동으로 클라우드 전용으로 전환해 디스크 공간을 확보합니다.</li>
+      <li><strong>클라우드 전용으로 전환 (공간 확보)</strong>: 오프라인 유지를 해제하고 로컬 복사본을 비워 클라우드 플레이스홀더로 복귀시킵니다. 서버 원본은 그대로 보존됩니다.</li>
+    </ul>
 
     <blockquote>
       <p><strong>상세 기간 지정:</strong> 특정 파일이나 폴더에 <code class="language-plaintext highlighter-rouge">24시간 / 7일 / 30일 / 90일</code> 외에 원하는 일수(<code class="language-plaintext highlighter-rouge">1~365일</code>)나 정확한 만료 날짜·시각을 지정하고 싶다면 <code class="language-plaintext highlighter-rouge">JinyDrive.app</code> 내 파일 브라우저에서 우클릭 → <strong><code class="language-plaintext highlighter-rouge">이 기기에 유지 (기간 선택)</code></strong>을 사용하세요. 자세한 내용은 <a href="./03-오프라인핀-캐시-충돌해결.html">3.3 오프라인 유지(기간 지정) · 로컬 캐시 · 충돌 해결 센터</a>를 참고하세요.</p>
@@ -1651,7 +1676,7 @@
   <h2 id="section">4. 앱 내 대시보드 · 파일 브라우저 · 상단 메뉴바</h2>
 
   <figure class="jd-doc-section-media">
-<img src="/assets/img/visuals/2d/2d_macos_6tab_dashboard.jpg" alt="JinyDrive macOS 앱 내 대시보드, 파일 브라우저 및 상단 메뉴바" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_16_files_new_folder_sheet.webp" alt="JinyDrive macOS 앱 내 대시보드, 파일 브라우저 및 상단 메뉴바" loading="lazy" />
 </figure>
 
   <div class="jd-doc-section-intro">
@@ -1666,7 +1691,7 @@
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="/assets/img/visuals/2d/2d_client_dashboard_latency.jpg" alt="실시간 LAN 경로, TLS Pinning 및 응답 지연 모니터링" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_17_files_new_file_sheet.webp" alt="실시간 LAN 경로, TLS Pinning 및 응답 지연 모니터링" loading="lazy" />
 </figure>
 <div class="jd-doc-article-body">
 
@@ -1687,7 +1712,7 @@
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="/assets/img/visuals/2d/2d_client_file_browser.jpg" alt="공유 폴더 상태 캡슐 및 앱 내 파일 브라우저" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_18_files_rename_sheet.webp" alt="공유 폴더 상태 캡슐 및 앱 내 파일 브라우저" loading="lazy" />
 </figure>
 <div class="jd-doc-article-body">
 
@@ -1707,7 +1732,7 @@
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="/assets/img/visuals/2d/2d_macos_menubar_status.jpg" alt="macOS 상단 메뉴바 4색 상태 아이콘 및 원클릭 제어" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_19_files_move_sheet.webp" alt="macOS 상단 메뉴바 4색 상태 아이콘 및 원클릭 제어" loading="lazy" />
 </figure>
 <div class="jd-doc-article-body">
 
@@ -1731,7 +1756,7 @@
   <h2 id="app-group-">5. 미연결(고아) 드라이브 안전 정리 &amp; App Group 구조</h2>
 
   <figure class="jd-doc-section-media">
-<img src="/assets/img/visuals/2d/2d_unpair_local_keep.jpg" alt="고아 Finder 드라이브 안전 정리 및 App Group 공유 저장소" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_24_settings_bottom.webp" alt="고아 Finder 드라이브 안전 정리 및 App Group 공유 저장소" loading="lazy" />
 </figure>
 
   <div class="jd-doc-section-intro">
@@ -2142,8 +2167,179 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      // Accessible Retina Screenshot Lightbox (<dialog closedby="any"> + Safari fallback)
+      var shotDialog = document.getElementById('jdShotLightbox');
+      var shotImg = document.getElementById('jdShotLightboxImg');
+      var shotCaption = document.getElementById('jdShotLightboxCaption');
+      var shotClose = document.getElementById('jdShotLightboxClose');
+      if (shotDialog && shotImg && shotCaption) {
+        document.querySelectorAll('img[src*="/assets/img/screenshots/"]').forEach(function (img) {
+          img.setAttribute('tabindex', '0');
+          img.setAttribute('role', 'button');
+          img.title = (img.alt || 'Screenshot') + ' (Click to zoom)';
+          var openShot = function () {
+            shotImg.src = img.currentSrc || img.src;
+            shotImg.alt = img.alt || '';
+            shotCaption.textContent = img.getAttribute('data-caption') || img.alt || '';
+            shotDialog.showModal();
+          };
+          img.addEventListener('click', openShot);
+          img.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              openShot();
+            }
+          });
+        });
+
+        if (shotClose) {
+          shotClose.addEventListener('click', function () { shotDialog.close(); });
+        }
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          shotDialog.addEventListener('click', function (event) {
+            if (event.target !== shotDialog) return;
+            var rect = shotDialog.getBoundingClientRect();
+            var inside = (
+              rect.top <= event.clientY &&
+              event.clientY <= rect.top + rect.height &&
+              rect.left <= event.clientX &&
+              event.clientX <= rect.left + rect.width
+            );
+            if (!inside) shotDialog.close();
+          });
+        }
+      }
     })();
   </script>
+
+  <style>
+    img[src*="/assets/img/screenshots/"] {
+      object-fit: contain !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    img[src*="/assets/img/screenshots/"]:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: none !important;
+    }
+    /* Show native macOS window screenshots directly without outer card/frame boxes */
+    .jdf-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jds-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jdc-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jdi-visual-frame:has(> img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .jdf-frame > img[src*="/assets/img/screenshots/"],
+    .jds-frame > img[src*="/assets/img/screenshots/"],
+    .jdc-frame > img[src*="/assets/img/screenshots/"],
+    .jdi-visual-frame > img[src*="/assets/img/screenshots/"] {
+      aspect-ratio: auto !important;
+      height: auto !important;
+      width: 100%;
+    }
+    .jdf-mini-card:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]),
+    .jdf-mini-card-dark:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .jdf-mini-card .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]),
+    .jdf-mini-card-dark .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]),
+    .jd-strength-media:has(> img[src*="/assets/img/screenshots/"]),
+    .jd-plat-thumb:has(> img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border-bottom: none !important;
+      overflow: visible !important;
+    }
+    .jdf-mini-card .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]) {
+      aspect-ratio: auto;
+    }
+    .jdf-mini-card:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) .p-3,
+    .jdf-mini-card-dark:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) .p-3 {
+      padding: 0.45rem 0.35rem 0 !important;
+    }
+    dialog#jdShotLightbox {
+      border: 0;
+      border-radius: 18px;
+      padding: 0;
+      max-width: min(94vw, 1320px);
+      max-height: 92vh;
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 32px 72px -12px rgba(2, 6, 23, 0.78);
+      overflow: hidden;
+    }
+    dialog#jdShotLightbox::backdrop {
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .jd-lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.15rem;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .jd-lb-caption {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin: 0;
+    }
+    .jd-lb-close {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 0.3rem 0.72rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .jd-lb-close:hover { background: #334155; }
+    .jd-lb-body {
+      padding: 0.9rem;
+      background: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .jd-lb-body img {
+      max-width: 100%;
+      max-height: calc(92vh - 78px);
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      background: transparent !important;
+      padding: 0 !important;
+      cursor: default !important;
+      transform: none !important;
+    }
+  </style>
+  <dialog id="jdShotLightbox" closedby="any" aria-labelledby="jdShotLightboxCaption">
+    <div class="jd-lb-header">
+      <p id="jdShotLightboxCaption" class="jd-lb-caption"></p>
+      <button type="button" id="jdShotLightboxClose" class="jd-lb-close" aria-label="Close">✕</button>
+    </div>
+    <div class="jd-lb-body">
+      <img id="jdShotLightboxImg" alt="">
+    </div>
+  </dialog>
 </body>
 
 </html>

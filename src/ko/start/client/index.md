@@ -12,7 +12,7 @@ title: "클라이언트 매뉴얼 (Client)"
 ## 1. 주요 기능 한눈에 보기
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_explorer_mount.jpg' | relative_url }}" alt="macOS Finder 및 Windows 파일 탐색기 좌측 사이드바 가상 마운트" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_01_dashboard.webp' | relative_url }}" alt="macOS Finder 및 Windows 파일 탐색기 좌측 사이드바 가상 마운트" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -27,7 +27,7 @@ OS 기본 파일 탐색기와 네이티브로 결합되어 별도의 웹 브라�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_home_symlink_folder.jpg' | relative_url }}" alt="macOS Finder 위치 마운트와 ~/JinyDrive 홈 폴더 링크" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_02_files.webp' | relative_url }}" alt="macOS Finder 위치 마운트와 ~/JinyDrive 홈 폴더 링크" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -45,7 +45,7 @@ OS 기본 파일 탐색기와 네이티브로 결합되어 별도의 웹 브라�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_timed_offline.jpg' | relative_url }}" alt="기간 지정 오프라인 유지와 만료 시 자동 클라우드 전환" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_15_files_custom_pin_sheet.webp' | relative_url }}" alt="기간 지정 오프라인 유지와 만료 시 자동 클라우드 전환" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -63,7 +63,7 @@ OS 기본 파일 탐색기와 네이티브로 결합되어 별도의 웹 브라�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_client_dashboard_latency.jpg' | relative_url }}" alt="실시간 대시보드, FTS5 검색 및 Optimistic Locking 충돌 해결 센터" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_14_files_search.webp' | relative_url }}" alt="실시간 대시보드, FTS5 검색 및 Optimistic Locking 충돌 해결 센터" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -89,12 +89,26 @@ OS 기본 파일 탐색기와 네이티브로 결합되어 별도의 웹 브라�
 
 모든 클라이언트 앱은 5대 플랫폼에서 **개인 1대 서버 연결 기준 영구 무료($0)**(다중 서버 2대+ 유료 확장)로 제공되며, **7개 언어 네이티브 UI**로 동일한 서버(`맥1`, `윈도우1`, `맥2`)에 동시 연결할 수 있습니다.
 
-| 구분 | macOS (`JinyDrive.app` · App Store/DMG) | Windows (`JinyDrive` · MSIX &amp; 독립형 EXE) | iOS / iPadOS | Android |
-| :--- | :--- | :--- | :--- | :--- |
-| **OS 통합 방식** | Finder 통합 `JinyDrive > 서버 > 공유` + `~/JinyDrive` | 탐색기 OneDrive 바로 아래 `JinyDrive > 서버 > 공유` (`%USERPROFILE%\JinyDrive`) | Apple 기본 파일(Files) 앱 | 전용 브라우저 + SAF 연동 |
-| **온디맨드 열람** | 1MB 청크 · Quick Look · macOS 패키지(`.pages`/`.key`) | `FETCH_DATA` 실시간 하이드레이션 · 실시간 `WatchChanges` | 로컬 미디어 스트림 프록시 | 온디맨드 스트리밍 열람 |
-| **오프라인 유지** | Finder 우클릭 · 24h~365일 자동 회수 | 탐색기 우클릭 계층 메뉴 · 24h~365일 자동 회수 (15초 스위퍼) | 폴더·파일 오프라인 저장 | 오프라인 저장 · 사진 자동 백업 |
-| **이전 &amp; 멀티 서버** | 암호화 `.jinydrive-handoff` 이전 · 복수 서버 ⇄ 동기화 | 암호화 `.jinydrive-handoff` 이전 · 복수 서버 ⇄ 동기화 | 복수 서버 자유 전환 | 복수 서버 자유 전환 |
+- **macOS (`JinyDrive.app` · App Store / DMG)**
+  - **OS 통합 방식:** Finder 통합 `JinyDrive > 서버 > 공유` + `~/JinyDrive`
+  - **온디맨드 열람:** 1MB 청크 · Quick Look · macOS 패키지(`.pages`/`.key`) 지원
+  - **오프라인 유지:** Finder 우클릭 · 24시간~365일 자동 공간 회수
+  - **이전 & 멀티 서버:** 암호화 `.jinydrive-handoff` 이전 · 복수 서버 ⇄ 동기화
+- **Windows (`JinyDrive` · MSIX & 독립형 EXE)**
+  - **OS 통합 방식:** 탐색기 OneDrive 바로 아래 `JinyDrive > 서버 > 공유` (`%USERPROFILE%\JinyDrive`)
+  - **온디맨드 열람:** `FETCH_DATA` 실시간 하이드레이션 · 실시간 `WatchChanges`
+  - **오프라인 유지:** 탐색기 우클릭 계층 메뉴 · 24시간~365일 자동 회수 (15초 스위퍼)
+  - **이전 & 멀티 서버:** 암호화 `.jinydrive-handoff` 이전 · 복수 서버 ⇄ 동기화
+- **iOS / iPadOS**
+  - **OS 통합 방식:** Apple 기본 파일(Files) 앱 네이티브 통합
+  - **온디맨드 열람:** 로컬 미디어 스트림 프록시
+  - **오프라인 유지:** 폴더·파일 오프라인 저장
+  - **이전 & 멀티 서버:** 복수 서버 자유 전환
+- **Android**
+  - **OS 통합 방식:** 전용 브라우저 + SAF(Storage Access Framework) 연동
+  - **온디맨드 열람:** 온디맨드 스트리밍 열람
+  - **오프라인 유지:** 오프라인 저장 · 사진 자동 백업
+  - **이전 & 멀티 서버:** 복수 서버 자유 전환
 
 </div>
 
@@ -105,7 +119,7 @@ OS 기본 파일 탐색기와 네이티브로 결합되어 별도의 웹 브라�
 ## 3. 클라이언트 가이드 목차
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_finder_menu.jpg' | relative_url }}" alt="클라이언트 상세 가이드 목차" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_09_menubar.webp' | relative_url }}" alt="클라이언트 상세 가이드 목차" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -119,3 +133,5 @@ OS 기본 파일 탐색기와 네이티브로 결합되어 별도의 웹 브라�
 </div>
 
 </section>
+
+{% include screenshot_gallery.html scope="client" lang="ko" %}

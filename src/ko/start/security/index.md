@@ -12,7 +12,7 @@ JinyDrive는 개인 스토리지의 모든 파일과 메타데이터를 외부 �
 ## 보안 계층 한눈에 보기
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_tls_keychain.jpg' | relative_url }}" alt="JinyDrive 다층 제로트러스트 보안 계층 아키텍처" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_03_devices.webp' | relative_url }}" alt="JinyDrive 다층 제로트러스트 보안 계층 아키텍처" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -27,7 +27,7 @@ JinyDrive는 개인 스토리지의 모든 파일과 메타데이터를 외부 �
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_win_dual_listener.jpg' | relative_url }}" alt="QUIC TLS 1.3 핀닝과 격리 키체인·DPAPI 암호화 보호" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_01_overview.webp' | relative_url }}" alt="QUIC TLS 1.3 핀닝과 격리 키체인·DPAPI 암호화 보호" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -45,7 +45,7 @@ JinyDrive는 개인 스토리지의 모든 파일과 메타데이터를 외부 �
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_ed25519_nonce_replay.jpg' | relative_url }}" alt="Ed25519 전자서명, Nonce 리플레이 차단 및 ACL·IPC 격리" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_20_activity_security_filter.webp' | relative_url }}" alt="Ed25519 전자서명, Nonce 리플레이 차단 및 ACL·IPC 격리" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -64,7 +64,7 @@ JinyDrive는 개인 스토리지의 모든 파일과 메타데이터를 외부 �
 ## 보안 가이드 목차
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_rpc_protocol_layers.jpg' | relative_url }}" alt="QUIC, TLS 1.3 및 Ed25519 상세 보안 문서 안내" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_17_devices_revoked.webp' | relative_url }}" alt="QUIC, TLS 1.3 및 Ed25519 상세 보안 문서 안내" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">

@@ -17,7 +17,7 @@ JinyDrive는 **서버 앱 1대 이상**과 **클라이언트 앱 1대 이상**�
 ## 빠른 시작 3단계
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_ecosystem_hub.jpg' | relative_url }}" alt="JinyDrive 빠른 시작 3단계 — 서버 설치, 기기 페어링, 탐색기 마운트" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_01_overview.webp' | relative_url }}" alt="JinyDrive 빠른 시작 3단계 — 서버 설치, 기기 페어링, 탐색기 마운트" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -34,7 +34,7 @@ JinyDrive는 **서버 앱 1대 이상**과 **클라이언트 앱 1대 이상**�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_share_folder_bookmark.jpg' | relative_url }}" alt="macOS 및 Windows 서버 설치 및 공유 폴더 지정" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_13_shares_empty.webp' | relative_url }}" alt="macOS 및 Windows 서버 설치 및 공유 폴더 지정" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -54,7 +54,7 @@ JinyDrive는 **서버 앱 1대 이상**과 **클라이언트 앱 1대 이상**�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_pairing_pin_qr.jpg' | relative_url }}" alt="Zero-Trust 6자리 PIN 및 QR 기기 페어링" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_04_pairing_qr.webp' | relative_url }}" alt="Zero-Trust 6자리 PIN 및 QR 기기 페어링" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -74,7 +74,7 @@ JinyDrive는 **서버 앱 1대 이상**과 **클라이언트 앱 1대 이상**�
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_explorer_mount.jpg' | relative_url }}" alt="Finder 및 Windows 파일 탐색기 네이티브 마운트" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_01_dashboard.webp' | relative_url }}" alt="Finder 및 Windows 파일 탐색기 네이티브 마운트" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -95,7 +95,7 @@ JinyDrive는 **서버 앱 1대 이상**과 **클라이언트 앱 1대 이상**�
 ## 상세 가이드 목차
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_server_naming_multi.jpg' | relative_url }}" alt="JinyDrive 시작하기 상세 가이드 안내" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_04_multisync.webp' | relative_url }}" alt="JinyDrive 시작하기 상세 가이드 안내" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -113,3 +113,5 @@ JinyDrive는 **서버 앱 1대 이상**과 **클라이언트 앱 1대 이상**�
 </div>
 
 </section>
+
+{% include screenshot_gallery.html scope="all" lang="ko" %}

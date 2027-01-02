@@ -12,7 +12,7 @@ JinyDrive 서버는 외부 계정이나 중앙 인증 서버 없이 **1회용 6�
 ## 1. Zero-Trust 페어링 보안 절차
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_pairing_pin_qr.jpg' | relative_url }}" alt="Zero-Trust 1회용 6자리 PIN 및 QR 코드 페어링 보안" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_16_devices_empty.webp' | relative_url }}" alt="Zero-Trust 1회용 6자리 PIN 및 QR 코드 페어링 보안" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -33,20 +33,18 @@ JinyDrive 서버는 외부 계정이나 중앙 인증 서버 없이 **1회용 6�
 ## 2. 클라이언트 접속 허용 기간 설정 & 자동 만료 회수
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_timed_offline.jpg' | relative_url }}" alt="기기 연결 승인 시 접속 허용 기간 설정 및 만료 시 자동 회수" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_18_devices_custom_expiry_sheet.webp' | relative_url }}" alt="기기 연결 승인 시 접속 허용 기간 설정 및 만료 시 자동 회수" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
 
-외부 협력사, 단기 프로젝트 팀원, 임시 출장용 노트북처럼 **특정 기간 동안만 서버 접근을 허용**해야 할 때, 관리자가 만료 일정을 일일이 기억해 수동으로 회수할 필요 없이 **서버가 자동으로 접근을 차단하고 세션을 절단**합니다.
+외부 협력사, 단기 프로젝트 팀원, 임시 출장용 노트북처럼 **특정 기간 동안만 서버 접근을 허용**해야 할 때, 관리자가 만료 일정을 일일이 기억해 수동으로 회수할 필요 없이 **서버가 자동으로 접근을 차단하고 세션을 절단**합니다. *(macOS 서버 · Windows 서버 100% 동일 지원)*
 
-| 항목 | 지원 사양 (macOS 서버 · Windows 서버 100% 동일) |
-| :--- | :--- |
-| **승인 시 선택 프리셋** | `무기한 (제한 없음)` · `1시간` · `24시간 (1일)` · `7일` · `30일` · `90일` · `직접 지정 (1~365일)` |
-| **승인 후 실시간 변경** | 활성 기기 카드의 **`허용 기간`** 버튼(macOS 메뉴 / Windows 다이얼로그) 또는 CLI `set-expiry`로 언제든 기간 연장·단축·무기한 전환 |
-| **이중 Fail-Closed 차단** | ① 모든 인증 RPC·`TouchDevice`·`WatchChanges` 푸시에서 만료 시각 즉시 검사 → ② **15초 주기 백그라운드 만료 스위퍼**가 만료 기기를 원자적으로 `REVOKED` 전환 |
-| **만료 시 자동 연쇄 정리** | 대상 기기에 최우선 `REVOKED` 푸시 전송(150ms 플러시 유예) → 소켓 강제 절단 → 진행 중 업로드 세션/임시 `.part` 제거 → 클라이언트 캐시·탐색기 도메인 자동 제거 |
-| **경합 안전성 (Race-Free)** | 관리자가 만료 직전 기간을 연장한 경우, 조건부 원자 SQL(`WHERE access_expires_at_ms <= now`)로 연장된 기기가 오회수되는 현상을 원천 방지 |
+- **승인 시 선택 프리셋**: `무기한 (제한 없음)` · `1시간` · `24시간 (1일)` · `7일` · `30일` · `90일` · `직접 지정 (1~365일)` 중 선택해 승인합니다.
+- **승인 후 실시간 변경**: 활성 기기 카드의 **`허용 기간`** 버튼(macOS 메뉴 / Windows 다이얼로그) 또는 CLI `set-expiry`로 언제든 기간을 연장·단축하거나 무기한으로 전환할 수 있습니다.
+- **이중 Fail-Closed 차단**: ① 모든 인증 RPC·`TouchDevice`·`WatchChanges` 푸시에서 만료 시각을 즉시 검사하고, ② **15초 주기 백그라운드 만료 스위퍼**가 만료 기기를 원자적으로 `REVOKED`로 전환합니다.
+- **만료 시 자동 연쇄 정리**: 대상 기기에 최우선 `REVOKED` 푸시 전송(150ms 플러시 유예) → 소켓 강제 절단 → 진행 중 업로드 세션/임시 `.part` 제거 → 클라이언트 캐시·탐색기 도메인 자동 제거 순으로 정리됩니다.
+- **경합 안전성 (Race-Free)**: 관리자가 만료 직전 기간을 연장한 경우, 조건부 원자 SQL(`WHERE access_expires_at_ms <= now`)로 연장된 기기가 오회수되는 현상을 원천 방지합니다.
 
 ```bash
 # macOS / Windows 서버 CLI — 기한부 승인 및 사후 연장/무기한 전환
@@ -70,18 +68,22 @@ jinydrive-serverd set-expiry <device-id> --unlimited
 ## 3. 기기 × 공유 폴더 세분화 ACL 매트릭스
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_acl_matrix.jpg' | relative_url }}" alt="공유 폴더별 읽기/쓰기, 읽기 전용, 접근 차단 ACL 권한 매트릭스" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_03_devices.webp' | relative_url }}" alt="공유 폴더별 읽기/쓰기, 읽기 전용, 접근 차단 ACL 권한 매트릭스" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
 
 승인된 기기마다 공유 폴더별로 독립된 접근 권한을 부여할 수 있으며, 변경 즉시 DB에 저장되고 연결된 클라이언트에 **`ACL_CHANGED`** Push 이벤트가 실시간 전송됩니다.
 
-| 권한 레벨 | 읽기 / 탐색 / 검색 | 업로드 / 수정 / 삭제 | 클라이언트 표시 및 동작 |
-| :--- | :---: | :---: | :--- |
-| **`READ_WRITE` (읽기/쓰기)** | 허용 | 허용 | Finder / 탐색기에서 자유롭게 열람·편집·업로드·삭제 |
-| **`READ` (읽기 전용)** | 허용 | 차단 | 읽기 전용으로 표시되며 쓰기·수정·삭제 요청 시 서버 `FORBIDDEN` 거부 |
-| **`NONE` (접근 차단)** | 차단 | 차단 | 해당 기기의 `ListShares` 목록 및 탐색기에서 완전히 숨김 |
+- **`READ_WRITE` (읽기/쓰기)**
+  - **허용 범위:** 읽기·탐색·검색 허용 / 업로드·수정·삭제 허용
+  - **클라이언트 동작:** Finder / 파일 탐색기에서 자유롭게 열람·편집·업로드·삭제할 수 있습니다.
+- **`READ` (읽기 전용)**
+  - **허용 범위:** 읽기·탐색·검색 허용 / 업로드·수정·삭제 차단
+  - **클라이언트 동작:** 읽기 전용으로 표시되며 쓰기·수정·삭제 요청 시 서버가 `FORBIDDEN`으로 거부합니다.
+- **`NONE` (접근 차단)**
+  - **허용 범위:** 읽기·탐색·검색 차단 / 업로드·수정·삭제 차단
+  - **클라이언트 동작:** 해당 기기의 `ListShares` 목록 및 탐색기에서 완전히 숨겨집니다.
 
 </div>
 
@@ -91,7 +93,7 @@ jinydrive-serverd set-expiry <device-id> --unlimited
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_ed25519_nonce_replay.jpg' | relative_url }}" alt="GUI와 CLI에서의 실시간 ACL 변경 및 IDOR 방어" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_20_activity_security_filter.webp' | relative_url }}" alt="GUI와 CLI에서의 실시간 ACL 변경 및 IDOR 방어" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -120,7 +122,7 @@ jinydrive-serverd.exe acl <device-id> <share-id> NONE
 ## 4. 즉시 회수 (`REVOKED`) & 목록 삭제
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_revoked_remote_wipe.jpg' | relative_url }}" alt="원격 REVOKED 접근 회수와 클라이언트 자동 정리" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_17_devices_revoked.webp' | relative_url }}" alt="원격 REVOKED 접근 회수와 클라이언트 자동 정리" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -140,7 +142,7 @@ jinydrive-serverd.exe acl <device-id> <share-id> NONE
 ## 5. 클라이언트 주도 연결 해제 (`UnpairDevice` 자동 정리)
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_unpair_local_keep.jpg' | relative_url }}" alt="클라이언트 주도 UnpairDevice 연결 해제와 로컬 작업 파일 보존" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_13_dashboard_paused_update.webp' | relative_url }}" alt="클라이언트 주도 UnpairDevice 연결 해제와 로컬 작업 파일 보존" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">

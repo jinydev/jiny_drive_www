@@ -53,22 +53,22 @@ home:
   highlights:
   - title: 免命令行 6 标签页 GUI 服务器
     desc: 启停服务、添加共享目录、6 位 PIN/二维码配对与实时日志全部图形化操作，零运维基础也能轻松上手。
-    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+    img: /assets/img/screenshots/zh/srv_01_overview.webp
   - title: Finder 与资源管理器原生侧边栏
     desc: 基于 Apple File Provider 与 Windows Cloud Files API，直接作为系统虚拟磁盘按需流式读取，不占本机 SSD。
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/zh/cli_01_dashboard.webp
   - title: 定时离线保留（1–365 天）
     desc: 右键即可将项目文件夹固定离线 1 天、7 天或 30 天；到期自动释放本地缓存，兼顾差旅离线与空间整洁。
-    img: /assets/img/visuals/feat_02_timed_offline.jpg
+    img: /assets/img/screenshots/zh/cli_02_files.webp
   - title: 多服务器 30 秒双向自动同步
     desc: 同时连接 Mac1、Windows1 与 Mac2，通过 SHA-256 增量检测与冲突分支保护，保持多地文件一致。
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/zh/cli_04_multisync.webp
   - title: QUIC + TLS 1.3 零信任加密
     desc: 端口 24860 原生支持 QUIC/UDP 与 TLS 1.3/TCP，逐请求 Ed25519 签名，并彻底告别 macOS 钥匙串重复弹窗。
-    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+    img: /assets/img/screenshots/zh/srv_03_devices.webp
   - title: 外接 SSD / USB 断连保护
     desc: 直接共享数 TB 外置移动硬盘；意外拔出硬盘时自动暂停共享，绝不会误触发远程删除。
-    img: /assets/img/visuals/feat_05_external_ssd.jpg
+    img: /assets/img/screenshots/zh/srv_02_shares.webp
   server_card:
     tag: 服务器端（macOS · Windows）
     title: JinyDrive Server
@@ -142,7 +142,7 @@ feature:
   - kicker: 01 · 免 CLI 图形化运维
     title: 人人都能轻松上手的 6 标签页 GUI 控制台
     desc: 无需编写 Docker Compose 或学习 Linux 命令。概览、共享文件夹、已连接设备 ACL、控制台监控、活动日志与设置一目了然。
-    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+    img: /assets/img/screenshots/zh/srv_01_overview.webp
     bullets:
     - 一键启动、停止、重启，实时查看连接状态与吞吐
     - 可视化勾选共享目录并随时切换只读 / 读写权限
@@ -151,7 +151,7 @@ feature:
   - kicker: 02 · 系统原生虚拟盘
     title: 无缝融入 Finder 与 Windows 文件资源管理器
     desc: 告别网页端逐个上传下载。像访问本地硬盘一样直接用 Premiere、Photoshop、Office 或 IDE 打开服务器文件。
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/zh/cli_01_dashboard.webp
     bullets:
     - macOS Apple File Provider 扩展，支持原生云端状态角标
     - Windows Cloud Files API (CfApi) 侧边栏直接挂载
@@ -160,7 +160,7 @@ feature:
   - kicker: 03 · 智能缓存与离线
     title: 定时离线保留与自动缓存回收
     desc: 出差前右键选择保留 24 小时、7 天、30 天、90 天或自定义 1–365 天离线副本；到期自动回归云端占位，不浪费笔记本 SSD 空间。
-    img: /assets/img/visuals/feat_02_timed_offline.jpg
+    img: /assets/img/screenshots/zh/cli_15_files_custom_pin_sheet.webp
     bullets:
     - 智能 LRU 缓存上限控制，自动清理长期未读缓存
     - SHA-256 校验跳过未修改块，极速完成增量同步
@@ -169,7 +169,7 @@ feature:
   - kicker: 04 · 多服务器协同
     title: Mac ⇄ Windows ⇄ Mac 跨平台多服同步
     desc: 同时挂载家中 Mac mini、工作室 Windows 主机与办公室电脑，每 30 秒自动保持指定目录同步。
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/zh/cli_04_multisync.webp
     bullets:
     - 独立服务器标识与命名空间，清晰区分多台主机
     - 按目录灵活配置双向同步或单向备份模式
@@ -178,7 +178,7 @@ feature:
   - kicker: 05 · 传输协议与安全
     title: 什么是 QUIC 与 TLS 1.3？
     desc: QUIC 是基于 UDP 的新一代传输协议，消除了 TCP 队头阻塞；TLS 1.3 则是当前最高强度的端到端传输加密标准。
-    img: /assets/img/visuals/doc_quic_multistream.jpg
+    img: /assets/img/screenshots/zh/srv_05_console.webp
     bullets:
     - Wi-Fi 与 5G 切换时保持连接迁移，大文件传输不中断
     - 隔离式零弹窗 TLS 密钥存储，彻底消除 macOS 钥匙串密码打扰
@@ -188,7 +188,7 @@ feature:
     short_label: PIN/QR 与 ACL
     title: 6 位 PIN / 二维码快速配对与丢失设备即时吊销
     desc: 告别复杂账号与手动输入 IP。服务器生成 5 分钟（300 秒）有效的一次性 PIN 或二维码，60 秒完成密钥交换；设备丢失时一键吊销即刻断开。
-    img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
+    img: /assets/img/screenshots/zh/srv_04_pairing_qr.webp
     bullets:
     - mDNS 自动发现局域网服务器 + 5 分钟（300 秒）自动失效 PIN/二维码
     - 审批时可设访问有效期（永久 / 1 小时–90 天 / 自定义 1–365 天），支持延期及到期 15 秒自动 REVOKED
@@ -198,7 +198,7 @@ feature:
     short_label: 外接 SSD 保护
     title: 外接硬盘断连保护 & 30 天安全回收金库
     desc: 放心共享多 TB 外置 NVMe/USB 硬盘：实时监控 Volume UUID，意外拔线立即冻结同步，杜绝误删扩散；删除文件默认保留 30 天。
-    img: /assets/img/visuals/feat_05_external_ssd.jpg
+    img: /assets/img/screenshots/zh/srv_02_shares.webp
     bullets:
     - 拔出外接盘立即触发 OFFLINE_VOLUME 保护，绝不传播清空操作
     - .jinydrive_trash 30 天安全回收站与每 30 分钟自动垃圾回收
@@ -207,7 +207,7 @@ feature:
     short_label: 五大原生平台
     title: 从旧 Intel Mac 到 Windows ARM64 与移动端全面原生
     desc: 拒绝臃肿网页套壳，全平台原生编写。让闲置的 Intel Mac 变身低功耗家庭服务器，并支持手机相册自动备份与高清视频流式播放。
-    img: /assets/img/visuals/platform_mobile_devices.jpg
+    img: /assets/img/screenshots/zh/cli_06_conflicts.webp
     bullets:
     - macOS 通用二进制原生支持 Intel 与 Apple Silicon (M1–M4)
     - Windows 同时提供 Microsoft Store (MSIX) 与独立 Setup/Portable ZIP
@@ -223,7 +223,7 @@ server:
     kicker: 图形化服务器管理
     title: 6 标签页原生 GUI 控制台（兼顾 CLI 模式）
     desc: 通过清晰的桌面界面完成所有配置，同时保留 jinydrive-serverd 命令行守护进程供无头服务器使用。
-    img: /assets/img/visuals/doc_macos_universal.jpg
+    img: /assets/img/screenshots/zh/srv_01_overview.webp
     bullets:
     - macOS Universal 通用二进制，原生支持 Intel 与 Apple Silicon
     - Windows 同时提供 Microsoft Store (MSIX) 与独立安装/便携版
@@ -232,7 +232,7 @@ server:
     kicker: 多服务器同步
     title: 跨地点多台服务器 30 秒自动镜像
     desc: 连接家庭服务器与公司服务器，重要资料自动跨机双向备份。
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/zh/srv_02_shares.webp
     bullets:
     - 完美支持 Mac ⇄ Windows ⇄ Mac 混合拓扑
     - 外接 SSD / USB 拔出即时保护，防止误删同步
@@ -241,7 +241,7 @@ server:
     kicker: 零信任安全
     title: 强制 QUIC + TLS 1.3 加密与实时吊销
     desc: 端口 24860 全程加密通信，每台客户端拥有独立 Ed25519 身份密钥，吊销即秒断。
-    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+    img: /assets/img/screenshots/zh/srv_03_devices.webp
     bullets:
     - 6 位 PIN 码与二维码 5 分钟（300 秒）自动失效
     - 精细到每个设备、每个共享文件夹的读写 ACL
@@ -256,7 +256,7 @@ client:
   - kicker: 桌面端深度集成
     title: 宛如系统内置的云盘体验
     desc: 在 Finder 侧边栏与 Windows 资源管理器中直接访问 TB 级文件，局域网内跑满千兆/万兆带宽。
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/zh/cli_01_dashboard.webp
     bullets:
     - 菜单栏与系统托盘实时展示连接与传输进度
     - 右键一键设置 24 小时 / 7 天 / 30 天 / 90 天 / 自定义（1–365 天）/ 永久离线保留
@@ -264,7 +264,7 @@ client:
   - kicker: 移动与平板端
     title: iPhone、iPad 与 Android 随时随地访问
     desc: 扫描一次服务器二维码即可随时浏览家中照片、文档与高清视频。
-    img: /assets/img/visuals/platform_mobile_devices.jpg
+    img: /assets/img/screenshots/zh/cli_02_files.webp
     bullets:
     - 深度集成 iOS/iPadOS 文件 App，支持分屏拖拽协作
     - 局域网直连优先，外出自动切换加密中继
@@ -272,7 +272,7 @@ client:
   - kicker: 个人免费 vs 团队多服
     title: 单台服务器永久免费 · 多台服务器按需扩展
     desc: 绝大多数个人用户仅连接 1 台私有服务器，可永久免费使用；团队或企业需要同时挂载 2 台以上服务器时再按需升级。
-    img: /assets/img/visuals/2d/2d_ecosystem_hub.jpg
+    img: /assets/img/screenshots/zh/cli_04_multisync.webp
     bullets:
     - 连接 1 台服务器：五大平台不限设备永久免费 ($0)
     - 同时连接 2 台及以上：$9.99/年 或 $19.99 买断（Server Pro 已包含）

@@ -12,7 +12,7 @@ macOS와 Windows 모두 동일한 명령 체계를 갖는 **`jinydrive-cli`**를
 ## 1. 페어링 · 서버 조회 · 자동 동기화 명령어
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_cli_pipeline.jpg' | relative_url }}" alt="jinydrive-cli 자동화 백업 파이프라인과 서버 간 동기화 스크립트" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/srv_05_console.webp' | relative_url }}" alt="jinydrive-cli 자동화 백업 파이프라인과 서버 간 동기화 스크립트" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
@@ -27,7 +27,7 @@ GUI를 열지 않고도 터미널이나 PowerShell에서 여러 서버를 페어
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_pairing_pin_qr.jpg' | relative_url }}" alt="CLI에서 6자리 PIN으로 다중 서버 페어링" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_03_pairing.webp' | relative_url }}" alt="CLI에서 6자리 PIN으로 다중 서버 페어링" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -59,7 +59,7 @@ jinydrive-cli shares "윈도우1"
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_sha256_zero_skip.jpg' | relative_url }}" alt="CLI 명령어로 macOS와 Windows 서버 간 양방향 및 단방향 자동 동기화" loading="lazy">
+<img src="{{ '/assets/img/screenshots/ko/cli_04_multisync.webp' | relative_url }}" alt="CLI 명령어로 macOS와 Windows 서버 간 양방향 및 단방향 자동 동기화" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
@@ -88,14 +88,12 @@ jinydrive-cli sync-servers "맥1" <맥1_공유ID> "맥2" <맥2_공유ID> --one-w
 
 <div class="jd-doc-article-wide" markdown="1">
 
-| 명령어 | 설명 |
-| :--- | :--- |
-| `jinydrive-cli discover` | 동일 LAN의 JinyDrive 서버를 mDNS + UDP `24861` 프로브로 즉시 탐색 |
-| `jinydrive-cli pin <서버> <공유ID> <항목ID> [--days 7]` | 지정 항목을 기간 지정(또는 무기한) 오프라인 로컬 유지 대상으로 고정 |
-| `jinydrive-cli unpin` / `expire-pins` / `evict` | 오프라인 유지 해제, 만료 항목 즉시 정리 및 미고정 로컬 캐시 비우기 |
-| `jinydrive-cli handoff-export <출력.jinydrive-handoff>` | Ed25519 신원·서버 목록·TLS 핀을 암호화(PBKDF2 600k + AES-256-GCM) 내보내기 |
-| `jinydrive-cli handoff-import <파일.jinydrive-handoff>` | 암호화된 `.jinydrive-handoff` 패키지로 새 PC에 재페어링 없이 연결 정보 복원 |
-| `jinydrive-cli disconnect <서버>` | 서버에 `UnpairDevice` 전송 후 안전 연결 해제 (로컬 작업 파일 보존) |
+- **`jinydrive-cli discover`**: 동일 LAN의 JinyDrive 서버를 mDNS + UDP `24861` 프로브로 즉시 탐색합니다.
+- **`jinydrive-cli pin <서버> <공유ID> <항목ID> [--days 7]`**: 지정 항목을 기간 지정(또는 무기한) 오프라인 로컬 유지 대상으로 고정합니다.
+- **`jinydrive-cli unpin` / `expire-pins` / `evict`**: 오프라인 유지 해제, 만료 항목 즉시 정리 및 미고정 로컬 캐시 비우기를 실행합니다.
+- **`jinydrive-cli handoff-export <출력.jinydrive-handoff>`**: Ed25519 신원·서버 목록·TLS 핀을 암호화(PBKDF2 600k + AES-256-GCM)해 내보냅니다.
+- **`jinydrive-cli handoff-import <파일.jinydrive-handoff>`**: 암호화된 `.jinydrive-handoff` 패키지로 새 PC에 재페어링 없이 연결 정보를 복원합니다.
+- **`jinydrive-cli disconnect <서버>`**: 서버에 `UnpairDevice` 전송 후 안전하게 연결을 해제합니다(로컬 작업 파일 보존).
 
 </div>
 

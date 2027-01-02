@@ -53,22 +53,22 @@ home:
   highlights:
   - title: CLI不要の6タブGUIサーバー
     desc: 起動・停止、共有フォルダ追加、6桁PIN/QR承認、リアルタイムログ監視までマウス操作だけで完結。初心者でも迷いません。
-    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+    img: /assets/img/screenshots/jp/srv_01_overview.webp
   - title: Finder・エクスプローラー標準統合
     desc: macOS Finderの「場所」やWindowsエクスプローラーのナビゲーションに常駐し、オンデマンドストリーミングで容量を節約します。
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/jp/cli_01_dashboard.webp
   - title: 期限付きオフライン保持（1〜365日）
     desc: 出張やフライト前にフォルダを1日・7日・30日だけオフライン固定。期限後は自動でクラウド状態へ戻しSSD容量を解放します。
-    img: /assets/img/visuals/feat_02_timed_offline.jpg
+    img: /assets/img/screenshots/jp/cli_02_files.webp
   - title: マルチサーバー双方向自動同期
     desc: Mac1・Windows1・Mac2を同時接続し、30秒ごとの差分チェックと衝突回避機能で複数拠点のファイルを最新に保ちます。
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/jp/cli_04_multisync.webp
   - title: QUIC + TLS 1.3 ゼロトラスト
     desc: ポート24860でUDP/TCP両対応。TLS 1.3必須暗号化、Ed25519署名、キーチェーンパスワード連続ポップアップなしの快適な接続。
-    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+    img: /assets/img/screenshots/jp/srv_03_devices.webp
   - title: 外付けSSD・USB安全保護
     desc: 大容量外付けドライブをそのまま共有。ケーブル抜去時は即座に共有を一時停止し、誤削除の伝播を完全に防ぎます。
-    img: /assets/img/visuals/feat_05_external_ssd.jpg
+    img: /assets/img/screenshots/jp/srv_02_shares.webp
   server_card:
     tag: サーバーアプリ（macOS · Windows）
     title: JinyDrive Server
@@ -142,7 +142,7 @@ feature:
   - kicker: 01 · ノーCLIサーバー運用
     title: 誰でも使える6タブGUIサーバーコンソール
     desc: 複雑なターミナル操作やDocker設定は一切不要。概要・共有フォルダ・接続機器・コンソール監視・活動ログ・設定を1画面で操作できます。
-    img: /assets/img/visuals/feat_06_cli_daemon.jpg
+    img: /assets/img/screenshots/jp/srv_01_overview.webp
     bullets:
     - ワンクリックでサーバー起動・停止・再起動と稼働状況を可視化
     - 共有フォルダごとに読み取り専用／読み書き権限を細かく設定
@@ -151,7 +151,7 @@ feature:
   - kicker: 02 · OS標準仮想ドライブ
     title: Finder・Windowsエクスプローラーにそのまま表示
     desc: ブラウザ経由のアップロード不要。数TBのサーバーデータもローカル容量を圧迫せず、いつものアプリから直接開けます。
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/jp/cli_01_dashboard.webp
     bullets:
     - macOS Apple File Provider拡張で純正クラウド同様の操作感
     - Windows Cloud Files API (CfApi) によるシームレスなエクスプローラー統合
@@ -160,7 +160,7 @@ feature:
   - kicker: 03 · スマート容量管理
     title: 期限付きオフライン固定 & 自動キャッシュ解放
     desc: 右クリックで24時間・7日・30日・90日または1〜365日指定でオフライン保持を指定可能。期限切れ後は自動でプレースホルダーへ戻りSSDを圧迫しません。
-    img: /assets/img/visuals/feat_02_timed_offline.jpg
+    img: /assets/img/screenshots/jp/cli_15_files_custom_pin_sheet.webp
     bullets:
     - LRU自動キャッシュ制御でノートPCの空き容量を常に確保
     - SHA-256ハッシュ比較により未変更ファイルの重複転送をスキップ
@@ -169,7 +169,7 @@ feature:
   - kicker: 04 · マルチサーバー同期
     title: Mac ⇄ Windows ⇄ Mac 複数拠点の自動同期
     desc: 自宅Mac・スタジオWindows・オフィスMacを同時マウントし、重要フォルダを30秒間隔で自動同期できます。
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/jp/cli_04_multisync.webp
     bullets:
     - サーバーごとの独立タグ表示でパス競合を防止
     - 双方向同期・片方向バックアップをフォルダ単位で選択
@@ -178,7 +178,7 @@ feature:
   - kicker: 05 · 高速転送 & セキュリティ
     title: QUIC + TLS 1.3 とは？
     desc: QUICはTCPの遅延（Head-of-Line Blocking）を解消するUDPベースの次世代転送方式、TLS 1.3は全通信を保護する最新暗号規格です。
-    img: /assets/img/visuals/doc_quic_multistream.jpg
+    img: /assets/img/screenshots/jp/srv_05_console.webp
     bullets:
     - Wi-Fiから5Gへ切り替わっても転送が途切れにくいコネクション移行
     - macOSキーチェーンのパスワード確認ポップアップを排除した隔離TLS
@@ -188,7 +188,7 @@ feature:
     short_label: PIN/QR・ACL
     title: 6桁PIN・QRコード接続 & 紛失端末の即時剥奪
     desc: 複雑なアカウント登録やIP手入力は不要。5分間（300秒）有効な6桁PINまたはQRで60秒以内に安全接続し、フォルダ別権限と即時遮断をGUIで完結できます。
-    img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
+    img: /assets/img/screenshots/jp/srv_04_pairing_qr.webp
     bullets:
     - mDNS自動検出＋5分間（300秒）有効なワンタイムPIN・QRペアリング
     - 承認時の接続許可期間（無期限・1時間〜90日・1〜365日指定）と延長・満了時15秒自動REVOKED
@@ -198,7 +198,7 @@ feature:
     short_label: 外付けSSD保護
     title: 外付けSSD抜去ガード & 30日間安全ゴミ箱
     desc: 大容量外付けNVMe/USBドライブを安心して共有。Volume UUID監視でケーブル抜去時の誤削除伝播を防ぎ、削除ファイルは30日間安全保管します。
-    img: /assets/img/visuals/feat_05_external_ssd.jpg
+    img: /assets/img/screenshots/jp/srv_02_shares.webp
     bullets:
     - ケーブル抜去を検知した瞬間にOFFLINE_VOLUMEで削除伝播を完全凍結
     - .jinydrive_trash 30日間保管庫と30分周期の自動ガベージコレクション
@@ -207,7 +207,7 @@ feature:
     short_label: 5大OS対応
     title: 旧Intel MacからWindows ARM64・モバイルまで100%ネイティブ
     desc: 重いElectronを使わず各OSネイティブ技術で実装。使わなくなったIntel Macを静音サーバーとして再生し、スマホから大容量データを快適再生できます。
-    img: /assets/img/visuals/platform_mobile_devices.jpg
+    img: /assets/img/screenshots/jp/cli_06_conflicts.webp
     bullets:
     - Intel & Apple Silicon（M1〜M4）両対応のmacOS Universalアプリ
     - Windows Microsoft Store (MSIX) ＋ 独立Setup.exe / Portable ZIP
@@ -223,7 +223,7 @@ server:
     kicker: かんたんGUI運用
     title: 6タブGUI管理画面（CLI運用も選択可）
     desc: 起動状態・共有フォルダ・接続端末ACL・ライブ監視をすべてネイティブGUIで完結。上級者向けヘッドレスCLIデーモンも同梱。
-    img: /assets/img/visuals/doc_macos_universal.jpg
+    img: /assets/img/screenshots/jp/srv_01_overview.webp
     bullets:
     - macOS Universalバイナリ（Intel / Apple Silicon 両ネイティブ対応）
     - Windows版はMicrosoft Store (MSIX) と独立Setup.exe/ZIPの両形式
@@ -232,7 +232,7 @@ server:
     kicker: マルチサーバー同期
     title: 拠点間サーバーを30秒間隔で自動ミラーリング
     desc: 自宅サーバーと職場サーバーを連携させ、プロジェクト資産をリアルタイムに二重化します。
-    img: /assets/img/visuals/feat_03_multisync.jpg
+    img: /assets/img/screenshots/jp/srv_02_shares.webp
     bullets:
     - Mac ⇄ Windows ⇄ Mac 混在構成に完全対応
     - 外付けSSD・USB抜去時の誤削除防止ガード機能
@@ -241,7 +241,7 @@ server:
     kicker: ゼロトラスト保護
     title: QUIC + TLS 1.3 必須暗号化 & 即時アクセス剥奪
     desc: ポート24860の通信は常にTLS 1.3とEd25519鍵で保護され、承認を取り消した端末は即座に遮断されます。
-    img: /assets/img/visuals/feat_04_zerotrust_security.jpg
+    img: /assets/img/screenshots/jp/srv_03_devices.webp
     bullets:
     - 5分間（300秒）で自動失効するワンタイム6桁PIN・QRコード認証
     - 端末ごと・フォルダごとの読み取り／書き込みACL制御
@@ -256,7 +256,7 @@ client:
   - kicker: デスクトップ標準統合
     title: Finder・Windowsエクスプローラーの左サイドバーに常駐
     desc: OneDriveやiCloud Driveと同じ感覚で、自宅やオフィスの大容量ストレージへギガビット級LAN速度でアクセスできます。
-    img: /assets/img/visuals/feat_01_explorer_mount.jpg
+    img: /assets/img/screenshots/jp/cli_01_dashboard.webp
     bullets:
     - メニューバー／タスクトレイから転送状況をワンクリック確認
     - 右クリックメニューで24時間・7日・30日・90日・日付指定（1〜365日）・常時オフライン保持を切替
@@ -264,7 +264,7 @@ client:
   - kicker: モバイル & タブレット
     title: iPhone・iPad・Androidでもシームレスに活用
     desc: QRコードを読み取るだけで接続完了。外出先から自宅サーバーの写真・資料・動画を安全にストリーミング再生できます。
-    img: /assets/img/visuals/platform_mobile_devices.jpg
+    img: /assets/img/screenshots/jp/cli_02_files.webp
     bullets:
     - iOS/iPadOS「ファイル」アプリ標準連携でSplit View作業も快適
     - LAN優先の直接接続＋外出時は暗号化リレーへ自動切替
@@ -272,7 +272,7 @@ client:
   - kicker: 個人無料 vs 法人マルチサーバー
     title: 1台接続は永久無料・複数サーバーは柔軟に拡張
     desc: 個人ユーザーの多くが利用する「1台サーバー構成」は永年無料。複数サーバーを扱うチーム・企業向けに拡張ライセンスを用意しています。
-    img: /assets/img/visuals/2d/2d_ecosystem_hub.jpg
+    img: /assets/img/screenshots/jp/cli_04_multisync.webp
     bullets:
     - サーバー1台接続：全OS・端末台数無制限で永久無料 ($0)
     - 2台以上の同時接続：$9.99/年 または $19.99 買い切り（Server Pro付属）

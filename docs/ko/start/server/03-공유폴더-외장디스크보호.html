@@ -933,6 +933,20 @@
     flex-shrink: 0;
     margin: 0;
   }
+  .jd-doc-article-media:has(img[src*="/assets/img/screenshots/"]) {
+    width: 340px;
+  }
+  .jd-doc-section-media img[src*="/assets/img/screenshots/"] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    max-height: 580px;
+    object-fit: contain;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
   .jd-doc-article-media img {
     width: 100%;
     aspect-ratio: 16 / 10;
@@ -941,6 +955,15 @@
     border-radius: 12px;
     border: 1px solid #e2e8f0;
     background: #f8fafc;
+  }
+  .jd-doc-article-media img[src*="/assets/img/screenshots/"] {
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    padding: 0;
   }
   .jd-doc-article-body {
     flex: 1 1 0%;
@@ -976,6 +999,25 @@
   }
   .jd-doc-article-wide {
     margin-top: 0.95rem;
+  }
+  .jd-doc-article-wide ul,
+  .jd-doc-article-wide ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .jd-doc-article-wide li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.48rem;
+  }
+  .jd-doc-article-wide li ul,
+  .jd-doc-section-intro li ul {
+    margin-top: 0.3rem;
+    margin-bottom: 0.25rem;
+  }
+  .jd-doc-article-wide > :last-child {
+    margin-bottom: 0;
   }
   @media (max-width: 767.98px) {
     .jd-doc-section-media img {
@@ -1522,7 +1564,7 @@
   <h2 id="section">1. 공유 폴더 등록 규칙 &amp; 2단계 고속 인덱싱</h2>
 
   <figure class="jd-doc-section-media">
-<img src="/assets/img/visuals/2d/2d_indexing_2phase.jpg" alt="2단계 고속 메타데이터 인덱싱과 저발열 백그라운드 SHA-256 해싱" loading="lazy" />
+<img src="/assets/img/screenshots/ko/srv_14_shares_indexing.webp" alt="2단계 고속 메타데이터 인덱싱과 저발열 백그라운드 SHA-256 해싱" loading="lazy" />
 </figure>
 
   <div class="jd-doc-section-intro">
@@ -1537,7 +1579,7 @@
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="/assets/img/visuals/2d/2d_share_folder_bookmark.jpg" alt="Phase 1 고속 메타데이터 스캔 및 즉시 탐색" loading="lazy" />
+<img src="/assets/img/screenshots/ko/srv_15_shares_rename_sheet.webp" alt="Phase 1 고속 메타데이터 스캔 및 즉시 탐색" loading="lazy" />
 </figure>
 <div class="jd-doc-article-body">
 
@@ -1579,36 +1621,26 @@
   <h2 id="offlinevolume">2. 외장 디스크 분리 보호 (<code class="language-plaintext highlighter-rouge">OFFLINE_VOLUME</code>)</h2>
 
   <figure class="jd-doc-section-media">
-<img src="/assets/img/visuals/2d/2d_external_ssd.jpg" alt="외장 SSD 분리 시 OFFLINE_VOLUME 전환 및 삭제 전파 0건 보호" loading="lazy" />
+<img src="/assets/img/screenshots/ko/srv_02_shares.webp" alt="외장 SSD 분리 시 OFFLINE_VOLUME 전환 및 삭제 전파 0건 보호" loading="lazy" />
 </figure>
 
   <div class="jd-doc-section-intro">
 
     <p>대용량 외장 SSD/USB 드라이브가 실수로 분리되거나 절전 해제 중 마운트가 지연될 때, 폴더가 비어 보이는 현상을 “파일 전체 삭제”로 오인해 클라이언트에 삭제를 전파하는 사고를 원천 차단합니다.</p>
 
-    <table>
-      <thead>
-        <tr>
-          <th style="text-align: left">플랫폼</th>
-          <th style="text-align: left">볼륨 식별 및 감시 방식</th>
-          <th style="text-align: left">분리 시 동작</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="text-align: left"><strong>macOS 서버</strong></td>
-          <td style="text-align: left">공유 등록 시 <code class="language-plaintext highlighter-rouge">NSURLVolumeUUIDStringKey</code> 기록 · <code class="language-plaintext highlighter-rouge">NSWorkspace.didUnmountNotification</code> / <code class="language-plaintext highlighter-rouge">didMountNotification</code> 실시간 감시</td>
-          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">FSEvents</code> 감시·해싱 중단 → <strong><code class="language-plaintext highlighter-rouge">OFFLINE_VOLUME</code></strong> 전환 · <code class="language-plaintext highlighter-rouge">SHARE_OFFLINE</code> 최우선 푸시 · <strong>삭제 이벤트 0건</strong></td>
-        </tr>
-        <tr>
-          <td style="text-align: left"><strong>Windows 서버</strong></td>
-          <td style="text-align: left">공유 등록 시 <code class="language-plaintext highlighter-rouge">GetVolumeNameForVolumeMountPoint</code> <strong>영구 볼륨 GUID</strong> + <code class="language-plaintext highlighter-rouge">GetVolumeInformation</code> 시리얼 기록 · <strong>5초 주기</strong> 및 쓰기·톰스톤 직전 재검증</td>
-          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">FileSystemWatcher</code> 중단 → <strong><code class="language-plaintext highlighter-rouge">OFFLINE_VOLUME</code></strong> 전환 · <code class="language-plaintext highlighter-rouge">SHARE_OFFLINE</code> 최우선 푸시 · 모든 읽기/쓰기 RPC 차단 · <strong>삭제 이벤트 0건</strong></td>
-        </tr>
-      </tbody>
-    </table>
-
     <ul>
+      <li><strong>macOS 서버</strong>
+        <ul>
+          <li><strong>볼륨 식별 및 감시:</strong> 공유 등록 시 <code class="language-plaintext highlighter-rouge">NSURLVolumeUUIDStringKey</code>를 기록하고 <code class="language-plaintext highlighter-rouge">NSWorkspace.didUnmountNotification</code> / <code class="language-plaintext highlighter-rouge">didMountNotification</code>으로 실시간 감시합니다.</li>
+          <li><strong>분리 시 동작:</strong> <code class="language-plaintext highlighter-rouge">FSEvents</code> 감시·해싱 중단 → <strong><code class="language-plaintext highlighter-rouge">OFFLINE_VOLUME</code></strong> 전환 · <code class="language-plaintext highlighter-rouge">SHARE_OFFLINE</code> 최우선 푸시 · <strong>삭제 이벤트 0건</strong>을 보장합니다.</li>
+        </ul>
+      </li>
+      <li><strong>Windows 서버</strong>
+        <ul>
+          <li><strong>볼륨 식별 및 감시:</strong> 공유 등록 시 <code class="language-plaintext highlighter-rouge">GetVolumeNameForVolumeMountPoint</code> <strong>영구 볼륨 GUID</strong>와 <code class="language-plaintext highlighter-rouge">GetVolumeInformation</code> 시리얼을 기록하며, <strong>5초 주기</strong> 및 쓰기·톰스톤 직전에 재검증합니다.</li>
+          <li><strong>분리 시 동작:</strong> <code class="language-plaintext highlighter-rouge">FileSystemWatcher</code> 중단 → <strong><code class="language-plaintext highlighter-rouge">OFFLINE_VOLUME</code></strong> 전환 · <code class="language-plaintext highlighter-rouge">SHARE_OFFLINE</code> 최우선 푸시 · 모든 읽기/쓰기 RPC 차단 · <strong>삭제 이벤트 0건</strong>을 보장합니다.</li>
+        </ul>
+      </li>
       <li><strong>안전 복구:</strong> 외장 디스크를 다시 연결해 저장된 볼륨 식별자(UUID / GUID·시리얼)가 일치할 때만 안전하게 <code class="language-plaintext highlighter-rouge">ONLINE</code> 상태로 복귀하고 증분 스캔과 실시간 감시를 재개합니다.</li>
     </ul>
 
@@ -1633,7 +1665,7 @@
   <h2 id="soft-delete----gc">3. 안전한 삭제 (Soft-Delete) &amp; 백그라운드 자동 정리(GC)</h2>
 
   <figure class="jd-doc-section-media">
-<img src="/assets/img/visuals/2d/2d_trash_vault.jpg" alt="영구 삭제 대신 휴지통과 .jinydrive_trash에 보관하는 Soft-Delete 안전 금고" loading="lazy" />
+<img src="/assets/img/screenshots/ko/srv_21_settings_bottom.webp" alt="영구 삭제 대신 휴지통과 .jinydrive_trash에 보관하는 Soft-Delete 안전 금고" loading="lazy" />
 </figure>
 
   <div class="jd-doc-section-intro">
@@ -1725,7 +1757,7 @@
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="/assets/img/visuals/2d/2d_conflict_branch.jpg" alt="Optimistic Locking 리비전 검증과 트랜잭션 일관성" loading="lazy" />
+<img src="/assets/img/screenshots/ko/cli_06_conflicts.webp" alt="Optimistic Locking 리비전 검증과 트랜잭션 일관성" loading="lazy" />
 </figure>
 <div class="jd-doc-article-body">
 
@@ -2123,8 +2155,179 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      // Accessible Retina Screenshot Lightbox (<dialog closedby="any"> + Safari fallback)
+      var shotDialog = document.getElementById('jdShotLightbox');
+      var shotImg = document.getElementById('jdShotLightboxImg');
+      var shotCaption = document.getElementById('jdShotLightboxCaption');
+      var shotClose = document.getElementById('jdShotLightboxClose');
+      if (shotDialog && shotImg && shotCaption) {
+        document.querySelectorAll('img[src*="/assets/img/screenshots/"]').forEach(function (img) {
+          img.setAttribute('tabindex', '0');
+          img.setAttribute('role', 'button');
+          img.title = (img.alt || 'Screenshot') + ' (Click to zoom)';
+          var openShot = function () {
+            shotImg.src = img.currentSrc || img.src;
+            shotImg.alt = img.alt || '';
+            shotCaption.textContent = img.getAttribute('data-caption') || img.alt || '';
+            shotDialog.showModal();
+          };
+          img.addEventListener('click', openShot);
+          img.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              openShot();
+            }
+          });
+        });
+
+        if (shotClose) {
+          shotClose.addEventListener('click', function () { shotDialog.close(); });
+        }
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          shotDialog.addEventListener('click', function (event) {
+            if (event.target !== shotDialog) return;
+            var rect = shotDialog.getBoundingClientRect();
+            var inside = (
+              rect.top <= event.clientY &&
+              event.clientY <= rect.top + rect.height &&
+              rect.left <= event.clientX &&
+              event.clientX <= rect.left + rect.width
+            );
+            if (!inside) shotDialog.close();
+          });
+        }
+      }
     })();
   </script>
+
+  <style>
+    img[src*="/assets/img/screenshots/"] {
+      object-fit: contain !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    img[src*="/assets/img/screenshots/"]:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: none !important;
+    }
+    /* Show native macOS window screenshots directly without outer card/frame boxes */
+    .jdf-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jds-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jdc-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jdi-visual-frame:has(> img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .jdf-frame > img[src*="/assets/img/screenshots/"],
+    .jds-frame > img[src*="/assets/img/screenshots/"],
+    .jdc-frame > img[src*="/assets/img/screenshots/"],
+    .jdi-visual-frame > img[src*="/assets/img/screenshots/"] {
+      aspect-ratio: auto !important;
+      height: auto !important;
+      width: 100%;
+    }
+    .jdf-mini-card:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]),
+    .jdf-mini-card-dark:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .jdf-mini-card .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]),
+    .jdf-mini-card-dark .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]),
+    .jd-strength-media:has(> img[src*="/assets/img/screenshots/"]),
+    .jd-plat-thumb:has(> img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border-bottom: none !important;
+      overflow: visible !important;
+    }
+    .jdf-mini-card .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]) {
+      aspect-ratio: auto;
+    }
+    .jdf-mini-card:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) .p-3,
+    .jdf-mini-card-dark:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) .p-3 {
+      padding: 0.45rem 0.35rem 0 !important;
+    }
+    dialog#jdShotLightbox {
+      border: 0;
+      border-radius: 18px;
+      padding: 0;
+      max-width: min(94vw, 1320px);
+      max-height: 92vh;
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 32px 72px -12px rgba(2, 6, 23, 0.78);
+      overflow: hidden;
+    }
+    dialog#jdShotLightbox::backdrop {
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .jd-lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.15rem;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .jd-lb-caption {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin: 0;
+    }
+    .jd-lb-close {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 0.3rem 0.72rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .jd-lb-close:hover { background: #334155; }
+    .jd-lb-body {
+      padding: 0.9rem;
+      background: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .jd-lb-body img {
+      max-width: 100%;
+      max-height: calc(92vh - 78px);
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      background: transparent !important;
+      padding: 0 !important;
+      cursor: default !important;
+      transform: none !important;
+    }
+  </style>
+  <dialog id="jdShotLightbox" closedby="any" aria-labelledby="jdShotLightboxCaption">
+    <div class="jd-lb-header">
+      <p id="jdShotLightboxCaption" class="jd-lb-caption"></p>
+      <button type="button" id="jdShotLightboxClose" class="jd-lb-close" aria-label="Close">✕</button>
+    </div>
+    <div class="jd-lb-body">
+      <img id="jdShotLightboxImg" alt="">
+    </div>
+  </dialog>
 </body>
 
 </html>

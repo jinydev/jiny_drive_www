@@ -1250,10 +1250,16 @@
   </section>
   <section class="jdi-section">
     <div class="container">
+      
       <div class="row g-4">
+        
+        
         
         <div class="col-lg-6" id="getting-started">
           <div class="jdi-card">
+            <div class="mb-2">
+              <img src="/assets/img/screenshots/es/srv_01_overview.webp" alt="Inicio rápido y vinculación en 60 s" style="width:100%;height:auto;object-fit:contain;" loading="lazy" />
+            </div>
             <span class="jdi-badge-blue mb-2">CAPÍTULO 1</span>
             <h2 class="h4 fw-bold text-dark mt-1">Inicio rápido y vinculación en 60 s</h2>
             <p class="small text-secondary">Inicia el servidor, agrega una carpeta y vincula tu primer cliente con PIN de 6 dígitos o QR.</p>
@@ -1266,8 +1272,13 @@
           </div>
         </div>
         
+        
+        
         <div class="col-lg-6" id="server-manual">
           <div class="jdi-card">
+            <div class="mb-2">
+              <img src="/assets/img/screenshots/es/srv_04_pairing_qr.webp" alt="Operación del servidor (macOS y Windows)" style="width:100%;height:auto;object-fit:contain;" loading="lazy" />
+            </div>
             <span class="jdi-badge-blue mb-2">CAPÍTULO 2</span>
             <h2 class="h4 fw-bold text-dark mt-1">Operación del servidor (macOS y Windows)</h2>
             <p class="small text-secondary">Panel GUI de 6 pestañas, macOS Universal, Windows MSIX/Standalone y protección SSD.</p>
@@ -1280,8 +1291,13 @@
           </div>
         </div>
         
+        
+        
         <div class="col-lg-6" id="client-manual">
           <div class="jdi-card">
+            <div class="mb-2">
+              <img src="/assets/img/screenshots/es/srv_02_shares.webp" alt="Cliente y montaje nativo" style="width:100%;height:auto;object-fit:contain;" loading="lazy" />
+            </div>
             <span class="jdi-badge-blue mb-2">CAPÍTULO 3</span>
             <h2 class="h4 fw-bold text-dark mt-1">Cliente y montaje nativo</h2>
             <p class="small text-secondary">Barra lateral de Finder, Windows Cloud Files, offline programado y caché LRU.</p>
@@ -1294,8 +1310,13 @@
           </div>
         </div>
         
+        
+        
         <div class="col-lg-6" id="multisync-manual">
           <div class="jdi-card">
+            <div class="mb-2">
+              <img src="/assets/img/screenshots/es/cli_01_dashboard.webp" alt="Sincronización bidireccional multiservidor" style="width:100%;height:auto;object-fit:contain;" loading="lazy" />
+            </div>
             <span class="jdi-badge-blue mb-2">CAPÍTULO 4</span>
             <h2 class="h4 fw-bold text-dark mt-1">Sincronización bidireccional multiservidor</h2>
             <p class="small text-secondary">Mac #1 ⇄ Windows #1 ⇄ Mac #2 con verificación SHA-256 y protección de conflictos.</p>
@@ -1308,8 +1329,13 @@
           </div>
         </div>
         
+        
+        
         <div class="col-lg-6" id="security-manual">
           <div class="jdi-card">
+            <div class="mb-2">
+              <img src="/assets/img/screenshots/es/cli_04_multisync.webp" alt="Seguridad Zero-Trust y QUIC + TLS 1.3" style="width:100%;height:auto;object-fit:contain;" loading="lazy" />
+            </div>
             <span class="jdi-badge-blue mb-2">CAPÍTULO 5</span>
             <h2 class="h4 fw-bold text-dark mt-1">Seguridad Zero-Trust y QUIC + TLS 1.3</h2>
             <p class="small text-secondary">Puerto 24860, firmas Ed25519, certificados aislados y firewall.</p>
@@ -1325,6 +1351,760 @@
       </div>
     </div>
   </section>
+  <style>
+  .jd-shot-gallery {
+    padding: 3.4rem 0;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .jd-shot-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .jd-shot-img-wrap {
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+  }
+  .jd-shot-img-wrap img {
+    width: 100%;
+    height: auto;
+    object-fit: contain !important;
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+  .jd-shot-meta {
+    padding: 0.45rem 0.35rem 0.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1 1 auto;
+  }
+  .jd-shot-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+  }
+  .jd-shot-tag.is-client {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+  }
+  .jd-shot-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0.1rem 0 0;
+  }
+  .jd-shot-desc {
+    font-size: 0.84rem;
+    line-height: 1.58;
+    color: #475569;
+    margin: 0;
+  }
+</style>
+
+<section class="jd-shot-gallery" id="real-app-screenshots">
+  <div class="container">
+    <div class="text-center mx-auto mb-4" style="max-width:780px;">
+      <span class="d-inline-block px-3 py-1 rounded-pill fw-bold mb-2" style="font-size:0.74rem;letter-spacing:0.06em;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;">
+        REAL APP SCREENSHOTS · 46 LIVE MACOS SCREENS
+      </span>
+      <h2 class="fw-bold text-dark mb-2" style="font-size:clamp(1.45rem,2.6vw,2rem);letter-spacing:-0.02em;">
+        Explora las 46 pantallas reales de las apps JinyDrive
+      </h2>
+      <p class="text-secondary mb-0" style="font-size:0.95rem;line-height:1.68;">
+        Capturadas directamente en cada pestaña, hoja modal y estado real de las apps nativas de macOS en 7 idiomas. Haz clic para ampliar en Retina.
+      </p>
+    </div>
+
+    
+    
+    <div class="d-flex align-items-center gap-2 mb-3 mt-4">
+      <img src="/assets/img/jinydrive_server_icon.png?v=3" alt="" width="28" height="28" style="border-radius:7px;" />
+      <h3 class="h5 fw-bold text-dark mb-0">JinyDrive Server for macOS — 22 pantallas</h3>
+    </div>
+    
+    <div class="row g-3 g-lg-4">
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_01_overview.webp" alt="Panel de Resumen del Servidor" data-caption="Panel de Resumen del Servidor — Control de inicio/parada en un clic, puerto dual QUIC+TLS (24860), velocidad en vivo, protección de reposo y diagnóstico." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">TAB 1 · OVERVIEW</span>
+            <h4 class="jd-shot-title">Panel de Resumen del Servidor</h4>
+            <p class="jd-shot-desc">Control de inicio/parada en un clic, puerto dual QUIC+TLS (24860), velocidad en vivo, protección de reposo y diagnóstico.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_02_shares.webp" alt="Carpetas Compartidas y Escudo SSD" data-caption="Carpetas Compartidas y Escudo SSD — Gestiona carpetas internas y externas con escudo OFFLINE_VOLUME que bloquea borrados masivos al desconectar un SSD." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">TAB 2 · SHARES &amp; SSD SHIELD</span>
+            <h4 class="jd-shot-title">Carpetas Compartidas y Escudo SSD</h4>
+            <p class="jd-shot-desc">Gestiona carpetas internas y externas con escudo OFFLINE_VOLUME que bloquea borrados masivos al desconectar un SSD.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_03_devices.webp" alt="Cola de Aprobación, Vigencia y ACL por Carpeta" data-caption="Cola de Aprobación, Vigencia y ACL por Carpeta — Aprueba solicitudes con límite de tiempo y asigna permisos Sin acceso / Solo lectura / Lectura-Escritura por carpeta." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">TAB 3 · DEVICES &amp; ACL</span>
+            <h4 class="jd-shot-title">Cola de Aprobación, Vigencia y ACL por Carpeta</h4>
+            <p class="jd-shot-desc">Aprueba solicitudes con límite de tiempo y asigna permisos Sin acceso / Solo lectura / Lectura-Escritura por carpeta.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_04_pairing_qr.webp" alt="Vinculación de Dispositivo (QR + PIN 6 dígitos)" data-caption="Vinculación de Dispositivo (QR + PIN 6 dígitos) — Genera un código QR y PIN de un solo uso válidos por 5 minutos con copia de URI y aviso en vivo." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">PAIRING · QR &amp; 6-DIGIT PIN</span>
+            <h4 class="jd-shot-title">Vinculación de Dispositivo (QR + PIN 6 dígitos)</h4>
+            <p class="jd-shot-desc">Genera un código QR y PIN de un solo uso válidos por 5 minutos con copia de URI y aviso en vivo.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_05_console.webp" alt="Monitor de Consola en Vivo y Guía CLI" data-caption="Monitor de Consola en Vivo y Guía CLI — Visualiza en vivo registros con color de QUIC/TLS, Ed25519 y sincronización junto a comandos rápidos de terminal." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">TAB 4 · CONSOLE MONITOR</span>
+            <h4 class="jd-shot-title">Monitor de Consola en Vivo y Guía CLI</h4>
+            <p class="jd-shot-desc">Visualiza en vivo registros con color de QUIC/TLS, Ed25519 y sincronización junto a comandos rápidos de terminal.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_06_activity.webp" alt="Registro de Actividad en Vivo (Filtros y Búsqueda)" data-caption="Registro de Actividad en Vivo (Filtros y Búsqueda) — Filtra y busca accesos de dispositivos, subidas, sincronizaciones y alertas de discos externos por categoría." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">TAB 5 · ACTIVITY AUDIT</span>
+            <h4 class="jd-shot-title">Registro de Actividad en Vivo (Filtros y Búsqueda)</h4>
+            <p class="jd-shot-desc">Filtra y busca accesos de dispositivos, subidas, sincronizaciones y alertas de discos externos por categoría.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_07_settings.webp" alt="Ajustes del Servidor (7 idiomas, puerto y protección)" data-caption="Ajustes del Servidor (7 idiomas, puerto y protección) — Configura 7 idiomas, alias virtual, puerto 24860, inicio automático, reposo, papelera .jinydrive_trash y ancho de banda." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">TAB 6 · SETTINGS</span>
+            <h4 class="jd-shot-title">Ajustes del Servidor (7 idiomas, puerto y protección)</h4>
+            <p class="jd-shot-desc">Configura 7 idiomas, alias virtual, puerto 24860, inicio automático, reposo, papelera .jinydrive_trash y ancho de banda.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_08_license_standalone.webp" alt="Activación de Licencia de Servidor (Independiente)" data-caption="Activación de Licencia de Servidor (Independiente) — Activa claves vitalicias Polar.sh (JDSP-), claves offline (JDS1-) o JinyActivate (JDSV-) al instante." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">STANDALONE · LICENSE KEY</span>
+            <h4 class="jd-shot-title">Activación de Licencia de Servidor (Independiente)</h4>
+            <p class="jd-shot-desc">Activa claves vitalicias Polar.sh (JDSP-), claves offline (JDS1-) o JinyActivate (JDSV-) al instante.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_10_license_store.webp" alt="Planes Mac App Store del Servidor" data-caption="Planes Mac App Store del Servidor — Compara Basic, Pro, Vitalicio y Relay Plus lado a lado con compra integrada nativa StoreKit 2." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">APP STORE · PLAN CARDS</span>
+            <h4 class="jd-shot-title">Planes Mac App Store del Servidor</h4>
+            <p class="jd-shot-desc">Compara Basic, Pro, Vitalicio y Relay Plus lado a lado con compra integrada nativa StoreKit 2.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_09_menubar.webp" alt="Control Rápido en la Barra de Menús macOS" data-caption="Control Rápido en la Barra de Menús macOS — Inicia, detiene o reinicia el servidor y revisa sesiones activas y aprobaciones directamente desde la barra de menús." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">MENUBAR · QUICK CONTROL</span>
+            <h4 class="jd-shot-title">Control Rápido en la Barra de Menús macOS</h4>
+            <p class="jd-shot-desc">Inicia, detiene o reinicia el servidor y revisa sesiones activas y aprobaciones directamente desde la barra de menús.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_11_overview_stopped.webp" alt="Servidor detenido, aviso de aprobación y actualización" data-caption="Servidor detenido, aviso de aprobación y actualización — Muestra el botón Iniciar, el aviso superior de vinculación y la tarjeta de nueva versión hacia la página de descarga." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">OVERVIEW · STOPPED &amp; UPDATE</span>
+            <h4 class="jd-shot-title">Servidor detenido, aviso de aprobación y actualización</h4>
+            <p class="jd-shot-desc">Muestra el botón Iniciar, el aviso superior de vinculación y la tarjeta de nueva versión hacia la página de descarga.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_12_overview_alias_sheet.webp" alt="Cambiar alias virtual del servidor" data-caption="Cambiar alias virtual del servidor — Personaliza el nombre visible en LAN y clientes sin alterar el nombre real de tu Mac." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">SHEET · SERVER ALIAS</span>
+            <h4 class="jd-shot-title">Cambiar alias virtual del servidor</h4>
+            <p class="jd-shot-desc">Personaliza el nombre visible en LAN y clientes sin alterar el nombre real de tu Mac.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_13_shares_empty.webp" alt="Carpetas compartidas — Primer inicio" data-caption="Carpetas compartidas — Primer inicio — Pantalla inicial que guía para añadir tu primera carpeta local o disco externo." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">SHARES · FIRST RUN</span>
+            <h4 class="jd-shot-title">Carpetas compartidas — Primer inicio</h4>
+            <p class="jd-shot-desc">Pantalla inicial que guía para añadir tu primera carpeta local o disco externo.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_14_shares_indexing.webp" alt="Indexación en 2 fases y hash SHA-256 en segundo plano" data-caption="Indexación en 2 fases y hash SHA-256 en segundo plano — Acceso inmediato al SSD de 6,84 TB mientras avanza el cálculo SHA-256 en segundo plano (63 %)." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">SHARES · 2-PHASE INDEXING</span>
+            <h4 class="jd-shot-title">Indexación en 2 fases y hash SHA-256 en segundo plano</h4>
+            <p class="jd-shot-desc">Acceso inmediato al SSD de 6,84 TB mientras avanza el cálculo SHA-256 en segundo plano (63 %).</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_15_shares_rename_sheet.webp" alt="Renombrar alias de carpeta compartida" data-caption="Renombrar alias de carpeta compartida — Cambia el nombre visible para los clientes sin modificar la ruta real en el disco." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">SHEET · SHARE ALIAS</span>
+            <h4 class="jd-shot-title">Renombrar alias de carpeta compartida</h4>
+            <p class="jd-shot-desc">Cambia el nombre visible para los clientes sin modificar la ruta real en el disco.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_16_devices_empty.webp" alt="Dispositivos — Primer inicio" data-caption="Dispositivos — Primer inicio — Estado inicial antes de vincular tu primer dispositivo mediante QR o PIN." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">DEVICES · FIRST RUN</span>
+            <h4 class="jd-shot-title">Dispositivos — Primer inicio</h4>
+            <p class="jd-shot-desc">Estado inicial antes de vincular tu primer dispositivo mediante QR o PIN.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_17_devices_revoked.webp" alt="Gestión de dispositivos revocados (REVOKED) y vencidos" data-caption="Gestión de dispositivos revocados (REVOKED) y vencidos — Marca en rojo los dispositivos revocados o vencidos y permite eliminarlos limpiamente de la lista." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">DEVICES · REVOKED &amp; EXPIRED</span>
+            <h4 class="jd-shot-title">Gestión de dispositivos revocados (REVOKED) y vencidos</h4>
+            <p class="jd-shot-desc">Marca en rojo los dispositivos revocados o vencidos y permite eliminarlos limpiamente de la lista.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_18_devices_custom_expiry_sheet.webp" alt="Duración de acceso personalizada (1–365 días)" data-caption="Duración de acceso personalizada (1–365 días) — Concede acceso temporal de 1 a 365 días con vista previa de vencimiento y revocación automática." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">SHEET · CUSTOM EXPIRY</span>
+            <h4 class="jd-shot-title">Duración de acceso personalizada (1–365 días)</h4>
+            <p class="jd-shot-desc">Concede acceso temporal de 1 a 365 días con vista previa de vencimiento y revocación automática.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_19_pairing_consumed.webp" alt="Código de vinculación único consumido con seguridad" data-caption="Código de vinculación único consumido con seguridad — Al recibir una solicitud, el código único se invalida al instante y guía hacia la aprobación." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">PAIRING · ONE-TIME GUARD</span>
+            <h4 class="jd-shot-title">Código de vinculación único consumido con seguridad</h4>
+            <p class="jd-shot-desc">Al recibir una solicitud, el código único se invalida al instante y guía hacia la aprobación.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_20_activity_security_filter.webp" alt="Registro de auditoría de seguridad (Filtro AUTH)" data-caption="Registro de auditoría de seguridad (Filtro AUTH) — Filtra el historial solo a eventos AUTH: accesos Ed25519, cambios de ACL y revocaciones." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">ACTIVITY · AUTH AUDIT</span>
+            <h4 class="jd-shot-title">Registro de auditoría de seguridad (Filtro AUTH)</h4>
+            <p class="jd-shot-desc">Filtra el historial solo a eventos AUTH: accesos Ed25519, cambios de ACL y revocaciones.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_21_settings_bottom.webp" alt="Ajustes completos (Papelera, Ancho de banda y Versión)" data-caption="Ajustes completos (Papelera, Ancho de banda y Versión) — Configura .jinydrive_trash (30 días), límite WAN (120 Mbps), licencia e información de versión." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">SETTINGS · TRASH &amp; BANDWIDTH</span>
+            <h4 class="jd-shot-title">Ajustes completos (Papelera, Ancho de banda y Versión)</h4>
+            <p class="jd-shot-desc">Configura .jinydrive_trash (30 días), límite WAN (120 Mbps), licencia e información de versión.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/srv_22_license_active.webp" alt="Licencia Independiente Pro Vitalicia — Activada" data-caption="Licencia Independiente Pro Vitalicia — Activada — Muestra el estado activo de Polar.sh con correo, clave enmascarada, revalidación y desactivación." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag">STANDALONE · PRO LIFETIME ACTIVE</span>
+            <h4 class="jd-shot-title">Licencia Independiente Pro Vitalicia — Activada</h4>
+            <p class="jd-shot-desc">Muestra el estado activo de Polar.sh con correo, clave enmascarada, revalidación y desactivación.</p>
+          </div>
+        </article>
+      </div>
+      
+    </div>
+    
+
+    
+    
+    <div class="d-flex align-items-center gap-2 mb-3 mt-5">
+      <img src="/assets/img/jinydrive_icon.png?v=3" alt="" width="28" height="28" style="border-radius:7px;" />
+      <h3 class="h5 fw-bold text-dark mb-0">JinyDrive Client for macOS — 24 pantallas</h3>
+    </div>
+    
+    <div class="row g-3 g-lg-4">
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_01_dashboard.webp" alt="Panel de Conexión y Sincronización del Cliente" data-caption="Panel de Conexión y Sincronización del Cliente — Supervisa múltiples servidores (LAN 2 ms, QUIC TLS, Finder activo, TLS Pinning), transferencias y registros en vivo." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">CLIENT · DASHBOARD</span>
+            <h4 class="jd-shot-title">Panel de Conexión y Sincronización del Cliente</h4>
+            <p class="jd-shot-desc">Supervisa múltiples servidores (LAN 2 ms, QUIC TLS, Finder activo, TLS Pinning), transferencias y registros en vivo.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_02_files.webp" alt="Explorador de Archivos y Fijado Offline" data-caption="Explorador de Archivos y Fijado Offline — Distingue Mantener siempre, Fijado temporal (14 días), Guardado local y Solo nube con búsqueda instantánea." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">CLIENT · FILE BROWSER &amp; PIN</span>
+            <h4 class="jd-shot-title">Explorador de Archivos y Fijado Offline</h4>
+            <p class="jd-shot-desc">Distingue Mantener siempre, Fijado temporal (14 días), Guardado local y Solo nube con búsqueda instantánea.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_03_pairing.webp" alt="Conectar Nuevo Servidor (Descubrimiento LAN + PIN)" data-caption="Conectar Nuevo Servidor (Descubrimiento LAN + PIN) — Detecta servidores en tu Wi-Fi vía Bonjour/UDP y vincula de forma segura con PIN de 6 dígitos o código QR." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">CLIENT · LAN DISCOVERY &amp; PIN</span>
+            <h4 class="jd-shot-title">Conectar Nuevo Servidor (Descubrimiento LAN + PIN)</h4>
+            <p class="jd-shot-desc">Detecta servidores en tu Wi-Fi vía Bonjour/UDP y vincula de forma segura con PIN de 6 dígitos o código QR.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_04_multisync.webp" alt="Sincronización entre Servidores (Multi-Server)" data-caption="Sincronización entre Servidores (Multi-Server) — Vincula carpetas entre servidores en modo bidireccional (⇄) o unidireccional (→) con auto-sync cada 30 s." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">CLIENT · MULTI-SERVER SYNC</span>
+            <h4 class="jd-shot-title">Sincronización entre Servidores (Multi-Server)</h4>
+            <p class="jd-shot-desc">Vincula carpetas entre servidores en modo bidireccional (⇄) o unidireccional (→) con auto-sync cada 30 s.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_10_multisync_add.webp" alt="Añadir Regla de Sincronización entre Servidores" data-caption="Añadir Regla de Sincronización entre Servidores — Elige servidor y carpeta de origen y destino, modo bidireccional o espejo y sincronización automática cada 30 s." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">CLIENT · ADD SYNC RULE</span>
+            <h4 class="jd-shot-title">Añadir Regla de Sincronización entre Servidores</h4>
+            <p class="jd-shot-desc">Elige servidor y carpeta de origen y destino, modo bidireccional o espejo y sincronización automática cada 30 s.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_05_transfers.webp" alt="Estado de Transferencias en Vivo" data-caption="Estado de Transferencias en Vivo — Sigue subidas de video 4K y descargas con barras de progreso en tiempo real, bytes transferidos e historial." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">CLIENT · TRANSFERS</span>
+            <h4 class="jd-shot-title">Estado de Transferencias en Vivo</h4>
+            <p class="jd-shot-desc">Sigue subidas de video 4K y descargas con barras de progreso en tiempo real, bytes transferidos e historial.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_06_conflicts.webp" alt="Centro de Resolución de Conflictos" data-caption="Centro de Resolución de Conflictos — Evita sobrescrituras silenciosas creando una copia de conflicto segura para revisar y resolver fácilmente." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">CLIENT · CONFLICT CENTER</span>
+            <h4 class="jd-shot-title">Centro de Resolución de Conflictos</h4>
+            <p class="jd-shot-desc">Evita sobrescrituras silenciosas creando una copia de conflicto segura para revisar y resolver fácilmente.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_07_settings.webp" alt="Caché y Ajustes (7 idiomas, Finder, ~/JinyDrive y LRU)" data-caption="Caché y Ajustes (7 idiomas, Finder, ~/JinyDrive y LRU) — Gestiona 7 idiomas, montaje en Finder, carpeta local ~/JinyDrive, límite de caché LRU y servidores." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">CLIENT · CACHE &amp; SETTINGS</span>
+            <h4 class="jd-shot-title">Caché y Ajustes (7 idiomas, Finder, ~/JinyDrive y LRU)</h4>
+            <p class="jd-shot-desc">Gestiona 7 idiomas, montaje en Finder, carpeta local ~/JinyDrive, límite de caché LRU y servidores.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_08_license_standalone.webp" alt="Activación Multi-Server de Cliente (Independiente)" data-caption="Activación Multi-Server de Cliente (Independiente) — 1 servidor gratis para siempre. Introduce tu clave Polar.sh (JDCM-) o JDR1-/JDRV- para servidores ilimitados." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">STANDALONE · CLIENT KEY</span>
+            <h4 class="jd-shot-title">Activación Multi-Server de Cliente (Independiente)</h4>
+            <p class="jd-shot-desc">1 servidor gratis para siempre. Introduce tu clave Polar.sh (JDCM-) o JDR1-/JDRV- para servidores ilimitados.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_11_license_store.webp" alt="Planes Mac App Store del Cliente (Gratis / Anual / Vitalicio)" data-caption="Planes Mac App Store del Cliente (Gratis / Anual / Vitalicio) — Compara Client Free (1 servidor gratis), Multi-Server Anual y Vitalicio en 3 tarjetas claras." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">APP STORE · CLIENT PLANS</span>
+            <h4 class="jd-shot-title">Planes Mac App Store del Cliente (Gratis / Anual / Vitalicio)</h4>
+            <p class="jd-shot-desc">Compara Client Free (1 servidor gratis), Multi-Server Anual y Vitalicio en 3 tarjetas claras.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_09_menubar.webp" alt="Estado del Cliente en la Barra de Menús" data-caption="Estado del Cliente en la Barra de Menús — Consulta la sincronización en vivo, latencia (ms) por servidor, sincroniza todo o abre Finder en un clic." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">MENUBAR · CLIENT STATUS</span>
+            <h4 class="jd-shot-title">Estado del Cliente en la Barra de Menús</h4>
+            <p class="jd-shot-desc">Consulta la sincronización en vivo, latencia (ms) por servidor, sincroniza todo o abre Finder en un clic.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_12_dashboard_empty.webp" alt="Primer inicio del Cliente y descubrimiento LAN" data-caption="Primer inicio del Cliente y descubrimiento LAN — Muestra al instante los servidores detectados en tu Wi-Fi para vincularlos en un clic." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">CLIENT · FIRST RUN DISCOVERY</span>
+            <h4 class="jd-shot-title">Primer inicio del Cliente y descubrimiento LAN</h4>
+            <p class="jd-shot-desc">Muestra al instante los servidores detectados en tu Wi-Fi para vincularlos en un clic.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_13_dashboard_paused_update.webp" alt="Servidor en pausa, copia local y tarjeta de actualización" data-caption="Servidor en pausa, copia local y tarjeta de actualización — Pausa o reanuda servidores individuales y abre la página de descarga desde la barra lateral." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">CLIENT · PAUSED &amp; UPDATE CARD</span>
+            <h4 class="jd-shot-title">Servidor en pausa, copia local y tarjeta de actualización</h4>
+            <p class="jd-shot-desc">Pausa o reanuda servidores individuales y abre la página de descarga desde la barra lateral.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_14_files_search.webp" alt="Búsqueda en vivo en el servidor y ruta de carpetas" data-caption="Búsqueda en vivo en el servidor y ruta de carpetas — Búsqueda instantánea SQLite FTS5 junto con navegación jerárquica de carpetas." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">FILES · FTS5 SEARCH &amp; PATH</span>
+            <h4 class="jd-shot-title">Búsqueda en vivo en el servidor y ruta de carpetas</h4>
+            <p class="jd-shot-desc">Búsqueda instantánea SQLite FTS5 junto con navegación jerárquica de carpetas.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_15_files_custom_pin_sheet.webp" alt="Fijado sin conexión programado (1–365 días / Fecha)" data-caption="Fijado sin conexión programado (1–365 días / Fecha) — Elige preajustes, días personalizados o fecha exacta con liberación automática de espacio." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">SHEET · TIMED OFFLINE PIN</span>
+            <h4 class="jd-shot-title">Fijado sin conexión programado (1–365 días / Fecha)</h4>
+            <p class="jd-shot-desc">Elige preajustes, días personalizados o fecha exacta con liberación automática de espacio.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_16_files_new_folder_sheet.webp" alt="Crear nueva carpeta en la nube" data-caption="Crear nueva carpeta en la nube — Crea al instante una nueva carpeta en el servidor compartido con sincronización en vivo." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">SHEET · NEW FOLDER</span>
+            <h4 class="jd-shot-title">Crear nueva carpeta en la nube</h4>
+            <p class="jd-shot-desc">Crea al instante una nueva carpeta en el servidor compartido con sincronización en vivo.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_17_files_new_file_sheet.webp" alt="Crear nuevo archivo remoto (.md / .txt)" data-caption="Crear nuevo archivo remoto (.md / .txt) — Crea archivos Markdown o de texto con contenido inicial directamente en tu servidor." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">SHEET · NEW FILE</span>
+            <h4 class="jd-shot-title">Crear nuevo archivo remoto (.md / .txt)</h4>
+            <p class="jd-shot-desc">Crea archivos Markdown o de texto con contenido inicial directamente en tu servidor.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_18_files_rename_sheet.webp" alt="Renombrar archivo o carpeta" data-caption="Renombrar archivo o carpeta — Renombra archivos y carpetas con validación multiplataforma e incluso cambios solo de mayúsculas." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">SHEET · RENAME ITEM</span>
+            <h4 class="jd-shot-title">Renombrar archivo o carpeta</h4>
+            <p class="jd-shot-desc">Renombra archivos y carpetas con validación multiplataforma e incluso cambios solo de mayúsculas.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_19_files_move_sheet.webp" alt="Mover archivo o carpeta a otro destino" data-caption="Mover archivo o carpeta a otro destino — Elige la carpeta de destino en el árbol para mover elementos en el servidor sin resubir datos." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">SHEET · MOVE ITEM</span>
+            <h4 class="jd-shot-title">Mover archivo o carpeta a otro destino</h4>
+            <p class="jd-shot-desc">Elige la carpeta de destino en el árbol para mover elementos en el servidor sin resubir datos.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_20_pairing_qr_mode.webp" alt="Conectar servidor — Modo pegar URI QR" data-caption="Conectar servidor — Modo pegar URI QR — Pega la URI jinydrive://pair?... copiada del servidor para vincular incluso entre subredes." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">CLIENT · QR URI PASTE MODE</span>
+            <h4 class="jd-shot-title">Conectar servidor — Modo pegar URI QR</h4>
+            <p class="jd-shot-desc">Pega la URI jinydrive://pair?... copiada del servidor para vincular incluso entre subredes.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_21_multisync_single_server.webp" alt="Sincronización multiservidor — Guía 2.º servidor" data-caption="Sincronización multiservidor — Guía 2.º servidor — Con solo 1 servidor conectado, guía para añadir un segundo servidor y activar reglas automáticas." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">MULTISYNC · SINGLE SERVER GUIDE</span>
+            <h4 class="jd-shot-title">Sincronización multiservidor — Guía 2.º servidor</h4>
+            <p class="jd-shot-desc">Con solo 1 servidor conectado, guía para añadir un segundo servidor y activar reglas automáticas.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_22_conflicts_clean.webp" alt="Centro de conflictos — Sin conflictos pendientes" data-caption="Centro de conflictos — Sin conflictos pendientes — Estado limpio mostrado una vez revisadas y resueltas todas las copias de conflicto." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">CONFLICTS · ALL CLEAR</span>
+            <h4 class="jd-shot-title">Centro de conflictos — Sin conflictos pendientes</h4>
+            <p class="jd-shot-desc">Estado limpio mostrado una vez revisadas y resueltas todas las copias de conflicto.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_23_settings_endpoint_sheet.webp" alt="Editar dirección IP y puerto del servidor" data-caption="Editar dirección IP y puerto del servidor — Actualiza IP fija, DDNS o puerto personalizado con verificación de conexión inmediata." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">SHEET · SERVER ENDPOINT</span>
+            <h4 class="jd-shot-title">Editar dirección IP y puerto del servidor</h4>
+            <p class="jd-shot-desc">Actualiza IP fija, DDNS o puerto personalizado con verificación de conexión inmediata.</p>
+          </div>
+        </article>
+      </div>
+      
+      
+      <div class="col-md-6 col-lg-4">
+        <article class="jd-shot-card">
+          <div class="jd-shot-img-wrap">
+            <img src="/assets/img/screenshots/es/cli_24_settings_bottom.webp" alt="Ajustes completos del Cliente (Caché, Fijados y Versión)" data-caption="Ajustes completos del Cliente (Caché, Fijados y Versión) — Gestiona caché LRU, elementos fijados, direcciones de servidor, licencia y diagnóstico de versión." loading="lazy" />
+          </div>
+          <div class="jd-shot-meta">
+            <span class="jd-shot-tag is-client">SETTINGS · FULL VIEW</span>
+            <h4 class="jd-shot-title">Ajustes completos del Cliente (Caché, Fijados y Versión)</h4>
+            <p class="jd-shot-desc">Gestiona caché LRU, elementos fijados, direcciones de servidor, licencia y diagnóstico de versión.</p>
+          </div>
+        </article>
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+
 
 
 
@@ -1673,8 +2453,179 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      // Accessible Retina Screenshot Lightbox (<dialog closedby="any"> + Safari fallback)
+      var shotDialog = document.getElementById('jdShotLightbox');
+      var shotImg = document.getElementById('jdShotLightboxImg');
+      var shotCaption = document.getElementById('jdShotLightboxCaption');
+      var shotClose = document.getElementById('jdShotLightboxClose');
+      if (shotDialog && shotImg && shotCaption) {
+        document.querySelectorAll('img[src*="/assets/img/screenshots/"]').forEach(function (img) {
+          img.setAttribute('tabindex', '0');
+          img.setAttribute('role', 'button');
+          img.title = (img.alt || 'Screenshot') + ' (Click to zoom)';
+          var openShot = function () {
+            shotImg.src = img.currentSrc || img.src;
+            shotImg.alt = img.alt || '';
+            shotCaption.textContent = img.getAttribute('data-caption') || img.alt || '';
+            shotDialog.showModal();
+          };
+          img.addEventListener('click', openShot);
+          img.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              openShot();
+            }
+          });
+        });
+
+        if (shotClose) {
+          shotClose.addEventListener('click', function () { shotDialog.close(); });
+        }
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          shotDialog.addEventListener('click', function (event) {
+            if (event.target !== shotDialog) return;
+            var rect = shotDialog.getBoundingClientRect();
+            var inside = (
+              rect.top <= event.clientY &&
+              event.clientY <= rect.top + rect.height &&
+              rect.left <= event.clientX &&
+              event.clientX <= rect.left + rect.width
+            );
+            if (!inside) shotDialog.close();
+          });
+        }
+      }
     })();
   </script>
+
+  <style>
+    img[src*="/assets/img/screenshots/"] {
+      object-fit: contain !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    img[src*="/assets/img/screenshots/"]:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: none !important;
+    }
+    /* Show native macOS window screenshots directly without outer card/frame boxes */
+    .jdf-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jds-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jdc-frame:has(> img[src*="/assets/img/screenshots/"]),
+    .jdi-visual-frame:has(> img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .jdf-frame > img[src*="/assets/img/screenshots/"],
+    .jds-frame > img[src*="/assets/img/screenshots/"],
+    .jdc-frame > img[src*="/assets/img/screenshots/"],
+    .jdi-visual-frame > img[src*="/assets/img/screenshots/"] {
+      aspect-ratio: auto !important;
+      height: auto !important;
+      width: 100%;
+    }
+    .jdf-mini-card:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]),
+    .jdf-mini-card-dark:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .jdf-mini-card .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]),
+    .jdf-mini-card-dark .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]),
+    .jd-strength-media:has(> img[src*="/assets/img/screenshots/"]),
+    .jd-plat-thumb:has(> img[src*="/assets/img/screenshots/"]) {
+      background: transparent !important;
+      border-bottom: none !important;
+      overflow: visible !important;
+    }
+    .jdf-mini-card .jdf-mini-img:has(> img[src*="/assets/img/screenshots/"]) {
+      aspect-ratio: auto;
+    }
+    .jdf-mini-card:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) .p-3,
+    .jdf-mini-card-dark:has(.jdf-mini-img > img[src*="/assets/img/screenshots/"]) .p-3 {
+      padding: 0.45rem 0.35rem 0 !important;
+    }
+    dialog#jdShotLightbox {
+      border: 0;
+      border-radius: 18px;
+      padding: 0;
+      max-width: min(94vw, 1320px);
+      max-height: 92vh;
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 32px 72px -12px rgba(2, 6, 23, 0.78);
+      overflow: hidden;
+    }
+    dialog#jdShotLightbox::backdrop {
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .jd-lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.15rem;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .jd-lb-caption {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin: 0;
+    }
+    .jd-lb-close {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 0.3rem 0.72rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .jd-lb-close:hover { background: #334155; }
+    .jd-lb-body {
+      padding: 0.9rem;
+      background: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .jd-lb-body img {
+      max-width: 100%;
+      max-height: calc(92vh - 78px);
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      background: transparent !important;
+      padding: 0 !important;
+      cursor: default !important;
+      transform: none !important;
+    }
+  </style>
+  <dialog id="jdShotLightbox" closedby="any" aria-labelledby="jdShotLightboxCaption">
+    <div class="jd-lb-header">
+      <p id="jdShotLightboxCaption" class="jd-lb-caption"></p>
+      <button type="button" id="jdShotLightboxClose" class="jd-lb-close" aria-label="Close">✕</button>
+    </div>
+    <div class="jd-lb-body">
+      <img id="jdShotLightboxImg" alt="">
+    </div>
+  </dialog>
 </body>
 
 </html>

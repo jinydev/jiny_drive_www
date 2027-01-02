@@ -131,6 +131,20 @@ layout: bootstrap
     flex-shrink: 0;
     margin: 0;
   }
+  .jd-doc-article-media:has(img[src*="/assets/img/screenshots/"]) {
+    width: 340px;
+  }
+  .jd-doc-section-media img[src*="/assets/img/screenshots/"] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    max-height: 580px;
+    object-fit: contain;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
   .jd-doc-article-media img {
     width: 100%;
     aspect-ratio: 16 / 10;
@@ -139,6 +153,15 @@ layout: bootstrap
     border-radius: 12px;
     border: 1px solid #e2e8f0;
     background: #f8fafc;
+  }
+  .jd-doc-article-media img[src*="/assets/img/screenshots/"] {
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    padding: 0;
   }
   .jd-doc-article-body {
     flex: 1 1 0%;
@@ -174,6 +197,25 @@ layout: bootstrap
   }
   .jd-doc-article-wide {
     margin-top: 0.95rem;
+  }
+  .jd-doc-article-wide ul,
+  .jd-doc-article-wide ol {
+    margin-bottom: 0.65rem;
+    padding-left: 1.25rem;
+  }
+  .jd-doc-article-wide li {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #334155;
+    margin-bottom: 0.48rem;
+  }
+  .jd-doc-article-wide li ul,
+  .jd-doc-section-intro li ul {
+    margin-top: 0.3rem;
+    margin-bottom: 0.25rem;
+  }
+  .jd-doc-article-wide > :last-child {
+    margin-bottom: 0;
   }
   @media (max-width: 767.98px) {
     .jd-doc-section-media img {
