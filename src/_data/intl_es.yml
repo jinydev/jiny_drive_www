@@ -75,7 +75,7 @@ home:
     desc: Instálalo en cualquier Mac (Intel / Apple Silicon) o PC Windows (x64 / ARM64) para alojar tu almacenamiento.
     bullets:
     - Consola GUI nativa de 6 pestañas (con daemon CLI opcional)
-    - Vinculación PIN/QR de 6 dígitos, ACL por carpeta y revocación inmediata
+    - Vinculación PIN/QR de 6 dígitos, acceso temporal (1 h–365 días), ACL por carpeta y revocación automática
     - Free ($0), Basic ($14.99/año), Pro ($29.99/año) o Vitalicia ($79.99)
     btn_more: Explorar Servidor
     btn_price: Precios Servidor
@@ -191,8 +191,9 @@ feature:
     img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
     bullets:
     - Detección local mDNS automática + PIN/QR de un solo uso (5 min / 300 s)
+    - Acceso temporal al aprobar (ilimitado, 1 h–90 días o 1–365 días) con ampliación y auto-REVOKED en 15 s
     - Permisos de Lectura/Escritura, Solo lectura o Bloqueado por dispositivo
-    - Revocación REVOKED inmediata que desconecta y limpia el cliente
+    - Revocación REVOKED inmediata que desconecta y limpia equipos vencidos o perdidos
   - kicker: 07 · PROTECCIÓN SSD Y CERO PÉRDIDAS
     short_label: Protección SSD
     title: Protección contra desconexión de SSD y papelera de 30 días

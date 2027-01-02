@@ -1711,8 +1711,8 @@
           <li><strong><code class="language-plaintext highlighter-rouge">연결 기기 &amp; 권한</code></strong> 탭에서 <strong><code class="language-plaintext highlighter-rouge">새 기기 연결 (QR/PIN)</code></strong>을 클릭합니다.</li>
           <li>5분간 유효한 <strong>QR 코드</strong>와 <strong>6자리 PIN</strong>이 팝업으로 표시됩니다(만료 시 <strong><code class="language-plaintext highlighter-rouge">새 코드 재발급</code></strong>).</li>
           <li>Mac·Windows·iOS·Android 클라이언트에서 LAN 자동 탐색된 서버를 선택해 PIN을 입력하거나 QR을 스캔해 연결을 요청합니다.</li>
-          <li>사이드바 <code class="language-plaintext highlighter-rouge">연결 기기 &amp; 권한</code> 탭에 주황색 숫자 배지가 뜨면 <strong><code class="language-plaintext highlighter-rouge">승인 대기 중인 페어링 요청</code></strong>에서 기기명과 플랫폼을 확인하고 <strong><code class="language-plaintext highlighter-rouge">승인</code></strong>(또는 <strong><code class="language-plaintext highlighter-rouge">거절</code></strong>)을 누릅니다.</li>
-          <li>승인된 기기 카드 아래의 폴더별 선택기에서 공유 폴더마다 <strong><code class="language-plaintext highlighter-rouge">접근 차단</code> / <code class="language-plaintext highlighter-rouge">읽기 전용</code> / <code class="language-plaintext highlighter-rouge">읽기/쓰기</code></strong>를 실시간으로 조정합니다.</li>
+          <li>사이드바 <code class="language-plaintext highlighter-rouge">연결 기기 &amp; 권한</code> 탭에 주황색 숫자 배지가 뜨면 <strong><code class="language-plaintext highlighter-rouge">승인 대기 중인 페어링 요청</code></strong>에서 기기명과 플랫폼을 확인하고 <strong>접속 허용 기간(<code class="language-plaintext highlighter-rouge">무기한</code>, <code class="language-plaintext highlighter-rouge">1시간</code>, <code class="language-plaintext highlighter-rouge">24시간</code>, <code class="language-plaintext highlighter-rouge">7일</code>, <code class="language-plaintext highlighter-rouge">30일</code>, <code class="language-plaintext highlighter-rouge">90일</code>, <code class="language-plaintext highlighter-rouge">직접 지정 1~365일</code>)</strong>을 선택한 뒤 <strong><code class="language-plaintext highlighter-rouge">승인</code></strong>(또는 <strong><code class="language-plaintext highlighter-rouge">거절</code></strong>)을 누릅니다.</li>
+          <li>승인된 기기 카드에서 <strong><code class="language-plaintext highlighter-rouge">허용 기간</code></strong> 메뉴로 언제든 만료 기한을 연장하거나 무기한으로 전환할 수 있으며, 아래 폴더별 선택기에서 공유 폴더마다 <strong><code class="language-plaintext highlighter-rouge">접근 차단</code> / <code class="language-plaintext highlighter-rouge">읽기 전용</code> / <code class="language-plaintext highlighter-rouge">읽기/쓰기</code></strong>를 실시간으로 조정합니다. 만료 시각이 도래하면 서버가 15초 내 자동으로 <code class="language-plaintext highlighter-rouge">REVOKED</code> 회수 및 세션을 종료합니다.</li>
         </ol>
 
       </div>
@@ -1776,7 +1776,7 @@
         </tr>
         <tr>
           <td style="text-align: left"><strong>3. 연결 기기 &amp; 권한</strong></td>
-          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">새 기기 연결 (QR/PIN)</code> 발급 시트, 승인 대기 요청 <code class="language-plaintext highlighter-rouge">승인</code>/<code class="language-plaintext highlighter-rouge">거절</code>, 기기별 연결 경로 배지(<code class="language-plaintext highlighter-rouge">LAN</code>/<code class="language-plaintext highlighter-rouge">P2P</code>/<code class="language-plaintext highlighter-rouge">Relay</code>/<code class="language-plaintext highlighter-rouge">오프라인</code>/<code class="language-plaintext highlighter-rouge">회수됨</code>), 공유 폴더별 <code class="language-plaintext highlighter-rouge">접근 차단</code>·<code class="language-plaintext highlighter-rouge">읽기 전용</code>·<code class="language-plaintext highlighter-rouge">읽기/쓰기</code> ACL 매트릭스, <code class="language-plaintext highlighter-rouge">접근 회수 (Revoke)</code></td>
+          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">새 기기 연결 (QR/PIN)</code> 발급 시트, 승인 대기 요청 <strong>접속 허용 기간 선택(<code class="language-plaintext highlighter-rouge">무기한</code>·<code class="language-plaintext highlighter-rouge">1시간</code>~<code class="language-plaintext highlighter-rouge">90일</code>·<code class="language-plaintext highlighter-rouge">1~365일 직접 지정</code>)</strong> 및 <code class="language-plaintext highlighter-rouge">승인</code>/<code class="language-plaintext highlighter-rouge">거절</code>, 기기별 남은 허용 기간 표시 및 <code class="language-plaintext highlighter-rouge">허용 기간</code> 변경 메뉴, 연결 경로 배지(<code class="language-plaintext highlighter-rouge">LAN</code>/<code class="language-plaintext highlighter-rouge">P2P</code>/<code class="language-plaintext highlighter-rouge">Relay</code>/<code class="language-plaintext highlighter-rouge">오프라인</code>/<code class="language-plaintext highlighter-rouge">회수됨</code>), 공유 폴더별 ACL 매트릭스, <code class="language-plaintext highlighter-rouge">접근 회수 (Revoke)</code></td>
         </tr>
         <tr>
           <td style="text-align: left"><strong>4. 콘솔 모니터</strong></td>
@@ -1838,8 +1838,16 @@
           <td style="text-align: left">승인 대기 중인 페어링 요청 목록(<code class="language-plaintext highlighter-rouge">requestId</code>, 기기명, 플랫폼) 조회</td>
         </tr>
         <tr>
-          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-serverd approve &lt;request-id&gt; [--readonly]</code></td>
-          <td style="text-align: left">대기 중인 기기 승인 (기본 <code class="language-plaintext highlighter-rouge">읽기/쓰기</code>, <code class="language-plaintext highlighter-rouge">--readonly</code> 지정 시 <code class="language-plaintext highlighter-rouge">읽기 전용</code>)</td>
+          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-serverd devices [--data-dir &lt;경로&gt;]</code></td>
+          <td style="text-align: left">등록 기기 목록, 상태(<code class="language-plaintext highlighter-rouge">ACTIVE</code>/<code class="language-plaintext highlighter-rouge">REVOKED</code>) 및 남은 접속 허용 기간 조회</td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-serverd approve &lt;request-id&gt; [--readonly] [--expires-hours &lt;N&gt; \| --expires-days &lt;N&gt;]</code></td>
+          <td style="text-align: left">대기 중인 기기 승인 (기본 <code class="language-plaintext highlighter-rouge">읽기/쓰기</code>·<code class="language-plaintext highlighter-rouge">무기한</code>, <code class="language-plaintext highlighter-rouge">--readonly</code> 읽기 전용, 시간/일 단위 만료 기한 지정)</td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-serverd set-expiry &lt;device-id&gt; [--hours &lt;N&gt; \| --days &lt;N&gt; \| --unlimited]</code></td>
+          <td style="text-align: left">활성 기기의 접속 허용 기간 연장·변경 또는 무기한 전환</td>
         </tr>
         <tr>
           <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-serverd share list</code></td>
@@ -1870,11 +1878,13 @@ jinydrive-serverd run <span class="nt">--name</span> <span class="s2">"맥1"</sp
 <span class="c"># 2) 동일 Mac에서 별도 데이터 폴더·포트로 두 번째 격리 서버 인스턴스 운영</span>
 jinydrive-serverd run <span class="nt">--name</span> <span class="s2">"맥2"</span> <span class="nt">--port</span> 24862 <span class="nt">--data-dir</span> ~/JinyServer2
 
-<span class="c"># 3) 공유 폴더 등록 및 기기 페어링 승인</span>
+<span class="c"># 3) 공유 폴더 등록 및 기한부(7일) 기기 페어링 승인 · 기간 연장</span>
 jinydrive-serverd share add /Volumes/WorkSSD/Projects <span class="nt">--alias</span> <span class="s2">"Projects"</span>
 jinydrive-serverd pair
 jinydrive-serverd pending
-jinydrive-serverd approve &lt;request-id&gt;
+jinydrive-serverd approve &lt;request-id&gt; <span class="nt">--expires-days</span> 7
+jinydrive-serverd devices
+jinydrive-serverd set-expiry &lt;device-id&gt; <span class="nt">--days</span> 30
 </code></pre></div>    </div>
 
   </div>

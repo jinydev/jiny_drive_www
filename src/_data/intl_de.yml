@@ -75,7 +75,7 @@ home:
     desc: Auf jedem Mac (Intel / Apple Silicon) oder Windows-PC (x64 / ARM64) installieren und eigenen Speicher freigeben.
     bullets:
     - Intuitive 6-Tab-GUI (optionaler Headless-CLI-Daemon inklusive)
-    - 6-stellige PIN/QR-Kopplung, Ordner-ACL & sofortiger Widerruf
+    - 6-stellige PIN/QR-Kopplung, zeitbegrenzte Freigabe (1 Std.–365 Tage), Ordner-ACL & Auto-Widerruf
     - Free ($0), Basic ($14.99/Jahr), Pro ($29.99/Jahr) oder Lifetime ($79.99)
     btn_more: Server entdecken
     btn_price: Server-Preise
@@ -191,8 +191,9 @@ feature:
     img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
     bullets:
     - Automatische mDNS-Erkennung + zeitbegrenzte 5-Min.-PIN/QR-Codes (300 s)
+    - Zeitbegrenzte Gerätefreigabe (unbegrenzt, 1 Std.–90 Tage, 1–365 Tage) mit Verlängerung & 15-Sek.-Auto-REVOKED
     - Feingranulare Lese-/Schreibrechte pro Gerät und Freigabeordner
-    - Sofortiger REVOKED-Abbruch trennt gesperrte Geräte in Echtzeit
+    - Sofortiger REVOKED-Abbruch trennt abgelaufene oder gesperrte Geräte in Echtzeit
   - kicker: 07 · EXTERNER SSD-SCHUTZ
     short_label: SSD-Schutz
     title: Hot-Unplug-Schutz & 30-Tage-Papierkorb

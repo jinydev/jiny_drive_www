@@ -1331,8 +1331,8 @@
           </div>
           <div class="col-sm-6">
             <div class="jds-point-dark">
-              <div class="fw-bold small text-white mb-1">서버 측 청크/커밋 ACL &amp; 최우선 <code>REVOKED</code> 차단</div>
-              <p class="small text-white-50 mb-0"><code>RW</code>·<code>RO</code>·<code>NONE</code> 권한을 매 청크·커밋·삭제 RPC에서 강제 · 제어 평면 우선 큐로 대량 동기화 중에도 <code>REVOKED</code>·<code>SERVER_RENAMED</code> 즉시 전달</p>
+              <div class="fw-bold small text-white mb-1">접속 허용 기간 지정 · 청크/커밋 ACL &amp; 최우선 <code>REVOKED</code></div>
+              <p class="small text-white-50 mb-0">승인 시 <strong><code>무기한</code>·<code>1시간</code>~<code>90일</code>·<code>1~365일</code></strong> 허용 기간 지정 및 사후 연장 · 만료 시 15초 내 자동 <code>REVOKED</code> 차단 · <code>RW</code>/<code>RO</code>/<code>NONE</code> 매 청크·커밋 검증</p>
             </div>
           </div>
         </div>

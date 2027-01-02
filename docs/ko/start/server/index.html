@@ -1555,7 +1555,7 @@
 
         <ul>
           <li><strong>탐색기 선택으로 공유 지정:</strong> 경로를 타이핑할 필요 없이 폴더 선택 창에서 로컬 폴더나 외장 SSD를 고르면 즉시 공유가 시작됩니다.</li>
-          <li><strong>원클릭 방화벽 &amp; QR/PIN 승인:</strong> Windows에서는 <strong><code class="language-plaintext highlighter-rouge">방화벽 허용</code></strong> 버튼 한 번으로 포트가 자동 개방되며, 클라이언트 연결 요청도 팝업에서 <strong><code class="language-plaintext highlighter-rouge">승인</code></strong> 버튼과 폴더별 드롭다운(<code class="language-plaintext highlighter-rouge">읽기/쓰기</code> · <code class="language-plaintext highlighter-rouge">읽기 전용</code> · <code class="language-plaintext highlighter-rouge">접근 차단</code>)으로 간편하게 관리합니다.</li>
+          <li><strong>원클릭 방화벽 &amp; QR/PIN 기한부 승인:</strong> Windows에서는 <strong><code class="language-plaintext highlighter-rouge">방화벽 허용</code></strong> 버튼 한 번으로 포트가 자동 개방되며, 클라이언트 연결 요청도 <strong>접속 허용 기간(<code class="language-plaintext highlighter-rouge">무기한</code> · <code class="language-plaintext highlighter-rouge">1시간</code>~<code class="language-plaintext highlighter-rouge">90일</code> · <code class="language-plaintext highlighter-rouge">1~365일 직접 지정</code>)</strong>과 함께 <strong><code class="language-plaintext highlighter-rouge">승인</code></strong>하고 폴더별 드롭다운(<code class="language-plaintext highlighter-rouge">읽기/쓰기</code> · <code class="language-plaintext highlighter-rouge">읽기 전용</code> · <code class="language-plaintext highlighter-rouge">접근 차단</code>)으로 간편하게 관리합니다.</li>
         </ul>
 
       </div>
@@ -1637,6 +1637,11 @@
           <td style="text-align: left">OS 호스트명 변경 없이 <strong>드라이브 공유 별칭</strong> 즉시 변경 → <code class="language-plaintext highlighter-rouge">SERVER_RENAMED</code> 실시간 푸시 전파</td>
         </tr>
         <tr>
+          <td style="text-align: left"><strong>접속 허용 기간 &amp; 자동 회수</strong></td>
+          <td style="text-align: left">승인 시 <code class="language-plaintext highlighter-rouge">무기한</code>·<code class="language-plaintext highlighter-rouge">1시간</code>~<code class="language-plaintext highlighter-rouge">90일</code>·<code class="language-plaintext highlighter-rouge">1~365일</code> 지정 &amp; 사후 연장 + <strong>15초 주기 만료 자동 회수(<code class="language-plaintext highlighter-rouge">REVOKED</code>)</strong></td>
+          <td style="text-align: left">승인 시 <code class="language-plaintext highlighter-rouge">무기한</code>·<code class="language-plaintext highlighter-rouge">1시간</code>~<code class="language-plaintext highlighter-rouge">90일</code>·<code class="language-plaintext highlighter-rouge">1~365일</code> 지정 &amp; 사후 연장 + <strong>15초 주기 만료 자동 회수(<code class="language-plaintext highlighter-rouge">REVOKED</code>)</strong></td>
+        </tr>
+        <tr>
           <td style="text-align: left"><strong>절전 방지 &amp; 자동 시작</strong></td>
           <td style="text-align: left"><code class="language-plaintext highlighter-rouge">IOPMAssertion</code> (<code class="language-plaintext highlighter-rouge">PreventUserIdleSystemSleep</code>) · <code class="language-plaintext highlighter-rouge">SMAppService</code> 로그인 자동 시작</td>
           <td style="text-align: left"><code class="language-plaintext highlighter-rouge">SetThreadExecutionState</code> (<code class="language-plaintext highlighter-rouge">ES_SYSTEM_REQUIRED</code>) · Store <code class="language-plaintext highlighter-rouge">StartupTask</code> / Standalone <code class="language-plaintext highlighter-rouge">HKCU\...\Run</code></td>
@@ -1669,7 +1674,7 @@
       <li><a href="./01-macOS-서버-운영.html">2.1 macOS 서버 운영 (Intel · Apple Silicon)</a> — 설치, 6탭 대시보드, 메뉴바 백그라운드 운영, <code class="language-plaintext highlighter-rouge">jinydrive-serverd</code> CLI 전체 명령어</li>
       <li><a href="./02-Windows-서버-운영.html">2.2 Windows 서버 운영 (Microsoft Store MSIX · 독립 설치판)</a> — 듀얼 배포판, 듀얼 리스너, 원클릭 방화벽, 6탭 WinUI 3 사용법, <code class="language-plaintext highlighter-rouge">jinydrive-serverd.exe</code> CLI 전체 명령어</li>
       <li><a href="./03-공유폴더-외장디스크보호.html">2.3 공유 폴더 관리 &amp; 외장 디스크 보호</a> — 2단계 인덱싱, <code class="language-plaintext highlighter-rouge">OFFLINE_VOLUME</code> 보호, Soft-Delete/GC, 무결성·충돌·파일명 검증</li>
-      <li><a href="./04-기기권한-ACL-회수.html">2.4 연결 기기 권한(ACL) &amp; 즉시 회수</a> — 6자리 PIN/QR 페어링 보안, 기기×폴더 ACL 매트릭스, <code class="language-plaintext highlighter-rouge">REVOKED</code> 연쇄 정리, <code class="language-plaintext highlighter-rouge">UnpairDevice</code></li>
+      <li><a href="./04-기기권한-ACL-회수.html">2.4 연결 기기 권한(ACL) · 접속 허용 기간 &amp; 즉시 회수</a> — 6자리 PIN/QR 페어링 보안, 기한부 승인·만료 자동 회수, 기기×폴더 ACL 매트릭스, <code class="language-plaintext highlighter-rouge">REVOKED</code> 연쇄 정리, <code class="language-plaintext highlighter-rouge">UnpairDevice</code></li>
     </ul>
 
   </div>

@@ -209,8 +209,8 @@ Windows 서버는 별도의 Bonjour 추가 설치 없이도 macOS·Windows·모�
 
 1. **`연결 기기 & 권한`** 탭에서 **`+ 새 기기 연결 (QR/PIN)`**을 클릭합니다(서버 실행 중에만 발급).
 2. 5분간 유효한 **1회용 6자리 PIN**과 **QR 코드(`jinydrive://pair?v=1&data=...`)**가 표시됩니다(**`새 코드 재발급`**, **`QR 데이터 복사`** 지원).
-3. 클라이언트에서 연결을 요청하면 상단 배너 알림 및 **`승인 대기 중인 페어링 요청`** 목록에 도착합니다. 기기명과 플랫폼을 확인한 뒤 **`연결 승인`**(또는 **`거절`**)을 클릭합니다.
-4. 승인된 기기 카드에서 공유 폴더별 드롭다운으로 **`접근 차단` / `읽기 전용` / `읽기/쓰기`** 권한을 실시간 변경하고, 분실·차단 시 **`접근 회수 (Revoke)`** 및 **`목록에서 삭제`**를 수행합니다.
+3. 클라이언트에서 연결을 요청하면 상단 배너 알림 및 **`승인 대기 중인 페어링 요청`** 목록에 도착합니다. 기기명과 플랫폼을 확인하고 드롭다운에서 **접속 허용 기간(`무기한`, `1시간`, `24시간`, `7일`, `30일`, `90일`, `직접 지정 1~365일`)**을 선택한 뒤 **`연결 승인`**(또는 **`거절`**)을 클릭합니다.
+4. 승인된 기기 카드에서 **`허용 기간`** 버튼으로 만료 일정을 실시간 변경(연장/무기한)하거나, 공유 폴더별 드롭다운으로 **`접근 차단` / `읽기 전용` / `읽기/쓰기`** 권한을 조정합니다. 만료 기한이 지나면 서버가 15초 내 자동으로 `REVOKED` 회수하며, 분실·차단 시 수동 **`접근 회수 (Revoke)`** 및 **`목록에서 삭제`**도 즉시 수행할 수 있습니다.
 
 </div>
 </div>
@@ -235,7 +235,7 @@ Windows 서버는 별도의 Bonjour 추가 설치 없이도 macOS·Windows·모�
 | :--- | :--- |
 | **1. 개요** | `방화벽 허용` / `실행` / `정지` / `재시작`, `PID` 배지, 프로토콜(`QUIC_TLS + TCP_TLS`), `LAN IP`, 방화벽 실시간 상태, 4개 KPI(공유 폴더, 등록 기기/활성 세션, 다운로드·업로드 속도, 절전 보호), 배포 에디션·플랜·아키텍처(`x64`/`ARM64`)·`Server ID`·Named Pipe IPC 경로·데이터 경로 |
 | **2. 공유 폴더** | `+ 공유 폴더 지정`, 온라인/외장 디스크 보호(`OFFLINE_VOLUME`) 상태, 항목 수·용량·인덱싱 진행률, `열기`, `별칭 변경`, `재인덱싱`, `해제` |
-| **3. 연결 기기 & 권한** | `방화벽 허용`, `+ 새 기기 연결 (QR/PIN)` 티켓 패널(`새 코드 재발급` / `QR 데이터 복사`), 승인 대기 요청 `연결 승인`/`거절`, 등록 기기별 폴더 ACL 드롭다운(`접근 차단`/`읽기 전용`/`읽기/쓰기`), `접근 회수 (Revoke)`, `목록에서 삭제` |
+| **3. 연결 기기 & 권한** | `방화벽 허용`, `+ 새 기기 연결 (QR/PIN)` 티켓 패널(`새 코드 재발급` / `QR 데이터 복사`), 승인 대기 요청 **접속 허용 기간 선택(`무기한`·`1시간`~`90일`·`1~365일 직접 지정`)** 및 `연결 승인`/`거절`, 등록 기기별 남은 허용 기간 표시·`허용 기간` 변경 대화상자, 폴더 ACL 드롭다운, `접근 회수 (Revoke)`, `목록에서 삭제` |
 | **4. 콘솔 모니터** | 실시간 로그 뷰어(최대 40,000자 유지), 로그 파일 경로(`%LOCALAPPDATA%\JinyDriveServer\logs\serverd.log`), `로그 복사`, `로그 폴더 열기`, PowerShell CLI 명령 가이드 |
 | **5. 활동 로그** | 카테고리 필터(`전체`, `SYSTEM`, `AUTH`, `FILE`, `SYNC`, `CONFLICT`, `WARNING`) + 실시간 검색(`로그 검색...`), 최근 200건 증분 표시 |
 | **6. 설정** | 서버 표시 이름, 수신 포트(`0` = `24860` 자동 우선 · `기본 포트 (24860)`), Windows 로그인 자동 시작, 절전 정책(`SetThreadExecutionState`), 파일 삭제 정책, 외부 망 업로드 대역폭 제한, 플랜/라이선스 관리(`Basic / Pro / 평생회원 업그레이드` 또는 `시리얼 키 입력 / 관리`, `라이선스 상태 새로고침`), 버전 정보 복사 |
@@ -265,7 +265,9 @@ Windows 서버는 별도의 Bonjour 추가 설치 없이도 macOS·Windows·모�
 | `jinydrive-serverd.exe stop` | 실행 중인 서버 안전 종료 |
 | `jinydrive-serverd.exe pair` | 5분 유효 1회용 6자리 PIN 및 `jinydrive://pair?...` QR 문자열 발급 |
 | `jinydrive-serverd.exe pending` | 승인 대기 중인 페어링 요청 목록 조회 |
-| `jinydrive-serverd.exe approve <request-id> [--readonly]` | 페어링 요청 승인 (기본 `READ_WRITE`, `--readonly` 시 `READ`) |
+| `jinydrive-serverd.exe devices` | 등록 기기 목록, 상태(`ACTIVE`/`REVOKED`) 및 남은 접속 허용 기간 조회 |
+| `jinydrive-serverd.exe approve <request-id> [--readonly] [--expires-hours <N> \| --expires-days <N>]` | 페어링 요청 승인 (기본 `READ_WRITE`·`무기한`, `--readonly` 시 `READ`, 시간/일 단위 허용 기한 지정) |
+| `jinydrive-serverd.exe set-expiry <device-id> [--hours <N> \| --days <N> \| --unlimited]` | 활성 기기의 접속 허용 기간 연장·변경 또는 무기한 전환 |
 | `jinydrive-serverd.exe reject <request-id>` | 페어링 요청 거절 |
 | `jinydrive-serverd.exe revoke <device-id>` | 기기 접근 즉시 회수(`REVOKED`) 및 활성 세션 절단 |
 | `jinydrive-serverd.exe remove-device <device-id>` | 기기 레코드 및 ACL 완전 삭제 |
@@ -284,9 +286,11 @@ jinydrive-serverd.exe run --name "윈도우1"
 jinydrive-serverd.exe share add D:\Projects --alias "Projects"
 jinydrive-serverd.exe pair
 
-# 3) 대기 요청 승인 및 폴더별 읽기 전용 ACL 적용
+# 3) 대기 요청 기한부(7일) 승인, 기간 연장 및 폴더별 읽기 전용 ACL 적용
 jinydrive-serverd.exe pending
-jinydrive-serverd.exe approve <request-id>
+jinydrive-serverd.exe approve <request-id> --expires-days 7
+jinydrive-serverd.exe devices
+jinydrive-serverd.exe set-expiry <device-id> --days 30
 jinydrive-serverd.exe acl <device-id> <share-id> READ
 ```
 

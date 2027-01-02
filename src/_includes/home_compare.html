@@ -156,7 +156,7 @@
             <th scope="row">실시간 푸시 &amp; 원격 보안 통제</th>
             <td>외부 클라우드 경유 지연 · 서버 측 복호화 가능</td>
             <td>폴링 지연 · 마운트 먹통 · 분실 기기 원격 삭제 불가</td>
-            <td class="jd-col-highlight">실시간 <code>WatchChanges</code> 푸시 + 제어 평면 우선 큐(<code>REVOKED</code>·<code>ACL_CHANGED</code> 0지연 차단) · Ed25519 무중단 TLS 인증서 순환</td>
+            <td class="jd-col-highlight">실시간 <code>WatchChanges</code> 푸시 + 기한부 기기 승인·만료 자동 <code>REVOKED</code> + 제어 평면 우선 큐(0지연 차단) · Ed25519 무중단 TLS 인증서 순환</td>
           </tr>
           <tr>
             <th scope="row">macOS ↔ Windows 크로스 OS 호환성</th>

@@ -52,7 +52,7 @@ title: "서버 운영 (Server)"
 <div class="jd-doc-article-body" markdown="1">
 
 - **탐색기 선택으로 공유 지정:** 경로를 타이핑할 필요 없이 폴더 선택 창에서 로컬 폴더나 외장 SSD를 고르면 즉시 공유가 시작됩니다.
-- **원클릭 방화벽 & QR/PIN 승인:** Windows에서는 **`방화벽 허용`** 버튼 한 번으로 포트가 자동 개방되며, 클라이언트 연결 요청도 팝업에서 **`승인`** 버튼과 폴더별 드롭다운(`읽기/쓰기` · `읽기 전용` · `접근 차단`)으로 간편하게 관리합니다.
+- **원클릭 방화벽 & QR/PIN 기한부 승인:** Windows에서는 **`방화벽 허용`** 버튼 한 번으로 포트가 자동 개방되며, 클라이언트 연결 요청도 **접속 허용 기간(`무기한` · `1시간`~`90일` · `1~365일 직접 지정`)**과 함께 **`승인`**하고 폴더별 드롭다운(`읽기/쓰기` · `읽기 전용` · `접근 차단`)으로 간편하게 관리합니다.
 
 </div>
 </div>
@@ -85,6 +85,7 @@ macOS와 Windows 서버는 각 운영체제의 최고 성능 네이티브 API를
 | **파일 감시 · 내구성 · GC** | `FSEvents`(300ms) · `devId:inode` 이동 추적 · `F_FULLFSYNC` · **30분 주기 자동 GC** · 기기당 동시 업로드 16개 제한 · 256MB 썸네일 캐시 | `FileSystemWatcher`(300ms) · 2단계 SHA-256 · `FlushFileBuffers` · **30분 주기 자동 GC** · 기기당 동시 업로드 16개 제한 |
 | **외장 디스크 & 무손실 보호** | `NSURLVolumeUUIDStringKey` + `NSWorkspace` 실시간 감지 (`OFFLINE_VOLUME`) + **대량 삭제 보호 회로(≥50·90%)** + `EACCES`/`EIO` 보호 | `GetVolumeNameForVolumeMountPoint` **볼륨 GUID** + 시리얼 5초 감시 (`OFFLINE_VOLUME`) + **대량 삭제 보호 회로(≥50·90%)** + I/O 오류 보호 |
 | **가상 서버 별칭 변경** | OS 컴퓨터명 변경 없이 **드라이브 공유 별칭** 즉시 변경 → `SERVER_RENAMED` 실시간 푸시 전파 | OS 호스트명 변경 없이 **드라이브 공유 별칭** 즉시 변경 → `SERVER_RENAMED` 실시간 푸시 전파 |
+| **접속 허용 기간 & 자동 회수** | 승인 시 `무기한`·`1시간`~`90일`·`1~365일` 지정 & 사후 연장 + **15초 주기 만료 자동 회수(`REVOKED`)** | 승인 시 `무기한`·`1시간`~`90일`·`1~365일` 지정 & 사후 연장 + **15초 주기 만료 자동 회수(`REVOKED`)** |
 | **절전 방지 & 자동 시작** | `IOPMAssertion` (`PreventUserIdleSystemSleep`) · `SMAppService` 로그인 자동 시작 | `SetThreadExecutionState` (`ES_SYSTEM_REQUIRED`) · Store `StartupTask` / Standalone `HKCU\...\Run` |
 | **데이터 저장 경로** | `~/Library/Application Support/JinyDriveServer` | `%LOCALAPPDATA%\JinyDriveServer` |
 
@@ -107,7 +108,7 @@ macOS와 Windows 서버는 각 운영체제의 최고 성능 네이티브 API를
 - [2.1 macOS 서버 운영 (Intel · Apple Silicon)](./01-macOS-서버-운영.md) — 설치, 6탭 대시보드, 메뉴바 백그라운드 운영, `jinydrive-serverd` CLI 전체 명령어
 - [2.2 Windows 서버 운영 (Microsoft Store MSIX · 독립 설치판)](./02-Windows-서버-운영.md) — 듀얼 배포판, 듀얼 리스너, 원클릭 방화벽, 6탭 WinUI 3 사용법, `jinydrive-serverd.exe` CLI 전체 명령어
 - [2.3 공유 폴더 관리 & 외장 디스크 보호](./03-공유폴더-외장디스크보호.md) — 2단계 인덱싱, `OFFLINE_VOLUME` 보호, Soft-Delete/GC, 무결성·충돌·파일명 검증
-- [2.4 연결 기기 권한(ACL) & 즉시 회수](./04-기기권한-ACL-회수.md) — 6자리 PIN/QR 페어링 보안, 기기×폴더 ACL 매트릭스, `REVOKED` 연쇄 정리, `UnpairDevice`
+- [2.4 연결 기기 권한(ACL) · 접속 허용 기간 & 즉시 회수](./04-기기권한-ACL-회수.md) — 6자리 PIN/QR 페어링 보안, 기한부 승인·만료 자동 회수, 기기×폴더 ACL 매트릭스, `REVOKED` 연쇄 정리, `UnpairDevice`
 
 </div>
 

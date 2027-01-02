@@ -189,13 +189,13 @@
           <span class="jd-strength-num">04</span>
         </a>
         <div class="jd-strength-body">
-          <h3 class="jd-strength-title">Zero-Trust 보안 · 제어 평면 우선 큐</h3>
+          <h3 class="jd-strength-title">Zero-Trust 보안 · 기한부 승인 · 우선 차단</h3>
           <p class="jd-strength-desc">
-            단일 포트 <code>24860</code> 듀얼 리스너(<strong>QUIC_TLS + TCP_TLS</strong>), <strong>Ed25519 무중단 TLS 인증서 자동 순환</strong>,
-            대량 동기화보다 우선 전달되는 <strong><code>REVOKED</code> 즉시 차단</strong> 및 <strong>암호화 <code>.jinydrive-handoff</code> 이전</strong>을 지원합니다.
+            단일 포트 <code>24860</code>(<strong>QUIC_TLS + TCP_TLS</strong>), <strong>클라이언트 승인 시 접속 허용 기간 지정(1시간~365일·만료 자동 <code>REVOKED</code>)</strong>,
+            <strong>Ed25519 무중단 인증서 순환</strong> 및 암호화 <code>.jinydrive-handoff</code> 이전을 지원합니다.
           </p>
           <div class="jd-strength-tags">
-            <span class="jd-strength-tag">Ed25519 인증서 순환</span>
+            <span class="jd-strength-tag">기한부 승인 · 자동 회수</span>
             <span class="jd-strength-tag">제어 평면 우선 큐</span>
             <span class="jd-strength-tag">.jinydrive-handoff</span>
           </div>

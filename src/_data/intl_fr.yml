@@ -75,7 +75,7 @@ home:
     desc: Installez-le sur n'importe quel Mac (Intel / Apple Silicon) ou PC Windows (x64 / ARM64) pour héberger vos fichiers.
     bullets:
     - Console GUI native à 6 onglets (démon CLI headless inclus)
-    - Jumelage PIN/QR à 6 chiffres, ACL par dossier et révocation instantanée
+    - Jumelage PIN/QR 6 chiffres, durée d'accès (1 h–365 j), ACL par dossier et révocation automatique
     - Free ($0), Basic ($14.99/an), Pro ($29.99/an) ou Licence à vie ($79.99)
     btn_more: Découvrir Server
     btn_price: Tarifs Serveur
@@ -191,8 +191,9 @@ feature:
     img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
     bullets:
     - Découverte locale mDNS + PIN/QR à usage unique (5 min / 300 s)
+    - Durée d'accès configurable à l'approbation (illimité, 1 h–90 j ou 1–365 j) avec prolongation et auto-REVOKED en 15 s
     - ACL Lecture/Écriture, Lecture seule ou Bloqué par appareil et dossier
-    - Révocation REVOKED immédiate coupant la session en temps réel
+    - Révocation REVOKED immédiate coupant la session des appareils expirés ou perdus
   - kicker: 07 · PROTECTION SSD & ZÉRO PERTE
     short_label: Protection SSD
     title: Garde anti-débranchement SSD & corbeille 30 jours

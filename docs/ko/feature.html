@@ -1724,9 +1724,9 @@
             <img src="/assets/img/visuals/2d/2d_pairing_pin_qr.jpg" alt="6자리 PIN 및 QR 코드 60초 페어링" loading="lazy" />
           </div>
           <div class="p-3">
-            <span class="badge rounded-pill text-bg-primary mb-2">STEP 1 · 60초 페어링</span>
-            <h3 class="h6 fw-bold text-dark mb-1">5분(300초) 일회용 PIN · QR 코드</h3>
-            <p class="small text-secondary mb-0">IP 외우기 없이 PIN 입력만으로 Ed25519 소유 증명(PoP)·인증서 지문 자동 결합.</p>
+            <span class="badge rounded-pill text-bg-primary mb-2">STEP 1 · 60초 페어링 &amp; 기한부 승인</span>
+            <h3 class="h6 fw-bold text-dark mb-1">5분 일회용 PIN/QR · 접속 허용 기간 설정</h3>
+            <p class="small text-secondary mb-0">PIN/QR 승인 시 <code>무기한</code>·<code>1시간</code>~<code>90일</code>·<code>1~365일</code> 허용 기간을 지정하고 사후 연장·변경 지원.</p>
           </div>
         </div>
       </div>
@@ -1748,9 +1748,9 @@
             <img src="/assets/img/visuals/2d/2d_revoked_remote_wipe.jpg" alt="회수 시 즉시 차단 및 클라이언트 연결 삭제" loading="lazy" />
           </div>
           <div class="p-3">
-            <span class="badge rounded-pill text-bg-danger mb-2">STEP 3 · 제어 평면 최우선 차단</span>
-            <h3 class="h6 fw-bold text-dark mb-1">회수(<code>REVOKED</code>) 0지연 원격 삭제</h3>
-            <p class="small text-secondary mb-0">대량 동기화보다 최우선 전달 → 즉시 소켓 절단 및 클라이언트 원격 캐시·도메인 삭제.</p>
+            <span class="badge rounded-pill text-bg-danger mb-2">STEP 3 · 만료 자동 회수 &amp; 최우선 차단</span>
+            <h3 class="h6 fw-bold text-dark mb-1">기간 만료 자동 <code>REVOKED</code> · 0지연 원격 삭제</h3>
+            <p class="small text-secondary mb-0">허용 기간 만료(15초 스위퍼) 또는 수동 회수 시 최우선 차단·소켓 절단 및 클라이언트 캐시 자동 정리.</p>
           </div>
         </div>
       </div>

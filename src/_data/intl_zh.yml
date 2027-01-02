@@ -75,7 +75,7 @@ home:
     desc: 安装在闲置 Mac（Intel / Apple Silicon）或 Windows PC（x64 / ARM64）上，即刻提供私有云存储服务。
     bullets:
     - 直观 6 标签页原生 GUI 控制台（亦支持无界面 CLI 守护进程）
-    - 6 位 PIN / 二维码快速配对、分文件夹读写 ACL 与实时踢出设备
+    - 6 位 PIN / 二维码配对、限时访问审批（1 小时–365 天到期自动吊销）与分文件夹读写 ACL
     - 提供 Free ($0)、Basic ($14.99/年)、Pro ($29.99/年) 与终身买断 ($79.99)
     btn_more: 了解服务器端
     btn_price: 服务器价格
@@ -191,8 +191,9 @@ feature:
     img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
     bullets:
     - mDNS 自动发现局域网服务器 + 5 分钟（300 秒）自动失效 PIN/二维码
+    - 审批时可设访问有效期（永久 / 1 小时–90 天 / 自定义 1–365 天），支持延期及到期 15 秒自动 REVOKED
     - 按设备 × 文件夹粒度配置读写、只读或禁止访问
-    - 一键 REVOKED 实时切断会话并清除客户端绑定记录
+    - 到期或丢失一键 REVOKED 实时切断会话并清除客户端绑定记录
   - kicker: 07 · 外接 SSD 保护与三重防丢
     short_label: 外接 SSD 保护
     title: 外接硬盘断连保护 & 30 天安全回收金库

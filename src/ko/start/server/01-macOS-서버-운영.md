@@ -186,8 +186,8 @@ GUI 컨트롤러와 백그라운드 콘솔 데몬을 분리 설계해, 대시보
 1. **`연결 기기 & 권한`** 탭에서 **`새 기기 연결 (QR/PIN)`**을 클릭합니다.
 2. 5분간 유효한 **QR 코드**와 **6자리 PIN**이 팝업으로 표시됩니다(만료 시 **`새 코드 재발급`**).
 3. Mac·Windows·iOS·Android 클라이언트에서 LAN 자동 탐색된 서버를 선택해 PIN을 입력하거나 QR을 스캔해 연결을 요청합니다.
-4. 사이드바 `연결 기기 & 권한` 탭에 주황색 숫자 배지가 뜨면 **`승인 대기 중인 페어링 요청`**에서 기기명과 플랫폼을 확인하고 **`승인`**(또는 **`거절`**)을 누릅니다.
-5. 승인된 기기 카드 아래의 폴더별 선택기에서 공유 폴더마다 **`접근 차단` / `읽기 전용` / `읽기/쓰기`**를 실시간으로 조정합니다.
+4. 사이드바 `연결 기기 & 권한` 탭에 주황색 숫자 배지가 뜨면 **`승인 대기 중인 페어링 요청`**에서 기기명과 플랫폼을 확인하고 **접속 허용 기간(`무기한`, `1시간`, `24시간`, `7일`, `30일`, `90일`, `직접 지정 1~365일`)**을 선택한 뒤 **`승인`**(또는 **`거절`**)을 누릅니다.
+5. 승인된 기기 카드에서 **`허용 기간`** 메뉴로 언제든 만료 기한을 연장하거나 무기한으로 전환할 수 있으며, 아래 폴더별 선택기에서 공유 폴더마다 **`접근 차단` / `읽기 전용` / `읽기/쓰기`**를 실시간으로 조정합니다. 만료 시각이 도래하면 서버가 15초 내 자동으로 `REVOKED` 회수 및 세션을 종료합니다.
 
 </div>
 </div>
@@ -234,7 +234,7 @@ GUI 컨트롤러와 백그라운드 콘솔 데몬을 분리 설계해, 대시보
 | :--- | :--- |
 | **1. 개요** | `실행` / `정지` / `재시작`, **가상 별칭 변경 (`SERVER_RENAMED` 실시간 전파)**, PID 배지, 업타임, 4개 KPI(공유 폴더, 등록 기기/활성 세션, 다운로드·업로드 속도, 절전 보호 상태), 아키텍처(`arm64`/`x86_64`), macOS 버전, LAN IP, 실행 바이너리 경로, IPC 소켓 경로, `Server ID` |
 | **2. 공유 폴더** | `공유 폴더 지정`, 상태 배지(`ONLINE` / `OFFLINE_VOLUME (보호 중)` / `INDEXING`), 항목 수·용량·백그라운드 해싱 진행률(%), Finder에서 열기, `별칭 변경`, `재인덱싱`, 공유 해제 |
-| **3. 연결 기기 & 권한** | `새 기기 연결 (QR/PIN)` 발급 시트, 승인 대기 요청 `승인`/`거절`, 기기별 연결 경로 배지(`LAN`/`P2P`/`Relay`/`오프라인`/`회수됨`), 공유 폴더별 `접근 차단`·`읽기 전용`·`읽기/쓰기` ACL 매트릭스, `접근 회수 (Revoke)` |
+| **3. 연결 기기 & 권한** | `새 기기 연결 (QR/PIN)` 발급 시트, 승인 대기 요청 **접속 허용 기간 선택(`무기한`·`1시간`~`90일`·`1~365일 직접 지정`)** 및 `승인`/`거절`, 기기별 남은 허용 기간 표시 및 `허용 기간` 변경 메뉴, 연결 경로 배지(`LAN`/`P2P`/`Relay`/`오프라인`/`회수됨`), 공유 폴더별 ACL 매트릭스, `접근 회수 (Revoke)` |
 | **4. 콘솔 모니터** | 데몬 연결 상태(`PID`), 로그 파일 경로, 색상 구분 실시간 로그(`[ERROR]`/`[WARN]`/`[AUTH]`, 최근 250줄), `로그 복사`, `로그 파일 보기`, 터미널 CLI 가이드 |
 | **5. 활동 로그** | 카테고리 필터(`전체`, `SYSTEM`, `AUTH`, `FILE`, `SYNC`, `CONFLICT`, `WARNING`) + 키워드 검색, 최근 200건 조회 (SQLite에 최대 5,000건 자동 순환 보관) |
 | **6. 설정** | 서버 이름, 수신 포트(`0` = `24860` 자동 우선 / `1024~65535`), 로그인 자동 시작(`SMAppService`), 절전 정책(`항상 깨어있기` / `파일 전송 중에만 유지` / `macOS 기본 절전`), 파일 삭제 정책(`macOS 시스템 휴지통` / `.jinydrive_trash`), 외부 망 업로드 대역폭 제한(`0~1000 Mbps`, 10 단위), 앱 버전 정보 복사 |
@@ -262,7 +262,9 @@ GUI 없이 터미널이나 SSH 세션에서 헤드리스 서버로 직접 운영
 | `jinydrive-serverd stop [--data-dir <경로>]` | 실행 중인 서버 정상 종료 (IPC `.shutdown`) |
 | `jinydrive-serverd pair [--data-dir <경로>]` | 5분 유효 1회용 6자리 PIN 및 `jinydrive://pair?v=1&data=...` URI 발급 |
 | `jinydrive-serverd pending [--data-dir <경로>]` | 승인 대기 중인 페어링 요청 목록(`requestId`, 기기명, 플랫폼) 조회 |
-| `jinydrive-serverd approve <request-id> [--readonly]` | 대기 중인 기기 승인 (기본 `읽기/쓰기`, `--readonly` 지정 시 `읽기 전용`) |
+| `jinydrive-serverd devices [--data-dir <경로>]` | 등록 기기 목록, 상태(`ACTIVE`/`REVOKED`) 및 남은 접속 허용 기간 조회 |
+| `jinydrive-serverd approve <request-id> [--readonly] [--expires-hours <N> \| --expires-days <N>]` | 대기 중인 기기 승인 (기본 `읽기/쓰기`·`무기한`, `--readonly` 읽기 전용, 시간/일 단위 만료 기한 지정) |
+| `jinydrive-serverd set-expiry <device-id> [--hours <N> \| --days <N> \| --unlimited]` | 활성 기기의 접속 허용 기간 연장·변경 또는 무기한 전환 |
 | `jinydrive-serverd share list` | 등록된 공유 폴더 목록, 상태 및 인덱싱 항목 수 조회 |
 | `jinydrive-serverd share add <폴더경로> [--alias <별칭>]` | 공유 폴더 추가 및 2단계 인덱싱 시작 |
 | `jinydrive-serverd share reindex <share-id>` | 지정한 공유 폴더 수동 재인덱싱 |
@@ -276,11 +278,13 @@ jinydrive-serverd run --name "맥1"
 # 2) 동일 Mac에서 별도 데이터 폴더·포트로 두 번째 격리 서버 인스턴스 운영
 jinydrive-serverd run --name "맥2" --port 24862 --data-dir ~/JinyServer2
 
-# 3) 공유 폴더 등록 및 기기 페어링 승인
+# 3) 공유 폴더 등록 및 기한부(7일) 기기 페어링 승인 · 기간 연장
 jinydrive-serverd share add /Volumes/WorkSSD/Projects --alias "Projects"
 jinydrive-serverd pair
 jinydrive-serverd pending
-jinydrive-serverd approve <request-id>
+jinydrive-serverd approve <request-id> --expires-days 7
+jinydrive-serverd devices
+jinydrive-serverd set-expiry <device-id> --days 30
 ```
 
 </div>

@@ -75,7 +75,7 @@ home:
     desc: Install on any spare Mac (Intel / Apple Silicon) or Windows PC (x64 / ARM64) to host your local and external storage.
     bullets:
     - Intuitive 6-tab native GUI console (plus optional headless CLI daemon)
-    - 6-digit PIN & QR pairing with per-folder Read/Write ACL and instant Revoke
+    - 6-digit PIN & QR pairing with timed access approval (1h–365d), per-folder ACL, and automatic/instant Revoke
     - Free ($0), Basic ($14.99/yr), Pro ($29.99/yr), or Lifetime ($79.99)
     btn_more: Explore Server
     btn_price: Server Pricing
@@ -191,8 +191,9 @@ feature:
     img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
     bullets:
     - Automatic mDNS local discovery + 5-minute (300s) expiring PIN/QR code
+    - Timed access approval (unlimited, 1h–90d, or custom 1–365d) with live extension & 15s auto-revoke
     - Granular Read/Write, Read-Only, or Blocked permissions per device & folder
-    - Instant REVOKED cutoff disconnects lost devices and clears their server entry
+    - Instant REVOKED cutoff disconnects expired or lost devices and clears their server entry
   - kicker: 07 · LOSSLESS STORAGE GUARD
     short_label: SSD Protection
     title: External SSD Hot-Unplug Guard & 30-Day Safe Trash

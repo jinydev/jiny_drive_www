@@ -3,9 +3,9 @@ layout: docs
 title: "2.4 연결 기기 권한(ACL) & 즉시 회수"
 ---
 
-# 2.4 페어링 보안 · 연결 기기 권한(ACL) & 즉시 회수
+# 2.4 페어링 보안 · 접속 허용 기간 · 권한(ACL) & 즉시 회수
 
-JinyDrive 서버는 외부 계정이나 중앙 인증 서버 없이 **1회용 6자리 PIN/QR 페어링 + 관리자 수동 승인 + Ed25519 공개키 서명**으로 기기를 신뢰하고, 공유 폴더 단위 세분화 권한(ACL)과 즉시 회수(`REVOKED`)를 제공합니다.
+JinyDrive 서버는 외부 계정이나 중앙 인증 서버 없이 **1회용 6자리 PIN/QR 페어링 + 관리자 수동 승인(접속 허용 기간 지정) + Ed25519 공개키 서명**으로 기기를 신뢰하고, 공유 폴더 단위 세분화 권한(ACL), 만료 자동 회수 및 즉시 회수(`REVOKED`)를 제공합니다.
 
 <section class="jd-doc-section" markdown="1">
 
@@ -22,7 +22,7 @@ JinyDrive 서버는 외부 계정이나 중앙 인증 서버 없이 **1회용 6�
 1. **5분 유효 1회용 티켓 발급 (`+ 새 기기 연결 (QR/PIN)` / `jinydrive-serverd pair`):** 암호학적 난수로 생성된 **6자리 PIN**과 **256비트 토큰**이 포함된 `jinydrive://pair?v=1&data=...` QR 코드를 발급합니다. 첫 유효 연결 요청 접수 시 즉시 소모됩니다.
 2. **브루트포스 차단 & 소유 증명(PoP) · 리플레이 격리:** PIN과 토큰은 **상수 시간(Constant-Time) 비교**로 검증되며 **5회 오입력** 시 티켓이 즉시 폐기(`RATE_LIMITED`)됩니다. 활성 티켓이 없을 때는 리플레이 메모리를 할당하지 않으며 `PairRequest`·`CheckPairStatus`·인증 RPC 리플레이 맵을 완전히 분리해 DoS를 차단합니다.
 3. **승인 대기 큐 & `CheckPairStatus` 소유 증명(PoP):** 대기 요청은 최대 16건 보관되며, `PairRequest`와 `CheckPairStatus` 모두 Ed25519 소유 증명 서명과 타임스탬프(±60초)·리플레이 검증을 통과해야 응답합니다.
-4. **관리자 명시적 승인 (`승인` / `연결 승인`):** **`연결 기기 & 권한`** 탭(주황 배지/알림 배너) 또는 CLI(`jinydrive-serverd approve <request-id> [--readonly]`)에서 관리자가 승인해야 접근 권한이 부여됩니다.
+4. **관리자 명시적 승인 및 접속 허용 기간 지정 (`승인` / `연결 승인`):** **`연결 기기 & 권한`** 탭(주황 배지/알림 배너) 또는 CLI(`jinydrive-serverd approve <request-id> [--readonly] [--expires-hours <N> | --expires-days <N>]`)에서 관리자가 **접속 허용 기간(`무기한`, `1시간`, `24시간`, `7일`, `30일`, `90일`, `1~365일 직접 지정`)**을 선택해 승인해야 접근 권한이 부여됩니다.
 
 </div>
 
@@ -30,7 +30,44 @@ JinyDrive 서버는 외부 계정이나 중앙 인증 서버 없이 **1회용 6�
 
 <section class="jd-doc-section" markdown="1">
 
-## 2. 기기 × 공유 폴더 세분화 ACL 매트릭스
+## 2. 클라이언트 접속 허용 기간 설정 & 자동 만료 회수
+
+<figure class="jd-doc-section-media">
+<img src="{{ '/assets/img/visuals/2d/2d_timed_offline.jpg' | relative_url }}" alt="기기 연결 승인 시 접속 허용 기간 설정 및 만료 시 자동 회수" loading="lazy">
+</figure>
+
+<div class="jd-doc-section-intro" markdown="1">
+
+외부 협력사, 단기 프로젝트 팀원, 임시 출장용 노트북처럼 **특정 기간 동안만 서버 접근을 허용**해야 할 때, 관리자가 만료 일정을 일일이 기억해 수동으로 회수할 필요 없이 **서버가 자동으로 접근을 차단하고 세션을 절단**합니다.
+
+| 항목 | 지원 사양 (macOS 서버 · Windows 서버 100% 동일) |
+| :--- | :--- |
+| **승인 시 선택 프리셋** | `무기한 (제한 없음)` · `1시간` · `24시간 (1일)` · `7일` · `30일` · `90일` · `직접 지정 (1~365일)` |
+| **승인 후 실시간 변경** | 활성 기기 카드의 **`허용 기간`** 버튼(macOS 메뉴 / Windows 다이얼로그) 또는 CLI `set-expiry`로 언제든 기간 연장·단축·무기한 전환 |
+| **이중 Fail-Closed 차단** | ① 모든 인증 RPC·`TouchDevice`·`WatchChanges` 푸시에서 만료 시각 즉시 검사 → ② **15초 주기 백그라운드 만료 스위퍼**가 만료 기기를 원자적으로 `REVOKED` 전환 |
+| **만료 시 자동 연쇄 정리** | 대상 기기에 최우선 `REVOKED` 푸시 전송(150ms 플러시 유예) → 소켓 강제 절단 → 진행 중 업로드 세션/임시 `.part` 제거 → 클라이언트 캐시·탐색기 도메인 자동 제거 |
+| **경합 안전성 (Race-Free)** | 관리자가 만료 직전 기간을 연장한 경우, 조건부 원자 SQL(`WHERE access_expires_at_ms <= now`)로 연장된 기기가 오회수되는 현상을 원천 방지 |
+
+```bash
+# macOS / Windows 서버 CLI — 기한부 승인 및 사후 연장/무기한 전환
+jinydrive-serverd approve <request-id> --expires-days 7
+jinydrive-serverd approve <request-id> --readonly --expires-hours 24
+
+# 등록 기기 목록 및 남은 허용 기간 조회
+jinydrive-serverd devices
+
+# 활성 기기의 접속 허용 기간 연장 또는 무기한 전환
+jinydrive-serverd set-expiry <device-id> --days 30
+jinydrive-serverd set-expiry <device-id> --unlimited
+```
+
+</div>
+
+</section>
+
+<section class="jd-doc-section" markdown="1">
+
+## 3. 기기 × 공유 폴더 세분화 ACL 매트릭스
 
 <figure class="jd-doc-section-media">
 <img src="{{ '/assets/img/visuals/2d/2d_acl_matrix.jpg' | relative_url }}" alt="공유 폴더별 읽기/쓰기, 읽기 전용, 접근 차단 ACL 권한 매트릭스" loading="lazy">
@@ -80,7 +117,7 @@ jinydrive-serverd.exe acl <device-id> <share-id> NONE
 
 <section class="jd-doc-section" markdown="1">
 
-## 3. 즉시 회수 (`REVOKED`) & 목록 삭제
+## 4. 즉시 회수 (`REVOKED`) & 목록 삭제
 
 <figure class="jd-doc-section-media">
 <img src="{{ '/assets/img/visuals/2d/2d_revoked_remote_wipe.jpg' | relative_url }}" alt="원격 REVOKED 접근 회수와 클라이언트 자동 정리" loading="lazy">
@@ -100,7 +137,7 @@ jinydrive-serverd.exe acl <device-id> <share-id> NONE
 
 <section class="jd-doc-section" markdown="1">
 
-## 4. 클라이언트 주도 연결 해제 (`UnpairDevice` 자동 정리)
+## 5. 클라이언트 주도 연결 해제 (`UnpairDevice` 자동 정리)
 
 <figure class="jd-doc-section-media">
 <img src="{{ '/assets/img/visuals/2d/2d_unpair_local_keep.jpg' | relative_url }}" alt="클라이언트 주도 UnpairDevice 연결 해제와 로컬 작업 파일 보존" loading="lazy">

@@ -75,7 +75,7 @@ home:
     desc: Mac（Intel / Apple Silicon）やWindows PC（x64 / ARM64）にインストールするだけでプライベートクラウドを構築。
     bullets:
     - 直感的な6タブネイティブGUI（ヘッドレスCLIデーモンも併用可）
-    - 6桁PIN・QRペアリング、フォルダ別ACL権限、紛失端末の即時剥奪
+    - 6桁PIN・QRペアリング、期限付き接続承認（1時間〜365日・自動失効）、フォルダ別ACL権限
     - Free ($0) · Basic ($14.99/年) · Pro ($29.99/年) · 買い切り ($79.99)
     btn_more: サーバー詳細
     btn_price: サーバー料金
@@ -191,8 +191,9 @@ feature:
     img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
     bullets:
     - mDNS自動検出＋5分間（300秒）有効なワンタイムPIN・QRペアリング
+    - 承認時の接続許可期間（無期限・1時間〜90日・1〜365日指定）と延長・満了時15秒自動REVOKED
     - 端末×フォルダごとに読み書き／読み取り専用／拒否を細かく設定
-    - 紛失時は1クリックでREVOKED遮断し、クライアント登録も自動削除
+    - 紛失・期限切れ時はREVOKED遮断し、クライアント登録も自動削除
   - kicker: 07 · 外付けSSD保護 & 無損失ガード
     short_label: 外付けSSD保護
     title: 外付けSSD抜去ガード & 30日間安全ゴミ箱

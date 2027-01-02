@@ -1765,8 +1765,8 @@
         <ol>
           <li><strong><code class="language-plaintext highlighter-rouge">연결 기기 &amp; 권한</code></strong> 탭에서 <strong><code class="language-plaintext highlighter-rouge">+ 새 기기 연결 (QR/PIN)</code></strong>을 클릭합니다(서버 실행 중에만 발급).</li>
           <li>5분간 유효한 <strong>1회용 6자리 PIN</strong>과 <strong>QR 코드(<code class="language-plaintext highlighter-rouge">jinydrive://pair?v=1&amp;data=...</code>)</strong>가 표시됩니다(<strong><code class="language-plaintext highlighter-rouge">새 코드 재발급</code></strong>, <strong><code class="language-plaintext highlighter-rouge">QR 데이터 복사</code></strong> 지원).</li>
-          <li>클라이언트에서 연결을 요청하면 상단 배너 알림 및 <strong><code class="language-plaintext highlighter-rouge">승인 대기 중인 페어링 요청</code></strong> 목록에 도착합니다. 기기명과 플랫폼을 확인한 뒤 <strong><code class="language-plaintext highlighter-rouge">연결 승인</code></strong>(또는 <strong><code class="language-plaintext highlighter-rouge">거절</code></strong>)을 클릭합니다.</li>
-          <li>승인된 기기 카드에서 공유 폴더별 드롭다운으로 <strong><code class="language-plaintext highlighter-rouge">접근 차단</code> / <code class="language-plaintext highlighter-rouge">읽기 전용</code> / <code class="language-plaintext highlighter-rouge">읽기/쓰기</code></strong> 권한을 실시간 변경하고, 분실·차단 시 <strong><code class="language-plaintext highlighter-rouge">접근 회수 (Revoke)</code></strong> 및 <strong><code class="language-plaintext highlighter-rouge">목록에서 삭제</code></strong>를 수행합니다.</li>
+          <li>클라이언트에서 연결을 요청하면 상단 배너 알림 및 <strong><code class="language-plaintext highlighter-rouge">승인 대기 중인 페어링 요청</code></strong> 목록에 도착합니다. 기기명과 플랫폼을 확인하고 드롭다운에서 <strong>접속 허용 기간(<code class="language-plaintext highlighter-rouge">무기한</code>, <code class="language-plaintext highlighter-rouge">1시간</code>, <code class="language-plaintext highlighter-rouge">24시간</code>, <code class="language-plaintext highlighter-rouge">7일</code>, <code class="language-plaintext highlighter-rouge">30일</code>, <code class="language-plaintext highlighter-rouge">90일</code>, <code class="language-plaintext highlighter-rouge">직접 지정 1~365일</code>)</strong>을 선택한 뒤 <strong><code class="language-plaintext highlighter-rouge">연결 승인</code></strong>(또는 <strong><code class="language-plaintext highlighter-rouge">거절</code></strong>)을 클릭합니다.</li>
+          <li>승인된 기기 카드에서 <strong><code class="language-plaintext highlighter-rouge">허용 기간</code></strong> 버튼으로 만료 일정을 실시간 변경(연장/무기한)하거나, 공유 폴더별 드롭다운으로 <strong><code class="language-plaintext highlighter-rouge">접근 차단</code> / <code class="language-plaintext highlighter-rouge">읽기 전용</code> / <code class="language-plaintext highlighter-rouge">읽기/쓰기</code></strong> 권한을 조정합니다. 만료 기한이 지나면 서버가 15초 내 자동으로 <code class="language-plaintext highlighter-rouge">REVOKED</code> 회수하며, 분실·차단 시 수동 <strong><code class="language-plaintext highlighter-rouge">접근 회수 (Revoke)</code></strong> 및 <strong><code class="language-plaintext highlighter-rouge">목록에서 삭제</code></strong>도 즉시 수행할 수 있습니다.</li>
         </ol>
 
       </div>
@@ -1806,7 +1806,7 @@
         </tr>
         <tr>
           <td style="text-align: left"><strong>3. 연결 기기 &amp; 권한</strong></td>
-          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">방화벽 허용</code>, <code class="language-plaintext highlighter-rouge">+ 새 기기 연결 (QR/PIN)</code> 티켓 패널(<code class="language-plaintext highlighter-rouge">새 코드 재발급</code> / <code class="language-plaintext highlighter-rouge">QR 데이터 복사</code>), 승인 대기 요청 <code class="language-plaintext highlighter-rouge">연결 승인</code>/<code class="language-plaintext highlighter-rouge">거절</code>, 등록 기기별 폴더 ACL 드롭다운(<code class="language-plaintext highlighter-rouge">접근 차단</code>/<code class="language-plaintext highlighter-rouge">읽기 전용</code>/<code class="language-plaintext highlighter-rouge">읽기/쓰기</code>), <code class="language-plaintext highlighter-rouge">접근 회수 (Revoke)</code>, <code class="language-plaintext highlighter-rouge">목록에서 삭제</code></td>
+          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">방화벽 허용</code>, <code class="language-plaintext highlighter-rouge">+ 새 기기 연결 (QR/PIN)</code> 티켓 패널(<code class="language-plaintext highlighter-rouge">새 코드 재발급</code> / <code class="language-plaintext highlighter-rouge">QR 데이터 복사</code>), 승인 대기 요청 <strong>접속 허용 기간 선택(<code class="language-plaintext highlighter-rouge">무기한</code>·<code class="language-plaintext highlighter-rouge">1시간</code>~<code class="language-plaintext highlighter-rouge">90일</code>·<code class="language-plaintext highlighter-rouge">1~365일 직접 지정</code>)</strong> 및 <code class="language-plaintext highlighter-rouge">연결 승인</code>/<code class="language-plaintext highlighter-rouge">거절</code>, 등록 기기별 남은 허용 기간 표시·<code class="language-plaintext highlighter-rouge">허용 기간</code> 변경 대화상자, 폴더 ACL 드롭다운, <code class="language-plaintext highlighter-rouge">접근 회수 (Revoke)</code>, <code class="language-plaintext highlighter-rouge">목록에서 삭제</code></td>
         </tr>
         <tr>
           <td style="text-align: left"><strong>4. 콘솔 모니터</strong></td>
@@ -1870,8 +1870,16 @@
           <td style="text-align: left">승인 대기 중인 페어링 요청 목록 조회</td>
         </tr>
         <tr>
-          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-serverd.exe approve &lt;request-id&gt; [--readonly]</code></td>
-          <td style="text-align: left">페어링 요청 승인 (기본 <code class="language-plaintext highlighter-rouge">READ_WRITE</code>, <code class="language-plaintext highlighter-rouge">--readonly</code> 시 <code class="language-plaintext highlighter-rouge">READ</code>)</td>
+          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-serverd.exe devices</code></td>
+          <td style="text-align: left">등록 기기 목록, 상태(<code class="language-plaintext highlighter-rouge">ACTIVE</code>/<code class="language-plaintext highlighter-rouge">REVOKED</code>) 및 남은 접속 허용 기간 조회</td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-serverd.exe approve &lt;request-id&gt; [--readonly] [--expires-hours &lt;N&gt; \| --expires-days &lt;N&gt;]</code></td>
+          <td style="text-align: left">페어링 요청 승인 (기본 <code class="language-plaintext highlighter-rouge">READ_WRITE</code>·<code class="language-plaintext highlighter-rouge">무기한</code>, <code class="language-plaintext highlighter-rouge">--readonly</code> 시 <code class="language-plaintext highlighter-rouge">READ</code>, 시간/일 단위 허용 기한 지정)</td>
+        </tr>
+        <tr>
+          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-serverd.exe set-expiry &lt;device-id&gt; [--hours &lt;N&gt; \| --days &lt;N&gt; \| --unlimited]</code></td>
+          <td style="text-align: left">활성 기기의 접속 허용 기간 연장·변경 또는 무기한 전환</td>
         </tr>
         <tr>
           <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-serverd.exe reject &lt;request-id&gt;</code></td>
@@ -1919,9 +1927,11 @@
 </span><span class="n">jinydrive-serverd.exe</span><span class="w"> </span><span class="nx">share</span><span class="w"> </span><span class="nx">add</span><span class="w"> </span><span class="nx">D:\Projects</span><span class="w"> </span><span class="nt">--alias</span><span class="w"> </span><span class="s2">"Projects"</span><span class="w">
 </span><span class="n">jinydrive-serverd.exe</span><span class="w"> </span><span class="nx">pair</span><span class="w">
 
-</span><span class="c"># 3) 대기 요청 승인 및 폴더별 읽기 전용 ACL 적용</span><span class="w">
+</span><span class="c"># 3) 대기 요청 기한부(7일) 승인, 기간 연장 및 폴더별 읽기 전용 ACL 적용</span><span class="w">
 </span><span class="n">jinydrive-serverd.exe</span><span class="w"> </span><span class="nx">pending</span><span class="w">
-</span><span class="n">jinydrive-serverd.exe</span><span class="w"> </span><span class="nx">approve</span><span class="w"> </span><span class="err">&lt;</span><span class="nx">request-id</span><span class="err">&gt;</span><span class="w">
+</span><span class="n">jinydrive-serverd.exe</span><span class="w"> </span><span class="nx">approve</span><span class="w"> </span><span class="err">&lt;</span><span class="nx">request-id</span><span class="err">&gt;</span><span class="w"> </span><span class="nt">--expires-days</span><span class="w"> </span><span class="nx">7</span><span class="w">
+</span><span class="n">jinydrive-serverd.exe</span><span class="w"> </span><span class="nx">devices</span><span class="w">
+</span><span class="n">jinydrive-serverd.exe</span><span class="w"> </span><span class="nx">set-expiry</span><span class="w"> </span><span class="err">&lt;</span><span class="nx">device-id</span><span class="err">&gt;</span><span class="w"> </span><span class="nt">--days</span><span class="w"> </span><span class="nx">30</span><span class="w">
 </span><span class="n">jinydrive-serverd.exe</span><span class="w"> </span><span class="nx">acl</span><span class="w"> </span><span class="err">&lt;</span><span class="nx">device-id</span><span class="err">&gt;</span><span class="w"> </span><span class="err">&lt;</span><span class="nx">share-id</span><span class="err">&gt;</span><span class="w"> </span><span class="nx">READ</span><span class="w">
 </span></code></pre></div>    </div>
 
