@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T14:30:00+09:00",
+  "updatedAt": "2027-01-02T15:40:00+09:00",
   "products": {
     "server": {
       "macos": {
@@ -34,10 +34,10 @@
           "build": 1,
           "releasedAt": "2027-01-02",
           "minOS": "10.0.19041",
-          "downloadX64": "https://drive.jiny.app/download.html#server-windows",
-          "downloadArm64": "https://drive.jiny.app/download.html#server-windows",
-          "downloadPage": "https://drive.jiny.app/download.html",
-          "downloadPageKo": "https://drive.jiny.app/ko/download.html",
+          "downloadX64": "https://drive.jiny.app/downloads/windows/JinyDriveServer_1.0.0_x64_Portable.zip",
+          "downloadArm64": "https://drive.jiny.app/downloads/windows/JinyDriveServer_1.0.0_ARM64_Portable.zip",
+          "downloadPage": "https://drive.jiny.app/download.html#windows",
+          "downloadPageKo": "https://drive.jiny.app/ko/download.html#windows",
           "changelogUrl": "https://drive.jiny.app/changelog.html",
           "changelogUrlKo": "https://drive.jiny.app/ko/changelog.html",
           "notes": {"ko":"Windows WinUI 3 GUI + 데몬 · 원클릭 방화벽 · 접속 만료 제어 · Free/Basic/Pro/평생 라이선스","en":"Windows WinUI 3 GUI + daemon, one-click firewall, client access expiry control, and Free/Basic/Pro/Lifetime licensing","ja":"Windows WinUI 3 GUI + デーモン・ワンクリックファイアウォール・接続期限管理・Free/Basic/Pro/買い切りライセンス","zh-Hans":"Windows WinUI 3 GUI + 后台服务 · 一键防火墙 · 访问期限管理 · Free/Basic/Pro/终身授权","de":"Windows WinUI 3 GUI + Daemon, Ein-Klick-Firewall, Zugriffsablauf-Steuerung & Free/Basic/Pro/Lifetime","fr":"Windows WinUI 3 GUI + démon, pare-feu en un clic, expiration d'accès et licences Free/Basic/Pro/À vie","es":"Windows WinUI 3 GUI + servicio, firewall en un clic, expiración de acceso y licencias Free/Basic/Pro/Vitalicia"}
@@ -86,10 +86,10 @@
           "build": 1,
           "releasedAt": "2027-01-02",
           "minOS": "10.0.19041",
-          "downloadX64": "https://drive.jiny.app/download.html#client-windows",
-          "downloadArm64": "https://drive.jiny.app/download.html#client-windows",
-          "downloadPage": "https://drive.jiny.app/download.html",
-          "downloadPageKo": "https://drive.jiny.app/ko/download.html",
+          "downloadX64": "https://drive.jiny.app/downloads/windows/JinyDrive_1.0.0_x64_Portable.zip",
+          "downloadArm64": "https://drive.jiny.app/downloads/windows/JinyDrive_1.0.0_ARM64_Portable.zip",
+          "downloadPage": "https://drive.jiny.app/download.html#windows",
+          "downloadPageKo": "https://drive.jiny.app/ko/download.html#windows",
           "changelogUrl": "https://drive.jiny.app/changelog.html",
           "changelogUrlKo": "https://drive.jiny.app/ko/changelog.html",
           "notes": {"ko":"Windows 탐색기 Cloud Files 마운트 · %USERPROFILE%\\JinyDrive 로컬 보존 · 멀티 서버 동기화 · Multi-Server 지원","en":"Windows Explorer Cloud Files mount, local preservation, multi-server sync, and Free (1 server) / Multi-Server plans","ja":"Windowsエクスプローラー Cloud Files統合・ローカル保護・マルチサーバー同期・Multi-Server対応","zh-Hans":"Windows 资源管理器 Cloud Files 挂载 · 本地保留 · 多服务器同步 · Multi-Server 支持","de":"Windows Explorer Cloud-Files-Einbindung, lokale Aufbewahrung & Multi-Server-Synchronisierung","fr":"Montage Windows Explorer Cloud Files, préservation locale et synchronisation multi-serveurs","es":"Montaje de Windows Explorer Cloud Files, preservación local y sincronización multiservidor"}

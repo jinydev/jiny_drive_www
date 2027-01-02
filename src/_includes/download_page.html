@@ -65,8 +65,8 @@
       <span class="badge rounded-pill px-3 py-2" style="background: rgba(56, 189, 248, 0.16); color: #e0f2fe; border: 1px solid rgba(56, 189, 248, 0.38);">🏢 기업 · 파워유저: 다중 서버(2대+) 연결 &amp; Pro/평생 유료 확장</span>
     </div>
     <div class="d-flex flex-wrap justify-content-center gap-2">
+      <a href="#windows" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold">🪟 Windows 직접 다운로드</a>
       <a href="#macos" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold">🍎 macOS 직접 다운로드</a>
-      <a href="#windows" class="btn btn-outline-light btn-sm rounded-pill px-3">🪟 Windows</a>
       <a href="#mobile" class="btn btn-outline-light btn-sm rounded-pill px-3">📱 iOS · iPadOS · Android</a>
       <a href="#cli" class="btn btn-outline-light btn-sm rounded-pill px-3">⌨️ 콘솔 데몬 CLI</a>
     </div>
@@ -78,6 +78,10 @@
   <div class="mb-4">
     <span class="jdd-badge" style="background: #e0f2fe; color: #0369a1;">WINDOWS 10 (19041+) · WINDOWS 11 · x64 &amp; ARM64</span>
     <h2 class="fw-bold text-dark">Windows용 JinyDrive (Store MSIX · 독립 설치판)</h2>
+  </div>
+
+  <div class="mb-4">
+    {% include windows_standalone_downloads.html %}
   </div>
 
   <div class="row g-4">
@@ -106,9 +110,12 @@
           <span class="jdd-badge align-self-start" style="background: #fef3c7; color: #b45309;">독립 설치판 · 폐쇄망/CLI 포함</span>
           <h3 class="h5 fw-bold text-dark">JinyDrive Server Standalone</h3>
           <p class="small text-secondary flex-grow-1">
-            Inno Setup 설치 마법사(<code>Setup_1.0.0_x64.exe</code> / <code>ARM64.exe</code>)와 무설치 <code>Portable.zip</code>. 단일 파일 <strong><code>jinydrive-serverd.exe</code></strong> 동봉.
+            무설치 자급형 <code>Portable.zip</code>(<code>x64</code> / <code>ARM64</code>) — WinUI 3 앱과 단일 폴더 내 <strong><code>jinydrive-serverd.exe</code></strong> 동봉. 오프라인 P-256 키·Polar·JinyActivate 지원.
           </p>
-          <a href="{{ '/ko/pricing.html#direct-purchase' | relative_url }}" class="btn btn-dark rounded-pill fw-semibold">독립 설치판 &amp; 라이선스 안내 →</a>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{{ site.data.stores.standalone.server.win_x64_url | relative_url }}" download="{{ site.data.stores.standalone.server.win_x64_filename }}" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold">⬇️ x64 ({{ site.data.stores.standalone.server.win_x64_size }})</a>
+            <a href="{{ site.data.stores.standalone.server.win_arm64_url | relative_url }}" download="{{ site.data.stores.standalone.server.win_arm64_filename }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">⬇️ ARM64 ({{ site.data.stores.standalone.server.win_arm64_size }})</a>
+          </div>
         </div>
       </div>
     </div>
@@ -122,9 +129,13 @@
           <span class="jdd-badge align-self-start" style="background: #dcfce7; color: #15803d;">1대 서버 영구 무료 · MSIX &amp; 독립형 EXE 모두 지원</span>
           <h3 class="h5 fw-bold text-dark">JinyDrive Client (Windows)</h3>
           <p class="small text-secondary flex-grow-1">
-            <strong>Store MSIX와 독립 설치판(<code>Setup.exe</code>) 모두</strong> 탐색기 좌측 OneDrive 바로 아래 통합 <code>JinyDrive &gt; 서버 &gt; 공유</code> 마운트, Cloud Files(<code>cldapi.dll</code>), 우클릭 오프라인 핀(1~365일), 안전 연결 해제 보존(<code>%USERPROFILE%\JinyDrive</code>)을 100% 지원합니다.
+            <strong>Store MSIX와 독립 설치판(<code>Portable.zip</code>) 모두</strong> 탐색기 좌측 OneDrive 바로 아래 통합 <code>JinyDrive &gt; 서버 &gt; 공유</code> 마운트, Cloud Files(<code>cldapi.dll</code>), 우클릭 오프라인 핀(1~365일), 안전 연결 해제 보존(<code>%USERPROFILE%\JinyDrive</code>)을 100% 지원합니다.
           </p>
-          <a href="{{ '/ko/start/client/02-Windows-탐색기-마운트.html' | relative_url }}" class="btn btn-outline-primary rounded-pill fw-semibold">Windows 탐색기 마운트 가이드 →</a>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{{ site.data.stores.standalone.client.win_x64_url | relative_url }}" download="{{ site.data.stores.standalone.client.win_x64_filename }}" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">⬇️ x64 ({{ site.data.stores.standalone.client.win_x64_size }})</a>
+            <a href="{{ site.data.stores.standalone.client.win_arm64_url | relative_url }}" download="{{ site.data.stores.standalone.client.win_arm64_filename }}" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">⬇️ ARM64 ({{ site.data.stores.standalone.client.win_arm64_size }})</a>
+            <a href="{{ '/ko/start/client/02-Windows-탐색기-마운트.html' | relative_url }}" class="btn btn-link btn-sm text-decoration-none fw-semibold px-2">마운트 가이드 →</a>
+          </div>
         </div>
       </div>
     </div>

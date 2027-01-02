@@ -3,7 +3,7 @@
 # All JinyDrive Server & Client apps automatically compare semantic version + build number
 # and display an in-app sidebar upgrade banner when a newer release is published.
 schema_version: 1
-updated_at: "2027-01-02T14:30:00+09:00"
+updated_at: "2027-01-02T15:40:00+09:00"
 site_base_url: "https://drive.jiny.app"
 
 products:
@@ -45,10 +45,10 @@ products:
         build: 1
         released_at: "2027-01-02"
         min_os: "10.0.19041"
-        download_x64: "https://drive.jiny.app/download.html#server-windows"
-        download_arm64: "https://drive.jiny.app/download.html#server-windows"
-        download_page: "https://drive.jiny.app/download.html"
-        download_page_ko: "https://drive.jiny.app/ko/download.html"
+        download_x64: "https://drive.jiny.app/downloads/windows/JinyDriveServer_1.0.0_x64_Portable.zip"
+        download_arm64: "https://drive.jiny.app/downloads/windows/JinyDriveServer_1.0.0_ARM64_Portable.zip"
+        download_page: "https://drive.jiny.app/download.html#windows"
+        download_page_ko: "https://drive.jiny.app/ko/download.html#windows"
         changelog_url: "https://drive.jiny.app/changelog.html"
         changelog_url_ko: "https://drive.jiny.app/ko/changelog.html"
         notes:
@@ -109,10 +109,10 @@ products:
         build: 1
         released_at: "2027-01-02"
         min_os: "10.0.19041"
-        download_x64: "https://drive.jiny.app/download.html#client-windows"
-        download_arm64: "https://drive.jiny.app/download.html#client-windows"
-        download_page: "https://drive.jiny.app/download.html"
-        download_page_ko: "https://drive.jiny.app/ko/download.html"
+        download_x64: "https://drive.jiny.app/downloads/windows/JinyDrive_1.0.0_x64_Portable.zip"
+        download_arm64: "https://drive.jiny.app/downloads/windows/JinyDrive_1.0.0_ARM64_Portable.zip"
+        download_page: "https://drive.jiny.app/download.html#windows"
+        download_page_ko: "https://drive.jiny.app/ko/download.html#windows"
         changelog_url: "https://drive.jiny.app/changelog.html"
         changelog_url_ko: "https://drive.jiny.app/ko/changelog.html"
         notes:

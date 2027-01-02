@@ -549,13 +549,16 @@
   <section id="macos" class="jdi-section jdi-section-alt" style="scroll-margin-top: 80px;">
     <div class="container">
       {% include macos_standalone_downloads.html %}
+      <div id="windows" class="mt-4" style="scroll-margin-top: 80px;">
+        {% include windows_standalone_downloads.html %}
+      </div>
     </div>
   </section>
   <section class="jdi-section">
     <div class="container">
       <div class="row g-4">
         {% for item in dl.platforms %}
-        <div class="col-md-6" id="{% if item.id == 'macos' %}macos-overview{% else %}{{ item.id }}{% endif %}">
+        <div class="col-md-6" id="{% if item.id == 'macos' %}macos-overview{% elsif item.id == 'windows' %}windows-overview{% else %}{{ item.id }}{% endif %}">
           <div class="jdi-card d-flex flex-column justify-content-between">
             <div>
               <span class="jdi-badge-blue mb-2">{{ item.tag }}</span>
@@ -568,6 +571,8 @@
             <div class="mt-4 d-flex flex-wrap gap-2">
               {% if item.id == "macos" %}
               <a href="#macos-standalone" class="jdi-btn-primary">⬇️ macOS DMG (Apple Silicon / Intel)</a>
+              {% elsif item.id == "windows" %}
+              <a href="#windows-standalone" class="jdi-btn-primary">⬇️ Windows Portable ZIP (x64 / ARM64)</a>
               {% endif %}
               <a href="{{ lp | append: '/start/' | relative_url }}" class="jdi-btn-dark">{{ item.btn_guide }} →</a>
               <a href="{{ lp | append: '/pricing.html' | relative_url }}" class="jdi-btn-soft">{{ item.btn_license }}</a>
