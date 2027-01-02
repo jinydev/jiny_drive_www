@@ -879,8 +879,8 @@
       <span class="badge rounded-pill px-3 py-2" style="background: rgba(56, 189, 248, 0.16); color: #e0f2fe; border: 1px solid rgba(56, 189, 248, 0.38);">🏢 기업 · 파워유저: 다중 서버(2대+) 연결 &amp; Pro/평생 유료 확장</span>
     </div>
     <div class="d-flex flex-wrap justify-content-center gap-2">
-      <a href="#windows" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold">🪟 Windows</a>
-      <a href="#macos" class="btn btn-outline-light btn-sm rounded-pill px-3">🍎 macOS</a>
+      <a href="#macos" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold">🍎 macOS 직접 다운로드</a>
+      <a href="#windows" class="btn btn-outline-light btn-sm rounded-pill px-3">🪟 Windows</a>
       <a href="#mobile" class="btn btn-outline-light btn-sm rounded-pill px-3">📱 iOS · iPadOS · Android</a>
       <a href="#cli" class="btn btn-outline-light btn-sm rounded-pill px-3">⌨️ 콘솔 데몬 CLI</a>
     </div>
@@ -949,8 +949,167 @@
 <section id="macos" class="py-5" style="background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; scroll-margin-top: 80px;">
   <div class="container">
     <div class="mb-4">
-      <span class="jdd-badge" style="background: #f1f5f9; color: #0f172a;">macOS 14.0+ SONOMA · APP STORE &amp; 공증 DIRECT DMG · UNIVERSAL BINARY</span>
-      <h2 class="fw-bold text-dark">macOS용 JinyDrive (Apple Silicon + Intel Universal)</h2>
+      <span class="jdd-badge" style="background: #f1f5f9; color: #0f172a;">macOS 14.0+ SONOMA · APPLE SILICON (arm64) &amp; INTEL (x86_64) STANDALONE DMG</span>
+      <h2 class="fw-bold text-dark">macOS용 JinyDrive (Apple Silicon / Intel 독립 설치판)</h2>
+    </div>
+
+    <div class="mb-4">
+      <style>
+.jd-mac-dl-box {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: 0 12px 32px -20px rgba(15, 23, 42, 0.18);
+}
+.jd-mac-group {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.2rem 1.25rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.jd-mac-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.jd-mac-dl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a !important;
+  text-decoration: none !important;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.jd-mac-dl-btn:hover {
+  transform: translateY(-2px);
+  background: #eff6ff;
+  border-color: #2563eb;
+  box-shadow: 0 8px 18px -12px rgba(37, 99, 235, 0.45);
+  color: #0f172a !important;
+}
+.jd-mac-dl-file {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  color: #64748b;
+  word-break: break-all;
+}
+</style>
+
+<div id="macos-standalone" class="jd-mac-dl-box" style="scroll-margin-top: 90px;">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div>
+      <span class="badge rounded-pill mb-2" style="background: #eef2ff; color: #3730a3; font-size: 0.72rem; letter-spacing: 0.03em;">
+        MACOS 14+ DIRECT STANDALONE DMG · APPLE SILICON &amp; INTEL · DEVELOPER ID 서명
+      </span>
+      <h3 class="h4 fw-bold text-dark mb-1">macOS 독립 설치판 직접 다운로드 (서버 · 클라이언트)</h3>
+      <p class="small text-secondary mb-0" style="max-width: 760px;">사용 중인 Mac 칩셋(Apple Silicon M1~M4 또는 Intel x86_64)에 맞는 .dmg 파일을 선택해 즉시 설치하세요. Polar.sh · 오프라인 시리얼 키(JDS1/JDR1) · JinyActivate 인증을 모두 지원합니다.</p>
+    </div>
+    <span class="badge rounded-pill text-bg-dark px-3 py-2">v1.0.0 · macOS 14+</span>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <!-- Server macOS Standalone -->
+    <div class="col-lg-6" id="server-mac" style="scroll-margin-top: 96px;">
+      <div class="jd-mac-group">
+        <div class="jd-mac-group-head">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <img src="/assets/img/jinydrive_server_icon.png?v=3" alt="JinyDrive Server" width="38" height="38" class="flex-shrink-0 rounded-2" />
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 1rem;">JinyDrive Server (macOS)</div>
+              <div class="small text-secondary">6탭 SwiftUI GUI + jinydrive-serverd 데몬 · QUIC/TLS 1.3 · 30일 Pro 무료 체험</div>
+            </div>
+          </div>
+          <span class="badge rounded-pill flex-shrink-0" style="background: #dbeafe; color: #1d4ed8;">Server</span>
+        </div>
+
+        <div class="d-flex flex-column gap-2 flex-grow-1">
+          <a href="/downloads/macos/JinyDriveServer-1.0.0-Standalone-arm64.dmg" download="JinyDriveServer-1.0.0-Standalone-arm64.dmg" data-track-dl="server_mac_arm64" class="jd-mac-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Apple Silicon (.dmg)
+                <span class="fw-normal text-secondary small">· M1 · M2 · M3 · M4 권장</span>
+              </div>
+              <div class="jd-mac-dl-file">JinyDriveServer-1.0.0-Standalone-arm64.dmg</div>
+            </div>
+            <span class="badge text-bg-dark rounded-pill flex-shrink-0 px-3 py-2">↓ 다운로드 (4.4 MB)</span>
+          </a>
+
+          <a href="/downloads/macos/JinyDriveServer-1.0.0-Standalone-x86_64.dmg" download="JinyDriveServer-1.0.0-Standalone-x86_64.dmg" data-track-dl="server_mac_x64" class="jd-mac-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Intel Mac (.dmg)
+                <span class="fw-normal text-secondary small">· x86_64 네이티브</span>
+              </div>
+              <div class="jd-mac-dl-file">JinyDriveServer-1.0.0-Standalone-x86_64.dmg</div>
+            </div>
+            <span class="badge text-bg-secondary rounded-pill flex-shrink-0 px-3 py-2">↓ 다운로드 (4.6 MB)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Client macOS Standalone -->
+    <div class="col-lg-6" id="client-mac" style="scroll-margin-top: 96px;">
+      <div class="jd-mac-group">
+        <div class="jd-mac-group-head">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <img src="/assets/img/jinydrive_icon.png?v=3" alt="JinyDrive Client" width="38" height="38" class="flex-shrink-0 rounded-2" />
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 1rem;">JinyDrive Client (macOS)</div>
+              <div class="small text-secondary">Finder FileProvider 통합 + jinydrive-cli · 1대 서버 영구 무료 · 30일 Multi-Server 체험</div>
+            </div>
+          </div>
+          <span class="badge rounded-pill flex-shrink-0" style="background: #dcfce7; color: #166534;">Client</span>
+        </div>
+
+        <div class="d-flex flex-column gap-2 flex-grow-1">
+          <a href="/downloads/macos/JinyDrive-1.0.0-Standalone-arm64.dmg" download="JinyDrive-1.0.0-Standalone-arm64.dmg" data-track-dl="client_mac_arm64" class="jd-mac-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Apple Silicon (.dmg)
+                <span class="fw-normal text-secondary small">· M1 · M2 · M3 · M4 권장</span>
+              </div>
+              <div class="jd-mac-dl-file">JinyDrive-1.0.0-Standalone-arm64.dmg</div>
+            </div>
+            <span class="badge text-bg-dark rounded-pill flex-shrink-0 px-3 py-2">↓ 다운로드 (8.8 MB)</span>
+          </a>
+
+          <a href="/downloads/macos/JinyDrive-1.0.0-Standalone-x86_64.dmg" download="JinyDrive-1.0.0-Standalone-x86_64.dmg" data-track-dl="client_mac_x64" class="jd-mac-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Intel Mac (.dmg)
+                <span class="fw-normal text-secondary small">· x86_64 네이티브</span>
+              </div>
+              <div class="jd-mac-dl-file">JinyDrive-1.0.0-Standalone-x86_64.dmg</div>
+            </div>
+            <span class="badge text-bg-secondary rounded-pill flex-shrink-0 px-3 py-2">↓ 다운로드 (9.3 MB)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3 pt-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+    <span>📦 .dmg 실행 후 Applications 폴더로 드래그 설치</span>
+    <a href="/downloads/macos/SHA256SUMS.txt" class="fw-semibold text-decoration-none">
+      🔐 SHA-256 체크섬 검증 파일 (SHA256SUMS.txt) →
+    </a>
+  </div>
+</div>
+
     </div>
 
     <div class="row g-4">
@@ -964,13 +1123,17 @@
               <img src="/assets/img/jinydrive_server_icon.png?v=3" alt="" width="40" height="40" />
               <div>
                 <h3 class="h5 fw-bold text-dark mb-0">JinyDrive Server (macOS)</h3>
-                <div class="small text-secondary">Mac App Store &amp; 공증 DMG · <code>arm64</code> + <code>x86_64</code> · <code>jinydrive-serverd</code></div>
+                <div class="small text-secondary">Apple Silicon(<code>arm64</code>) &amp; Intel(<code>x86_64</code>) DMG · <code>jinydrive-serverd</code></div>
               </div>
             </div>
             <p class="small text-secondary flex-grow-1">
               6탭 SwiftUI 컨트롤러, QUIC+TCP 듀얼 리스너(24860), 자가 치유 격리 TLS 키체인, <code>F_FULLFSYNC</code>, 외장 SSD 대량 삭제 차단 회로, 가상 별칭 변경, 30분 자동 GC.
             </p>
-            <a href="/ko/start/server/01-macOS-%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81.html" class="btn btn-outline-dark rounded-pill fw-semibold">macOS 서버 운영 가이드 →</a>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="/downloads/macos/JinyDriveServer-1.0.0-Standalone-arm64.dmg" download="JinyDriveServer-1.0.0-Standalone-arm64.dmg" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold">⬇️ Apple Silicon (4.4 MB)</a>
+              <a href="/downloads/macos/JinyDriveServer-1.0.0-Standalone-x86_64.dmg" download="JinyDriveServer-1.0.0-Standalone-x86_64.dmg" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">⬇️ Intel x86_64 (4.6 MB)</a>
+              <a href="/ko/start/server/01-macOS-%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81.html" class="btn btn-link btn-sm text-decoration-none fw-semibold px-2">운영 가이드 →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -985,13 +1148,17 @@
               <img src="/assets/img/jinydrive_icon.png?v=3" alt="" width="40" height="40" />
               <div>
                 <h3 class="h5 fw-bold text-dark mb-0">JinyDrive Client (macOS)</h3>
-                <div class="small text-secondary">1대 서버 영구 무료 · App Store &amp; DMG · 통합 <code>~/JinyDrive</code></div>
+                <div class="small text-secondary">1대 서버 영구 무료 · Apple Silicon(<code>arm64</code>) &amp; Intel(<code>x86_64</code>) DMG · 통합 <code>~/JinyDrive</code></div>
               </div>
             </div>
             <p class="small text-secondary flex-grow-1">
               통합 <code>JinyDrive &gt; 서버 &gt; 공유</code> FileProvider, macOS 패키지(<code>.pages</code>/<code>.key</code>/<code>.numbers</code>/<code>.rtfd</code>), 기간 지정 오프라인 유지, 암호화 <code>.jinydrive-handoff</code> 이전.
             </p>
-            <a href="/ko/start/client/01-macOS-Finder-%EB%A7%88%EC%9A%B4%ED%8A%B8.html" class="btn btn-outline-primary rounded-pill fw-semibold">macOS Finder 마운트 가이드 →</a>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="/downloads/macos/JinyDrive-1.0.0-Standalone-arm64.dmg" download="JinyDrive-1.0.0-Standalone-arm64.dmg" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">⬇️ Apple Silicon (8.8 MB)</a>
+              <a href="/downloads/macos/JinyDrive-1.0.0-Standalone-x86_64.dmg" download="JinyDrive-1.0.0-Standalone-x86_64.dmg" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">⬇️ Intel x86_64 (9.3 MB)</a>
+              <a href="/ko/start/client/01-macOS-Finder-%EB%A7%88%EC%9A%B4%ED%8A%B8.html" class="btn btn-link btn-sm text-decoration-none fw-semibold px-2">Finder 가이드 →</a>
+            </div>
           </div>
         </div>
       </div>

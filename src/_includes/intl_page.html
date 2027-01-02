@@ -546,11 +546,16 @@
       <p class="jdi-lead mb-0">{{ dl.subtitle }}</p>
     </div>
   </section>
+  <section id="macos" class="jdi-section jdi-section-alt" style="scroll-margin-top: 80px;">
+    <div class="container">
+      {% include macos_standalone_downloads.html %}
+    </div>
+  </section>
   <section class="jdi-section">
     <div class="container">
       <div class="row g-4">
         {% for item in dl.platforms %}
-        <div class="col-md-6" id="{{ item.id }}">
+        <div class="col-md-6" id="{% if item.id == 'macos' %}macos-overview{% else %}{{ item.id }}{% endif %}">
           <div class="jdi-card d-flex flex-column justify-content-between">
             <div>
               <span class="jdi-badge-blue mb-2">{{ item.tag }}</span>
@@ -561,6 +566,9 @@
               </ul>
             </div>
             <div class="mt-4 d-flex flex-wrap gap-2">
+              {% if item.id == "macos" %}
+              <a href="#macos-standalone" class="jdi-btn-primary">⬇️ macOS DMG (Apple Silicon / Intel)</a>
+              {% endif %}
               <a href="{{ lp | append: '/start/' | relative_url }}" class="jdi-btn-dark">{{ item.btn_guide }} →</a>
               <a href="{{ lp | append: '/pricing.html' | relative_url }}" class="jdi-btn-soft">{{ item.btn_license }}</a>
             </div>

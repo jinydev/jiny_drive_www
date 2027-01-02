@@ -1,0 +1,146 @@
+---
+layout: null
+permalink: /version.json
+---
+{%- assign m = site.data.release_manifest -%}
+{%- assign st = site.data.stores -%}
+{%- assign sd = st.standalone -%}
+{%- assign base = site.url -%}
+{%- assign dl_base = sd.download_base | default: "" -%}
+{%- if dl_base == "" -%}{%- assign dl_base = base -%}{%- endif -%}
+{%- assign srv = m.products.server -%}
+{%- assign cli = m.products.client -%}
+{
+  "schemaVersion": {{ m.schema_version | default: 1 }},
+  "updatedAt": {{ m.updated_at | jsonify }},
+  "products": {
+    "server": {
+      "macos": {
+        "standalone": {
+          "version": {{ srv.macos.standalone.version | jsonify }},
+          "build": {{ srv.macos.standalone.build | default: 1 }},
+          "releasedAt": {{ srv.macos.standalone.released_at | jsonify }},
+          "minOS": {{ srv.macos.standalone.min_os | jsonify }},
+          "downloadArm64": {{ dl_base | append: sd.server.mac_arm64_url | jsonify }},
+          "downloadX64": {{ dl_base | append: sd.server.mac_x64_url | jsonify }},
+          "downloadPage": {{ srv.macos.standalone.download_page | jsonify }},
+          "downloadPageKo": {{ srv.macos.standalone.download_page_ko | jsonify }},
+          "changelogUrl": {{ srv.macos.standalone.changelog_url | jsonify }},
+          "changelogUrlKo": {{ srv.macos.standalone.changelog_url_ko | jsonify }},
+          "notes": {{ srv.macos.standalone.notes | jsonify }}
+        },
+        "appstore": {
+          "version": {{ srv.macos.appstore.version | jsonify }},
+          "build": {{ srv.macos.appstore.build | default: 1 }},
+          "releasedAt": {{ srv.macos.appstore.released_at | jsonify }},
+          "minOS": {{ srv.macos.appstore.min_os | jsonify }},
+          "storeUrl": {{ srv.macos.appstore.store_url | jsonify }},
+          "changelogUrl": {{ srv.macos.appstore.changelog_url | jsonify }},
+          "changelogUrlKo": {{ srv.macos.appstore.changelog_url_ko | jsonify }},
+          "notes": {{ srv.macos.appstore.notes | jsonify }}
+        }
+      },
+      "windows": {
+        "standalone": {
+          "version": {{ srv.windows.standalone.version | jsonify }},
+          "build": {{ srv.windows.standalone.build | default: 1 }},
+          "releasedAt": {{ srv.windows.standalone.released_at | jsonify }},
+          "minOS": {{ srv.windows.standalone.min_os | jsonify }},
+          "downloadX64": {{ srv.windows.standalone.download_x64 | jsonify }},
+          "downloadArm64": {{ srv.windows.standalone.download_arm64 | jsonify }},
+          "downloadPage": {{ srv.windows.standalone.download_page | jsonify }},
+          "downloadPageKo": {{ srv.windows.standalone.download_page_ko | jsonify }},
+          "changelogUrl": {{ srv.windows.standalone.changelog_url | jsonify }},
+          "changelogUrlKo": {{ srv.windows.standalone.changelog_url_ko | jsonify }},
+          "notes": {{ srv.windows.standalone.notes | jsonify }}
+        },
+        "store": {
+          "version": {{ srv.windows.store.version | jsonify }},
+          "build": {{ srv.windows.store.build | default: 1 }},
+          "releasedAt": {{ srv.windows.store.released_at | jsonify }},
+          "minOS": {{ srv.windows.store.min_os | jsonify }},
+          "storeUrl": {{ srv.windows.store.store_url | jsonify }},
+          "changelogUrl": {{ srv.windows.store.changelog_url | jsonify }},
+          "changelogUrlKo": {{ srv.windows.store.changelog_url_ko | jsonify }},
+          "notes": {{ srv.windows.store.notes | jsonify }}
+        }
+      }
+    },
+    "client": {
+      "macos": {
+        "standalone": {
+          "version": {{ cli.macos.standalone.version | jsonify }},
+          "build": {{ cli.macos.standalone.build | default: 1 }},
+          "releasedAt": {{ cli.macos.standalone.released_at | jsonify }},
+          "minOS": {{ cli.macos.standalone.min_os | jsonify }},
+          "downloadArm64": {{ dl_base | append: sd.client.mac_arm64_url | jsonify }},
+          "downloadX64": {{ dl_base | append: sd.client.mac_x64_url | jsonify }},
+          "downloadPage": {{ cli.macos.standalone.download_page | jsonify }},
+          "downloadPageKo": {{ cli.macos.standalone.download_page_ko | jsonify }},
+          "changelogUrl": {{ cli.macos.standalone.changelog_url | jsonify }},
+          "changelogUrlKo": {{ cli.macos.standalone.changelog_url_ko | jsonify }},
+          "notes": {{ cli.macos.standalone.notes | jsonify }}
+        },
+        "appstore": {
+          "version": {{ cli.macos.appstore.version | jsonify }},
+          "build": {{ cli.macos.appstore.build | default: 1 }},
+          "releasedAt": {{ cli.macos.appstore.released_at | jsonify }},
+          "minOS": {{ cli.macos.appstore.min_os | jsonify }},
+          "storeUrl": {{ cli.macos.appstore.store_url | jsonify }},
+          "changelogUrl": {{ cli.macos.appstore.changelog_url | jsonify }},
+          "changelogUrlKo": {{ cli.macos.appstore.changelog_url_ko | jsonify }},
+          "notes": {{ cli.macos.appstore.notes | jsonify }}
+        }
+      },
+      "windows": {
+        "standalone": {
+          "version": {{ cli.windows.standalone.version | jsonify }},
+          "build": {{ cli.windows.standalone.build | default: 1 }},
+          "releasedAt": {{ cli.windows.standalone.released_at | jsonify }},
+          "minOS": {{ cli.windows.standalone.min_os | jsonify }},
+          "downloadX64": {{ cli.windows.standalone.download_x64 | jsonify }},
+          "downloadArm64": {{ cli.windows.standalone.download_arm64 | jsonify }},
+          "downloadPage": {{ cli.windows.standalone.download_page | jsonify }},
+          "downloadPageKo": {{ cli.windows.standalone.download_page_ko | jsonify }},
+          "changelogUrl": {{ cli.windows.standalone.changelog_url | jsonify }},
+          "changelogUrlKo": {{ cli.windows.standalone.changelog_url_ko | jsonify }},
+          "notes": {{ cli.windows.standalone.notes | jsonify }}
+        },
+        "store": {
+          "version": {{ cli.windows.store.version | jsonify }},
+          "build": {{ cli.windows.store.build | default: 1 }},
+          "releasedAt": {{ cli.windows.store.released_at | jsonify }},
+          "minOS": {{ cli.windows.store.min_os | jsonify }},
+          "storeUrl": {{ cli.windows.store.store_url | jsonify }},
+          "changelogUrl": {{ cli.windows.store.changelog_url | jsonify }},
+          "changelogUrlKo": {{ cli.windows.store.changelog_url_ko | jsonify }},
+          "notes": {{ cli.windows.store.notes | jsonify }}
+        }
+      },
+      "ios": {
+        "appstore": {
+          "version": {{ cli.ios.appstore.version | jsonify }},
+          "build": {{ cli.ios.appstore.build | default: 1 }},
+          "releasedAt": {{ cli.ios.appstore.released_at | jsonify }},
+          "minOS": {{ cli.ios.appstore.min_os | jsonify }},
+          "storeUrl": {{ cli.ios.appstore.store_url | jsonify }},
+          "changelogUrl": {{ cli.ios.appstore.changelog_url | jsonify }},
+          "changelogUrlKo": {{ cli.ios.appstore.changelog_url_ko | jsonify }},
+          "notes": {{ cli.ios.appstore.notes | jsonify }}
+        }
+      },
+      "android": {
+        "playstore": {
+          "version": {{ cli.android.playstore.version | jsonify }},
+          "build": {{ cli.android.playstore.build | default: 1 }},
+          "releasedAt": {{ cli.android.playstore.released_at | jsonify }},
+          "minOS": {{ cli.android.playstore.min_os | jsonify }},
+          "storeUrl": {{ cli.android.playstore.store_url | jsonify }},
+          "changelogUrl": {{ cli.android.playstore.changelog_url | jsonify }},
+          "changelogUrlKo": {{ cli.android.playstore.changelog_url_ko | jsonify }},
+          "notes": {{ cli.android.playstore.notes | jsonify }}
+        }
+      }
+    }
+  }
+}

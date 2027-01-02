@@ -65,8 +65,8 @@
       <span class="badge rounded-pill px-3 py-2" style="background: rgba(56, 189, 248, 0.16); color: #e0f2fe; border: 1px solid rgba(56, 189, 248, 0.38);">🏢 기업 · 파워유저: 다중 서버(2대+) 연결 &amp; Pro/평생 유료 확장</span>
     </div>
     <div class="d-flex flex-wrap justify-content-center gap-2">
-      <a href="#windows" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold">🪟 Windows</a>
-      <a href="#macos" class="btn btn-outline-light btn-sm rounded-pill px-3">🍎 macOS</a>
+      <a href="#macos" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold">🍎 macOS 직접 다운로드</a>
+      <a href="#windows" class="btn btn-outline-light btn-sm rounded-pill px-3">🪟 Windows</a>
       <a href="#mobile" class="btn btn-outline-light btn-sm rounded-pill px-3">📱 iOS · iPadOS · Android</a>
       <a href="#cli" class="btn btn-outline-light btn-sm rounded-pill px-3">⌨️ 콘솔 데몬 CLI</a>
     </div>
@@ -135,8 +135,12 @@
 <section id="macos" class="py-5" style="background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; scroll-margin-top: 80px;">
   <div class="container">
     <div class="mb-4">
-      <span class="jdd-badge" style="background: #f1f5f9; color: #0f172a;">macOS 14.0+ SONOMA · APP STORE &amp; 공증 DIRECT DMG · UNIVERSAL BINARY</span>
-      <h2 class="fw-bold text-dark">macOS용 JinyDrive (Apple Silicon + Intel Universal)</h2>
+      <span class="jdd-badge" style="background: #f1f5f9; color: #0f172a;">macOS 14.0+ SONOMA · APPLE SILICON (arm64) &amp; INTEL (x86_64) STANDALONE DMG</span>
+      <h2 class="fw-bold text-dark">macOS용 JinyDrive (Apple Silicon / Intel 독립 설치판)</h2>
+    </div>
+
+    <div class="mb-4">
+      {% include macos_standalone_downloads.html %}
     </div>
 
     <div class="row g-4">
@@ -150,13 +154,17 @@
               <img src="{{ '/assets/img/jinydrive_server_icon.png' | relative_url }}?v=3" alt="" width="40" height="40">
               <div>
                 <h3 class="h5 fw-bold text-dark mb-0">JinyDrive Server (macOS)</h3>
-                <div class="small text-secondary">Mac App Store &amp; 공증 DMG · <code>arm64</code> + <code>x86_64</code> · <code>jinydrive-serverd</code></div>
+                <div class="small text-secondary">Apple Silicon(<code>arm64</code>) &amp; Intel(<code>x86_64</code>) DMG · <code>jinydrive-serverd</code></div>
               </div>
             </div>
             <p class="small text-secondary flex-grow-1">
               6탭 SwiftUI 컨트롤러, QUIC+TCP 듀얼 리스너(24860), 자가 치유 격리 TLS 키체인, <code>F_FULLFSYNC</code>, 외장 SSD 대량 삭제 차단 회로, 가상 별칭 변경, 30분 자동 GC.
             </p>
-            <a href="{{ '/ko/start/server/01-macOS-서버-운영.html' | relative_url }}" class="btn btn-outline-dark rounded-pill fw-semibold">macOS 서버 운영 가이드 →</a>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="{{ site.data.stores.standalone.server.mac_arm64_url | relative_url }}" download="{{ site.data.stores.standalone.server.mac_arm64_filename }}" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold">⬇️ Apple Silicon ({{ site.data.stores.standalone.server.mac_arm64_size }})</a>
+              <a href="{{ site.data.stores.standalone.server.mac_x64_url | relative_url }}" download="{{ site.data.stores.standalone.server.mac_x64_filename }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">⬇️ Intel x86_64 ({{ site.data.stores.standalone.server.mac_x64_size }})</a>
+              <a href="{{ '/ko/start/server/01-macOS-서버-운영.html' | relative_url }}" class="btn btn-link btn-sm text-decoration-none fw-semibold px-2">운영 가이드 →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -171,13 +179,17 @@
               <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}?v=3" alt="" width="40" height="40">
               <div>
                 <h3 class="h5 fw-bold text-dark mb-0">JinyDrive Client (macOS)</h3>
-                <div class="small text-secondary">1대 서버 영구 무료 · App Store &amp; DMG · 통합 <code>~/JinyDrive</code></div>
+                <div class="small text-secondary">1대 서버 영구 무료 · Apple Silicon(<code>arm64</code>) &amp; Intel(<code>x86_64</code>) DMG · 통합 <code>~/JinyDrive</code></div>
               </div>
             </div>
             <p class="small text-secondary flex-grow-1">
               통합 <code>JinyDrive &gt; 서버 &gt; 공유</code> FileProvider, macOS 패키지(<code>.pages</code>/<code>.key</code>/<code>.numbers</code>/<code>.rtfd</code>), 기간 지정 오프라인 유지, 암호화 <code>.jinydrive-handoff</code> 이전.
             </p>
-            <a href="{{ '/ko/start/client/01-macOS-Finder-마운트.html' | relative_url }}" class="btn btn-outline-primary rounded-pill fw-semibold">macOS Finder 마운트 가이드 →</a>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="{{ site.data.stores.standalone.client.mac_arm64_url | relative_url }}" download="{{ site.data.stores.standalone.client.mac_arm64_filename }}" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">⬇️ Apple Silicon ({{ site.data.stores.standalone.client.mac_arm64_size }})</a>
+              <a href="{{ site.data.stores.standalone.client.mac_x64_url | relative_url }}" download="{{ site.data.stores.standalone.client.mac_x64_filename }}" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">⬇️ Intel x86_64 ({{ site.data.stores.standalone.client.mac_x64_size }})</a>
+              <a href="{{ '/ko/start/client/01-macOS-Finder-마운트.html' | relative_url }}" class="btn btn-link btn-sm text-decoration-none fw-semibold px-2">Finder 가이드 →</a>
+            </div>
           </div>
         </div>
       </div>

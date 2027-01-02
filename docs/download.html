@@ -1248,11 +1248,171 @@
       <p class="jdi-lead mb-0">Choose your operating system below. Server apps host your storage; Client apps mount it natively across all 5 platforms.</p>
     </div>
   </section>
+  <section id="macos" class="jdi-section jdi-section-alt" style="scroll-margin-top: 80px;">
+    <div class="container">
+      <style>
+.jd-mac-dl-box {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: 0 12px 32px -20px rgba(15, 23, 42, 0.18);
+}
+.jd-mac-group {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.2rem 1.25rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.jd-mac-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.jd-mac-dl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a !important;
+  text-decoration: none !important;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.jd-mac-dl-btn:hover {
+  transform: translateY(-2px);
+  background: #eff6ff;
+  border-color: #2563eb;
+  box-shadow: 0 8px 18px -12px rgba(37, 99, 235, 0.45);
+  color: #0f172a !important;
+}
+.jd-mac-dl-file {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  color: #64748b;
+  word-break: break-all;
+}
+</style>
+
+<div id="macos-standalone" class="jd-mac-dl-box" style="scroll-margin-top: 90px;">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div>
+      <span class="badge rounded-pill mb-2" style="background: #eef2ff; color: #3730a3; font-size: 0.72rem; letter-spacing: 0.03em;">
+        MACOS 14+ DIRECT STANDALONE DMG · APPLE SILICON &amp; INTEL · DEVELOPER ID SIGNED
+      </span>
+      <h3 class="h4 fw-bold text-dark mb-1">macOS Standalone Direct Installers (Server &amp; Client)</h3>
+      <p class="small text-secondary mb-0" style="max-width: 760px;">Download the dedicated native .dmg installer for Apple Silicon (M1–M4) or Intel (x86_64) Macs. Supports Polar.sh, offline keys (JDS1/JDR1), and JinyActivate licensing.</p>
+    </div>
+    <span class="badge rounded-pill text-bg-dark px-3 py-2">v1.0.0 · macOS 14+</span>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <!-- Server macOS Standalone -->
+    <div class="col-lg-6" id="server-mac" style="scroll-margin-top: 96px;">
+      <div class="jd-mac-group">
+        <div class="jd-mac-group-head">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <img src="/assets/img/jinydrive_server_icon.png?v=3" alt="JinyDrive Server" width="38" height="38" class="flex-shrink-0 rounded-2" />
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 1rem;">JinyDrive Server (macOS)</div>
+              <div class="small text-secondary">6-tab SwiftUI GUI + jinydrive-serverd daemon · QUIC/TLS 1.3 · 30-day Pro trial</div>
+            </div>
+          </div>
+          <span class="badge rounded-pill flex-shrink-0" style="background: #dbeafe; color: #1d4ed8;">Server</span>
+        </div>
+
+        <div class="d-flex flex-column gap-2 flex-grow-1">
+          <a href="/downloads/macos/JinyDriveServer-1.0.0-Standalone-arm64.dmg" download="JinyDriveServer-1.0.0-Standalone-arm64.dmg" data-track-dl="server_mac_arm64" class="jd-mac-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Apple Silicon (.dmg)
+                <span class="fw-normal text-secondary small">· M1 · M2 · M3 · M4 Recommended</span>
+              </div>
+              <div class="jd-mac-dl-file">JinyDriveServer-1.0.0-Standalone-arm64.dmg</div>
+            </div>
+            <span class="badge text-bg-dark rounded-pill flex-shrink-0 px-3 py-2">↓ Download (4.4 MB)</span>
+          </a>
+
+          <a href="/downloads/macos/JinyDriveServer-1.0.0-Standalone-x86_64.dmg" download="JinyDriveServer-1.0.0-Standalone-x86_64.dmg" data-track-dl="server_mac_x64" class="jd-mac-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Intel Mac (.dmg)
+                <span class="fw-normal text-secondary small">· x86_64 Native</span>
+              </div>
+              <div class="jd-mac-dl-file">JinyDriveServer-1.0.0-Standalone-x86_64.dmg</div>
+            </div>
+            <span class="badge text-bg-secondary rounded-pill flex-shrink-0 px-3 py-2">↓ Download (4.6 MB)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Client macOS Standalone -->
+    <div class="col-lg-6" id="client-mac" style="scroll-margin-top: 96px;">
+      <div class="jd-mac-group">
+        <div class="jd-mac-group-head">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <img src="/assets/img/jinydrive_icon.png?v=3" alt="JinyDrive Client" width="38" height="38" class="flex-shrink-0 rounded-2" />
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 1rem;">JinyDrive Client (macOS)</div>
+              <div class="small text-secondary">Native Finder FileProvider + jinydrive-cli · 1 server free forever · 30-day Multi-Server trial</div>
+            </div>
+          </div>
+          <span class="badge rounded-pill flex-shrink-0" style="background: #dcfce7; color: #166534;">Client</span>
+        </div>
+
+        <div class="d-flex flex-column gap-2 flex-grow-1">
+          <a href="/downloads/macos/JinyDrive-1.0.0-Standalone-arm64.dmg" download="JinyDrive-1.0.0-Standalone-arm64.dmg" data-track-dl="client_mac_arm64" class="jd-mac-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Apple Silicon (.dmg)
+                <span class="fw-normal text-secondary small">· M1 · M2 · M3 · M4 Recommended</span>
+              </div>
+              <div class="jd-mac-dl-file">JinyDrive-1.0.0-Standalone-arm64.dmg</div>
+            </div>
+            <span class="badge text-bg-dark rounded-pill flex-shrink-0 px-3 py-2">↓ Download (8.8 MB)</span>
+          </a>
+
+          <a href="/downloads/macos/JinyDrive-1.0.0-Standalone-x86_64.dmg" download="JinyDrive-1.0.0-Standalone-x86_64.dmg" data-track-dl="client_mac_x64" class="jd-mac-dl-btn">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                Intel Mac (.dmg)
+                <span class="fw-normal text-secondary small">· x86_64 Native</span>
+              </div>
+              <div class="jd-mac-dl-file">JinyDrive-1.0.0-Standalone-x86_64.dmg</div>
+            </div>
+            <span class="badge text-bg-secondary rounded-pill flex-shrink-0 px-3 py-2">↓ Download (9.3 MB)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3 pt-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2 small text-secondary">
+    <span>📦 Open .dmg and drag the app into Applications</span>
+    <a href="/downloads/macos/SHA256SUMS.txt" class="fw-semibold text-decoration-none">
+      🔐 SHA-256 Checksums (SHA256SUMS.txt) →
+    </a>
+  </div>
+</div>
+
+    </div>
+  </section>
   <section class="jdi-section">
     <div class="container">
       <div class="row g-4">
         
-        <div class="col-md-6" id="macos">
+        <div class="col-md-6" id="macos-overview">
           <div class="jdi-card d-flex flex-column justify-content-between">
             <div>
               <span class="jdi-badge-blue mb-2">macOS 14+ UNIVERSAL (INTEL &amp; APPLE SILICON)</span>
@@ -1263,6 +1423,9 @@
               </ul>
             </div>
             <div class="mt-4 d-flex flex-wrap gap-2">
+              
+              <a href="#macos-standalone" class="jdi-btn-primary">⬇️ macOS DMG (Apple Silicon / Intel)</a>
+              
               <a href="/start/" class="jdi-btn-dark">Setup Guide →</a>
               <a href="/pricing.html" class="jdi-btn-soft">View Pricing</a>
             </div>
@@ -1280,6 +1443,7 @@
               </ul>
             </div>
             <div class="mt-4 d-flex flex-wrap gap-2">
+              
               <a href="/start/" class="jdi-btn-dark">Setup Guide →</a>
               <a href="/pricing.html" class="jdi-btn-soft">View Pricing</a>
             </div>
@@ -1297,6 +1461,7 @@
               </ul>
             </div>
             <div class="mt-4 d-flex flex-wrap gap-2">
+              
               <a href="/start/" class="jdi-btn-dark">Pairing Guide →</a>
               <a href="/pricing.html" class="jdi-btn-soft">1 Server Free</a>
             </div>
@@ -1314,6 +1479,7 @@
               </ul>
             </div>
             <div class="mt-4 d-flex flex-wrap gap-2">
+              
               <a href="/start/" class="jdi-btn-dark">Pairing Guide →</a>
               <a href="/pricing.html" class="jdi-btn-soft">1 Server Free</a>
             </div>

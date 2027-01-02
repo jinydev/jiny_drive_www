@@ -1,0 +1,44 @@
+# Centralized official store URLs & Standalone Direct Download settings (used across all 7 languages)
+# Modeled after MarkSketch_www/src/_data/stores.yml.
+# Leave download_base empty ("") to serve directly from drive.jiny.app/downloads/... (GitHub Pages),
+# or set a CDN base URL (e.g. "https://dl.drive.jiny.app") to switch all download links & version.json at once.
+
+apple_server_url: ""
+apple_client_url: ""
+windows_server_url: ""
+windows_client_url: ""
+ios_url: ""
+android_url: ""
+
+standalone:
+  download_base: ""
+  version: "1.0.0"
+  sha256_macos_url: "/downloads/macos/SHA256SUMS.txt"
+
+  server:
+    mac_arm64_url: "/downloads/macos/JinyDriveServer-1.0.0-Standalone-arm64.dmg"
+    mac_arm64_filename: "JinyDriveServer-1.0.0-Standalone-arm64.dmg"
+    mac_arm64_size: "4.4 MB"
+    mac_x64_url: "/downloads/macos/JinyDriveServer-1.0.0-Standalone-x86_64.dmg"
+    mac_x64_filename: "JinyDriveServer-1.0.0-Standalone-x86_64.dmg"
+    mac_x64_size: "4.6 MB"
+    win_x64_url: ""
+    win_x64_filename: "JinyDriveServer_Setup_1.0.0_x64.exe"
+    win_x64_size: ""
+    win_arm64_url: ""
+    win_arm64_filename: "JinyDriveServer_Setup_1.0.0_ARM64.exe"
+    win_arm64_size: ""
+
+  client:
+    mac_arm64_url: "/downloads/macos/JinyDrive-1.0.0-Standalone-arm64.dmg"
+    mac_arm64_filename: "JinyDrive-1.0.0-Standalone-arm64.dmg"
+    mac_arm64_size: "8.8 MB"
+    mac_x64_url: "/downloads/macos/JinyDrive-1.0.0-Standalone-x86_64.dmg"
+    mac_x64_filename: "JinyDrive-1.0.0-Standalone-x86_64.dmg"
+    mac_x64_size: "9.3 MB"
+    win_x64_url: ""
+    win_x64_filename: "JinyDrive_Setup_1.0.0_x64.exe"
+    win_x64_size: ""
+    win_arm64_url: ""
+    win_arm64_filename: "JinyDrive_Setup_1.0.0_ARM64.exe"
+    win_arm64_size: ""
