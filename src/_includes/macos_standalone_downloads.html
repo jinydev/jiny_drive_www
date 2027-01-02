@@ -205,6 +205,12 @@
             </div>
             <span class="badge text-bg-secondary rounded-pill flex-shrink-0 px-3 py-2">↓ {{ t_dl }} ({{ srv.mac_x64_size }})</span>
           </a>
+
+          {% if srv.polar_checkout_url and srv.polar_checkout_url != "" %}
+          <a href="{{ srv.polar_checkout_url }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm rounded-pill fw-semibold mt-1 py-2">
+            🔑 {% if site_lang == "ko" %}Server 평생 라이선스 구매 ({{ srv.lifetime_price }}) ↗{% else %}Buy Server Lifetime Key ({{ srv.lifetime_price }}) ↗{% endif %}
+          </a>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -245,6 +251,12 @@
             </div>
             <span class="badge text-bg-secondary rounded-pill flex-shrink-0 px-3 py-2">↓ {{ t_dl }} ({{ cli.mac_x64_size }})</span>
           </a>
+
+          {% if cli.polar_checkout_url and cli.polar_checkout_url != "" %}
+          <a href="{{ cli.polar_checkout_url }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold mt-1 py-2">
+            🔑 {% if site_lang == "ko" %}Client 다중 서버 평생 구매 ({{ cli.lifetime_price }}) ↗{% else %}Buy Client Multi-Server Lifetime ({{ cli.lifetime_price }}) ↗{% endif %}
+          </a>
+          {% endif %}
         </div>
       </div>
     </div>

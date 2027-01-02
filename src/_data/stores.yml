@@ -17,6 +17,9 @@ standalone:
   sha256_windows_url: "/downloads/windows/SHA256SUMS.txt"
 
   server:
+    polar_checkout_url: "https://buy.polar.sh/polar_cl_Zb1Z6nGdcwztPVjfhxaBzsJrQMs2LiiyFpBaA0F3E7l"
+    polar_portal_url: "https://polar.sh/jinydev/portal"
+    lifetime_price: "$79.99 · ₩119,000"
     mac_arm64_url: "/downloads/macos/JinyDriveServer-1.0.0-Standalone-arm64.dmg"
     mac_arm64_filename: "JinyDriveServer-1.0.0-Standalone-arm64.dmg"
     mac_arm64_size: "4.4 MB"
@@ -31,6 +34,9 @@ standalone:
     win_arm64_size: "78.7 MB"
 
   client:
+    polar_checkout_url: "https://buy.polar.sh/polar_cl_WYFCzJqHHRtuP5XQvhc2I2Uq7h24c5G6FBrmJ2OqeED"
+    polar_portal_url: "https://polar.sh/jinydev/portal"
+    lifetime_price: "$19.99 · ₩29,000"
     mac_arm64_url: "/downloads/macos/JinyDrive-1.0.0-Standalone-arm64.dmg"
     mac_arm64_filename: "JinyDrive-1.0.0-Standalone-arm64.dmg"
     mac_arm64_size: "8.8 MB"
