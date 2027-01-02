@@ -71,12 +71,31 @@ jinydrive-cli shares "윈도우1"
 <div class="jd-doc-article-wide" markdown="1">
 
 ```bash
-# 3. 서버 간 양방향 동기화 실행 (macOS ⇄ Windows 완전 호환)
+# 3. 서버 간 양방향 동기화 실행 (macOS ⇄ Windows 완전 호환, 3-way 충돌 보존)
 jinydrive-cli sync-servers "맥1" <맥1_공유ID> "윈도우1" <윈도우1_공유ID> --bidirectional
 
-# 4. 단방향 백업 실행 (야간 크론/작업 스케줄러 연동 추천)
+# 4. 단방향 백업 실행 (덮어쓰기 전 대상 자동 백업 · 야간 크론/작업 스케줄러 추천)
 jinydrive-cli sync-servers "맥1" <맥1_공유ID> "맥2" <맥2_공유ID> --one-way
 ```
+
+</div>
+
+</article>
+
+<article class="jd-doc-article" markdown="1">
+
+### LAN 탐색 · 오프라인 핀 · 암호화 마이그레이션(`.jinydrive-handoff`) 명령어
+
+<div class="jd-doc-article-wide" markdown="1">
+
+| 명령어 | 설명 |
+| :--- | :--- |
+| `jinydrive-cli discover` | 동일 LAN의 JinyDrive 서버를 mDNS + UDP `24861` 프로브로 즉시 탐색 |
+| `jinydrive-cli pin <서버> <공유ID> <항목ID> [--days 7]` | 지정 항목을 기간 지정(또는 무기한) 오프라인 로컬 유지 대상으로 고정 |
+| `jinydrive-cli unpin` / `expire-pins` / `evict` | 오프라인 유지 해제, 만료 항목 즉시 정리 및 미고정 로컬 캐시 비우기 |
+| `jinydrive-cli handoff-export <출력.jinydrive-handoff>` | Ed25519 신원·서버 목록·TLS 핀을 암호화(PBKDF2 600k + AES-256-GCM) 내보내기 |
+| `jinydrive-cli handoff-import <파일.jinydrive-handoff>` | 암호화된 `.jinydrive-handoff` 패키지로 새 PC에 재페어링 없이 연결 정보 복원 |
+| `jinydrive-cli disconnect <서버>` | 서버에 `UnpairDevice` 전송 후 안전 연결 해제 (로컬 작업 파일 보존) |
 
 </div>
 

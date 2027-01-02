@@ -1644,8 +1644,8 @@
         <p>GUI 앱을 실행해 <code class="language-plaintext highlighter-rouge">실행</code> 버튼을 누르거나, 터미널에서 단독 콘솔 데몬으로 실행할 수 있습니다.</p>
 
         <ul>
-          <li>기본 포트 <strong><code class="language-plaintext highlighter-rouge">24860</code></strong>에 QUIC + TLS 1.3으로 자동 바인딩되며 Bonjour(<code class="language-plaintext highlighter-rouge">_jinydrive._udp</code>) 자동 탐색을 시작합니다.</li>
-          <li>GUI 창을 닫아도 콘솔 데몬을 백그라운드에 상주시켜 24시간 안정적으로 운영할 수 있습니다.</li>
+          <li>기본 포트 <strong><code class="language-plaintext highlighter-rouge">24860</code></strong>에 <strong><code class="language-plaintext highlighter-rouge">QUIC_TLS + TCP_TLS</code> 듀얼 리스너</strong>가 자동 바인딩되며, Bonjour(<code class="language-plaintext highlighter-rouge">_jinydrive._udp</code> · <code class="language-plaintext highlighter-rouge">_jinydrive._tcp</code>) + UDP <code class="language-plaintext highlighter-rouge">24861</code> 3중 LAN 자동 탐색을 시작합니다.</li>
+          <li>GUI 창을 닫아도 콘솔 데몬을 백그라운드에 상주시켜 24시간 안정적으로 운영할 수 있으며, App Store 버전과 공증 DMG 직접 설치판 모두 동일한 기능을 제공합니다.</li>
         </ul>
 
       </div>
@@ -1730,7 +1730,7 @@ jinydrive-serverd run <span class="nt">--name</span> <span class="s2">"맥1"</sp
 
   <article class="jd-doc-article">
 
-    <h3 id="windows--jinydrive-msix--jinydrive-cliexe">Windows 클라이언트 (<code class="language-plaintext highlighter-rouge">JinyDrive</code> MSIX / <code class="language-plaintext highlighter-rouge">jinydrive-cli.exe</code>)</h3>
+    <h3 id="windows--jinydrive--store-msix----setupexe--jinydrive-cliexe">Windows 클라이언트 (<code class="language-plaintext highlighter-rouge">JinyDrive</code> — Store MSIX · 독립 설치판 <code class="language-plaintext highlighter-rouge">Setup.exe</code> / <code class="language-plaintext highlighter-rouge">jinydrive-cli.exe</code>)</h3>
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
@@ -1738,10 +1738,11 @@ jinydrive-serverd run <span class="nt">--name</span> <span class="s2">"맥1"</sp
 </figure>
 <div class="jd-doc-article-body">
 
-        <p>MSIX <code class="language-plaintext highlighter-rouge">windows.cloudFiles</code> 확장을 통해 Windows 파일 탐색기 좌측 사이드바에 서버별 클라우드 드라이브를 자동 등록합니다.</p>
+        <p><strong>Microsoft Store(MSIX)</strong>와 직접 다운로드하는 <strong>독립 설치판(<code class="language-plaintext highlighter-rouge">Setup.exe</code>) 모두</strong> Windows 파일 탐색기 좌측(OneDrive 바로 아래)에 통합 <strong><code class="language-plaintext highlighter-rouge">JinyDrive &gt; 서버 이름 &gt; 공유 폴더</code></strong> 클라우드 드라이브를 자동 등록합니다.</p>
 
         <ul>
-          <li>OneDrive와 동일한 Cloud Files API를 사용해 로컬 용량을 절약하며 필요할 때만 실시간 다운로드합니다.</li>
+          <li>Store(MSIX)는 <code class="language-plaintext highlighter-rouge">StorageProviderSyncRootManager</code>, 독립 설치판(<code class="language-plaintext highlighter-rouge">.exe</code>)은 언패키지 <code class="language-plaintext highlighter-rouge">CfRegisterSyncRoot</code> + 비관리자 <code class="language-plaintext highlighter-rouge">HKCU</code> 탐색기 네임스페이스·우클릭 계층 메뉴를 통해 <strong>100% 동일한 Cloud Files API 스트리밍·기간 지정 오프라인 핀·자동 업로드</strong>를 제공합니다.</li>
+          <li>PC 교체나 배포 전환 시 암호화 <strong><code class="language-plaintext highlighter-rouge">.jinydrive-handoff</code></strong> 패키지로 재페어링 없이 모든 서버 연결을 안전 이전할 수 있습니다.</li>
         </ul>
 
       </div>

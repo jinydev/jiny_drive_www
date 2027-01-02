@@ -1331,13 +1331,13 @@
 
 <h2 id="2-라이선스-및-결제">2. 라이선스 및 결제</h2>
 <ul>
-  <li>모든 플랫폼의 클라이언트 앱(macOS · Windows · iOS · iPadOS · Android)은 무료로 제공되며, 서버 유료 플랜(<code class="language-plaintext highlighter-rouge">Basic</code>, <code class="language-plaintext highlighter-rouge">Pro</code>, <code class="language-plaintext highlighter-rouge">Pro 평생회원</code>, 선택형 <code class="language-plaintext highlighter-rouge">Relay Unlimited</code> 애드온)은 Apple App Store, Microsoft Store 또는 독립 설치판(Polar.sh MoR / JinyActivate)의 공식 결제·환불 정책을 따릅니다.</li>
+  <li>모든 플랫폼의 클라이언트 앱(macOS · Windows · iOS · iPadOS · Android)은 <strong>개인 1대 서버 연결 시 영구 무료</strong>로 제공되며, 2대 이상의 서버를 동시에 연결·동기화하는 다중 서버 기능은 클라이언트 다중 서버 라이선스(또는 서버 Pro 라이선스)로 확장할 수 있습니다. 서버 유료 플랜(<code class="language-plaintext highlighter-rouge">Basic</code>, <code class="language-plaintext highlighter-rouge">Pro</code>, <code class="language-plaintext highlighter-rouge">Pro 평생회원</code>, 선택형 <code class="language-plaintext highlighter-rouge">Relay Unlimited</code> 애드온)은 Apple App Store, Microsoft Store 또는 독립 설치판(Polar.sh MoR / JinyActivate)의 공식 결제·환불 정책을 따릅니다.</li>
   <li>30일 무료 체험은 결제 수단 등록 없이 제공되며 만료 시 자동 결제되지 않고 <code class="language-plaintext highlighter-rouge">Free</code> 플랜으로 안전 전환됩니다.</li>
 </ul>
 
 <h2 id="3-데이터-백업-권고">3. 데이터 백업 권고</h2>
 <ul>
-  <li>JinyDrive는 <code class="language-plaintext highlighter-rouge">OFFLINE_VOLUME</code> 외장 디스크 분리 보호, <code class="language-plaintext highlighter-rouge">.jinydrive_trash</code> Soft-Delete, Optimistic Locking 충돌 분기 등 다중 안전장치를 제공하지만, 하드웨어 고장·정전 등에 대비한 정기 백업은 사용자의 책임입니다.</li>
+  <li>JinyDrive는 <code class="language-plaintext highlighter-rouge">OFFLINE_VOLUME</code> 외장 디스크 분리 보호, 대량 삭제 보호 회로(Mass-Deletion Circuit Breaker), <code class="language-plaintext highlighter-rouge">F_FULLFSYNC</code>/<code class="language-plaintext highlighter-rouge">FlushFileBuffers</code> 전원 차단 내구성 장벽, <code class="language-plaintext highlighter-rouge">.jinydrive_trash</code> Soft-Delete, Optimistic Locking(<code class="language-plaintext highlighter-rouge">baseRevision</code>) 충돌 분기 등 다중 무손실 안전장치를 제공하지만, 하드웨어 고장·정전 등에 대비한 정기 백업은 사용자의 책임입니다.</li>
 </ul>
 
 <h2 id="4-문의">4. 문의</h2>

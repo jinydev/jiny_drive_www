@@ -1530,7 +1530,7 @@
     <p>Finder·파일 탐색기와 동기화 규칙에서 서버를 쉽게 구분할 수 있도록 각 기기에 직관적인 표시 이름을 지정합니다.</p>
 
     <ul>
-      <li><strong>macOS / Windows GUI:</strong> 서버 앱 → <strong><code class="language-plaintext highlighter-rouge">설정</code></strong> 탭 → 서버 이름을 <code class="language-plaintext highlighter-rouge">맥1</code>, <code class="language-plaintext highlighter-rouge">맥2</code>, <code class="language-plaintext highlighter-rouge">윈도우1</code> 등으로 저장합니다.</li>
+      <li><strong>macOS / Windows GUI (가상 드라이브 별칭 변경):</strong> 서버 앱 <strong><code class="language-plaintext highlighter-rouge">개요</code></strong> 탭의 <strong><code class="language-plaintext highlighter-rouge">별칭 변경</code></strong> 버튼 또는 <strong><code class="language-plaintext highlighter-rouge">설정</code></strong> 탭에서 <code class="language-plaintext highlighter-rouge">맥1</code>, <code class="language-plaintext highlighter-rouge">맥2</code>, <code class="language-plaintext highlighter-rouge">윈도우1</code> 같은 가상 공유 별칭을 저장합니다. <strong>실제 OS 컴퓨터 이름은 변경되지 않으며</strong>, 변경 즉시 <code class="language-plaintext highlighter-rouge">SERVER_RENAMED</code> 실시간 푸시로 모든 클라이언트에 중복 폴더 없이 반영됩니다.</li>
       <li><strong>macOS / Windows CLI:</strong> <code class="language-plaintext highlighter-rouge">--name</code> 옵션으로 서버 이름을 지정해 즉시 실행할 수 있습니다.</li>
     </ul>
 
@@ -1563,7 +1563,7 @@ jinydrive-serverd.exe run <span class="nt">--name</span> <span class="s2">"윈�
     <ol>
       <li><code class="language-plaintext highlighter-rouge">JinyDrive</code> 앱 상단 <strong><code class="language-plaintext highlighter-rouge">+</code></strong> 버튼으로 첫 번째 서버(<code class="language-plaintext highlighter-rouge">맥1</code>)를 페어링합니다.</li>
       <li>다시 <strong><code class="language-plaintext highlighter-rouge">+</code></strong> 버튼을 눌러 두 번째 서버(<code class="language-plaintext highlighter-rouge">윈도우1</code> 또는 <code class="language-plaintext highlighter-rouge">맥2</code>)를 페어링합니다.</li>
-      <li>연결된 모든 서버는 좌측 사이드바 및 <strong>Finder <code class="language-plaintext highlighter-rouge">위치</code> (<code class="language-plaintext highlighter-rouge">~/JinyDrive/&lt;서버이름&gt;</code>) / Windows 파일 탐색기 좌측</strong>에 각각 독립된 드라이브로 동시 마운트됩니다.</li>
+      <li>연결된 모든 서버는 좌측 사이드바 및 <strong>macOS Finder 통합 도메인 (<code class="language-plaintext highlighter-rouge">~/JinyDrive/&lt;서버이름&gt;/&lt;공유폴더&gt;</code>) / Windows 파일 탐색기 OneDrive 바로 아래 (<code class="language-plaintext highlighter-rouge">%USERPROFILE%\JinyDrive\&lt;서버이름&gt;\&lt;공유폴더&gt;</code>)</strong>에 1:1 동일한 계층으로 동시 마운트됩니다.</li>
     </ol>
 
   </div>

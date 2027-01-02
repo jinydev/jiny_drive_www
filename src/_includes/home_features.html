@@ -123,15 +123,15 @@
           <span class="jd-strength-num">01</span>
         </a>
         <div class="jd-strength-body">
-          <h3 class="jd-strength-title">OS 탐색기 네이티브 마운트</h3>
+          <h3 class="jd-strength-title">통합 OS 탐색기 네이티브 마운트</h3>
           <p class="jd-strength-desc">
-            macOS <strong>Finder 좌측 <code>위치</code></strong>(<code>~/JinyDrive</code>)와 Windows <strong>파일 탐색기</strong>에
-            네이티브 통합되어 512GB 노트북에서도 집의 16TB 스토리지를 즉시 열어 편집합니다.
+            macOS <strong>Finder 통합 도메인(<code>~/JinyDrive</code>)</strong>과 Windows <strong>파일 탐색기(OneDrive 바로 아래, MSIX·독립형 EXE 모두 지원)</strong>에
+            동일한 <strong><code>JinyDrive &gt; 서버 &gt; 공유 폴더</code></strong> 계층과 우클릭 메뉴를 제공합니다.
           </p>
           <div class="jd-strength-tags">
             <span class="jd-strength-tag">FileProvider</span>
-            <span class="jd-strength-tag">Cloud Files API</span>
-            <span class="jd-strength-tag">~/JinyDrive</span>
+            <span class="jd-strength-tag">Cloud Files (MSIX·EXE)</span>
+            <span class="jd-strength-tag">macOS 패키지 지원</span>
           </div>
           <a href="{{ '/ko/client/' | relative_url }}" class="jd-strength-link">탐색기 마운트 가이드 →</a>
         </div>
@@ -167,15 +167,15 @@
           <span class="jd-strength-num">03</span>
         </a>
         <div class="jd-strength-body">
-          <h3 class="jd-strength-title">멀티 서버 양방향 동기화</h3>
+          <h3 class="jd-strength-title">실시간 WatchChanges &amp; 멀티 서버 동기화</h3>
           <p class="jd-strength-desc">
-            집의 <strong>맥1</strong>, 사무실 <strong>윈도우1</strong>, 작업실 <strong>맥2</strong>를 동시에 연결해
-            공유 폴더 간 <strong>양방향(⇄) · 단방향(→)</strong> 30초 자동 동기화와 우클릭 교차 복사를 지원합니다.
+            변경 사항을 <strong>실시간 <code>WatchChanges</code> 푸시</strong>로 즉시 반영하며,
+            <strong>맥1 ⇄ 윈도우1 ⇄ 맥2</strong> 간 <strong>양방향 3-way 충돌 보존</strong>·<strong>단방향 덮어쓰기 전 백업</strong>·가상 별칭 실시간 변경(<code>SERVER_RENAMED</code>)을 지원합니다.
           </p>
           <div class="jd-strength-tags">
-            <span class="jd-strength-tag">맥1 ⇄ 윈도우1</span>
-            <span class="jd-strength-tag">한글 NFC 정규화</span>
-            <span class="jd-strength-tag">SHA-256 멱등</span>
+            <span class="jd-strength-tag">실시간 푸시</span>
+            <span class="jd-strength-tag">3-way 충돌 보존</span>
+            <span class="jd-strength-tag">NFC · 예약명 검증</span>
           </div>
           <a href="{{ '/ko/server/#multi-server' | relative_url }}" class="jd-strength-link">멀티 서버 동기화 보기 →</a>
         </div>
@@ -189,15 +189,15 @@
           <span class="jd-strength-num">04</span>
         </a>
         <div class="jd-strength-body">
-          <h3 class="jd-strength-title">무팝업 Zero-Trust · 듀얼 리스너</h3>
+          <h3 class="jd-strength-title">Zero-Trust 보안 · 제어 평면 우선 큐</h3>
           <p class="jd-strength-desc">
-            기본 포트 <code>24860</code>에서 <strong>QUIC_TLS + TCP_TLS</strong>를 동시 수신하며,
-            격리 키체인(macOS)·DPAPI(Windows) 인증서로 OS 암호 팝업 없이 가동합니다.
+            단일 포트 <code>24860</code> 듀얼 리스너(<strong>QUIC_TLS + TCP_TLS</strong>), <strong>Ed25519 무중단 TLS 인증서 자동 순환</strong>,
+            대량 동기화보다 우선 전달되는 <strong><code>REVOKED</code> 즉시 차단</strong> 및 <strong>암호화 <code>.jinydrive-handoff</code> 이전</strong>을 지원합니다.
           </p>
           <div class="jd-strength-tags">
-            <span class="jd-strength-tag">QUIC + TLS 1.3</span>
-            <span class="jd-strength-tag">Ed25519 서명</span>
-            <span class="jd-strength-tag">원클릭 방화벽</span>
+            <span class="jd-strength-tag">Ed25519 인증서 순환</span>
+            <span class="jd-strength-tag">제어 평면 우선 큐</span>
+            <span class="jd-strength-tag">.jinydrive-handoff</span>
           </div>
           <a href="{{ '/ko/server/#zero-trust' | relative_url }}" class="jd-strength-link">보안 · 프로토콜 아키텍처 →</a>
         </div>
@@ -211,15 +211,15 @@
           <span class="jd-strength-num">05</span>
         </a>
         <div class="jd-strength-body">
-          <h3 class="jd-strength-title">외장 디스크 보호 &amp; 안전 삭제</h3>
+          <h3 class="jd-strength-title">기업용 5중 무손실(Zero Data Loss) 보호</h3>
           <p class="jd-strength-desc">
-            외장 SSD/USB 분리 시 <code>Volume UUID</code>를 감지해 즉시 <strong><code>OFFLINE_VOLUME</code></strong> 보호 모드로
-            전환하고, 삭제 파일은 <code>.jinydrive_trash</code>에 30일간 안전 보관합니다.
+            외장 SSD 분리 시 <code>OFFLINE_VOLUME</code> 전환은 물론, <strong>대량 삭제 보호 회로(≥50개 &amp; ≥90% 차단)</strong>,
+            <strong><code>F_FULLFSYNC</code>/<code>FlushFileBuffers</code></strong>, 연결 해제 시 로컬 보존(<code>~/JinyDrive</code>·<code>%USERPROFILE%\JinyDrive</code>)으로 유실을 원천 차단합니다.
           </p>
           <div class="jd-strength-tags">
-            <span class="jd-strength-tag">OFFLINE_VOLUME</span>
-            <span class="jd-strength-tag">.jinydrive_trash</span>
-            <span class="jd-strength-tag">충돌 사본 분기</span>
+            <span class="jd-strength-tag">대량 삭제 차단 회로</span>
+            <span class="jd-strength-tag">F_FULLFSYNC</span>
+            <span class="jd-strength-tag">로컬 안전 보존</span>
           </div>
           <a href="{{ '/ko/start/server/03-공유폴더-외장디스크보호.html' | relative_url }}" class="jd-strength-link">외장 디스크 보호 정책 →</a>
         </div>
@@ -233,15 +233,15 @@
           <span class="jd-strength-num">06</span>
         </a>
         <div class="jd-strength-body">
-          <h3 class="jd-strength-title">CLI 없이 초보자도 쉬운 GUI 서버 관리</h3>
+          <h3 class="jd-strength-title">CLI 없는 6탭 GUI &amp; 가상 별칭 · 7개 언어</h3>
           <p class="jd-strength-desc">
-            터미널에서 CLI 명령어를 직접 입력할 필요 없이 <strong>macOS SwiftUI · Windows WinUI 3 GUI 대시보드</strong>에서
-            클릭만으로 서버 시작/정지, 공유 폴더 지정, QR/PIN 승인, 원클릭 방화벽, 실시간 모니터링까지 손쉽게 운영합니다.
+            OS 호스트명을 바꾸지 않고 <strong>드라이브 공유 별칭만 즉시 변경</strong>하면 모든 클라이언트에 실시간 반영됩니다.
+            6탭 네이티브 GUI(<strong>7개 언어 UI</strong>)로 공유·권한(ACL)·방화벽·모니터링을 클릭만으로 운영합니다.
           </p>
           <div class="jd-strength-tags">
-            <span class="jd-strength-tag">CLI 명령어 불필요</span>
-            <span class="jd-strength-tag">6탭 GUI 대시보드</span>
-            <span class="jd-strength-tag">원클릭 제어</span>
+            <span class="jd-strength-tag">가상 별칭 변경</span>
+            <span class="jd-strength-tag">6탭 GUI</span>
+            <span class="jd-strength-tag">7개 언어 네이티브</span>
           </div>
           <a href="{{ '/ko/server/' | relative_url }}" class="jd-strength-link">쉬운 GUI 서버 운영 가이드 →</a>
         </div>

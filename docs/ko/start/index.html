@@ -1500,9 +1500,18 @@
   
 </div>
 
-      <h1 id="시작하기-start">시작하기 (Start)</h1>
+      <h1 id="시작하기-start--jinydrive-통합-사용자-매뉴얼">시작하기 (Start) — JinyDrive 통합 사용자 매뉴얼</h1>
 
-<p>JinyDrive는 <strong>서버 앱 1대 이상</strong>과 <strong>클라이언트 앱 1대 이상</strong>을 6자리 PIN 또는 QR 코드로 페어링하는 즉시 동작합니다. 복잡한 포트포워딩·Docker·SMB 설정 없이 5분 안에 개인 클라우드 드라이브를 구성할 수 있습니다.</p>
+<p>JinyDrive는 <strong>서버 앱 1대 이상</strong>과 <strong>클라이언트 앱 1대 이상</strong>을 5분 유효 6자리 PIN 또는 QR 코드로 페어링하는 즉시 동작합니다. 복잡한 포트포워딩·Docker·SMB 설정 없이 5분 안에 <strong>기업용 5중 무손실(Zero Data Loss) 개인·팀 클라우드 드라이브</strong>를 구성할 수 있습니다.</p>
+
+<blockquote>
+  <p><strong>한눈에 보는 JinyDrive 핵심 기술 특징</strong>:</p>
+  <ul>
+    <li><strong>통합 OS 드라이브 계층</strong>: macOS Finder(<code class="language-plaintext highlighter-rouge">~/JinyDrive</code>)와 Windows 파일 탐색기(OneDrive 바로 아래, <code class="language-plaintext highlighter-rouge">%USERPROFILE%\JinyDrive</code>) 모두 <strong><code class="language-plaintext highlighter-rouge">JinyDrive &gt; 서버 이름 &gt; 공유 폴더 &gt; 하위 폴더</code></strong> 1:1 동일 구조 제공 (Windows Store MSIX · 독립 설치판 <code class="language-plaintext highlighter-rouge">.exe</code> 모두 완벽 지원)</li>
+    <li><strong>기업용 5중 무손실 보호</strong>: 외장 SSD <code class="language-plaintext highlighter-rouge">OFFLINE_VOLUME</code> 동결 · <strong>대량 삭제 보호 회로(≥50개 &amp; ≥90% 차단)</strong> · <code class="language-plaintext highlighter-rouge">F_FULLFSYNC</code>/<code class="language-plaintext highlighter-rouge">FlushFileBuffers</code> 전원 차단 내구성 · <code class="language-plaintext highlighter-rouge">baseRevision</code> 낙관적 잠금 충돌 분기 · 연결 해제 시 로컬 안전 보존</li>
+    <li><strong>실시간 푸시 &amp; Zero-Trust 보안</strong>: 단일 포트 <code class="language-plaintext highlighter-rouge">24860</code> 듀얼 리스너(<code class="language-plaintext highlighter-rouge">QUIC_TLS + TCP_TLS</code>) · 실시간 <code class="language-plaintext highlighter-rouge">WatchChanges</code> 제어 평면 우선 큐(<code class="language-plaintext highlighter-rouge">REVOKED</code>/<code class="language-plaintext highlighter-rouge">SERVER_RENAMED</code>/<code class="language-plaintext highlighter-rouge">ACL_CHANGED</code>) · Ed25519 무중단 TLS 인증서 순환 · 암호화 <code class="language-plaintext highlighter-rouge">.jinydrive-handoff</code> 이전 · <strong>7개 언어 네이티브 UI</strong></li>
+  </ul>
+</blockquote>
 
 <section class="jd-doc-section">
 
@@ -1576,10 +1585,11 @@
 </figure>
 <div class="jd-doc-article-body">
 
-        <p>승인 즉시 macOS Finder <code class="language-plaintext highlighter-rouge">위치</code>(<code class="language-plaintext highlighter-rouge">~/JinyDrive</code>) 또는 Windows 파일 탐색기 좌측 사이드바에서 원본 파일을 바로 열어 작업합니다.</p>
+        <p>승인 즉시 macOS Finder <code class="language-plaintext highlighter-rouge">위치</code>(<code class="language-plaintext highlighter-rouge">~/JinyDrive</code>) 또는 Windows 파일 탐색기 좌측(OneDrive 바로 아래, <code class="language-plaintext highlighter-rouge">%USERPROFILE%\JinyDrive</code>)에 <strong><code class="language-plaintext highlighter-rouge">JinyDrive &gt; 서버 이름 &gt; 공유 폴더</code></strong> 구조로 자동 마운트됩니다.</p>
 
         <ul>
-          <li>서버가 2대 이상(<code class="language-plaintext highlighter-rouge">맥1</code>, <code class="language-plaintext highlighter-rouge">윈도우1</code>, <code class="language-plaintext highlighter-rouge">맥2</code>)이면 <strong><code class="language-plaintext highlighter-rouge">서버 간 동기화</code></strong>로 양방향 자동 백업까지 확장할 수 있습니다.</li>
+          <li>서버에서 OS 컴퓨터 이름을 바꾸지 않고 <strong>가상 드라이브 별칭</strong>을 변경하면 모든 클라이언트에 실시간(<code class="language-plaintext highlighter-rouge">SERVER_RENAMED</code>)으로 반영됩니다.</li>
+          <li>서버가 2대 이상(<code class="language-plaintext highlighter-rouge">맥1</code>, <code class="language-plaintext highlighter-rouge">윈도우1</code>, <code class="language-plaintext highlighter-rouge">맥2</code>)이면 <strong><code class="language-plaintext highlighter-rouge">서버 간 동기화</code></strong>로 양방향 3-way 충돌 보존·단방향 덮어쓰기 전 백업까지 자동화할 수 있습니다.</li>
         </ul>
 
       </div>

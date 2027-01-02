@@ -20,8 +20,8 @@ JinyDrive 서버는 외부 계정이나 중앙 인증 서버 없이 **1회용 6�
 페어링 코드는 5분 유효 1회용 티켓으로 동작하며, 브루트포스 차단과 소유 증명(PoP) 검증, 서버 관리자의 최종 수동 승인을 모두 통과해야 연결이 열립니다.
 
 1. **5분 유효 1회용 티켓 발급 (`+ 새 기기 연결 (QR/PIN)` / `jinydrive-serverd pair`):** 암호학적 난수로 생성된 **6자리 PIN**과 **256비트 토큰**이 포함된 `jinydrive://pair?v=1&data=...` QR 코드를 발급합니다. 첫 유효 연결 요청 접수 시 즉시 소모됩니다.
-2. **브루트포스 차단 & 공개키 사전 검증:** PIN과 토큰은 **상수 시간(Constant-Time) 비교**로 검증되며 **5회 오입력** 시 티켓이 즉시 폐기(`RATE_LIMITED`)됩니다. Windows 서버는 티켓 소모 전 Ed25519 공개키(32바이트)와 기기명 길이(최대 100자)를 사전 검증합니다.
-3. **승인 대기 큐 & `CheckPairStatus` 소유 증명(PoP):** 대기 요청은 최대 16건 보관되며, 승인 여부를 폴링하는 `CheckPairStatus` RPC조차 Ed25519 디지털 서명과 타임스탬프(±60초)·리플레이 검증을 통과해야 응답합니다.
+2. **브루트포스 차단 & 소유 증명(PoP) · 리플레이 격리:** PIN과 토큰은 **상수 시간(Constant-Time) 비교**로 검증되며 **5회 오입력** 시 티켓이 즉시 폐기(`RATE_LIMITED`)됩니다. 활성 티켓이 없을 때는 리플레이 메모리를 할당하지 않으며 `PairRequest`·`CheckPairStatus`·인증 RPC 리플레이 맵을 완전히 분리해 DoS를 차단합니다.
+3. **승인 대기 큐 & `CheckPairStatus` 소유 증명(PoP):** 대기 요청은 최대 16건 보관되며, `PairRequest`와 `CheckPairStatus` 모두 Ed25519 소유 증명 서명과 타임스탬프(±60초)·리플레이 검증을 통과해야 응답합니다.
 4. **관리자 명시적 승인 (`승인` / `연결 승인`):** **`연결 기기 & 권한`** 탭(주황 배지/알림 배너) 또는 CLI(`jinydrive-serverd approve <request-id> [--readonly]`)에서 관리자가 승인해야 접근 권한이 부여됩니다.
 
 </div>
@@ -59,7 +59,7 @@ JinyDrive 서버는 외부 계정이나 중앙 인증 서버 없이 **1회용 6�
 <div class="jd-doc-article-body" markdown="1">
 
 - **GUI 변경:** macOS·Windows 서버 **`연결 기기 & 권한`** 탭의 각 기기 카드 아래 폴더별 선택기에서 즉시 전환합니다.
-- **Cross-Share IDOR & Push 스트림 격리:** 모든 파일·검색·다운로드·업로드 RPC는 대상 `itemId`가 권한이 있는 `shareId`에 속하는지와 업로드 세션 소유권(`session.deviceId == device.deviceId`)을 교차 검증합니다. `WatchChanges` 실시간 알림도 읽기 권한이 있는 기기에만 선별 전송됩니다.
+- **Cross-Share IDOR · 매 청크/커밋 서버 측 검증 & Push 격리:** 모든 파일·검색·다운로드·업로드(`InitUpload`/`UploadChunk`/`CommitUpload`)·삭제 RPC는 서버 측에서 매 요청마다 쓰기 ACL, 대상 `itemId`의 `shareId` 소속, 업로드 세션 기기 소유권을 재검증합니다. `WatchChanges` 실시간 알림도 읽기 권한이 있는 기기에만 선별 전송됩니다.
 
 </div>
 </div>
@@ -90,8 +90,8 @@ jinydrive-serverd.exe acl <device-id> <share-id> NONE
 
 분실된 노트북이나 접근을 종료할 기기에서 서버 관리자가 **`접근 회수 (Revoke)`**(또는 CLI `jinydrive-serverd.exe revoke <device-id>`)를 실행하면 서버 차단부터 클라이언트 자동 정리까지 연쇄 동작합니다.
 
-1. **서버 세션 즉시 차단:** 해당 기기 공개키 상태를 `REVOKED`로 전환하고 `REVOKED` 이벤트를 전송한 뒤 활성 QUIC/TCP 연결을 즉시 절단합니다.
-2. **클라이언트 자동 정리:** 클라이언트가 `REVOKED`를 감지하는 즉시 등록된 서버 프로필, 로컬 캐시·오프라인 유지 파일, 서버 간 동기화 규칙, macOS **Finder 사이드바 도메인**(`~/JinyDrive` 링크) / Windows **탐색기 Sync Root**를 자동 제거합니다.
+1. **제어 평면 최우선 차단 & 즉시 소켓 절단:** 해당 기기 공개키 상태를 `REVOKED`로 전환하고, 대량 `CHANGE_NOTIFICATION` 버스트보다 최우선 순위인 제어 큐로 `REVOKED` 이벤트를 전송(150ms 플러시 유예)한 뒤 모든 활성 QUIC/TCP 연결을 즉시 강제 절단(`QuicStream.Abort`)합니다.
+2. **클라이언트 자동 보안 삭제:** 클라이언트가 `REVOKED`를 감지하는 즉시 등록된 서버 프로필, 로컬 캐시·오프라인 유지 파일, 서버 간 동기화 규칙(진행 중 작업 즉시 취소), macOS **Finder 통합 도메인** 내 해당 서버 폴더 / Windows **탐색기 Sync Root**를 자동 제거합니다.
 3. **목록 정리 및 안전한 재페어링:** Windows 서버에서는 `REVOKED` 기기의 **`목록에서 삭제`**(`remove-device`)로 기록을 정리할 수 있으며, 추후 동일 기기를 다시 연결할 때 새 PIN/QR 승인으로 충돌 없이 안전하게 갱신됩니다.
 
 </div>
@@ -111,7 +111,7 @@ jinydrive-serverd.exe acl <device-id> <share-id> NONE
 사용자가 클라이언트 앱(`캐시 및 설정 → 연결 해제`)이나 `jinydrive-cli disconnect`로 서버 연결을 해제하면, 로컬 프로필을 지우기 전에 먼저 Ed25519 서명된 **`UnpairDevice`** RPC를 서버에 전송합니다.
 
 - **서버 기기 목록 자동 삭제:** 서버는 서명된 본인 기기의 레코드, ACL 권한, 진행 중이던 업로드 세션을 DB에서 즉시 삭제하고 활성 연결을 정리하며, 서버 대시보드의 **연결 기기 목록을 실시간으로 갱신**합니다.
-- **클라이언트 작업 파일 보존:** macOS 클라이언트 측에서는 `~/JinyDrive`가 일반 로컬 폴더로 전환되어 다운로드·수정하던 파일이 안전하게 보존됩니다.
+- **클라이언트 작업 파일 보존 (macOS · Windows):** 일반 연결 해제 시 macOS `~/JinyDrive`와 Windows `%USERPROFILE%\JinyDrive`에 다운로드·수정하던 로컬 파일이 안전하게 보존되며, 다른 활성 서버의 동기화 루트는 절대 침범하거나 덮어쓰지 않습니다.
 - **오프라인 폴백:** 서버가 꺼져 있거나 네트워크에 연결되어 있지 않아도 클라이언트의 로컬 연결 해제와 파일 보존은 중단 없이 완료됩니다.
 
 </div>

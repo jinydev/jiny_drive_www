@@ -1217,25 +1217,25 @@
         <h2 class="jds-title text-dark">맥1 ⇄ 윈도우1 ⇄ 맥2<br />여러 서버를 하나의 드라이브로 양방향 동기화</h2>
         <p class="text-secondary mb-3">
           단일 서버에만 묶이지 않습니다. 집의 Mac, 사무실 Windows PC, 작업실 Mac mini에 각각 JinyDrive Server를 설치하고,
-          클라이언트 한 대로 <strong>서버 간 폴더를 30초 주기로 양방향 동기화</strong>하거나 우클릭으로 즉시 교차 복사하세요.
+          <strong>실시간 <code>WatchChanges</code> 푸시</strong>와 <strong>서버 간 30초 양방향·단방향 자동 규칙</strong>으로 안전하게 동기화하세요.
         </p>
         <div class="row g-2 mb-3">
           <div class="col-sm-6">
             <div class="jds-point">
-              <div class="fw-bold small text-dark mb-1">서버별 독립 가상 드라이브</div>
-              <p class="small text-secondary mb-0">각 서버가 고유 <code>Server ID</code>와 Ed25519 키로 격리되어 Finder·탐색기에 나란히 마운트</p>
+              <div class="fw-bold small text-dark mb-1">통합 계층 &amp; 가상 별칭 실시간 변경</div>
+              <p class="small text-secondary mb-0">OS 호스트명 변경 없이 서버 별칭을 바꾸면 <code>SERVER_RENAMED</code> 푸시로 모든 클라이언트에 중복 없이 즉시 반영</p>
             </div>
           </div>
           <div class="col-sm-6">
             <div class="jds-point">
-              <div class="fw-bold small text-dark mb-1">양방향(⇄) · 단방향(→) 자동 규칙</div>
-              <p class="small text-secondary mb-0">집↔사무실 실시간 협업 미러링 또는 작업 원본→백업 서버 비파괴 단방향 백업</p>
+              <div class="fw-bold small text-dark mb-1">양방향 3-way 충돌 보존 · 단방향 백업</div>
+              <p class="small text-secondary mb-0">양방향(⇄) 동시 수정 시 양측 버전 모두 보존, 단방향(→) 덮어쓰기 전 대상 기존 파일 자동 백업</p>
             </div>
           </div>
           <div class="col-sm-6">
             <div class="jds-point">
-              <div class="fw-bold small text-dark mb-1">SHA-256 0바이트 스킵 &amp; NFC 정규화</div>
-              <p class="small text-secondary mb-0">동일 해시 파일은 재전송 생략, macOS(NFD)↔Windows(NFC) 한글 자모 분리 충돌 원천 방지</p>
+              <div class="fw-bold small text-dark mb-1">SHA-256 스킵 · NFC · macOS 패키지</div>
+              <p class="small text-secondary mb-0">동일 해시 0바이트 스킵, <code>.pages</code>/<code>.key</code>/<code>.numbers</code>/<code>.rtfd</code> 패키지 및 Windows 예약 파일명 안전 검증</p>
             </div>
           </div>
           <div class="col-sm-6">
@@ -1276,16 +1276,16 @@
         </p>
         <div class="d-flex flex-column gap-2 mb-3">
           <div class="jds-point">
-            <div class="fw-bold small text-dark">외장 디스크 분리 즉시 보호 (<code>OFFLINE_VOLUME</code>)</div>
-            <div class="small text-secondary">macOS <code>Volume UUID</code> · Windows 볼륨 시리얼 감시로 분리 시 삭제 이벤트 0건 보장, 재연결 시 자동 복구</div>
+            <div class="fw-bold small text-dark">외장 디스크 분리 보호 (<code>OFFLINE_VOLUME</code>) &amp; 대량 삭제 차단 회로</div>
+            <div class="small text-secondary">macOS <code>Volume UUID</code> · Windows 볼륨 GUID/시리얼 감시 + 50개 이상 공유에서 90% 이상 동시 소실·I/O 오류 시 자동 삭제 전파 즉시 차단</div>
           </div>
           <div class="jds-point">
-            <div class="fw-bold small text-dark">영구 삭제 없는 Soft-Delete &amp; 30분 자동 GC</div>
-            <div class="small text-secondary">클라이언트가 지워도 macOS 휴지통 또는 <code>.jinydrive_trash</code>에 30일간 안전 보관 후 자동 정리</div>
+            <div class="fw-bold small text-dark">영구 삭제 없는 Soft-Delete &amp; 30분 자동 GC (macOS · Windows)</div>
+            <div class="small text-secondary">클라이언트가 지워도 macOS 휴지통 또는 <code>.jinydrive_trash</code>에 30일간 안전 보관 후 30분 주기 백그라운드 GC 정리</div>
           </div>
           <div class="jds-point">
-            <div class="fw-bold small text-dark">50GB 원자적 청크 커밋 &amp; 저발열 2단계 인덱싱</div>
-            <div class="small text-secondary">수십만 파일도 등록 즉시 탐색 가능, 청크별 SHA-256 검증 후 원자적 교체로 깨진 파일 0건</div>
+            <div class="fw-bold small text-dark"><code>F_FULLFSYNC</code>/<code>FlushFileBuffers</code> 내구성 &amp; <code>baseRevision</code> 충돌 분기</div>
+            <div class="small text-secondary">50GB 원자적 스테이징·전원 차단 내구성 장벽, 청크 SHA-256 검증, 낙관적 잠금(<code>baseRevision</code>)으로 무음 덮어쓰기 0건</div>
           </div>
         </div>
         <a href="/ko/start/server/03-%EA%B3%B5%EC%9C%A0%ED%8F%B4%EB%8D%94-%EC%99%B8%EC%9E%A5%EB%94%94%EC%8A%A4%ED%81%AC%EB%B3%B4%ED%98%B8.html" class="fw-bold text-decoration-none">공유 폴더 &amp; 외장 디스크 보호 매뉴얼 →</a>
@@ -1325,14 +1325,14 @@
           </div>
           <div class="col-sm-6">
             <div class="jds-point-dark">
-              <div class="fw-bold small text-white mb-1">무팝업 격리 키체인 · DPAPI · Ed25519</div>
-              <p class="small text-white-50 mb-0">OS 암호 팝업 0회 · 모든 RPC Ed25519 전자서명 · ±60초/2분 Nonce 리플레이 &amp; Cross-Share IDOR 차단</p>
+              <div class="fw-bold small text-white mb-1">자가 치유 키체인 · Ed25519 무중단 인증서 순환</div>
+              <p class="small text-white-50 mb-0">OS 암호 팝업 0회(<code>INT32_MAX</code>/DPAPI) · Ed25519 서명·리플레이 차단 · 만료 7일 전 자동 갱신 및 클라이언트 무중단 재핀닝 · <code>.jinydrive-handoff</code> 암호화 이전</p>
             </div>
           </div>
           <div class="col-sm-6">
             <div class="jds-point-dark">
-              <div class="fw-bold small text-white mb-1">폴더별 ACL &amp; 분실 시 즉시 <code>REVOKED</code></div>
-              <p class="small text-white-50 mb-0"><code>읽기/쓰기</code>·<code>읽기 전용</code>·<code>차단</code> 실시간 전환 · 회수 즉시 세션 절단 및 원격 캐시·마운트 삭제</p>
+              <div class="fw-bold small text-white mb-1">서버 측 청크/커밋 ACL &amp; 최우선 <code>REVOKED</code> 차단</div>
+              <p class="small text-white-50 mb-0"><code>RW</code>·<code>RO</code>·<code>NONE</code> 권한을 매 청크·커밋·삭제 RPC에서 강제 · 제어 평면 우선 큐로 대량 동기화 중에도 <code>REVOKED</code>·<code>SERVER_RENAMED</code> 즉시 전달</p>
             </div>
           </div>
         </div>

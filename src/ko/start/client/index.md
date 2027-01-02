@@ -31,8 +31,8 @@ OS 기본 파일 탐색기와 네이티브로 결합되어 별도의 웹 브라�
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
-- **OS 공식 확장 API:** macOS `NSFileProviderReplicatedExtension` (Finder 좌측 `위치`), Windows Cloud Files API (파일 탐색기 좌측)에 네이티브 등록됩니다.
-- **짧은 홈 경로 (`~/JinyDrive`):** OneDrive의 `~/OneDrive`처럼 `~/JinyDrive` 링크를 자동 관리해 터미널·IDE·앱에서 짧은 경로로 즉시 접근하며, 연결 해제 시 작업 파일이 로컬에 안전하게 보존됩니다.
+- **통합 3단계 OS 계층 (`JinyDrive > 서버 이름 > 공유 폴더`):** macOS `NSFileProviderReplicatedExtension`(Finder 좌측 통합 `JinyDrive`)과 Windows Cloud Files API(탐색기 좌측 **OneDrive 바로 아래**, Store MSIX & 독립형 `.exe` 모두 지원)가 1:1 동일한 폴더 구조를 제공합니다.
+- **짧은 홈 경로 (`~/JinyDrive` · `%USERPROFILE%\JinyDrive`):** 터미널·IDE·앱에서 바로 접근하며, 서버 가상 별칭을 변경해도 링크가 깨지지 않습니다. 일반 연결 해제 시 로컬 작업 파일이 안전하게 보존됩니다(타 서버 루트와 완전 격리).
 
 </div>
 </div>
@@ -49,8 +49,8 @@ OS 기본 파일 탐색기와 네이티브로 결합되어 별도의 웹 브라�
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
-- **우클릭 원클릭 제어:** Finder 우클릭 메뉴에서 `항상 이 기기에 유지`, `일정 기간 이 기기에 유지`, `클라우드 전용으로 전환`을 즉시 실행합니다.
-- **자동 공간 회수:** 24시간 · 7일 · 30일 · 90일 · 직접 지정(`1~365일` / 만료 일시) 보관 후 만료 시 자동으로 클라우드 전용으로 복귀합니다(미동기화 수정 파일은 안전 보존).
+- **우클릭 원클릭 제어 (macOS Finder · Windows 탐색기 모두):** Finder와 Windows 파일 탐색기(MSIX · 독립형 EXE 모두) 우클릭 메뉴에서 `항상 이 기기에 유지`, `일정 기간 이 기기에 유지`, `클라우드 전용으로 전환(공간 확보)`, `지금 동기화`를 즉시 실행합니다.
+- **자동 공간 회수:** 24시간 · 7일 · 30일 · 90일 · 직접 지정(`1~365일` / 만료 일시) 보관 후 만료 시 자동으로 클라우드 전용으로 복귀합니다(미동기화 수정 파일은 절대 보호).
 
 </div>
 </div>
@@ -87,14 +87,14 @@ OS 기본 파일 탐색기와 네이티브로 결합되어 별도의 웹 브라�
 
 <div class="jd-doc-section-intro" markdown="1">
 
-모든 클라이언트 앱은 5대 플랫폼에서 영구 무료로 제공되며, macOS·Windows·모바일을 넘나들며 동일한 서버(`맥1`, `윈도우1`, `맥2`)에 동시 연결할 수 있습니다.
+모든 클라이언트 앱은 5대 플랫폼에서 **개인 1대 서버 연결 기준 영구 무료($0)**(다중 서버 2대+ 유료 확장)로 제공되며, **7개 언어 네이티브 UI**로 동일한 서버(`맥1`, `윈도우1`, `맥2`)에 동시 연결할 수 있습니다.
 
-| 구분 | macOS (`JinyDrive.app`) | Windows (`JinyDrive` MSIX) | iOS / iPadOS | Android |
+| 구분 | macOS (`JinyDrive.app` · App Store/DMG) | Windows (`JinyDrive` · MSIX &amp; 독립형 EXE) | iOS / iPadOS | Android |
 | :--- | :--- | :--- | :--- | :--- |
-| **OS 통합 방식** | Finder 좌측 `위치` + `~/JinyDrive` | 파일 탐색기 Cloud Files API | Apple 기본 파일(Files) 앱 | 전용 브라우저 + SAF 연동 |
-| **온디맨드 열람** | 1MB 청크 · Quick Look 미리보기 | `FETCH_DATA` 실시간 하이드레이션 | 로컬 미디어 스트림 프록시 | 온디맨드 스트리밍 열람 |
-| **오프라인 유지** | 우클릭 · 24h~365일 자동 회수 | 탐색기 우클릭 유지 · 공간 확보 | 폴더·파일 오프라인 저장 | 오프라인 저장 · 사진 자동 백업 |
-| **멀티 서버 지원** | 복수 서버 동시 마운트 · ⇄ 동기화 | 복수 서버 동시 마운트 · ⇄ 동기화 | 복수 서버 자유 전환 | 복수 서버 자유 전환 |
+| **OS 통합 방식** | Finder 통합 `JinyDrive > 서버 > 공유` + `~/JinyDrive` | 탐색기 OneDrive 바로 아래 `JinyDrive > 서버 > 공유` (`%USERPROFILE%\JinyDrive`) | Apple 기본 파일(Files) 앱 | 전용 브라우저 + SAF 연동 |
+| **온디맨드 열람** | 1MB 청크 · Quick Look · macOS 패키지(`.pages`/`.key`) | `FETCH_DATA` 실시간 하이드레이션 · 실시간 `WatchChanges` | 로컬 미디어 스트림 프록시 | 온디맨드 스트리밍 열람 |
+| **오프라인 유지** | Finder 우클릭 · 24h~365일 자동 회수 | 탐색기 우클릭 계층 메뉴 · 24h~365일 자동 회수 (15초 스위퍼) | 폴더·파일 오프라인 저장 | 오프라인 저장 · 사진 자동 백업 |
+| **이전 &amp; 멀티 서버** | 암호화 `.jinydrive-handoff` 이전 · 복수 서버 ⇄ 동기화 | 암호화 `.jinydrive-handoff` 이전 · 복수 서버 ⇄ 동기화 | 복수 서버 자유 전환 | 복수 서버 자유 전환 |
 
 </div>
 

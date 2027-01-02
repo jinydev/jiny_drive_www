@@ -1540,13 +1540,13 @@
       <tbody>
         <tr>
           <td style="text-align: left"><strong>양방향 동기화 (<code class="language-plaintext highlighter-rouge">BIDIRECTIONAL</code>, ⇄)</strong></td>
-          <td style="text-align: left">양쪽의 신규 폴더·파일을 상호 복제하고, 동일 경로 파일은 최신 수정 시각(<code class="language-plaintext highlighter-rouge">mtimeNs</code>) 기준으로 갱신</td>
+          <td style="text-align: left">기준 해시(<code class="language-plaintext highlighter-rouge">sync_rule_state</code>) 기반 <strong>3-way 상태 추적</strong> — 한쪽만 수정 시 최신 반영, <strong>양쪽 모두 독립 수정 시 양측 버전을 충돌 사본으로 모두 보존</strong>(무한 재복제 차단)</td>
           <td style="text-align: left">집 <code class="language-plaintext highlighter-rouge">맥1</code> ↔ 사무실 <code class="language-plaintext highlighter-rouge">윈도우1</code> 실시간 작업 동기화</td>
         </tr>
         <tr>
           <td style="text-align: left"><strong>단방향 동기화 (<code class="language-plaintext highlighter-rouge">ONE_WAY</code>, →)</strong></td>
-          <td style="text-align: left">원본 서버의 변경 사항을 대상 서버로 미러링 복사 (대상 서버의 기존 추가 파일 비파괴 보존)</td>
-          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">맥1</code> 작업 원본 → <code class="language-plaintext highlighter-rouge">맥2</code> 백업 서버 단방향 백업</td>
+          <td style="text-align: left">원본 서버의 변경 사항을 대상 서버로 미러링 복사 — <strong>대상이 독립 수정된 경우 덮어쓰기 전 대상 파일을 백업 사본으로 자동 보존</strong> (대상 추가 파일도 비파괴 유지)</td>
+          <td style="text-align: left"><code class="language-plaintext highlighter-rouge">맥1</code> 작업 원본 → <code class="language-plaintext highlighter-rouge">맥2</code> 백업 서버 무손실 단방향 백업</td>
         </tr>
       </tbody>
     </table>
@@ -1600,7 +1600,7 @@
 <div class="jd-doc-article-body">
 
         <ul>
-          <li><strong>30초 자동 주기 동기화:</strong> 규칙별 <code class="language-plaintext highlighter-rouge">자동(30초)</code> 스위치를 켜두면 양쪽 서버가 온라인일 때 자동으로 동기화하고 Finder·탐색기 화면까지 즉시 갱신합니다.</li>
+          <li><strong>30초 자동 주기 동기화 &amp; 즉시 취소 안전성:</strong> 규칙별 <code class="language-plaintext highlighter-rouge">자동(30초)</code> 스위치를 켜두면 양쪽 서버가 온라인일 때 자동으로 동기화하고 Finder·탐색기 화면까지 즉시 갱신합니다. 파일 단위마다 서버 일시정지·연결 해제·규칙 삭제 상태를 실시간 재확인해 즉시 안전 중단됩니다.</li>
           <li><strong>우클릭 즉시 교차 복사:</strong> 상시 규칙 없이 단일 파일·폴더만 보내고 싶다면 브라우저에서 우클릭 → <strong><code class="language-plaintext highlighter-rouge">다른 서버로 복사</code></strong>를 선택하세요.</li>
         </ul>
 

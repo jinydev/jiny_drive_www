@@ -1531,8 +1531,8 @@
 
     <ol>
       <li><strong>5분 유효 1회용 티켓 발급 (<code class="language-plaintext highlighter-rouge">+ 새 기기 연결 (QR/PIN)</code> / <code class="language-plaintext highlighter-rouge">jinydrive-serverd pair</code>):</strong> 암호학적 난수로 생성된 <strong>6자리 PIN</strong>과 <strong>256비트 토큰</strong>이 포함된 <code class="language-plaintext highlighter-rouge">jinydrive://pair?v=1&amp;data=...</code> QR 코드를 발급합니다. 첫 유효 연결 요청 접수 시 즉시 소모됩니다.</li>
-      <li><strong>브루트포스 차단 &amp; 공개키 사전 검증:</strong> PIN과 토큰은 <strong>상수 시간(Constant-Time) 비교</strong>로 검증되며 <strong>5회 오입력</strong> 시 티켓이 즉시 폐기(<code class="language-plaintext highlighter-rouge">RATE_LIMITED</code>)됩니다. Windows 서버는 티켓 소모 전 Ed25519 공개키(32바이트)와 기기명 길이(최대 100자)를 사전 검증합니다.</li>
-      <li><strong>승인 대기 큐 &amp; <code class="language-plaintext highlighter-rouge">CheckPairStatus</code> 소유 증명(PoP):</strong> 대기 요청은 최대 16건 보관되며, 승인 여부를 폴링하는 <code class="language-plaintext highlighter-rouge">CheckPairStatus</code> RPC조차 Ed25519 디지털 서명과 타임스탬프(±60초)·리플레이 검증을 통과해야 응답합니다.</li>
+      <li><strong>브루트포스 차단 &amp; 소유 증명(PoP) · 리플레이 격리:</strong> PIN과 토큰은 <strong>상수 시간(Constant-Time) 비교</strong>로 검증되며 <strong>5회 오입력</strong> 시 티켓이 즉시 폐기(<code class="language-plaintext highlighter-rouge">RATE_LIMITED</code>)됩니다. 활성 티켓이 없을 때는 리플레이 메모리를 할당하지 않으며 <code class="language-plaintext highlighter-rouge">PairRequest</code>·<code class="language-plaintext highlighter-rouge">CheckPairStatus</code>·인증 RPC 리플레이 맵을 완전히 분리해 DoS를 차단합니다.</li>
+      <li><strong>승인 대기 큐 &amp; <code class="language-plaintext highlighter-rouge">CheckPairStatus</code> 소유 증명(PoP):</strong> 대기 요청은 최대 16건 보관되며, <code class="language-plaintext highlighter-rouge">PairRequest</code>와 <code class="language-plaintext highlighter-rouge">CheckPairStatus</code> 모두 Ed25519 소유 증명 서명과 타임스탬프(±60초)·리플레이 검증을 통과해야 응답합니다.</li>
       <li><strong>관리자 명시적 승인 (<code class="language-plaintext highlighter-rouge">승인</code> / <code class="language-plaintext highlighter-rouge">연결 승인</code>):</strong> <strong><code class="language-plaintext highlighter-rouge">연결 기기 &amp; 권한</code></strong> 탭(주황 배지/알림 배너) 또는 CLI(<code class="language-plaintext highlighter-rouge">jinydrive-serverd approve &lt;request-id&gt; [--readonly]</code>)에서 관리자가 승인해야 접근 권한이 부여됩니다.</li>
     </ol>
 
@@ -1597,7 +1597,7 @@
 
         <ul>
           <li><strong>GUI 변경:</strong> macOS·Windows 서버 <strong><code class="language-plaintext highlighter-rouge">연결 기기 &amp; 권한</code></strong> 탭의 각 기기 카드 아래 폴더별 선택기에서 즉시 전환합니다.</li>
-          <li><strong>Cross-Share IDOR &amp; Push 스트림 격리:</strong> 모든 파일·검색·다운로드·업로드 RPC는 대상 <code class="language-plaintext highlighter-rouge">itemId</code>가 권한이 있는 <code class="language-plaintext highlighter-rouge">shareId</code>에 속하는지와 업로드 세션 소유권(<code class="language-plaintext highlighter-rouge">session.deviceId == device.deviceId</code>)을 교차 검증합니다. <code class="language-plaintext highlighter-rouge">WatchChanges</code> 실시간 알림도 읽기 권한이 있는 기기에만 선별 전송됩니다.</li>
+          <li><strong>Cross-Share IDOR · 매 청크/커밋 서버 측 검증 &amp; Push 격리:</strong> 모든 파일·검색·다운로드·업로드(<code class="language-plaintext highlighter-rouge">InitUpload</code>/<code class="language-plaintext highlighter-rouge">UploadChunk</code>/<code class="language-plaintext highlighter-rouge">CommitUpload</code>)·삭제 RPC는 서버 측에서 매 요청마다 쓰기 ACL, 대상 <code class="language-plaintext highlighter-rouge">itemId</code>의 <code class="language-plaintext highlighter-rouge">shareId</code> 소속, 업로드 세션 기기 소유권을 재검증합니다. <code class="language-plaintext highlighter-rouge">WatchChanges</code> 실시간 알림도 읽기 권한이 있는 기기에만 선별 전송됩니다.</li>
         </ul>
 
       </div>
@@ -1629,8 +1629,8 @@
     <p>분실된 노트북이나 접근을 종료할 기기에서 서버 관리자가 <strong><code class="language-plaintext highlighter-rouge">접근 회수 (Revoke)</code></strong>(또는 CLI <code class="language-plaintext highlighter-rouge">jinydrive-serverd.exe revoke &lt;device-id&gt;</code>)를 실행하면 서버 차단부터 클라이언트 자동 정리까지 연쇄 동작합니다.</p>
 
     <ol>
-      <li><strong>서버 세션 즉시 차단:</strong> 해당 기기 공개키 상태를 <code class="language-plaintext highlighter-rouge">REVOKED</code>로 전환하고 <code class="language-plaintext highlighter-rouge">REVOKED</code> 이벤트를 전송한 뒤 활성 QUIC/TCP 연결을 즉시 절단합니다.</li>
-      <li><strong>클라이언트 자동 정리:</strong> 클라이언트가 <code class="language-plaintext highlighter-rouge">REVOKED</code>를 감지하는 즉시 등록된 서버 프로필, 로컬 캐시·오프라인 유지 파일, 서버 간 동기화 규칙, macOS <strong>Finder 사이드바 도메인</strong>(<code class="language-plaintext highlighter-rouge">~/JinyDrive</code> 링크) / Windows <strong>탐색기 Sync Root</strong>를 자동 제거합니다.</li>
+      <li><strong>제어 평면 최우선 차단 &amp; 즉시 소켓 절단:</strong> 해당 기기 공개키 상태를 <code class="language-plaintext highlighter-rouge">REVOKED</code>로 전환하고, 대량 <code class="language-plaintext highlighter-rouge">CHANGE_NOTIFICATION</code> 버스트보다 최우선 순위인 제어 큐로 <code class="language-plaintext highlighter-rouge">REVOKED</code> 이벤트를 전송(150ms 플러시 유예)한 뒤 모든 활성 QUIC/TCP 연결을 즉시 강제 절단(<code class="language-plaintext highlighter-rouge">QuicStream.Abort</code>)합니다.</li>
+      <li><strong>클라이언트 자동 보안 삭제:</strong> 클라이언트가 <code class="language-plaintext highlighter-rouge">REVOKED</code>를 감지하는 즉시 등록된 서버 프로필, 로컬 캐시·오프라인 유지 파일, 서버 간 동기화 규칙(진행 중 작업 즉시 취소), macOS <strong>Finder 통합 도메인</strong> 내 해당 서버 폴더 / Windows <strong>탐색기 Sync Root</strong>를 자동 제거합니다.</li>
       <li><strong>목록 정리 및 안전한 재페어링:</strong> Windows 서버에서는 <code class="language-plaintext highlighter-rouge">REVOKED</code> 기기의 <strong><code class="language-plaintext highlighter-rouge">목록에서 삭제</code></strong>(<code class="language-plaintext highlighter-rouge">remove-device</code>)로 기록을 정리할 수 있으며, 추후 동일 기기를 다시 연결할 때 새 PIN/QR 승인으로 충돌 없이 안전하게 갱신됩니다.</li>
     </ol>
 
@@ -1652,7 +1652,7 @@
 
     <ul>
       <li><strong>서버 기기 목록 자동 삭제:</strong> 서버는 서명된 본인 기기의 레코드, ACL 권한, 진행 중이던 업로드 세션을 DB에서 즉시 삭제하고 활성 연결을 정리하며, 서버 대시보드의 <strong>연결 기기 목록을 실시간으로 갱신</strong>합니다.</li>
-      <li><strong>클라이언트 작업 파일 보존:</strong> macOS 클라이언트 측에서는 <code class="language-plaintext highlighter-rouge">~/JinyDrive</code>가 일반 로컬 폴더로 전환되어 다운로드·수정하던 파일이 안전하게 보존됩니다.</li>
+      <li><strong>클라이언트 작업 파일 보존 (macOS · Windows):</strong> 일반 연결 해제 시 macOS <code class="language-plaintext highlighter-rouge">~/JinyDrive</code>와 Windows <code class="language-plaintext highlighter-rouge">%USERPROFILE%\JinyDrive</code>에 다운로드·수정하던 로컬 파일이 안전하게 보존되며, 다른 활성 서버의 동기화 루트는 절대 침범하거나 덮어쓰지 않습니다.</li>
       <li><strong>오프라인 폴백:</strong> 서버가 꺼져 있거나 네트워크에 연결되어 있지 않아도 클라이언트의 로컬 연결 해제와 파일 보존은 중단 없이 완료됩니다.</li>
     </ul>
 

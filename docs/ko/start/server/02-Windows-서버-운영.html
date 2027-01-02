@@ -1690,7 +1690,7 @@
 
   <article class="jd-doc-article">
 
-    <h3 id="section-4">2단계: 서버 이름 · 수신 포트 · 전원 정책 설정 (<code class="language-plaintext highlighter-rouge">설정</code> 탭)</h3>
+    <h3 id="section-4">2단계: 가상 서버 별칭 · 수신 포트 · 전원 정책 설정 (<code class="language-plaintext highlighter-rouge">개요</code> / <code class="language-plaintext highlighter-rouge">설정</code> 탭)</h3>
 
     <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
@@ -1699,10 +1699,10 @@
 <div class="jd-doc-article-body">
 
         <ol>
-          <li>좌측 메뉴에서 <strong><code class="language-plaintext highlighter-rouge">설정</code></strong> 탭을 엽니다.</li>
-          <li><strong>서버 표시 이름</strong> (예: <code class="language-plaintext highlighter-rouge">윈도우1</code>, <code class="language-plaintext highlighter-rouge">사무실 PC</code>)과 <strong>수신 포트</strong>(<code class="language-plaintext highlighter-rouge">0</code> = 기본 <code class="language-plaintext highlighter-rouge">24860</code> 자동 우선 · <strong><code class="language-plaintext highlighter-rouge">기본 포트 (24860)</code></strong> 리셋 지원)를 확인합니다.</li>
-          <li><strong>Windows 로그인 시 자동 시작</strong>, <strong>절전 정책</strong>(<code class="language-plaintext highlighter-rouge">항상 깨어있기</code> / <code class="language-plaintext highlighter-rouge">파일 전송 중에만 유지</code> / <code class="language-plaintext highlighter-rouge">Windows 기본 절전</code>), <strong>파일 삭제 정책</strong>을 선택하고 <strong><code class="language-plaintext highlighter-rouge">변경사항 저장</code></strong>을 누릅니다.</li>
-          <li><em>(Standalone 라이선스 등록 시)</em> <strong><code class="language-plaintext highlighter-rouge">시리얼 키 입력 / 관리</code></strong>에서 <code class="language-plaintext highlighter-rouge">JDS1-...</code> / <code class="language-plaintext highlighter-rouge">JDRV-...</code> / Polar 키를 입력해 활성화하거나 이 PC에서 해제할 수 있습니다.</li>
+          <li><strong><code class="language-plaintext highlighter-rouge">개요</code></strong> 탭 상단의 <strong><code class="language-plaintext highlighter-rouge">별칭 변경</code></strong> 버튼 또는 좌측 <strong><code class="language-plaintext highlighter-rouge">설정</code></strong> 탭을 엽니다.</li>
+          <li><strong>가상 드라이브 공유 별칭(서버 표시 이름)</strong> (예: <code class="language-plaintext highlighter-rouge">윈도우1</code>, <code class="language-plaintext highlighter-rouge">사무실 PC</code>)을 지정합니다. <strong>실제 Windows 컴퓨터 이름(호스트명)은 변경하지 않으며</strong>, 변경 즉시 DNS-SD/mDNS·UDP <code class="language-plaintext highlighter-rouge">24861</code> 및 <strong><code class="language-plaintext highlighter-rouge">SERVER_RENAMED</code></strong> 실시간 푸시로 모든 연결 클라이언트에 중복 폴더 없이 반영됩니다.</li>
+          <li><strong>수신 포트</strong>(<code class="language-plaintext highlighter-rouge">0</code> = 기본 <code class="language-plaintext highlighter-rouge">24860</code> 자동 우선 · <strong><code class="language-plaintext highlighter-rouge">기본 포트 (24860)</code></strong> 리셋 지원)와 <strong>Windows 로그인 시 자동 시작</strong>, <strong>절전 정책</strong>(<code class="language-plaintext highlighter-rouge">항상 깨어있기</code> / <code class="language-plaintext highlighter-rouge">파일 전송 중에만 유지</code> / <code class="language-plaintext highlighter-rouge">Windows 기본 절전</code>), <strong>파일 삭제 정책</strong>을 선택하고 <strong><code class="language-plaintext highlighter-rouge">변경사항 저장</code></strong>을 누릅니다.</li>
+          <li><em>(Standalone 라이선스 등록 시)</em> <strong><code class="language-plaintext highlighter-rouge">시리얼 키 입력 / 관리</code></strong>에서 NIST P-256 오프라인 키(<code class="language-plaintext highlighter-rouge">JDS1-...</code>) / JinyActivate(<code class="language-plaintext highlighter-rouge">JDRV-...</code>) / Polar 키를 입력해 활성화하거나 이 PC에서 해제할 수 있습니다.</li>
         </ol>
 
       </div>

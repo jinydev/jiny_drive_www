@@ -53,8 +53,8 @@ JinyDrive는 아이디/비밀번호 회원가입이나 중앙 클라우드 계�
 
 클라이언트 앱 상단 **`+` (서버 추가)** 버튼을 누르면 동일 Wi-Fi/LAN의 서버가 이중 탐색 방식으로 자동 발견됩니다.
 
-- **mDNS / Bonjour (`_jinydrive._udp`)**: macOS 서버 및 Windows 네이티브 DNS-SD 서버
-- **UDP LAN 비콘 · 프로브 (`239.255.77.77:24861`)**: Windows 서버 자동 발견 및 `새로고침` 즉시 프로브 응답
+- **mDNS / Bonjour (`_jinydrive._udp` · `_jinydrive._tcp`)**: macOS 서버 및 Windows 네이티브 DNS-SD 서버 동시 광고
+- **UDP LAN 비콘 · 프로브 (`239.255.77.77:24861`)**: macOS · Windows 서버 모두 멀티캐스트/브로드캐스트 비콘 및 `새로고침` 즉시 프로브(`JINYDRIVE|DISCOVER|v1`) 응답 지원
 - 목록에서 서버를 선택하고 **6자리 PIN**을 입력하거나(또는 수동 주소 `IP:24860` / QR 문자열 입력), **`연결 요청`**을 누릅니다.
 
 </div>
@@ -74,8 +74,8 @@ JinyDrive는 아이디/비밀번호 회원가입이나 중앙 클라우드 계�
 
 서버 화면에 표시된 요청 기기(예: `hojin의 MacBook Pro`, `Windows PC`)를 확인하고 **`[승인]`**을 누릅니다.
 
-- 승인 즉시 TLS 인증서 지문(SHA-256 Pinning)과 Ed25519 공개키 신뢰가 수립됩니다.
-- **Finder 좌측 `위치` (`~/JinyDrive`) / Windows 파일 탐색기 좌측 사이드바**에 서버가 자동 마운트됩니다.
+- 승인 즉시 TLS 인증서 지문(SHA-256 Pinning)과 Ed25519 공개키 신뢰(소유 증명 PoP 포함)가 수립됩니다.
+- macOS **Finder 좌측 `위치` (`~/JinyDrive`)** 및 Windows **파일 탐색기 좌측(OneDrive 바로 아래, `%USERPROFILE%\JinyDrive`)**에 통합 **`JinyDrive > 서버 이름 > 공유 폴더`** 구조로 자동 마운트됩니다.
 
 </div>
 </div>

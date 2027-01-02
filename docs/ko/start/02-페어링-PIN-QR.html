@@ -1556,8 +1556,8 @@
         <p>클라이언트 앱 상단 <strong><code class="language-plaintext highlighter-rouge">+</code> (서버 추가)</strong> 버튼을 누르면 동일 Wi-Fi/LAN의 서버가 이중 탐색 방식으로 자동 발견됩니다.</p>
 
         <ul>
-          <li><strong>mDNS / Bonjour (<code class="language-plaintext highlighter-rouge">_jinydrive._udp</code>)</strong>: macOS 서버 및 Windows 네이티브 DNS-SD 서버</li>
-          <li><strong>UDP LAN 비콘 · 프로브 (<code class="language-plaintext highlighter-rouge">239.255.77.77:24861</code>)</strong>: Windows 서버 자동 발견 및 <code class="language-plaintext highlighter-rouge">새로고침</code> 즉시 프로브 응답</li>
+          <li><strong>mDNS / Bonjour (<code class="language-plaintext highlighter-rouge">_jinydrive._udp</code> · <code class="language-plaintext highlighter-rouge">_jinydrive._tcp</code>)</strong>: macOS 서버 및 Windows 네이티브 DNS-SD 서버 동시 광고</li>
+          <li><strong>UDP LAN 비콘 · 프로브 (<code class="language-plaintext highlighter-rouge">239.255.77.77:24861</code>)</strong>: macOS · Windows 서버 모두 멀티캐스트/브로드캐스트 비콘 및 <code class="language-plaintext highlighter-rouge">새로고침</code> 즉시 프로브(<code class="language-plaintext highlighter-rouge">JINYDRIVE|DISCOVER|v1</code>) 응답 지원</li>
           <li>목록에서 서버를 선택하고 <strong>6자리 PIN</strong>을 입력하거나(또는 수동 주소 <code class="language-plaintext highlighter-rouge">IP:24860</code> / QR 문자열 입력), <strong><code class="language-plaintext highlighter-rouge">연결 요청</code></strong>을 누릅니다.</li>
         </ul>
 
@@ -1579,8 +1579,8 @@
         <p>서버 화면에 표시된 요청 기기(예: <code class="language-plaintext highlighter-rouge">hojin의 MacBook Pro</code>, <code class="language-plaintext highlighter-rouge">Windows PC</code>)를 확인하고 <strong><code class="language-plaintext highlighter-rouge">[승인]</code></strong>을 누릅니다.</p>
 
         <ul>
-          <li>승인 즉시 TLS 인증서 지문(SHA-256 Pinning)과 Ed25519 공개키 신뢰가 수립됩니다.</li>
-          <li><strong>Finder 좌측 <code class="language-plaintext highlighter-rouge">위치</code> (<code class="language-plaintext highlighter-rouge">~/JinyDrive</code>) / Windows 파일 탐색기 좌측 사이드바</strong>에 서버가 자동 마운트됩니다.</li>
+          <li>승인 즉시 TLS 인증서 지문(SHA-256 Pinning)과 Ed25519 공개키 신뢰(소유 증명 PoP 포함)가 수립됩니다.</li>
+          <li>macOS <strong>Finder 좌측 <code class="language-plaintext highlighter-rouge">위치</code> (<code class="language-plaintext highlighter-rouge">~/JinyDrive</code>)</strong> 및 Windows <strong>파일 탐색기 좌측(OneDrive 바로 아래, <code class="language-plaintext highlighter-rouge">%USERPROFILE%\JinyDrive</code>)</strong>에 통합 <strong><code class="language-plaintext highlighter-rouge">JinyDrive &gt; 서버 이름 &gt; 공유 폴더</code></strong> 구조로 자동 마운트됩니다.</li>
         </ul>
 
       </div>

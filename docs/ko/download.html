@@ -933,10 +933,10 @@
           <img src="/assets/img/visuals/feat_01_explorer_mount.jpg" alt="Windows 탐색기 Cloud Files 클라이언트" loading="lazy" />
         </div>
         <div class="jdd-card-body">
-          <span class="jdd-badge align-self-start" style="background: #dcfce7; color: #15803d;">100% 무료 · Cloud Files API</span>
+          <span class="jdd-badge align-self-start" style="background: #dcfce7; color: #15803d;">1대 서버 영구 무료 · MSIX &amp; 독립형 EXE 모두 지원</span>
           <h3 class="h5 fw-bold text-dark">JinyDrive Client (Windows)</h3>
           <p class="small text-secondary flex-grow-1">
-            Windows 파일 탐색기 좌측 사이드바에 서버별 가상 드라이브 마운트(<code>cldapi.dll</code>), 온디맨드 하이드레이션, 멀티 서버 동기화 지원.
+            <strong>Store MSIX와 독립 설치판(<code>Setup.exe</code>) 모두</strong> 탐색기 좌측 OneDrive 바로 아래 통합 <code>JinyDrive &gt; 서버 &gt; 공유</code> 마운트, Cloud Files(<code>cldapi.dll</code>), 우클릭 오프라인 핀(1~365일), 안전 연결 해제 보존(<code>%USERPROFILE%\JinyDrive</code>)을 100% 지원합니다.
           </p>
           <a href="/ko/start/client/02-Windows-%ED%83%90%EC%83%89%EA%B8%B0-%EB%A7%88%EC%9A%B4%ED%8A%B8.html" class="btn btn-outline-primary rounded-pill fw-semibold">Windows 탐색기 마운트 가이드 →</a>
         </div>
@@ -949,8 +949,8 @@
 <section id="macos" class="py-5" style="background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; scroll-margin-top: 80px;">
   <div class="container">
     <div class="mb-4">
-      <span class="jdd-badge" style="background: #f1f5f9; color: #0f172a;">macOS 14.0+ SONOMA · UNIVERSAL BINARY (APPLE SILICON + INTEL)</span>
-      <h2 class="fw-bold text-dark">macOS용 JinyDrive (Universal Binary)</h2>
+      <span class="jdd-badge" style="background: #f1f5f9; color: #0f172a;">macOS 14.0+ SONOMA · APP STORE &amp; 공증 DIRECT DMG · UNIVERSAL BINARY</span>
+      <h2 class="fw-bold text-dark">macOS용 JinyDrive (Apple Silicon + Intel Universal)</h2>
     </div>
 
     <div class="row g-4">
@@ -964,11 +964,11 @@
               <img src="/assets/img/jinydrive_server_icon.png?v=3" alt="" width="40" height="40" />
               <div>
                 <h3 class="h5 fw-bold text-dark mb-0">JinyDrive Server (macOS)</h3>
-                <div class="small text-secondary"><code>arm64</code> + <code>x86_64</code> 단일 Universal 앱</div>
+                <div class="small text-secondary">Mac App Store &amp; 공증 DMG · <code>arm64</code> + <code>x86_64</code> · <code>jinydrive-serverd</code></div>
               </div>
             </div>
             <p class="small text-secondary flex-grow-1">
-              6탭 SwiftUI 컨트롤러, 격리 TLS 키체인(무팝업), FSEvents 실시간 감시, 외장 SSD <code>Volume UUID</code> 보호, <code>IOPMAssertion</code> 절전 방지.
+              6탭 SwiftUI 컨트롤러, QUIC+TCP 듀얼 리스너(24860), 자가 치유 격리 TLS 키체인, <code>F_FULLFSYNC</code>, 외장 SSD 대량 삭제 차단 회로, 가상 별칭 변경, 30분 자동 GC.
             </p>
             <a href="/ko/start/server/01-macOS-%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81.html" class="btn btn-outline-dark rounded-pill fw-semibold">macOS 서버 운영 가이드 →</a>
           </div>
@@ -985,11 +985,11 @@
               <img src="/assets/img/jinydrive_icon.png?v=3" alt="" width="40" height="40" />
               <div>
                 <h3 class="h5 fw-bold text-dark mb-0">JinyDrive Client (macOS)</h3>
-                <div class="small text-secondary">100% 무료 · Finder <code>위치</code> + <code>~/JinyDrive</code></div>
+                <div class="small text-secondary">1대 서버 영구 무료 · App Store &amp; DMG · 통합 <code>~/JinyDrive</code></div>
               </div>
             </div>
             <p class="small text-secondary flex-grow-1">
-              <code>NSFileProviderReplicatedExtension</code> 내장, 기간 지정 오프라인 유지, 상단 메뉴바 상태 표시, 멀티 서버 양방향 동기화.
+              통합 <code>JinyDrive &gt; 서버 &gt; 공유</code> FileProvider, macOS 패키지(<code>.pages</code>/<code>.key</code>/<code>.numbers</code>/<code>.rtfd</code>), 기간 지정 오프라인 유지, 암호화 <code>.jinydrive-handoff</code> 이전.
             </p>
             <a href="/ko/start/client/01-macOS-Finder-%EB%A7%88%EC%9A%B4%ED%8A%B8.html" class="btn btn-outline-primary rounded-pill fw-semibold">macOS Finder 마운트 가이드 →</a>
           </div>
@@ -1008,11 +1008,12 @@
           <img src="/assets/img/visuals/platform_mobile_devices.jpg" alt="iPhone iPad Android 모바일 클라이언트" loading="lazy" />
         </div>
         <div class="jdd-card-body">
-          <span class="jdd-badge align-self-start" style="background: #f3e8ff; color: #7e22ce;">iOS · iPadOS · ANDROID (100% 무료)</span>
+          <span class="jdd-badge align-self-start" style="background: #f3e8ff; color: #7e22ce;">iOS · iPadOS · ANDROID (1대 서버 영구 무료)</span>
           <h3 class="h4 fw-bold text-dark mb-2">모바일 클라이언트</h3>
           <p class="small text-secondary flex-grow-1">
             <strong>iPhone / iPad (Universal):</strong> Apple 파일(Files) 앱 <code>FileProvider</code> 통합, 로컬 미디어 스트림 프록시, QR 10초 페어링.<br />
-            <strong>Android:</strong> SAF 파일 브라우저 및 원본 사진·동영상 자동 백업.
+            <strong>Android:</strong> SAF 파일 브라우저 및 원본 사진·동영상 자동 백업.<br />
+            <strong>글로벌 7개 언어 UI:</strong> 한국어 · English · 日本語 · Français · Deutsch · Español · 简体中文 기본 내장.
           </p>
           <a href="/ko/start/03-%ED%94%8C%EB%9E%AB%ED%8F%BC%EB%B3%84-%EC%A7%80%EC%9B%90.html" class="btn btn-outline-dark rounded-pill fw-semibold">5대 플랫폼 호환성 가이드 →</a>
         </div>

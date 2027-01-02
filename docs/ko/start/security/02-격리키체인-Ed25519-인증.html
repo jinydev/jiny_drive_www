@@ -1542,8 +1542,8 @@
 <div class="jd-doc-article-body">
 
         <ul>
-          <li>로그인 키체인을 전혀 건드리지 않고 앱 데이터 폴더(<code class="language-plaintext highlighter-rouge">0700</code>) 내부에 전용 격리 키체인(<code class="language-plaintext highlighter-rouge">identity/jinydrive_tls.keychain-db</code>, <code class="language-plaintext highlighter-rouge">0600</code>)과 순수 Swift 생성 <strong>ECDSA P-256</strong> 자체 서명 X.509v3 인증서(10년 유효)를 보관합니다.</li>
-          <li><code class="language-plaintext highlighter-rouge">SecKeychainSetUserInteractionAllowed(false)</code> 및 <strong>60초 주기 Keepalive 잠금 해제</strong>로 macOS 기본 5분 자동 잠금을 방지해 장시간 가동에도 팝업 0회를 보장합니다.</li>
+          <li>로그인 키체인을 전혀 건드리지 않고 앱 데이터 폴더(<code class="language-plaintext highlighter-rouge">0700</code>) 내부에 전용 격리 키체인(<code class="language-plaintext highlighter-rouge">identity/jinydrive_tls.keychain-db</code>, <code class="language-plaintext highlighter-rouge">0600</code>)과 순수 Swift 생성 <strong>ECDSA P-256</strong> 자체 서명 X.509v3 인증서(10년 유효, 만료 7일 전 자동 갱신)를 보관합니다.</li>
+          <li><code class="language-plaintext highlighter-rouge">lockInterval = INT32_MAX</code>(자동 잠금 해제) + <code class="language-plaintext highlighter-rouge">SecKeychainSetUserInteractionAllowed(false)</code> + <strong>60초 주기 Keepalive 잠금 해제</strong>로 팝업 0회를 보장하며, 원본 개인키(<code class="language-plaintext highlighter-rouge">jinydrive_tls_p256.key</code>, <code class="language-plaintext highlighter-rouge">0600</code>)를 통해 앱 업데이트·CDHash 변경 시에도 동일 지문을 유지한 채 키체인을 자가 치유합니다.</li>
         </ul>
 
       </div>
@@ -1618,8 +1618,9 @@
 <div class="jd-doc-article-body">
 
         <ul>
-          <li><strong>TLS 인증서 SHA-256 피닝:</strong> <code class="language-plaintext highlighter-rouge">Hello</code>/<code class="language-plaintext highlighter-rouge">GetServerInfo</code> 응답은 서버 Ed25519 개인키로 <code class="language-plaintext highlighter-rouge">"{requestId}:{serverId}:{tlsCertFingerprint}"</code>에 서명해 반환합니다. 클라이언트는 TLS 핸드셰이크 시 실제 피어 인증서 해시를 대조(Fail-Closed Pinning)해 중간자 공격(MITM)을 원천 차단합니다.</li>
-          <li><strong>1회용 티켓 · Cross-Share ACL · 오류 마스킹:</strong> 6자리 PIN/QR은 상수 시간 비교 후 첫 유효 요청 시 즉시 소모(5회 오입력 잠금)되며, 모든 파일·업로드·Push RPC는 <code class="language-plaintext highlighter-rouge">shareId</code> 소속과 세션 소유권을 교차 검증합니다. 내부 예외 발생 시 서버 로컬 경로나 SQLite 상세 메시지는 서버 로그에만 기록하고 클라이언트에는 일반 오류만 반환합니다.</li>
+          <li><strong>TLS 인증서 SHA-256 피닝 &amp; Ed25519 무중단 인증서 자동 순환:</strong> <code class="language-plaintext highlighter-rouge">Hello</code>/<code class="language-plaintext highlighter-rouge">GetServerInfo</code> 응답은 서버 Ed25519 개인키로 <code class="language-plaintext highlighter-rouge">"{requestId}:{serverId}:{tlsCertFingerprint}"</code>에 서명해 반환합니다. 클라이언트는 TLS 핸드셰이크 시 피어 인증서 해시를 대조(Fail-Closed Pinning)하며, 서버가 만료 7일 전 인증서를 자동 갱신해 <code class="language-plaintext highlighter-rouge">TLS_PIN_MISMATCH</code>가 발생하면 고정된 64자리 Ed25519 신원 키로 새 인증서 서명을 암호학적으로 검증(<code class="language-plaintext highlighter-rouge">tryReattestTlsPin</code>)한 뒤 <code class="language-plaintext highlighter-rouge">(server_id, device_id)</code> 타깃 갱신으로 <strong>재페어링 없이 무중단 재핀닝</strong>합니다.</li>
+          <li><strong>1회용 티켓 · Cross-Share ACL · 오류 마스킹:</strong> 6자리 PIN/QR(5분 유효)은 상수 시간 비교 후 첫 유효 요청 시 즉시 소모(5회 오입력 잠금)되며, <code class="language-plaintext highlighter-rouge">PairRequest</code>·<code class="language-plaintext highlighter-rouge">CheckPairStatus</code>·인증 RPC 리플레이 맵이 분리되어 DoS를 차단합니다. 모든 파일·업로드·Push RPC는 <code class="language-plaintext highlighter-rouge">shareId</code> 소속과 세션 소유권을 교차 검증합니다.</li>
+          <li><strong>암호화 마이그레이션 패키지 (<code class="language-plaintext highlighter-rouge">.jinydrive-handoff</code>):</strong> PC 교체나 배포판(MSIX↔독립형) 전환 시 클라이언트 신원·서버 프로필·TLS 핀·오프라인 핀을 <strong>PBKDF2-HMAC-SHA256(600,000회) + AES-256-GCM</strong>으로 암호화 내보내기합니다. 가져오기 시 <strong>16 MiB 스트림 상한 읽기</strong>(NTFS/POSIX 심볼릭 링크 우회 차단)와 서버/공유/핀 수량 상한·64자리 16진수 핀 검증을 통과한 뒤에만 원자적으로 적용합니다.</li>
         </ul>
 
       </div>

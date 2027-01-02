@@ -1670,16 +1670,16 @@
           <td style="text-align: left"><strong>QUIC + TLS 1.3 (<code class="language-plaintext highlighter-rouge">QUIC_TLS</code>)</strong> 우선 + 암호화 <strong>TCP + TLS 1.3 (<code class="language-plaintext highlighter-rouge">TCP_TLS</code>)</strong> 폴백 (평문 <code class="language-plaintext highlighter-rouge">TCP_PLAIN</code> 기본 차단)</td>
         </tr>
         <tr>
-          <td style="text-align: left"><strong>Windows 듀얼 리스너</strong></td>
-          <td style="text-align: left">Dual-Stack (<code class="language-plaintext highlighter-rouge">IPv6Any</code> + <code class="language-plaintext highlighter-rouge">DualMode</code>)으로 단일 포트(<code class="language-plaintext highlighter-rouge">24860</code>)에서 <strong>UDP QUIC_TLS와 TCP_TLS를 동시 수신</strong></td>
+          <td style="text-align: left"><strong>전 플랫폼 듀얼 리스너</strong></td>
+          <td style="text-align: left">macOS(<code class="language-plaintext highlighter-rouge">Network.framework</code>) 및 Windows(Dual-Stack IPv6/IPv4) 모두 단일 포트(<code class="language-plaintext highlighter-rouge">24860</code>)에서 <strong>UDP <code class="language-plaintext highlighter-rouge">QUIC_TLS</code>와 <code class="language-plaintext highlighter-rouge">TCP_TLS</code>를 동시 수신</strong></td>
         </tr>
         <tr>
-          <td style="text-align: left"><strong>자동 LAN 탐색</strong></td>
-          <td style="text-align: left">macOS Bonjour &amp; Windows 네이티브 DNS-SD (<code class="language-plaintext highlighter-rouge">_jinydrive._udp</code>) + UDP LAN 멀티캐스트 비콘 &amp; 프로브(<code class="language-plaintext highlighter-rouge">239.255.77.77:24861</code>, <code class="language-plaintext highlighter-rouge">JINYDRIVE|DISCOVER|v1</code>)</td>
+          <td style="text-align: left"><strong>3중 자동 LAN 탐색</strong></td>
+          <td style="text-align: left">macOS Bonjour &amp; Windows 네이티브 DNS-SD (<code class="language-plaintext highlighter-rouge">_jinydrive._udp</code> + <code class="language-plaintext highlighter-rouge">_jinydrive._tcp</code>) + UDP LAN 멀티캐스트/브로드캐스트 비콘 &amp; 프로브(<code class="language-plaintext highlighter-rouge">239.255.77.77:24861</code>, <code class="language-plaintext highlighter-rouge">JINYDRIVE|DISCOVER|v1</code>)</td>
         </tr>
         <tr>
-          <td style="text-align: left"><strong>프레이밍 &amp; DoS 보호</strong></td>
-          <td style="text-align: left">4바이트 Big-Endian 길이 프리픽스 + UTF-8 JSON 엔벨로프. 미인증 연결 <strong>64KB 상한</strong> · 15초 유휴 타임아웃, 인증 후 16MB 청크 허용 (동시 연결 상한 128)</td>
+          <td style="text-align: left"><strong>프레이밍 &amp; DoS 보호 한도</strong></td>
+          <td style="text-align: left">4바이트 Big-Endian 길이 프리픽스 + UTF-8 JSON. 미인증 <strong>64KB 상한 · 15초 타임아웃 · IP당 8연결 · 연결당 6요청</strong>, 인증 후 <strong>300초 유휴 · 16MB 청크 · 동시 연결 128 · 기기당 Push 구독 8 · 동시 업로드 16</strong></td>
         </tr>
       </tbody>
     </table>
@@ -1732,7 +1732,7 @@
         <tr>
           <td style="text-align: left"><strong>실시간 푸시</strong></td>
           <td style="text-align: left"><code class="language-plaintext highlighter-rouge">WatchChanges</code></td>
-          <td style="text-align: left">명시적 구독 스트림에만 변경/회수(<code class="language-plaintext highlighter-rouge">REVOKED</code>) 이벤트 격리 전송</td>
+          <td style="text-align: left">ACL 필터링 구독 스트림 — 공유별 <code class="language-plaintext highlighter-rouge">CHANGE_NOTIFICATION</code> 병합(coalescing) + <strong><code class="language-plaintext highlighter-rouge">REVOKED</code> · <code class="language-plaintext highlighter-rouge">ACL_CHANGED</code> · <code class="language-plaintext highlighter-rouge">SHARE_OFFLINE</code> · <code class="language-plaintext highlighter-rouge">SERVER_RENAMED</code> 제어 평면 최우선 전달</strong></td>
         </tr>
       </tbody>
     </table>

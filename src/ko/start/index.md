@@ -3,9 +3,14 @@ layout: docs
 title: "시작하기 (Start)"
 ---
 
-# 시작하기 (Start)
+# 시작하기 (Start) — JinyDrive 통합 사용자 매뉴얼
 
-JinyDrive는 **서버 앱 1대 이상**과 **클라이언트 앱 1대 이상**을 6자리 PIN 또는 QR 코드로 페어링하는 즉시 동작합니다. 복잡한 포트포워딩·Docker·SMB 설정 없이 5분 안에 개인 클라우드 드라이브를 구성할 수 있습니다.
+JinyDrive는 **서버 앱 1대 이상**과 **클라이언트 앱 1대 이상**을 5분 유효 6자리 PIN 또는 QR 코드로 페어링하는 즉시 동작합니다. 복잡한 포트포워딩·Docker·SMB 설정 없이 5분 안에 **기업용 5중 무손실(Zero Data Loss) 개인·팀 클라우드 드라이브**를 구성할 수 있습니다.
+
+> **한눈에 보는 JinyDrive 핵심 기술 특징**:
+> - **통합 OS 드라이브 계층**: macOS Finder(`~/JinyDrive`)와 Windows 파일 탐색기(OneDrive 바로 아래, `%USERPROFILE%\JinyDrive`) 모두 **`JinyDrive > 서버 이름 > 공유 폴더 > 하위 폴더`** 1:1 동일 구조 제공 (Windows Store MSIX · 독립 설치판 `.exe` 모두 완벽 지원)
+> - **기업용 5중 무손실 보호**: 외장 SSD `OFFLINE_VOLUME` 동결 · **대량 삭제 보호 회로(≥50개 & ≥90% 차단)** · `F_FULLFSYNC`/`FlushFileBuffers` 전원 차단 내구성 · `baseRevision` 낙관적 잠금 충돌 분기 · 연결 해제 시 로컬 안전 보존
+> - **실시간 푸시 & Zero-Trust 보안**: 단일 포트 `24860` 듀얼 리스너(`QUIC_TLS + TCP_TLS`) · 실시간 `WatchChanges` 제어 평면 우선 큐(`REVOKED`/`SERVER_RENAMED`/`ACL_CHANGED`) · Ed25519 무중단 TLS 인증서 순환 · 암호화 `.jinydrive-handoff` 이전 · **7개 언어 네이티브 UI**
 
 <section class="jd-doc-section" markdown="1">
 
@@ -73,9 +78,10 @@ JinyDrive는 **서버 앱 1대 이상**과 **클라이언트 앱 1대 이상**�
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
-승인 즉시 macOS Finder `위치`(`~/JinyDrive`) 또는 Windows 파일 탐색기 좌측 사이드바에서 원본 파일을 바로 열어 작업합니다.
+승인 즉시 macOS Finder `위치`(`~/JinyDrive`) 또는 Windows 파일 탐색기 좌측(OneDrive 바로 아래, `%USERPROFILE%\JinyDrive`)에 **`JinyDrive > 서버 이름 > 공유 폴더`** 구조로 자동 마운트됩니다.
 
-- 서버가 2대 이상(`맥1`, `윈도우1`, `맥2`)이면 **`서버 간 동기화`**로 양방향 자동 백업까지 확장할 수 있습니다.
+- 서버에서 OS 컴퓨터 이름을 바꾸지 않고 **가상 드라이브 별칭**을 변경하면 모든 클라이언트에 실시간(`SERVER_RENAMED`)으로 반영됩니다.
+- 서버가 2대 이상(`맥1`, `윈도우1`, `맥2`)이면 **`서버 간 동기화`**로 양방향 3-way 충돌 보존·단방향 덮어쓰기 전 백업까지 자동화할 수 있습니다.
 
 </div>
 </div>

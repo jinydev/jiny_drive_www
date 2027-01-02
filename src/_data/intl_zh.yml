@@ -114,7 +114,7 @@ home:
   arch_mid_items:
   - 端口 24860 原生支持 QUIC/UDP 与 TLS 1.3/TCP
   - 逐请求 Ed25519 数字签名与防重放校验
-  - 无弹窗隔离 TLS 密钥存储与 120 秒 PIN/二维码
+  - 无弹窗隔离 TLS 密钥存储与 5 分钟（300 秒）PIN/二维码
   arch_right_title: 五大平台原生客户端
   arch_right_items:
   - macOS Finder 侧边栏 (File Provider) + ~/JinyDrive
@@ -136,7 +136,7 @@ home:
       desc: 像普通软件一样安装并一键启动服务器；客户端像 iCloud Drive 或 OneDrive 一样原生集成在 Finder 和 Windows 资源管理器中。
 feature:
   badge: 核心技术与架构
-  title: JinyDrive 六大关键能力
+  title: JinyDrive 八大关键能力
   subtitle: 从新手友好的图形化服务器面板，到基于 QUIC + TLS 1.3 的零信任传输层，全部采用原生开发。
   sections:
   - kicker: 01 · 免 CLI 图形化运维
@@ -159,7 +159,7 @@ feature:
     short_label: 原生挂载
   - kicker: 03 · 智能缓存与离线
     title: 定时离线保留与自动缓存回收
-    desc: 出差前右键选择保留 1 天、7 天或 30 天离线副本；到期自动回归云端占位，不浪费笔记本 SSD 空间。
+    desc: 出差前右键选择保留 24 小时、7 天、30 天、90 天或自定义 1–365 天离线副本；到期自动回归云端占位，不浪费笔记本 SSD 空间。
     img: /assets/img/visuals/feat_02_timed_offline.jpg
     bullets:
     - 智能 LRU 缓存上限控制，自动清理长期未读缓存
@@ -187,10 +187,10 @@ feature:
   - kicker: 06 · 60 秒配对与精细 ACL
     short_label: PIN/QR 与 ACL
     title: 6 位 PIN / 二维码快速配对与丢失设备即时吊销
-    desc: 告别复杂账号与手动输入 IP。服务器生成 120 秒有效的一次性 PIN 或二维码，60 秒完成密钥交换；设备丢失时一键吊销即刻断开。
+    desc: 告别复杂账号与手动输入 IP。服务器生成 5 分钟（300 秒）有效的一次性 PIN 或二维码，60 秒完成密钥交换；设备丢失时一键吊销即刻断开。
     img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
     bullets:
-    - mDNS 自动发现局域网服务器 + 120 秒自动失效 PIN/二维码
+    - mDNS 自动发现局域网服务器 + 5 分钟（300 秒）自动失效 PIN/二维码
     - 按设备 × 文件夹粒度配置读写、只读或禁止访问
     - 一键 REVOKED 实时切断会话并清除客户端绑定记录
   - kicker: 07 · 外接 SSD 保护与三重防丢
@@ -242,7 +242,7 @@ server:
     desc: 端口 24860 全程加密通信，每台客户端拥有独立 Ed25519 身份密钥，吊销即秒断。
     img: /assets/img/visuals/feat_04_zerotrust_security.jpg
     bullets:
-    - 6 位 PIN 码与二维码 120 秒自动失效
+    - 6 位 PIN 码与二维码 5 分钟（300 秒）自动失效
     - 精细到每个设备、每个共享文件夹的读写 ACL
     - 无第三方明文中转，数据 100% 留存于自有硬盘
 client:
@@ -258,7 +258,7 @@ client:
     img: /assets/img/visuals/feat_01_explorer_mount.jpg
     bullets:
     - 菜单栏与系统托盘实时展示连接与传输进度
-    - 右键一键设置 1 天 / 7 天 / 30 天 / 永久离线保留
+    - 右键一键设置 24 小时 / 7 天 / 30 天 / 90 天 / 自定义（1–365 天）/ 永久离线保留
     - 兼容各类音视频剪辑、设计、代码与办公软件直接读写
   - kicker: 移动与平板端
     title: iPhone、iPad 与 Android 随时随地访问
@@ -332,7 +332,7 @@ pricing:
     desc: 专为企业离线内网部署、便携 U 盘运行与官网直购打造。
     bullets:
     - Windows Setup.exe / Portable ZIP 与 macOS 官方公证 DMG
-    - 基于 Ed25519 签名的混合序列号，支持完全离线激活
+    - 基于 NIST P-256（ECDSA-SHA256）签名的混合序列号，支持完全离线激活
     - 支持解绑旧机并迁移至新设备
 pricing_server:
   badge: 服务器授权 · 30 天免绑卡 Pro 试用
@@ -457,8 +457,24 @@ changelog:
   title: JinyDrive 更新日志
   subtitle: 服务器端与客户端在五大平台的里程碑与功能演进记录。
   releases:
+  - version: 1.0.1
+    date: '2027-01-02'
+    title: 企业级零数据丢失加固、统一 JinyDrive 层级与 Windows 独立版资源管理器全兼容
+    articles:
+    - category: ZERO DATA LOSS
+      title: 5 层无损保护与大规模删除熔断器
+      desc: 新增 50 项以上且 90% 同时消失或 EACCES/EIO 瞬时错误熔断保护、F_FULLFSYNC/FlushFileBuffers 断电持久化屏障，以及正常断开连接时的本地工作文件安全保留（~/JinyDrive 与 %USERPROFILE%\JinyDrive）。
+    - category: EXPLORER & FINDER
+      title: 统一 JinyDrive > 服务器 > 共享文件夹层级与 Windows EXE 同等支持
+      desc: macOS 访达与 Windows 资源管理器（紧邻 OneDrive 下方）统一为 3 级结构，Windows 商店 MSIX 与独立安装包 Setup.exe 均完整支持 Cloud Files、右键菜单及 macOS 套件（.pages/.key/.numbers/.rtfd）。
+    - category: 实时推送与别名
+      title: WatchChanges 控制面优先队列与虚拟服务器别名实时更新
+      desc: 按共享文件夹合并 CHANGE_NOTIFICATION，优先送达 REVOKED、ACL_CHANGED、SHARE_OFFLINE 与虚拟别名变更（SERVER_RENAMED），无需修改操作系统主机名。
+    - category: 安全与全球化
+      title: Ed25519 无感 TLS 证书轮换、加密迁移包与 7 语言原生界面
+      desc: 支持基于固定 Ed25519 密钥的 TLS 证书自动重钉、PBKDF2(60万次)+AES-256-GCM 加密 .jinydrive-handoff 迁移（16 MiB 上限）、双向 3-way 冲突保留与 7 语言界面完全同步。
   - version: 1.0.0
-    date: '2026-04-01'
+    date: '2026-12-31'
     title: 全平台正式发布 & 6 标签页 GUI 服务器
     articles:
     - category: SERVER
@@ -487,7 +503,7 @@ start:
     bullets:
     - 打开 JinyDrive Server，在「概览」页一键启动服务
     - 在「共享文件夹」页选择本地或外接 SSD 目录
-    - 生成 120 秒有效 PIN/二维码，在客户端输入即可连接
+    - 生成 5 分钟（300 秒）有效 PIN/二维码，在客户端输入即可连接
   - id: server-manual
     num: 第 2 章
     title: 服务器运维指南（Mac · Windows）
@@ -532,7 +548,7 @@ support:
   - title: 官方邮件支持
     body: 请发送邮件至 support@jiny.app，并注明你的操作系统、JinyDrive 版本号（如 v1.0.0）以及安装来源（应用商店版或独立版）。
   - title: 常见问题快速自查
-    body: 1）确认服务器端状态显示为在线且端口 24860 正常监听；2）在 macOS/iOS 系统设置中允许「本地网络」权限；3）若 6 位 PIN 超过 120 秒过期，请重新生成。
+    body: 1）确认服务器端状态显示为在线且端口 24860 正常监听；2）在 macOS/iOS 系统设置中允许「本地网络」权限；3）若 6 位 PIN 超过 5 分钟（300 秒）过期，请重新生成。
   - title: 授权与购买恢复
     body: 应用商店内购可通过对应账号自动恢复。独立版混合序列号如需补发，请使用购买邮箱联系 support@jiny.app。
 terms:

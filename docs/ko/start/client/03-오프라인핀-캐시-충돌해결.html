@@ -1565,7 +1565,7 @@
         <p>앱 내 파일 브라우저에서 항목(또는 공유 폴더 상단 캡슐)을 우클릭 → <strong><code class="language-plaintext highlighter-rouge">이 기기에 유지 (기간 선택)</code></strong> 메뉴에서 원하는 보관 기간을 고를 수 있습니다.</p>
 
         <blockquote>
-          <p><strong>Finder 우클릭 연동:</strong> Finder에서 <strong><code class="language-plaintext highlighter-rouge">일정 기간 이 기기에 유지 (자동 클라우드 전환)</code></strong>을 선택하면 <code class="language-plaintext highlighter-rouge">캐시 및 설정</code>의 기본 기간(기본 7일)이 즉시 적용되며, 설정 변경 시 앱 재시작 없이 다음 우클릭부터 바로 반영됩니다.</p>
+          <p><strong>Finder &amp; Windows 탐색기 우클릭 연동:</strong> macOS Finder와 Windows 파일 탐색기(Store MSIX · 독립형 EXE 모두)에서 <strong><code class="language-plaintext highlighter-rouge">일정 기간 이 기기에 유지 (자동 클라우드 전환)</code></strong>을 선택하면 <code class="language-plaintext highlighter-rouge">캐시 및 설정</code>의 기본 기간(기본 7일)이 즉시 적용되며, 설정 변경 시 앱 재시작 없이 다음 우클릭부터 바로 반영됩니다.</p>
         </blockquote>
 
       </div>
@@ -1625,8 +1625,8 @@
         <p>만료 시점이 도래한 항목은 별도 조작 없이 자동으로 클라우드 전용 상태로 전환됩니다.</p>
 
         <ol>
-          <li><strong>이중 자동 검사 엔진:</strong> <code class="language-plaintext highlighter-rouge">JinyDrive.app</code> 실행·주기 점검은 물론, 앱을 종료해 두었더라도 <strong><code class="language-plaintext highlighter-rouge">JinyDriveFileProvider.appex</code></strong>가 Finder 동기화 열거 시 만료 항목을 자동 해제(Evict)합니다.</li>
-          <li><strong>안전 보존 규칙:</strong> 아직 서버에 업로드되지 않은 로컬 수정 사항이 남아 있으면 만료되어도 로컬 파일을 절대 삭제하지 않으며, 상위 폴더에 더 긴 유지(또는 무기한)가 걸려 있으면 <strong>가장 긴 활성 만료 시점</strong>을 우선 따릅니다.</li>
+          <li><strong>크로스 플랫폼 자동 검사 엔진:</strong> macOS는 <code class="language-plaintext highlighter-rouge">JinyDrive.app</code> + <strong><code class="language-plaintext highlighter-rouge">JinyDriveFileProvider.appex</code></strong> 이중 엔진이, Windows는 백그라운드 <strong>15초 만료 스위퍼</strong>가 만료 항목을 자동 해제(Evict/Dehydrate)해 SSD 공간을 회수합니다.</li>
+          <li><strong>안전 보존 규칙:</strong> 아직 서버에 업로드되지 않은 로컬 수정 사항이 남아 있으면 만료·탈수·원격 삭제 정리 중에도 로컬 파일을 절대 삭제하지 않으며, 상위 폴더에 더 긴 유지(또는 무기한)가 걸려 있으면 <strong>가장 긴 활성 만료 시점</strong>을 우선 따릅니다.</li>
         </ol>
 
       </div>
@@ -1644,7 +1644,7 @@
 </figure>
 <div class="jd-doc-article-body">
 
-        <p><strong><code class="language-plaintext highlighter-rouge">캐시 및 설정 → 이 기기에 유지 중인 항목</code></strong> 섹션에서 현재 이 Mac에 보관 중인 모든 공유 폴더·폴더·파일을 한눈에 관리할 수 있습니다.</p>
+        <p><strong><code class="language-plaintext highlighter-rouge">캐시 및 설정 → 이 기기에 유지 중인 항목</code></strong> 섹션에서 현재 기기(Mac · Windows)에 보관 중인 모든 공유 폴더·폴더·파일을 한눈에 관리할 수 있습니다.</p>
 
         <ul>
           <li>각 항목의 <strong>서버명, 남은 기간 배지, 정확한 만료 일시</strong> 확인</li>
@@ -1694,7 +1694,7 @@
     <p>두 대 이상의 기기(예: MacBook과 Windows PC)가 네트워크가 끊긴 상태이거나 동시에 같은 파일의 동일 리비전(<code class="language-plaintext highlighter-rouge">r3</code>)을 수정해 업로드하면 서버가 Optimistic Locking 검증을 통해 <code class="language-plaintext highlighter-rouge">CONFLICT</code>를 반환합니다.</p>
 
     <ul>
-      <li><strong>원본 무손실 보호:</strong> 클라이언트는 서버 원본을 절대 덮어쓰지 않고, 로컬 수정본을 아래와 같은 충돌 사본 이름으로 안전 분기 저장합니다.
+      <li><strong>원본 무손실 보호 &amp; UTF-8 255바이트 안전 생성:</strong> 클라이언트는 서버 원본을 절대 덮어쓰지 않고, 긴 한글·이모지 파일명이나 긴 기기명(60B 캡)에서도 POSIX/NTFS <strong>UTF-8 255바이트 한도</strong>를 넘지 않도록 안전하게 충돌 사본을 생성합니다.
         <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>계약서 (충돌 사본 - MacBook Pro 2026-12-31 2145).docx
 </code></pre></div>        </div>
       </li>

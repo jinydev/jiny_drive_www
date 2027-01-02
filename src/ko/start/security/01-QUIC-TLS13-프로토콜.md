@@ -111,9 +111,9 @@ JinyDrive가 기존 가정용 NAS(SMB/WebDAV/FTP)보다 **체감 속도가 훨�
 | **프로토콜 / ALPN** | `jinydrive.v1` / ALPN `jinydrive-v1` |
 | **기본 수신 포트** | **`24860`** 우선 바인딩 (점유 시 동적 포트 폴백, 설정에서 수동 고정 가능) |
 | **암호화 전송 스택** | **QUIC + TLS 1.3 (`QUIC_TLS`)** 우선 + 암호화 **TCP + TLS 1.3 (`TCP_TLS`)** 폴백 (평문 `TCP_PLAIN` 기본 차단) |
-| **Windows 듀얼 리스너** | Dual-Stack (`IPv6Any` + `DualMode`)으로 단일 포트(`24860`)에서 **UDP QUIC_TLS와 TCP_TLS를 동시 수신** |
-| **자동 LAN 탐색** | macOS Bonjour & Windows 네이티브 DNS-SD (`_jinydrive._udp`) + UDP LAN 멀티캐스트 비콘 & 프로브(`239.255.77.77:24861`, `JINYDRIVE|DISCOVER|v1`) |
-| **프레이밍 & DoS 보호** | 4바이트 Big-Endian 길이 프리픽스 + UTF-8 JSON 엔벨로프. 미인증 연결 **64KB 상한** · 15초 유휴 타임아웃, 인증 후 16MB 청크 허용 (동시 연결 상한 128) |
+| **전 플랫폼 듀얼 리스너** | macOS(`Network.framework`) 및 Windows(Dual-Stack IPv6/IPv4) 모두 단일 포트(`24860`)에서 **UDP `QUIC_TLS`와 `TCP_TLS`를 동시 수신** |
+| **3중 자동 LAN 탐색** | macOS Bonjour & Windows 네이티브 DNS-SD (`_jinydrive._udp` + `_jinydrive._tcp`) + UDP LAN 멀티캐스트/브로드캐스트 비콘 & 프로브(`239.255.77.77:24861`, `JINYDRIVE|DISCOVER|v1`) |
+| **프레이밍 & DoS 보호 한도** | 4바이트 Big-Endian 길이 프리픽스 + UTF-8 JSON. 미인증 **64KB 상한 · 15초 타임아웃 · IP당 8연결 · 연결당 6요청**, 인증 후 **300초 유휴 · 16MB 청크 · 동시 연결 128 · 기기당 Push 구독 8 · 동시 업로드 16** |
 
 </div>
 
@@ -137,7 +137,7 @@ JinyDrive가 기존 가정용 NAS(SMB/WebDAV/FTP)보다 **체감 속도가 훨�
 | **탐색/검색** | `GetItem`, `EnumerateDir`, `GetChanges`, `SearchItems` | SQLite WAL 페이지네이션(500건), `change_seq` 델타, FTS5 고속 검색 |
 | **파일 조작** | `CreateDir`, `RenameItem`, `MoveItem`, `DeleteItem` | `baseRevision` Optimistic Locking 검증 + 원자적 수행 + Soft-Delete |
 | **청크 전송** | `DownloadRange`, `InitUpload`, `UploadChunk`, `CommitUpload` | 1MB 청크별 SHA-256 + 최종 전체 SHA-256 검증 후 원자적 커밋 |
-| **실시간 푸시** | `WatchChanges` | 명시적 구독 스트림에만 변경/회수(`REVOKED`) 이벤트 격리 전송 |
+| **실시간 푸시** | `WatchChanges` | ACL 필터링 구독 스트림 — 공유별 `CHANGE_NOTIFICATION` 병합(coalescing) + **`REVOKED` · `ACL_CHANGED` · `SHARE_OFFLINE` · `SERVER_RENAMED` 제어 평면 최우선 전달** |
 
 </div>
 

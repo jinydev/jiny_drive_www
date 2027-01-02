@@ -76,14 +76,15 @@ macOS와 Windows 서버는 각 운영체제의 최고 성능 네이티브 API를
 | 구분 | macOS 서버 (`JinyDriveServer.app`) | Windows 서버 (`JinyDrive Server`) |
 | :--- | :--- | :--- |
 | **지원 OS · 아키텍처** | `macOS 14.0+` 단일 Universal Binary (`arm64` Apple Silicon · `x86_64` Intel) | `Windows 10 (19041)+` / `Windows 11` (`.NET 8 + WinUI 3`, `x64` · `ARM64`) |
-| **배포 채널** | Universal `.app` 번들 + 콘솔 데몬 `jinydrive-serverd` | **Microsoft Store (MSIX)** + **독립 설치판 (`Setup.exe` / `Portable.zip` + `jinydrive-serverd.exe`)** |
+| **배포 채널** | Mac App Store · 공증 Universal `.app`/DMG + 콘솔 데몬 `jinydrive-serverd` | **Microsoft Store (MSIX)** + **독립 설치판 (`Setup.exe` / `Portable.zip` + `jinydrive-serverd.exe`)** |
 | **실행 구조 & 로컬 IPC** | 분리형 2프로세스 (GUI + 백그라운드 데몬, 창/앱을 닫아도 데몬 상주 가능) · Unix Domain Socket (`control.sock`, `0600`) | WinUI 3 앱 내장 엔진 + Named Pipe IPC (`\\.\pipe\jinydrive_ctrl_*`, `CurrentUserOnly`) · 독립형 CLI 데몬 동봉 |
-| **전송 프로토콜 & 포트** | **QUIC + TLS 1.3** (`Network.framework`), 기본 포트 **`24860`** 우선 바인딩 (점유 시 동적 폴백) | 단일 포트 **`QUIC_TLS + TCP_TLS` 듀얼 리스너** (Dual-Stack IPv6/IPv4), 기본 포트 **`24860`** 우선 바인딩 |
-| **LAN 자동 탐색** | Apple Bonjour mDNS (`_jinydrive._udp`) | 네이티브 Windows DNS-SD/mDNS (`_jinydrive._udp`) + **UDP `24861` LAN 비콘 & 프로브 응답기** |
+| **전송 프로토콜 & 포트** | 단일 포트 **`QUIC_TLS + TCP_TLS` 듀얼 리스너** (`Network.framework`), 기본 포트 **`24860`** 우선 바인딩 · `WatchChanges` 제어 평면 우선 큐 | 단일 포트 **`QUIC_TLS + TCP_TLS` 듀얼 리스너** (Dual-Stack IPv6/IPv4), 기본 포트 **`24860`** 우선 바인딩 · `WatchChanges` 제어 평면 우선 큐 |
+| **LAN 자동 탐색 (3중)** | Apple Bonjour mDNS (`_jinydrive._udp` + `_jinydrive._tcp`) + **UDP `24861` 멀티캐스트/브로드캐스트 비콘 & 프로브 응답기** | 네이티브 Windows DNS-SD/mDNS (`_jinydrive._udp` + `_jinydrive._tcp`) + **UDP `24861` LAN 비콘 & 프로브 응답기** |
 | **방화벽 설정** | macOS 로컬 네트워크 권한 허용 (`NSLocalNetworkUsageDescription`) | GUI 원클릭 **`방화벽 허용`** (UAC 승인으로 포트 기반 UDP/TCP `24860`, UDP `24861` 규칙 자동 등록) |
-| **무팝업 TLS & 키 보호** | 앱 격리 키체인 (`jinydrive_tls.keychain-db`, `0600`) + **ECDSA P-256** X.509v3 + 60초 Keepalive 잠금 해제 | **Windows DPAPI (`CurrentUser`)** 암호화 + **RSA-2048** 영구 키셋 (`UserKeySet`) |
-| **파일 감시 & 인덱싱** | `FSEvents` (300ms 디바운스) · `devId:inode` 이동 추적 · 2단계 SHA-256 · `ImageIO`/`QuickLook` 256MB 썸네일 캐시 | `FileSystemWatcher` (300ms 디바운스) · 2단계 SHA-256 · **30분 주기 백그라운드 스토리지 GC** |
-| **외장 디스크 보호** | `NSURLVolumeUUIDStringKey` + `NSWorkspace` 마운트/언마운트 즉시 감지 (`OFFLINE_VOLUME`) | `GetVolumeInformation` 볼륨 시리얼 5초 주기 감시 (`OFFLINE_VOLUME`) |
+| **무팝업 TLS & 인증서 순환** | 앱 격리 키체인 (`jinydrive_tls.keychain-db`, `INT32_MAX` 자동잠금 해제 + `jinydrive_tls_p256.key` CDHash 자가 치유) · 만료 7일 전 갱신 & Ed25519 자동 재핀닝 | **Windows DPAPI (`CurrentUser`)** + **RSA-2048** 영구 키셋 (`UserKeySet`) · 만료 7일 전 자동 갱신 & Ed25519 자동 재핀닝 |
+| **파일 감시 · 내구성 · GC** | `FSEvents`(300ms) · `devId:inode` 이동 추적 · `F_FULLFSYNC` · **30분 주기 자동 GC** · 기기당 동시 업로드 16개 제한 · 256MB 썸네일 캐시 | `FileSystemWatcher`(300ms) · 2단계 SHA-256 · `FlushFileBuffers` · **30분 주기 자동 GC** · 기기당 동시 업로드 16개 제한 |
+| **외장 디스크 & 무손실 보호** | `NSURLVolumeUUIDStringKey` + `NSWorkspace` 실시간 감지 (`OFFLINE_VOLUME`) + **대량 삭제 보호 회로(≥50·90%)** + `EACCES`/`EIO` 보호 | `GetVolumeNameForVolumeMountPoint` **볼륨 GUID** + 시리얼 5초 감시 (`OFFLINE_VOLUME`) + **대량 삭제 보호 회로(≥50·90%)** + I/O 오류 보호 |
+| **가상 서버 별칭 변경** | OS 컴퓨터명 변경 없이 **드라이브 공유 별칭** 즉시 변경 → `SERVER_RENAMED` 실시간 푸시 전파 | OS 호스트명 변경 없이 **드라이브 공유 별칭** 즉시 변경 → `SERVER_RENAMED` 실시간 푸시 전파 |
 | **절전 방지 & 자동 시작** | `IOPMAssertion` (`PreventUserIdleSystemSleep`) · `SMAppService` 로그인 자동 시작 | `SetThreadExecutionState` (`ES_SYSTEM_REQUIRED`) · Store `StartupTask` / Standalone `HKCU\...\Run` |
 | **데이터 저장 경로** | `~/Library/Application Support/JinyDriveServer` | `%LOCALAPPDATA%\JinyDriveServer` |
 

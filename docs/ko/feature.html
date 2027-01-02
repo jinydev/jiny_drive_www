@@ -1355,8 +1355,8 @@
       </div>
       <div class="col-md-6 col-lg-4">
         <div class="jdf-tab-chip" style="border-left-color: #ef4444;">
-          <div class="fw-bold text-dark small mb-1">6. 설정 (Settings)</div>
-          <p class="small text-secondary mb-0">자동 실행, 서버 이름 태그, 원클릭 방화벽, 휴지통 기간 및 라이선스 제어.</p>
+          <div class="fw-bold text-dark small mb-1">6. 설정 (Settings) &amp; 가상 별칭 변경</div>
+          <p class="small text-secondary mb-0">OS 호스트명 유지한 가상 별칭 변경(<code>SERVER_RENAMED</code>), 자동 실행, 원클릭 방화벽, 휴지통 기간 및 라이선스 제어.</p>
         </div>
       </div>
     </div>
@@ -1396,8 +1396,8 @@
             <img src="/assets/img/visuals/2d/2d_explorer_mount.jpg" alt="macOS Finder 좌측 위치 및 ~/JinyDrive" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">macOS File Provider &amp; <code>~/JinyDrive</code></div>
-            <p class="small text-secondary mb-0">Finder 좌측 「위치」 정식 등록 + 홈 심볼릭 링크 자동 생성.</p>
+            <div class="fw-bold small text-dark mb-1">macOS File Provider &amp; 통합 <code>~/JinyDrive</code></div>
+            <p class="small text-secondary mb-0">통합 <code>JinyDrive &gt; 서버 &gt; 공유</code> 계층, macOS 패키지(<code>.pages</code>/<code>.key</code>/<code>.rtfd</code>) 및 홈 심볼릭 링크 자동 관리.</p>
           </div>
         </div>
       </div>
@@ -1407,8 +1407,8 @@
             <img src="/assets/img/visuals/2d/2d_win_cloud_hydration.jpg" alt="Windows Cloud Files API 1MB 하이드레이션" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">Windows Cloud Files API (CfApi)</div>
-            <p class="small text-secondary mb-0">탐색기 좌측 Sync Root 등록 및 1MB 단위 온디맨드 스트리밍.</p>
+            <div class="fw-bold small text-dark mb-1">Windows Cloud Files (MSIX · 독립형 EXE 모두)</div>
+            <p class="small text-secondary mb-0">OneDrive 바로 아래 통합 <code>JinyDrive</code>, 탐색기 우클릭 오프라인 핀 &amp; 1MB 온디맨드 스트리밍.</p>
           </div>
         </div>
       </div>
@@ -1682,8 +1682,8 @@
             <img src="/assets/img/visuals/2d/2d_ed25519_nonce_replay.jpg" alt="Ed25519 서명 및 리플레이 공격 방어" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-white mb-1">Ed25519 서명 · 리플레이 방어</div>
-            <p class="small text-white-50 mb-0">요청마다 서명 · ±60초 타임스탬프 · 2분 Nonce 강제.</p>
+            <div class="fw-bold small text-white mb-1">Ed25519 서명 · 무중단 인증서 순환</div>
+            <p class="small text-white-50 mb-0">요청마다 서명 · ±60초/2분 Nonce · 고정 Ed25519로 새 TLS 인증서 자동 재핀닝.</p>
           </div>
         </div>
       </div>
@@ -1693,8 +1693,8 @@
             <img src="/assets/img/visuals/2d/2d_tls_keychain.jpg" alt="무팝업 격리 TLS 키 저장소" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-white mb-1">무팝업 격리 TLS 키 저장소</div>
-            <p class="small text-white-50 mb-0">macOS 키체인 암호 팝업 지옥 제거 · Windows DPAPI 암호화.</p>
+            <div class="fw-bold small text-white mb-1">무팝업 격리 키저장소 · 암호화 이전</div>
+            <p class="small text-white-50 mb-0">macOS 자가 치유 키체인(<code>INT32_MAX</code>) · Windows DPAPI · <code>.jinydrive-handoff</code>(PBKDF2 600k+AES-GCM).</p>
           </div>
         </div>
       </div>
@@ -1714,7 +1714,7 @@
     <div class="text-center mx-auto mb-4" style="max-width: 720px;">
       <span class="jdf-eyebrow" style="background: #fce7f3; color: #be185d;">DIFFERENCE 07 · 60-SECOND PAIRING &amp; ACL</span>
       <h2 class="jdf-title text-dark">계정·IP 입력 대신 6자리 PIN · QR.<br />분실 기기는 클릭 1회로 즉시 차단</h2>
-      <p class="jdf-brief mb-0">mDNS 자동 탐색 + 120초 일회용 PIN으로 연결하고, 기기×폴더 권한을 실시간 제어합니다.</p>
+      <p class="jdf-brief mb-0">3중 LAN 자동 탐색 + 5분(300초) 일회용 PIN으로 연결하고, 기기×폴더 권한을 실시간 제어합니다.</p>
     </div>
 
     <div class="row g-4">
@@ -1725,8 +1725,8 @@
           </div>
           <div class="p-3">
             <span class="badge rounded-pill text-bg-primary mb-2">STEP 1 · 60초 페어링</span>
-            <h3 class="h6 fw-bold text-dark mb-1">120초 일회용 PIN · QR 코드</h3>
-            <p class="small text-secondary mb-0">IP 외우기 없이 PIN 입력만으로 Ed25519 키·인증서 지문 자동 결합.</p>
+            <h3 class="h6 fw-bold text-dark mb-1">5분(300초) 일회용 PIN · QR 코드</h3>
+            <p class="small text-secondary mb-0">IP 외우기 없이 PIN 입력만으로 Ed25519 소유 증명(PoP)·인증서 지문 자동 결합.</p>
           </div>
         </div>
       </div>
@@ -1736,9 +1736,9 @@
             <img src="/assets/img/visuals/2d/2d_acl_matrix.jpg" alt="기기별 공유 폴더 세밀 ACL 권한" loading="lazy" />
           </div>
           <div class="p-3">
-            <span class="badge rounded-pill text-bg-success mb-2">STEP 2 · 폴더별 ACL</span>
-            <h3 class="h6 fw-bold text-dark mb-1">읽기/쓰기 · 읽기 전용 · 차단</h3>
-            <p class="small text-secondary mb-0">내 맥북은 전체 쓰기, 가족·외주 기기는 지정 폴더만 허용.</p>
+            <span class="badge rounded-pill text-bg-success mb-2">STEP 2 · 서버 측 청크/커밋 ACL</span>
+            <h3 class="h6 fw-bold text-dark mb-1">읽기/쓰기(RW) · 읽기 전용(RO) · 차단(NONE)</h3>
+            <p class="small text-secondary mb-0">UI 숨김이 아닌 서버 측 모든 청크·커밋·삭제 RPC에서 실시간 강제 검증.</p>
           </div>
         </div>
       </div>
@@ -1748,9 +1748,9 @@
             <img src="/assets/img/visuals/2d/2d_revoked_remote_wipe.jpg" alt="회수 시 즉시 차단 및 클라이언트 연결 삭제" loading="lazy" />
           </div>
           <div class="p-3">
-            <span class="badge rounded-pill text-bg-danger mb-2">STEP 3 · 원격 즉시 차단</span>
-            <h3 class="h6 fw-bold text-dark mb-1">회수(<code>REVOKED</code>) 즉시 삭제</h3>
-            <p class="small text-secondary mb-0">분실 기기 회수 즉시 세션을 끊고 클라이언트 연결 목록도 자동 제거.</p>
+            <span class="badge rounded-pill text-bg-danger mb-2">STEP 3 · 제어 평면 최우선 차단</span>
+            <h3 class="h6 fw-bold text-dark mb-1">회수(<code>REVOKED</code>) 0지연 원격 삭제</h3>
+            <p class="small text-secondary mb-0">대량 동기화보다 최우선 전달 → 즉시 소켓 절단 및 클라이언트 원격 캐시·도메인 삭제.</p>
           </div>
         </div>
       </div>
@@ -1770,14 +1770,14 @@
         </div>
       </div>
       <div class="col-lg-6">
-        <span class="jdf-eyebrow" style="background: #fef3c7; color: #b45309;">DIFFERENCE 08 · 3-LAYER LOSSLESS GUARD</span>
-        <h2 class="jdf-title text-dark">외장 SSD가 빠져도, 동시에 고쳐도.<br />데이터를 지키는 3중 안전장치</h2>
+        <span class="jdf-eyebrow" style="background: #fef3c7; color: #b45309;">DIFFERENCE 08 · 5-LAYER ZERO DATA LOSS</span>
+        <h2 class="jdf-title text-dark">외장 SSD가 빠져도, 정전·충돌이 나도.<br />데이터를 지키는 기업용 5중 무손실 아키텍처</h2>
         <p class="jdf-brief mb-2">
-          외장 드라이브 분리 시 "파일 0개" 오인 삭제 참사를 원천 차단하고, 삭제·충돌 사고까지 자동 방어합니다.
+          외장 드라이브 분리·일시적 I/O 오류 시 "파일 0개" 오인 삭제 참사를 원천 차단하고, 전원 차단 내구성·충돌·연결 해제 사고까지 자동 방어합니다.
         </p>
         <div class="jdf-diff-strip">
-          <div class="jdf-diff-old"><strong>기존 동기화:</strong> USB 뽑힘 → 빈 폴더 인식 → 전체 삭제 사고</div>
-          <div class="jdf-diff-new"><strong>JinyDrive:</strong> Volume UUID 감시 → 즉시 <code>OFFLINE_VOLUME</code> 동결</div>
+          <div class="jdf-diff-old"><strong>기존 동기화:</strong> USB 뽑힘·오류 → 빈 폴더 인식 → 전체 삭제 사고</div>
+          <div class="jdf-diff-new"><strong>JinyDrive:</strong> Volume UUID/GUID + 대량 삭제 보호 회로(≥50·90%) 동결</div>
         </div>
       </div>
     </div>
@@ -1789,8 +1789,8 @@
             <img src="/assets/img/visuals/2d/2d_external_ssd.jpg" alt="외장 SSD 분리 시 OFFLINE_VOLUME 보호" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">1. <code>OFFLINE_VOLUME</code> 보호</div>
-            <p class="small text-secondary mb-0">케이블 분리 즉시 삭제 전파 동결, 재연결 시 자동 복구.</p>
+            <div class="fw-bold small text-dark mb-1">1. <code>OFFLINE_VOLUME</code> &amp; 대량 삭제 차단 회로</div>
+            <p class="small text-secondary mb-0">케이블 분리 또는 50개+ &amp; 90%+ 동시 소실·I/O 오류 시 자동 삭제 전파 즉시 차단.</p>
           </div>
         </div>
       </div>
@@ -1800,8 +1800,8 @@
             <img src="/assets/img/visuals/2d/2d_trash_vault.jpg" alt="30일 안전 삭제 금고 및 자동 GC" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">2. 30일 <code>.jinydrive_trash</code> 금고</div>
-            <p class="small text-secondary mb-0">실수로 삭제해도 30일간 서버 금고에 보관 후 30분 주기 GC.</p>
+            <div class="fw-bold small text-dark mb-1">2. <code>F_FULLFSYNC</code>/<code>FlushFileBuffers</code> &amp; 30일 금고</div>
+            <p class="small text-secondary mb-0">원자적 스테이징·전원 차단 내구성 장벽과 30일 <code>.jinydrive_trash</code> 보호 + 30분 GC.</p>
           </div>
         </div>
       </div>
@@ -1811,8 +1811,8 @@
             <img src="/assets/img/visuals/2d/2d_conflict_branch.jpg" alt="동시 편집 충돌 사본 분기" loading="lazy" />
           </div>
           <div class="p-3">
-            <div class="fw-bold small text-dark mb-1">3. Optimistic Locking 충돌 분기</div>
-            <p class="small text-secondary mb-0">동시 수정 시 덮어쓰지 않고 충돌 사본으로 양쪽 모두 보존.</p>
+            <div class="fw-bold small text-dark mb-1">3. <code>baseRevision</code> 충돌 분기 &amp; 로컬 편집 보존</div>
+            <p class="small text-secondary mb-0">동시 수정 시 UTF-8 255B 안전 충돌 분기 · 탈수/만료/연결 해제 시 로컬 수정본 절대 보존.</p>
           </div>
         </div>
       </div>

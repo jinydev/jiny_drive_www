@@ -29,25 +29,25 @@
             </div>
           </div>
           <ul class="list-unstyled small text-secondary mb-0">
-            <li class="mb-2"><strong>🖥️ 맥1 (Intel / Apple Silicon)</strong><br>8TB 외장 SSD · <code>Volume UUID</code> 분리 보호</li>
-            <li class="mb-2"><strong>🪟 윈도우1 (Windows 11 Store/독립형)</strong><br>SATA/NVMe RAID · 네이티브 DNS-SD/mDNS</li>
-            <li><strong>🖥️ 맥2 (작업실 Mac mini)</strong><br><code>--name "맥2"</code> 독립 탐색 · 무팝업 격리 TLS</li>
+            <li class="mb-2"><strong>🖥️ 맥1 (Intel / Apple Silicon)</strong><br><code>F_FULLFSYNC</code> · <code>Volume UUID</code> · 대량 삭제 보호 회로</li>
+            <li class="mb-2"><strong>🪟 윈도우1 (Store MSIX · 독립형 EXE)</strong><br><code>FlushFileBuffers</code> · 네이티브 DNS-SD/mDNS · 30분 GC</li>
+            <li><strong>🖥️ 맥2 (가상 별칭 실시간 변경)</strong><br>OS 이름 유지 · <code>SERVER_RENAMED</code> 푸시 · <code>.jinydrive-handoff</code></li>
           </ul>
         </div>
       </div>
 
       <div class="col-lg-4">
         <div class="jd-node-card is-dark d-flex flex-column justify-content-center text-center">
-          <div class="small fw-bold text-info mb-1">ZERO-TRUST TRANSPORT</div>
-          <div class="h5 fw-bold text-white mb-2">QUIC + TLS 1.3 (<code>24860</code>)</div>
+          <div class="small fw-bold text-info mb-1">ZERO-TRUST TRANSPORT &amp; REAL-TIME PUSH</div>
+          <div class="h5 fw-bold text-white mb-2">QUIC + TCP/TLS 1.3 (<code>24860</code>)</div>
           <p class="small text-white-50 mb-3">
-            동일 Wi-Fi에서는 <code>_jinydrive._udp</code> 자동 발견으로 초고속 LAN 직접 전송,
-            외부 망에서는 P2P·E2EE Relay로 안전하게 연결합니다.
+            <code>_jinydrive._udp</code> · <code>_jinydrive._tcp</code> · UDP <code>24861</code> 3중 자동 발견,
+            ALPN <code>jinydrive-v1</code> 자동 폴백, <code>WatchChanges</code> 제어 평면 우선 큐로 무지연 동기화합니다.
           </p>
           <div class="d-flex flex-wrap justify-content-center gap-2 small">
-            <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">Ed25519 서명</span>
-            <span class="badge rounded-pill bg-info-subtle text-info-emphasis">SHA-256 청크 검증</span>
-            <span class="badge rounded-pill bg-light text-dark">6자리 PIN · QR</span>
+            <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">Ed25519 인증서 순환</span>
+            <span class="badge rounded-pill bg-info-subtle text-info-emphasis">WatchChanges 우선 큐</span>
+            <span class="badge rounded-pill bg-light text-dark">5분 PIN · QR</span>
           </div>
         </div>
       </div>
@@ -57,14 +57,14 @@
           <div class="d-flex align-items-center gap-2 mb-2">
             <img src="{{ '/assets/img/jinydrive_icon.png' | relative_url }}?v=3" alt="" width="34" height="34">
             <div>
-              <div class="fw-bold text-dark">네이티브 클라이언트 &amp; 동기화</div>
-              <div class="small text-secondary">OneDrive급 OS 탐색기 통합</div>
+              <div class="fw-bold text-dark">통합 네이티브 클라이언트 &amp; 동기화</div>
+              <div class="small text-secondary">JinyDrive &gt; 서버 &gt; 공유 폴더 1:1 통일</div>
             </div>
           </div>
           <ul class="list-unstyled small text-secondary mb-0">
-            <li class="mb-2"><strong>Finder 좌측 <code>위치</code> + <code>~/JinyDrive</code></strong><br><code>NSFileProviderReplicatedExtension</code> 스트리밍</li>
-            <li class="mb-2"><strong>Windows 탐색기 좌측 사이드바</strong><br><code>Cloud Files API (cldapi.dll)</code> 네이티브 마운트</li>
-            <li><strong>서버 간 동기화 (<code>맥1 ⇄ 윈도우1</code>)</strong><br>NFC 상대경로 매칭 · 30초 자동 동기화 · 교차 복사</li>
+            <li class="mb-2"><strong>Finder 통합 도메인 + <code>~/JinyDrive</code></strong><br>Apple FileProvider · macOS 패키지(<code>.pages</code>/<code>.key</code>) 완전 지원</li>
+            <li class="mb-2"><strong>Windows 탐색기 (OneDrive 바로 아래)</strong><br>Store MSIX &amp; 독립형 EXE 모두 Cloud Files · 우클릭 메뉴 지원</li>
+            <li><strong>멀티 서버 동기화 (<code>맥1 ⇄ 윈도우1</code>)</strong><br>3-way 충돌 보존 · 단방향 덮어쓰기 전 백업 · NFC/예약명 검증</li>
           </ul>
         </div>
       </div>

@@ -1251,11 +1251,56 @@
   <section class="jdi-section">
     <div class="container">
       
+      <section class="jdi-changelog-section" id="v-1-0-1">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
+          <div>
+            <span class="jdi-badge-blue me-2">v1.0.1</span>
+            <span class="small text-secondary fw-semibold">2027-01-02</span>
+            <h2 class="h3 fw-bold text-dark mt-2 mb-0">Durcissement Zero-Data-Loss Entreprise, Hiérarchie Unifiée et Parité Windows EXE</h2>
+          </div>
+        </div>
+        <div class="row g-3">
+          
+          <div class="col-md-6">
+            <article class="jdi-changelog-article">
+              <span class="jdi-badge-green mb-2">ZERO DATA LOSS</span>
+              <h3 class="h5 fw-bold text-dark mt-1 mb-2">Protection 5 Couches et Disjoncteur de Suppression Massive</h3>
+              <p class="small text-secondary mb-0" style="line-height:1.62;">Bloque toute propagation de suppression massive (&gt;=50 éléments et &gt;=90% ou erreur EACCES/EIO), ajoute F_FULLFSYNC/FlushFileBuffers et préserve les fichiers locaux lors de la déconnexion (~/JinyDrive et %USERPROFILE%\JinyDrive).</p>
+            </article>
+          </div>
+          
+          <div class="col-md-6">
+            <article class="jdi-changelog-article">
+              <span class="jdi-badge-green mb-2">EXPLORER &amp; FINDER</span>
+              <h3 class="h5 fw-bold text-dark mt-1 mb-2">Hiérarchie Unifiée JinyDrive &gt; Serveur &gt; Partage et Parité MSIX/EXE</h3>
+              <p class="small text-secondary mb-0" style="line-height:1.62;">Structure identique à 3 niveaux dans macOS Finder et l'Explorateur Windows (sous OneDrive) pour Store MSIX et Setup.exe autonome, avec menu contextuel et paquets macOS (.pages/.key/.numbers/.rtfd).</p>
+            </article>
+          </div>
+          
+          <div class="col-md-6">
+            <article class="jdi-changelog-article">
+              <span class="jdi-badge-green mb-2">TEMPS RÉEL &amp; ALIAS</span>
+              <h3 class="h5 fw-bold text-dark mt-1 mb-2">File Prioritaire WatchChanges et Alias Virtuel de Serveur</h3>
+              <p class="small text-secondary mb-0" style="line-height:1.62;">Regroupe CHANGE_NOTIFICATION par partage et priorise REVOKED, ACL_CHANGED, SHARE_OFFLINE et le renommage d'alias en direct (SERVER_RENAMED) sans modifier le nom d'hôte OS.</p>
+            </article>
+          </div>
+          
+          <div class="col-md-6">
+            <article class="jdi-changelog-article">
+              <span class="jdi-badge-green mb-2">SÉCURITÉ &amp; GLOBAL</span>
+              <h3 class="h5 fw-bold text-dark mt-1 mb-2">Rotation TLS Ed25519, Migration .jinydrive-handoff et UI 7 Langues</h3>
+              <p class="small text-secondary mb-0" style="line-height:1.62;">Rotation automatique des certificats TLS attestée par Ed25519, migration chiffrée .jinydrive-handoff (PBKDF2 600k + AES-256-GCM, limite 16 Mio), préservation 3-way et parité UI en 7 langues.</p>
+            </article>
+          </div>
+          
+        </div>
+      </section>
+      
       <section class="jdi-changelog-section" id="v-1-0-0">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
           <div>
             <span class="jdi-badge-blue me-2">v1.0.0</span>
-            <span class="small text-secondary fw-semibold">2026-04-01</span>
+            <span class="small text-secondary fw-semibold">2026-12-31</span>
             <h2 class="h3 fw-bold text-dark mt-2 mb-0">Lancement multiplateforme &amp; Serveur GUI à 6 onglets</h2>
           </div>
         </div>

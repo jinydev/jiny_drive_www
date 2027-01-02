@@ -114,7 +114,7 @@ home:
   arch_mid_items:
   - ポート24860 QUIC/UDP + TLS 1.3/TCP 両対応
   - 全リクエスト Ed25519 署名 & リプレイ攻撃防御
-  - ゼロポップアップ隔離TLS & 120秒ワンタイムPIN/QR
+  - ゼロポップアップ隔離TLS & 5分間（300秒）ワンタイムPIN/QR
   arch_right_title: 5プラットフォーム標準クライアント
   arch_right_items:
   - macOS Finder「場所」(File Provider) + ~/JinyDrive
@@ -159,7 +159,7 @@ feature:
     short_label: OS統合
   - kicker: 03 · スマート容量管理
     title: 期限付きオフライン固定 & 自動キャッシュ解放
-    desc: 右クリックで1日・7日・30日だけオフライン保持を指定可能。期限切れ後は自動でプレースホルダーへ戻りSSDを圧迫しません。
+    desc: 右クリックで24時間・7日・30日・90日または1〜365日指定でオフライン保持を指定可能。期限切れ後は自動でプレースホルダーへ戻りSSDを圧迫しません。
     img: /assets/img/visuals/feat_02_timed_offline.jpg
     bullets:
     - LRU自動キャッシュ制御でノートPCの空き容量を常に確保
@@ -187,10 +187,10 @@ feature:
   - kicker: 06 · 60秒ペアリング & ACL
     short_label: PIN/QR・ACL
     title: 6桁PIN・QRコード接続 & 紛失端末の即時剥奪
-    desc: 複雑なアカウント登録やIP手入力は不要。120秒で失効する6桁PINまたはQRで60秒以内に安全接続し、フォルダ別権限と即時遮断をGUIで完結できます。
+    desc: 複雑なアカウント登録やIP手入力は不要。5分間（300秒）有効な6桁PINまたはQRで60秒以内に安全接続し、フォルダ別権限と即時遮断をGUIで完結できます。
     img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
     bullets:
-    - mDNS自動検出＋120秒有効なワンタイムPIN・QRペアリング
+    - mDNS自動検出＋5分間（300秒）有効なワンタイムPIN・QRペアリング
     - 端末×フォルダごとに読み書き／読み取り専用／拒否を細かく設定
     - 紛失時は1クリックでREVOKED遮断し、クライアント登録も自動削除
   - kicker: 07 · 外付けSSD保護 & 無損失ガード
@@ -242,7 +242,7 @@ server:
     desc: ポート24860の通信は常にTLS 1.3とEd25519鍵で保護され、承認を取り消した端末は即座に遮断されます。
     img: /assets/img/visuals/feat_04_zerotrust_security.jpg
     bullets:
-    - 120秒で自動失効するワンタイム6桁PIN・QRコード認証
+    - 5分間（300秒）で自動失効するワンタイム6桁PIN・QRコード認証
     - 端末ごと・フォルダごとの読み取り／書き込みACL制御
     - 第三者クラウドに平文データが一切残らない完全私有設計
 client:
@@ -258,7 +258,7 @@ client:
     img: /assets/img/visuals/feat_01_explorer_mount.jpg
     bullets:
     - メニューバー／タスクトレイから転送状況をワンクリック確認
-    - 右クリックメニューで1日・7日・30日・常時オフライン保持を切替
+    - 右クリックメニューで24時間・7日・30日・90日・日付指定（1〜365日）・常時オフライン保持を切替
     - 動画編集・デザイン・IDEなど既存アプリからそのままファイル保存
   - kicker: モバイル & タブレット
     title: iPhone・iPad・Androidでもシームレスに活用
@@ -332,7 +332,7 @@ pricing:
     desc: オフライン環境・社内配布・ポータブル運用に最適な独立インストーラー。
     bullets:
     - Windows Setup.exe / Portable ZIP・macOS 直接配布DMG
-    - Ed25519署名検証によりオフライン環境でも動作するハイブリッドキー
+    - NIST P-256（ECDSA-SHA256）署名検証によりオフライン環境でも動作するハイブリッドキー
     - 機器買い替え時のライセンス移行に対応
 pricing_server:
   badge: サーバーライセンス · 30日間カード不要Pro体験
@@ -457,8 +457,24 @@ changelog:
   title: JinyDrive 更新履歴
   subtitle: サーバーおよびクライアントの主要アップデート記録です。
   releases:
+  - version: 1.0.1
+    date: '2027-01-02'
+    title: エンタープライズ無損失強化・統合 JinyDrive 階層・Windows スタンドアロン EXE 完全対応
+    articles:
+    - category: ZERO DATA LOSS
+      title: 5層無損失保護＆大量削除遮断サーキットブレーカー
+      desc: 50件以上かつ90%以上の同時消失や一時的な EACCES/EIO 発生時に自動削除伝播を遮断。F_FULLFSYNC/FlushFileBuffers 永続化バリアと通常切断時のローカル安全保持（~/JinyDrive・%USERPROFILE%\JinyDrive）を完備。
+    - category: EXPLORER & FINDER
+      title: 統合「JinyDrive > サーバー > 共有フォルダ」階層＆Windows EXE 完全対応
+      desc: macOS Finder と Windows エクスプローラー（OneDrive 直下）を同一3階層に統一。Windows Store MSIX と直接配布 Setup.exe の両方で Cloud Files・右クリックメニュー・macOS パッケージ（.pages/.key/.numbers/.rtfd）に対応。
+    - category: リアルタイム＆エイリアス
+      title: WatchChanges 制御プレーン優先キュー＆仮想サーバーエイリアス変更
+      desc: CHANGE_NOTIFICATION を共有別に統合し、REVOKED・ACL_CHANGED・SHARE_OFFLINE・仮想別名変更（SERVER_RENAMED）を大量同期より最優先配信。OS ホスト名を変更せず即反映。
+    - category: セキュリティ＆多言語
+      title: Ed25519 自動 TLS 証明書ローテーション・暗号化移行・7言語ネイティブ UI
+      desc: Ed25519 鍵による無停止 TLS 証明書再ピンニング、PBKDF2(60万回)+AES-256-GCM 暗号化 .jinydrive-handoff 移行（16 MiB 上限）、3-way 競合保持、7言語 UI 完全同期を実現。
   - version: 1.0.0
-    date: '2026-04-01'
+    date: '2026-12-31'
     title: 正式マルチプラットフォーム公開 & 6タブGUIサーバー
     articles:
     - category: SERVER
@@ -487,7 +503,7 @@ start:
     bullets:
     - JinyDrive Serverを起動し「概要」タブでサーバーを開始
     - 「共有フォルダ」タブで内蔵ディスクまたは外付けSSDを追加
-    - 120秒有効な6桁PIN・QRを発行しクライアントへ入力
+    - 5分間（300秒）有効な6桁PIN・QRを発行しクライアントへ入力
   - id: server-manual
     num: 第2章
     title: サーバー運用マニュアル（Mac・Windows）
@@ -504,7 +520,7 @@ start:
     ko_doc_url: /ko/start/client/
     bullets:
     - Finder設定 → サイドバー「場所」でJinyDriveを表示
-    - 右クリックで1日・7日・30日・常時オフライン保持を選択
+    - 右クリックで24時間・7日・30日・90日・日付指定（1〜365日）・常時オフライン保持を選択
     - LRUキャッシュ上限を設定してノートPC容量を最適化
   - id: multisync-manual
     num: 第4章
@@ -532,7 +548,7 @@ support:
   - title: メールサポート
     body: support@jiny.app までご連絡ください。OSバージョン、アプリバージョン（例：v1.0.0）、ストア版／スタンドアロン版の別を添えていただくと迅速にご案内できます。
   - title: トラブル確認チェックリスト
-    body: 1) JinyDrive Serverがポート24860でオンラインか確認。2) macOS/iOSの「ローカルネットワーク」権限を許可。3) PINの有効期限（120秒）が切れた場合は再発行してください。
+    body: 1) JinyDrive Serverがポート24860でオンラインか確認。2) macOS/iOSの「ローカルネットワーク」権限を許可。3) PINの有効期限（5分間）が切れた場合は再発行してください。
   - title: ライセンス復元
     body: 各公式ストアでの購入はアカウントから自動復元されます。スタンドアロン版シリアルキーの再発行は購入メールアドレスから support@jiny.app へご連絡ください。
 terms:

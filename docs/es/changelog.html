@@ -1251,11 +1251,56 @@
   <section class="jdi-section">
     <div class="container">
       
+      <section class="jdi-changelog-section" id="v-1-0-1">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
+          <div>
+            <span class="jdi-badge-blue me-2">v1.0.1</span>
+            <span class="small text-secondary fw-semibold">2027-01-02</span>
+            <h2 class="h3 fw-bold text-dark mt-2 mb-0">Endurecimiento Zero-Data-Loss Empresarial, Jerarquía Unificada y Paridad Windows EXE</h2>
+          </div>
+        </div>
+        <div class="row g-3">
+          
+          <div class="col-md-6">
+            <article class="jdi-changelog-article">
+              <span class="jdi-badge-green mb-2">ZERO DATA LOSS</span>
+              <h3 class="h5 fw-bold text-dark mt-1 mb-2">Protección en 5 Capas y Cortacircuitos de Borrado Masivo</h3>
+              <p class="small text-secondary mb-0" style="line-height:1.62;">Bloquea borrados masivos automáticos (&gt;=50 archivos y &gt;=90% o errores EACCES/EIO), añade F_FULLFSYNC/FlushFileBuffers y preserva archivos locales al desconectar (~/JinyDrive y %USERPROFILE%\JinyDrive).</p>
+            </article>
+          </div>
+          
+          <div class="col-md-6">
+            <article class="jdi-changelog-article">
+              <span class="jdi-badge-green mb-2">EXPLORER &amp; FINDER</span>
+              <h3 class="h5 fw-bold text-dark mt-1 mb-2">Jerarquía JinyDrive &gt; Servidor &gt; Carpeta y Paridad Windows MSIX/EXE</h3>
+              <p class="small text-secondary mb-0" style="line-height:1.62;">Misma jerarquía de 3 niveles en macOS Finder y Explorador de Windows (debajo de OneDrive) tanto en Store MSIX como en instalador directo Setup.exe, con menú contextual y paquetes macOS (.pages/.key/.numbers/.rtfd).</p>
+            </article>
+          </div>
+          
+          <div class="col-md-6">
+            <article class="jdi-changelog-article">
+              <span class="jdi-badge-green mb-2">TIEMPO REAL Y ALIAS</span>
+              <h3 class="h5 fw-bold text-dark mt-1 mb-2">Cola Prioritaria WatchChanges y Alias Virtual de Servidor</h3>
+              <p class="small text-secondary mb-0" style="line-height:1.62;">Agrupa CHANGE_NOTIFICATION por carpeta y prioriza REVOKED, ACL_CHANGED, SHARE_OFFLINE y cambios de alias en vivo (SERVER_RENAMED) sin modificar el nombre del equipo.</p>
+            </article>
+          </div>
+          
+          <div class="col-md-6">
+            <article class="jdi-changelog-article">
+              <span class="jdi-badge-green mb-2">SEGURIDAD Y GLOBAL</span>
+              <h3 class="h5 fw-bold text-dark mt-1 mb-2">Rotación TLS Ed25519, Migración .jinydrive-handoff e Interfaz en 7 Idiomas</h3>
+              <p class="small text-secondary mb-0" style="line-height:1.62;">Re-fijación automática de certificados TLS mediante Ed25519, migración cifrada .jinydrive-handoff (PBKDF2 600k + AES-256-GCM, límite 16 MiB), preservación de conflictos 3-way y 7 idiomas nativos.</p>
+            </article>
+          </div>
+          
+        </div>
+      </section>
+      
       <section class="jdi-changelog-section" id="v-1-0-0">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
           <div>
             <span class="jdi-badge-blue me-2">v1.0.0</span>
-            <span class="small text-secondary fw-semibold">2026-04-01</span>
+            <span class="small text-secondary fw-semibold">2026-12-31</span>
             <h2 class="h3 fw-bold text-dark mt-2 mb-0">Lanzamiento multiplataforma y servidor GUI de 6 pestañas</h2>
           </div>
         </div>

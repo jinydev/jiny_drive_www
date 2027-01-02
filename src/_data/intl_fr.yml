@@ -58,7 +58,7 @@ home:
     desc: Affiché dans la barre latérale du Finder (File Provider) et de l'Explorateur Windows (Cloud Files API) en streaming à la demande.
     img: /assets/img/visuals/feat_01_explorer_mount.jpg
   - title: Hors-ligne temporisé (1–365 jours)
-    desc: Épinglez un dossier pour 1, 7 ou 30 jours avant un voyage ; le cache local se libère automatiquement à l'échéance.
+    desc: Épinglez un dossier pour 24 h, 7, 30, 90 jours ou 1–365 jours avant un voyage ; le cache local se libère automatiquement à l'échéance.
     img: /assets/img/visuals/feat_02_timed_offline.jpg
   - title: Synchro multi-serveurs toutes les 30 s
     desc: 'Connectez Mac #1, Windows #1 et Mac #2 ensemble et synchronisez vos dossiers en continu avec protection anti-conflit.'
@@ -114,7 +114,7 @@ home:
   arch_mid_items:
   - QUIC/UDP + TLS 1.3/TCP sur le port 24860
   - Signatures Ed25519 par requête et protection anti-rejeu
-  - Magasin TLS isolé sans popups et PIN/QR 120 s
+  - Magasin TLS isolé sans popups et PIN/QR 5 min (300 s)
   arch_right_title: Clients natifs sur 5 plateformes
   arch_right_items:
   - Barre latérale Finder macOS (File Provider) + ~/JinyDrive
@@ -136,7 +136,7 @@ home:
       desc: Installez et démarrez le serveur en un clic ; sur vos appareils, JinyDrive s'intègre naturellement dans le Finder et l'Explorateur Windows comme iCloud Drive ou OneDrive.
 feature:
   badge: ARCHITECTURE & CAPACITÉS
-  title: Six technologies clés au cœur de JinyDrive
+  title: Huit technologies clés au cœur de JinyDrive
   subtitle: De l'administration graphique sans terminal au transport multiplexé QUIC + TLS 1.3.
   sections:
   - kicker: 01 · GESTION SANS CLI
@@ -159,7 +159,7 @@ feature:
     short_label: Montage OS
   - kicker: 03 · CACHE INTELLIGENT
     title: Hors-ligne temporisé et nettoyage automatique
-    desc: Épinglez vos dossiers pour 1, 7 ou 30 jours avant un déplacement, puis libérez automatiquement l'espace.
+    desc: Épinglez vos dossiers pour 24 h, 7, 30, 90 jours ou 1–365 jours avant un déplacement, puis libérez automatiquement l'espace.
     img: /assets/img/visuals/feat_02_timed_offline.jpg
     bullets:
     - Plafond de cache LRU pour préserver les SSD d'ordinateurs portables
@@ -187,10 +187,10 @@ feature:
   - kicker: 06 · JUMELAGE 60 S & ACL
     short_label: PIN/QR & ACL
     title: Jumelage PIN/QR en 60 s & révocation instantanée
-    desc: 'Fini les adresses IP manuelles : jumelez vos appareils via un code PIN ou QR valable 120 s, définissez des droits par dossier et révoquez un appareil perdu en un clic.'
+    desc: 'Fini les adresses IP manuelles : jumelez vos appareils via un code PIN ou QR valable 5 min (300 s), définissez des droits par dossier et révoquez un appareil perdu en un clic.'
     img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
     bullets:
-    - Découverte locale mDNS + PIN/QR à usage unique (120 secondes)
+    - Découverte locale mDNS + PIN/QR à usage unique (5 min / 300 s)
     - ACL Lecture/Écriture, Lecture seule ou Bloqué par appareil et dossier
     - Révocation REVOKED immédiate coupant la session en temps réel
   - kicker: 07 · PROTECTION SSD & ZÉRO PERTE
@@ -242,7 +242,7 @@ server:
     desc: Chaque session sur le port 24860 utilise TLS 1.3 et des clés Ed25519 propres à l'appareil.
     img: /assets/img/visuals/feat_04_zerotrust_security.jpg
     bullets:
-    - Code PIN à 6 chiffres et QR expirant après 120 secondes
+    - Code PIN à 6 chiffres et QR expirant après 5 minutes (300 s)
     - ACL lecture/écriture par appareil et par dossier
     - Aucun cloud tiers n'accède à vos données en clair
 client:
@@ -258,7 +258,7 @@ client:
     img: /assets/img/visuals/feat_01_explorer_mount.jpg
     bullets:
     - Suivi des transferts depuis la barre de menus ou la zone de notification
-    - Clic droit pour épingler hors-ligne 1, 7, 30 jours ou en permanence
+    - Clic droit pour épingler hors-ligne 24 h, 7, 30, 90 jours, personnalisé (1–365 j) ou en permanence
     - Compatible Adobe, Xcode, VS Code et Microsoft Office
   - kicker: MOBILE & TABLETTE
     title: Accès complet sur iPhone, iPad et Android
@@ -332,7 +332,7 @@ pricing:
     desc: Pensé pour les environnements hors-ligne, clés USB et achats directs.
     bullets:
     - Windows Setup.exe, Portable ZIP et DMG macOS notarié
-    - Clé hybride Ed25519 vérifiable hors-ligne
+    - Clé hybride NIST P-256 (ECDSA-SHA256) vérifiable hors-ligne
     - Transférable entre machines
 pricing_server:
   badge: LICENCES SERVEUR · ESSAI PRO 30 JOURS SANS CARTE
@@ -457,8 +457,24 @@ changelog:
   title: Notes de version JinyDrive
   subtitle: Principales étapes et évolutions de JinyDrive Server et Client.
   releases:
+  - version: 1.0.1
+    date: '2027-01-02'
+    title: Durcissement Zero-Data-Loss Entreprise, Hiérarchie Unifiée et Parité Windows EXE
+    articles:
+    - category: ZERO DATA LOSS
+      title: Protection 5 Couches et Disjoncteur de Suppression Massive
+      desc: Bloque toute propagation de suppression massive (>=50 éléments et >=90% ou erreur EACCES/EIO), ajoute F_FULLFSYNC/FlushFileBuffers et préserve les fichiers locaux lors de la déconnexion (~/JinyDrive et %USERPROFILE%\JinyDrive).
+    - category: EXPLORER & FINDER
+      title: Hiérarchie Unifiée JinyDrive > Serveur > Partage et Parité MSIX/EXE
+      desc: Structure identique à 3 niveaux dans macOS Finder et l'Explorateur Windows (sous OneDrive) pour Store MSIX et Setup.exe autonome, avec menu contextuel et paquets macOS (.pages/.key/.numbers/.rtfd).
+    - category: TEMPS RÉEL & ALIAS
+      title: File Prioritaire WatchChanges et Alias Virtuel de Serveur
+      desc: Regroupe CHANGE_NOTIFICATION par partage et priorise REVOKED, ACL_CHANGED, SHARE_OFFLINE et le renommage d'alias en direct (SERVER_RENAMED) sans modifier le nom d'hôte OS.
+    - category: SÉCURITÉ & GLOBAL
+      title: Rotation TLS Ed25519, Migration .jinydrive-handoff et UI 7 Langues
+      desc: Rotation automatique des certificats TLS attestée par Ed25519, migration chiffrée .jinydrive-handoff (PBKDF2 600k + AES-256-GCM, limite 16 Mio), préservation 3-way et parité UI en 7 langues.
   - version: 1.0.0
-    date: '2026-04-01'
+    date: '2026-12-31'
     title: Lancement multiplateforme & Serveur GUI à 6 onglets
     articles:
     - category: SERVER
@@ -487,7 +503,7 @@ start:
     bullets:
     - Ouvrez JinyDrive Server et cliquez sur Démarrer dans Vue d'ensemble
     - Ajoutez un dossier local ou SSD externe dans Dossiers partagés
-    - Générez un PIN/QR valable 120 s et saisissez-le dans Client
+    - Générez un PIN/QR valable 5 min (300 s) et saisissez-le dans Client
   - id: server-manual
     num: CHAPITRE 2
     title: Administration Serveur (macOS & Windows)
@@ -532,7 +548,7 @@ support:
   - title: Support par e-mail
     body: Écrivez à support@jiny.app en précisant votre OS, la version de JinyDrive (ex. v1.0.0) et votre édition (Store ou Autonome).
   - title: Vérifications rapides
-    body: 1) Vérifiez que JinyDrive Server est en ligne sur le port 24860. 2) Autorisez « Réseau local » sur macOS/iOS. 3) Si le PIN a expiré après 120 s, générez-en un nouveau.
+    body: 1) Vérifiez que JinyDrive Server est en ligne sur le port 24860. 2) Autorisez « Réseau local » sur macOS/iOS. 3) Si le PIN a expiré après 5 min (300 s), générez-en un nouveau.
   - title: Récupération de licence
     body: Les achats sur boutiques se restaurent automatiquement. Pour une clé autonome, écrivez à support@jiny.app avec votre e-mail d'achat.
 terms:

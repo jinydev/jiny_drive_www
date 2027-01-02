@@ -114,7 +114,7 @@ home:
   arch_mid_items:
   - QUIC/UDP + TLS 1.3/TCP on Port 24860
   - Ed25519 per-request signatures & 2-min replay guard
-  - Zero-popup isolated TLS keystore & 120s PIN/QR
+  - Zero-popup isolated TLS keystore & 5-min (300s) PIN/QR
   arch_right_title: 5-Platform Native Clients
   arch_right_items:
   - macOS Finder Locations (Apple File Provider) + ~/JinyDrive
@@ -136,7 +136,7 @@ home:
       desc: Install JinyDrive Server like a normal app and click Start. On every client, it integrates directly into Finder and Windows Explorer just like iCloud Drive or OneDrive.
 feature:
   badge: ARCHITECTURE & CAPABILITIES
-  title: Six Core Technologies Behind JinyDrive
+  title: Eight Core Technologies Behind JinyDrive
   subtitle: From effortless GUI server management to QUIC + TLS 1.3 multiplexed transport, every layer is engineered natively for macOS, Windows, iOS, and Android.
   sections:
   - kicker: 01 · ZERO-CLI SERVER MANAGEMENT
@@ -159,7 +159,7 @@ feature:
     short_label: OS Mount
   - kicker: 03 · SMART DISK MANAGEMENT
     title: Timed Offline Keep & Automatic Cache Dehydration
-    desc: Right-click any project folder to pin it offline for exactly 1, 7, 14, or 30 days—perfect for flights and client visits.
+    desc: Right-click any project folder to pin it offline for 24 hours, 7, 30, 90 days, or custom 1–365 days—perfect for flights and client visits.
     img: /assets/img/visuals/feat_02_timed_offline.jpg
     bullets:
     - Automatic LRU cache eviction keeps small laptop SSDs clean
@@ -187,10 +187,10 @@ feature:
   - kicker: 06 · 60-SECOND PAIRING & ACL
     short_label: PIN/QR & ACL
     title: 6-Digit PIN/QR Pairing & Instant Device Revocation
-    desc: Skip manual IP setup and complex accounts. Pair new devices in 60 seconds using a 120-second one-time PIN or QR code, set per-folder Read/Write ACL, and revoke lost laptops in one click.
+    desc: Skip manual IP setup and complex accounts. Pair new devices in 60 seconds using a 5-minute (300s) one-time PIN or QR code, set per-folder Read/Write ACL, and revoke lost laptops in one click.
     img: /assets/img/visuals/2d/2d_pairing_pin_qr.jpg
     bullets:
-    - Automatic mDNS local discovery + 120-second expiring PIN/QR code
+    - Automatic mDNS local discovery + 5-minute (300s) expiring PIN/QR code
     - Granular Read/Write, Read-Only, or Blocked permissions per device & folder
     - Instant REVOKED cutoff disconnects lost devices and clears their server entry
   - kicker: 07 · LOSSLESS STORAGE GUARD
@@ -242,7 +242,7 @@ server:
     desc: Every connection on port 24860 uses TLS 1.3 encryption and device-pinned Ed25519 keys. Revoking a lost device disconnects it immediately.
     img: /assets/img/visuals/feat_04_zerotrust_security.jpg
     bullets:
-    - 6-digit PIN & QR pairing expires automatically after 120 seconds
+    - 6-digit PIN & QR pairing expires automatically after 5 minutes (300s)
     - Granular Read/Write ACL per device and per shared folder
     - Zero cloud intermediary sees your plaintext data
 client:
@@ -258,7 +258,7 @@ client:
     img: /assets/img/visuals/feat_01_explorer_mount.jpg
     bullets:
     - Menu bar & system tray quick status with instant transfer monitor
-    - Right-click context menu for 1-day, 7-day, 30-day, or permanent offline keep
+    - Right-click context menu for 24h, 7-day, 30-day, 90-day, custom (1–365d), or permanent offline keep
     - Works natively with Premiere, Photoshop, Xcode, VS Code, and Office
   - kicker: MOBILE & TABLET
     title: Full Access on iPhone, iPad, and Android
@@ -332,7 +332,7 @@ pricing:
     desc: Built for offline enterprise environments, USB portable deployment, and direct web purchases.
     bullets:
     - Windows Setup.exe & Portable ZIP + macOS Direct DMG
-    - 3-Track Hybrid Key works offline with Ed25519 signature verification
+    - 3-Track Hybrid Key works offline with NIST P-256 (ECDSA-SHA256) signature verification
     - Transferable between machines with instant deactivation
 pricing_server:
   badge: SERVER LICENSES · 30-DAY CARDLESS PRO TRIAL
@@ -457,8 +457,24 @@ changelog:
   title: JinyDrive Changelog
   subtitle: Major milestones, protocol upgrades, and platform enhancements across Server and Client apps.
   releases:
+  - version: 1.0.1
+    date: '2027-01-02'
+    title: Enterprise Zero-Data-Loss Hardening, Unified JinyDrive Hierarchy & Windows Standalone Explorer Parity
+    articles:
+    - category: ZERO DATA LOSS
+      title: 5-Layer Lossless Guard & Mass-Deletion Circuit Breaker
+      desc: Added a Mass-Deletion Circuit Breaker (halts auto-wipe if >=50 items & >=90% vanish or transient EACCES/EIO occurs), F_FULLFSYNC/FlushFileBuffers durability barriers, and safe local preservation on normal disconnect (~/JinyDrive & %USERPROFILE%\JinyDrive).
+    - category: EXPLORER & FINDER
+      title: Unified JinyDrive > Server > Share Hierarchy & Windows Standalone EXE Parity
+      desc: Unified macOS Finder (~/JinyDrive) and Windows File Explorer (right below OneDrive) into identical 3-level namespaces across both Windows Store MSIX and Standalone Setup.exe (including right-click timed offline pins & macOS .pages/.key/.numbers/.rtfd packages).
+    - category: REAL-TIME & ALIAS
+      title: WatchChanges Control-Plane Priority Queue & Virtual Server Alias Rename
+      desc: Coalesces CHANGE_NOTIFICATION bursts per share while prioritizing REVOKED, ACL_CHANGED, SHARE_OFFLINE, and live SERVER_RENAMED alias updates without changing OS hostnames.
+    - category: SECURITY & GLOBAL
+      title: Ed25519 Auto TLS Cert Rotation, Encrypted .jinydrive-handoff & 7-Language UI
+      desc: Added zero-touch Ed25519-attested TLS certificate rotation, PBKDF2-SHA256(600k)+AES-256-GCM encrypted .jinydrive-handoff migration (16 MiB bounded stream), 3-way conflict preservation, and 7-language native UI parity.
   - version: 1.0.0
-    date: '2026-04-01'
+    date: '2026-12-31'
     title: Official Multi-Platform Launch & 6-Tab GUI Server
     articles:
     - category: SERVER
@@ -487,7 +503,7 @@ start:
     bullets:
     - Launch JinyDrive Server and click Start in the Overview tab
     - Add any local or external SSD folder in the Shared Folders tab
-    - Generate a 120-second 6-digit PIN/QR code and enter it in JinyDrive Client
+    - Generate a 5-minute (300s) 6-digit PIN/QR code and enter it in JinyDrive Client
   - id: server-manual
     num: CHAPTER 2
     title: Server Operations (macOS & Windows)
@@ -532,7 +548,7 @@ support:
   - title: Direct Email Support
     body: Email us anytime at support@jiny.app. Please include your OS version (macOS/Windows/iOS/Android), app version (e.g. v1.0.0), and whether you are using the App Store or Standalone build.
   - title: Quick Troubleshooting Checklist
-    body: 1) Ensure JinyDrive Server shows Online on port 24860. 2) Verify Local Network permission is enabled on macOS/iOS. 3) If pairing PIN expires after 120 seconds, generate a fresh PIN in the Connected Devices tab.
+    body: 1) Ensure JinyDrive Server shows Online on port 24860. 2) Verify Local Network permission is enabled on macOS/iOS. 3) If pairing PIN expires after 5 minutes (300s), generate a fresh PIN in the Connected Devices tab.
   - title: License & Purchase Recovery
     body: App Store purchases restore automatically via Apple/Microsoft/Google accounts. For Standalone Hybrid Serial Keys, contact support@jiny.app with your purchase email for instant reissue.
 terms:

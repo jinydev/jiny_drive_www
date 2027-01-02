@@ -1,8 +1,8 @@
 title: "주요 기능"
 main:
   - title: "JinyDrive 핵심 기능 한눈에 보기"
-    url: "/feature.html"
+    url: "/ko/feature.html"
   - title: "멀티 서버 동기화 (맥1 ⇄ 윈도우1 ⇄ 맥2)"
-    url: "/multisync/"
+    url: "/ko/start/multisync/"
   - title: "가격 및 라이선스 정책"
-    url: "/pricing.html"
+    url: "/ko/pricing.html"

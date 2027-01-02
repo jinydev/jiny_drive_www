@@ -147,10 +147,28 @@
             <td class="jd-col-highlight">$0 (보유 Mac · PC · 외장 SSD 그대로 사용)</td>
           </tr>
           <tr>
-            <th scope="row">외장 SSD 보호 &amp; 보안</th>
-            <td>외부 데이터센터 보관</td>
-            <td>분리 시 동기화 오류 · 인증서 수동 관리</td>
-            <td class="jd-col-highlight">100% 내 디스크 · OFFLINE_VOLUME 보호 · QUIC+TLS 1.3</td>
+            <th scope="row">5중 무손실 데이터 보호 (Zero Data Loss)</th>
+            <td>외부 데이터센터 의존 · 동기화 삭제 전파 위험</td>
+            <td>무음 덮어쓰기(LWW) · 외장 SSD 분리 시 대량 삭제 오류</td>
+            <td class="jd-col-highlight">대량 삭제 보호 회로(≥50·90%) · <code>baseRevision</code> 낙관적 잠금 충돌 분기 · <code>F_FULLFSYNC</code>/<code>FlushFileBuffers</code> · 연결 해제 시 로컬 안전 보존</td>
+          </tr>
+          <tr>
+            <th scope="row">실시간 푸시 &amp; 원격 보안 통제</th>
+            <td>외부 클라우드 경유 지연 · 서버 측 복호화 가능</td>
+            <td>폴링 지연 · 마운트 먹통 · 분실 기기 원격 삭제 불가</td>
+            <td class="jd-col-highlight">실시간 <code>WatchChanges</code> 푸시 + 제어 평면 우선 큐(<code>REVOKED</code>·<code>ACL_CHANGED</code> 0지연 차단) · Ed25519 무중단 TLS 인증서 순환</td>
+          </tr>
+          <tr>
+            <th scope="row">macOS ↔ Windows 크로스 OS 호환성</th>
+            <td>패키지·한글 NFD 충돌 빈번</td>
+            <td>한글 자모 분리 · <code>.pages</code>/<code>.key</code> 손상 · 예약 파일명 오류</td>
+            <td class="jd-col-highlight">macOS 패키지(<code>.pages</code>·<code>.key</code>·<code>.numbers</code>·<code>.rtfd</code>) 완전 지원 · NFC 정규화 · Windows 예약명 검증 · 가상 별칭 실시간 변경</td>
+          </tr>
+          <tr>
+            <th scope="row">배포 유연성 · PC 이전 · 다국어</th>
+            <td>클라우드 종속 (계정 이동 불편)</td>
+            <td>OS/장비 종속 · 설정 수동 재구성</td>
+            <td class="jd-col-highlight">Store(MSIX·App Store) &amp; 독립형(EXE·DMG) 모두 탐색기·Finder 완전 통합 · 암호화 <code>.jinydrive-handoff</code> 이전 · 7개 언어 네이티브 UI</td>
           </tr>
         </tbody>
       </table>

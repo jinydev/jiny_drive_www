@@ -53,9 +53,9 @@ GUI 컨트롤러와 백그라운드 콘솔 데몬을 분리 설계해, 대시보
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
-- **QUIC + TLS 1.3 (`Network.framework`):** ALPN `jinydrive-v1`, 60초 유휴 타임아웃, 최대 **128개 동시 연결**을 지원합니다.
-- **기본 고정 포트 `24860` & Bonjour 자동 광고:** 설정 포트가 `0`(기본값)이면 UDP **`24860`**을 우선 바인딩하고 점유 시 OS 동적 포트로 자동 폴백합니다. 동시에 Apple Bonjour mDNS(`_jinydrive._udp`)로 동일 Wi-Fi 내 macOS·Windows·iOS·Android 클라이언트에 서버를 자동 노출합니다.
-- **무팝업 격리 TLS 키체인:** macOS 로그인 키체인을 전혀 건드리지 않고 앱 데이터 폴더(`0700`) 내부에 전용 격리 키체인(`identity/jinydrive_tls.keychain-db`, `0600`)과 순수 Swift 생성 **ECDSA P-256** X.509v3 자체 서명 인증서(10년 유효)를 보관합니다. `SecKeychainSetUserInteractionAllowed(false)` 및 **60초 주기 Keepalive 잠금 해제**로 macOS 기본 5분 키체인 잠금이나 암호 팝업 없이 무인 가동합니다.
+- **단일 포트 `24860` 듀얼 리스너 (`QUIC_TLS + TCP_TLS`):** ALPN `jinydrive-v1`, 미인증 15초 / 인증 300초 유휴 타임아웃, 최대 **128개 동시 연결** 및 `WatchChanges` 제어 평면 우선 큐를 지원합니다.
+- **3중 LAN 자동 탐색:** 설정 포트가 `0`(기본값)이면 **`24860`**을 우선 바인딩하고 점유 시 OS 동적 포트로 폴백합니다. Apple Bonjour mDNS(`_jinydrive._udp` + `_jinydrive._tcp`)와 UDP `24861` 멀티캐스트/브로드캐스트 비콘·프로브 응답기로 동일 Wi-Fi의 macOS·Windows·iOS·Android 클라이언트에 즉시 노출합니다.
+- **무팝업 자가 치유 격리 TLS 키체인:** macOS 로그인 키체인을 전혀 건드리지 않고 앱 데이터 폴더(`0700`) 내부에 전용 격리 키체인(`identity/jinydrive_tls.keychain-db`, `0600`)과 순수 Swift 생성 **ECDSA P-256** X.509v3 자체 서명 인증서(10년 유효, 만료 7일 전 자동 갱신)를 보관합니다. `lockInterval = INT32_MAX`로 자동 잠금을 해제하고 60초 Keepalive를 유지하며, 원본 개인키(`jinydrive_tls_p256.key`)로 앱 업데이트·CDHash 변경 시에도 동일 지문을 유지한 채 키체인을 자가 복구합니다.
 
 </div>
 </div>
@@ -118,7 +118,7 @@ GUI 컨트롤러와 백그라운드 콘솔 데몬을 분리 설계해, 대시보
 
 <article class="jd-doc-article" markdown="1">
 
-### 2단계: 서버 이름 · 포트 · 운영 정책 설정 (`설정` 탭)
+### 2단계: 가상 서버 별칭 · 포트 · 운영 정책 설정 (`개요` / `설정` 탭)
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
@@ -126,8 +126,8 @@ GUI 컨트롤러와 백그라운드 콘솔 데몬을 분리 설계해, 대시보
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
-1. 좌측 사이드바에서 **`설정`** 탭을 엽니다.
-2. **서버 이름**에 클라이언트에서 알아보기 쉬운 고유 이름(예: `맥1`, `작업실 Mac mini`)을 입력합니다.
+1. **`개요`** 탭 상단의 **`별칭 변경`** 버튼 또는 좌측 **`설정`** 탭을 엽니다.
+2. **가상 드라이브 공유 별칭(서버 이름)**에 클라이언트에서 알아보기 쉬운 고유 이름(예: `맥1`, `작업실 Mac mini`)을 입력합니다. **실제 macOS 컴퓨터 이름(호스트명)은 변경되지 않으며**, 변경 즉시 Bonjour·LAN 비콘 및 **`SERVER_RENAMED`** 실시간 푸시를 통해 연결된 모든 Mac/Windows 탐색기에 중복 폴더 없이 즉시 반영됩니다.
 3. **수신 포트**는 기본값 `0`(= `24860` 자동 우선)으로 두거나, 공유기 포트포워딩·멀티 서버 구성을 위해 `1024~65535` 사이의 고정 포트를 지정합니다.
 4. 필요에 따라 **로그인 시 자동 시작**, **절전 정책**, **파일 삭제 정책**, **외부 망 업로드 대역폭 제한**을 선택하고 하단 **`변경사항 저장`**을 누릅니다(*실행 중 포트 변경 시 새 포트로 자동 재시작*).
 
@@ -232,7 +232,7 @@ GUI 컨트롤러와 백그라운드 콘솔 데몬을 분리 설계해, 대시보
 
 | 탭 | 주요 확인 정보 및 조작 기능 |
 | :--- | :--- |
-| **1. 개요** | `실행` / `정지` / `재시작`, PID 배지, 업타임, 4개 KPI(공유 폴더, 등록 기기/활성 세션, 다운로드·업로드 속도, 절전 보호 상태), 아키텍처(`arm64`/`x86_64`), macOS 버전, LAN IP, 실행 바이너리 경로, IPC 소켓 경로, `Server ID` |
+| **1. 개요** | `실행` / `정지` / `재시작`, **가상 별칭 변경 (`SERVER_RENAMED` 실시간 전파)**, PID 배지, 업타임, 4개 KPI(공유 폴더, 등록 기기/활성 세션, 다운로드·업로드 속도, 절전 보호 상태), 아키텍처(`arm64`/`x86_64`), macOS 버전, LAN IP, 실행 바이너리 경로, IPC 소켓 경로, `Server ID` |
 | **2. 공유 폴더** | `공유 폴더 지정`, 상태 배지(`ONLINE` / `OFFLINE_VOLUME (보호 중)` / `INDEXING`), 항목 수·용량·백그라운드 해싱 진행률(%), Finder에서 열기, `별칭 변경`, `재인덱싱`, 공유 해제 |
 | **3. 연결 기기 & 권한** | `새 기기 연결 (QR/PIN)` 발급 시트, 승인 대기 요청 `승인`/`거절`, 기기별 연결 경로 배지(`LAN`/`P2P`/`Relay`/`오프라인`/`회수됨`), 공유 폴더별 `접근 차단`·`읽기 전용`·`읽기/쓰기` ACL 매트릭스, `접근 회수 (Revoke)` |
 | **4. 콘솔 모니터** | 데몬 연결 상태(`PID`), 로그 파일 경로, 색상 구분 실시간 로그(`[ERROR]`/`[WARN]`/`[AUTH]`, 최근 250줄), `로그 복사`, `로그 파일 보기`, 터미널 CLI 가이드 |
@@ -300,10 +300,10 @@ jinydrive-serverd approve <request-id>
 - **기본 데이터 폴더:** `~/Library/Application Support/JinyDriveServer`
   - `jinydrive_meta.sqlite` (SQLite WAL + FTS5 메타데이터 DB)
   - `settings.json` (서버 설정)
-  - `identity/` (`server_ed25519.key`, `jinydrive_tls.keychain-db`, `jinydrive_tls.pass`, `jinydrive_tls.cer`)
-  - `server.log`, `server.pid`, `control.sock`, `staging/`, `thumbnails/`
+  - `identity/` (`server_ed25519.key`, `jinydrive_tls_p256.key`, `jinydrive_tls.keychain-db`, `jinydrive_tls.pass`, `jinydrive_tls.cer`)
+  - `server.log`, `server.pid`, `control.sock`, `staging/`, `thumbnails/` (시작 직후 및 **30분 주기 백그라운드 GC**로 만료 `.part`·30일 경과 `.jinydrive_trash`·`change_log` 자동 정리)
 - **로그인 시 자동 시작 주의사항:** `SMAppService` 기반 로그인 자동 시작은 반드시 **`JinyDriveServer.app` 앱 번들**로 실행한 환경에서 활성화됩니다.
-- **포트 충돌 자동 대응:** 기본 포트 `24860`이 다른 프로세스에서 사용 중이면 OS 가용 포트로 자동 전환되며, 변경된 포트 번호는 Bonjour(`_jinydrive._udp`)를 통해 클라이언트에 자동 전달됩니다.
+- **포트 충돌 자동 대응:** 기본 포트 `24860`이 다른 프로세스에서 사용 중이면 OS 가용 포트로 자동 전환되며, 변경된 포트 번호는 Bonjour(`_jinydrive._udp`/`_jinydrive._tcp`)와 UDP `24861`을 통해 클라이언트에 자동 전달됩니다.
 
 </div>
 

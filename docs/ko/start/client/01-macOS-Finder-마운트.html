@@ -1536,7 +1536,7 @@
     </ol>
 
     <blockquote>
-      <p><strong>자동 연결 이전:</strong> 이전 테스트 경로나 구버전 앱에서 연결해 둔 서버 정보가 있는 경우, <code class="language-plaintext highlighter-rouge">/Applications/JinyDrive.app</code> 실행 시 기존 서버 프로필·오프라인 유지 정책이 자동으로 이전되고 Finder 사이드바에 마운트됩니다.</p>
+      <p><strong>암호화 마이그레이션(<code class="language-plaintext highlighter-rouge">.jinydrive-handoff</code>) &amp; 자동 연결 이전:</strong> 새 Mac으로 교체하거나 개발/스토어 버전을 전환할 때, <code class="language-plaintext highlighter-rouge">캐시 및 설정 → 연결 정보 내보내기</code>로 <strong>PBKDF2-HMAC-SHA256(600,000회) + AES-256-GCM</strong> 암호화된 <code class="language-plaintext highlighter-rouge">.jinydrive-handoff</code> 파일을 저장해 새 기기에서 더블클릭하면 Ed25519 신원·서버 목록·TLS 핀·오프라인 핀 정책이 재페어링 없이 그대로 복원됩니다.</p>
     </blockquote>
 
   </div>
@@ -1568,9 +1568,9 @@
 <div class="jd-doc-article-body">
 
         <ul>
-          <li>서버 페어링이 완료되면 <code class="language-plaintext highlighter-rouge">~/Library/CloudStorage/JinyDrive-&lt;서버이름&gt;</code> 경로에 클라우드 드라이브가 마운트되고 Finder 좌측 <strong><code class="language-plaintext highlighter-rouge">위치</code></strong> 섹션에 즉시 표시됩니다.</li>
-          <li>Finder에서 새 폴더 생성, 파일 복사·드래그·편집·이름 변경·이동·삭제를 수행하면 서버 원본 폴더에 실시간 양방향 동기화됩니다.</li>
-          <li>클라우드 전용(플레이스홀더) 파일에는 구름 아이콘이 표시되며, 더블클릭하거나 미리보기(Quick Look)를 열면 1MB 청크로 즉시 스트리밍 다운로드됩니다.</li>
+          <li><strong>통합 Finder 도메인 (<code class="language-plaintext highlighter-rouge">JinyDrive &gt; 서버 이름 &gt; 공유 폴더 &gt; 하위 폴더</code>):</strong> 서버 페어링이 완료되면 Finder 좌측 <strong><code class="language-plaintext highlighter-rouge">위치</code></strong>에 단일 통합 <strong><code class="language-plaintext highlighter-rouge">JinyDrive</code></strong> 드라이브가 마운트되고, 그 하위에 연결된 모든 서버와 공유 폴더가 Windows 탐색기와 1:1 동일한 계층으로 정렬됩니다.</li>
+          <li>Finder에서 새 폴더 생성, 파일 복사·드래그·편집·이름 변경·이동·삭제 및 <strong>macOS 패키지(<code class="language-plaintext highlighter-rouge">.pages</code>, <code class="language-plaintext highlighter-rouge">.key</code>, <code class="language-plaintext highlighter-rouge">.numbers</code>, <code class="language-plaintext highlighter-rouge">.rtfd</code>)</strong> 작업을 수행하면 서버 원본 폴더에 실시간 양방향 동기화됩니다.</li>
+          <li>클라우드 전용(플레이스홀더) 파일에는 구름 아이콘이 표시되며, 더블클릭하거나 미리보기(Quick Look)를 열면 1MB 청크 SHA-256 검증을 거쳐 즉시 스트리밍 다운로드됩니다.</li>
         </ul>
 
       </div>
@@ -1588,12 +1588,12 @@
 </figure>
 <div class="jd-doc-article-body">
 
-        <p><code class="language-plaintext highlighter-rouge">~/Library/CloudStorage/JinyDrive-...</code>처럼 긴 시스템 경로 대신, OneDrive의 <code class="language-plaintext highlighter-rouge">~/OneDrive</code>와 동일하게 사용자 홈 폴더에 <strong><code class="language-plaintext highlighter-rouge">~/JinyDrive</code></strong>가 자동 구성됩니다.</p>
+        <p><code class="language-plaintext highlighter-rouge">~/Library/CloudStorage/JinyDrive-...</code>처럼 긴 시스템 경로 대신, OneDrive의 <code class="language-plaintext highlighter-rouge">~/OneDrive</code>와 동일하게 사용자 홈 폴더에 통합 <strong><code class="language-plaintext highlighter-rouge">~/JinyDrive</code></strong> 루트 링크가 자동 구성됩니다.</p>
 
         <ul>
-          <li><strong>서버 연결 시 (일반 폴더처럼 사용):</strong> 단일 서버는 <code class="language-plaintext highlighter-rouge">~/JinyDrive</code>로 즉시 연결되며(복수 서버는 <code class="language-plaintext highlighter-rouge">~/JinyDrive/&lt;서버이름&gt;</code>), Finder·터미널(<code class="language-plaintext highlighter-rouge">zsh</code>)·VS Code·Xcode에서 일반 폴더처럼 열기·수정·이동·삭제를 자유롭게 수행합니다.</li>
-          <li><strong>서버 연결 해제 시 안전 보존:</strong> 연결을 해제해도 <code class="language-plaintext highlighter-rouge">~/JinyDrive</code>가 사라지지 않고 <strong>실제 일반 로컬 폴더</strong>로 자동 전환되어, 미업로드 수정 파일과 다운로드되어 있던 작업 파일이 원래 구조 그대로 보존됩니다(<em>원격 <code class="language-plaintext highlighter-rouge">REVOKED</code> 회수 시에는 보안 정책상 자동 삭제</em>).</li>
-          <li><strong>서버 재연결 시 안전 공존:</strong> <code class="language-plaintext highlighter-rouge">~/JinyDrive</code>에 보존된 로컬 파일이 남아 있으면 절대 덮어쓰지 않고 내부에 <code class="language-plaintext highlighter-rouge">&lt;서버이름&gt;</code> 라이브 드라이브 링크를 나란히 추가합니다.</li>
+          <li><strong>서버 연결 &amp; 실시간 별칭 변경 (<code class="language-plaintext highlighter-rouge">SERVER_RENAMED</code>):</strong> 연결된 서버는 <code class="language-plaintext highlighter-rouge">~/JinyDrive/&lt;서버이름&gt;/&lt;공유폴더&gt;</code> 경로로 바로 열리며, 서버에서 가상 별칭을 변경해도 통합 루트 심볼릭 링크가 깨지지 않고 <code class="language-plaintext highlighter-rouge">&lt;서버이름&gt;</code> 폴더명만 즉시 갱신됩니다.</li>
+          <li><strong>서버 연결 해제 시 안전 보존:</strong> 연결을 해제해도 로컬에 다운로드·수정하던 파일이 <code class="language-plaintext highlighter-rouge">~/JinyDrive</code> 일반 로컬 폴더에 원래 구조 그대로 안전 보존됩니다(<em>원격 <code class="language-plaintext highlighter-rouge">REVOKED</code> 회수 시에는 보안 정책상 자동 삭제</em>).</li>
+          <li><strong>서버 재연결 시 안전 공존:</strong> <code class="language-plaintext highlighter-rouge">~/JinyDrive</code>에 보존된 로컬 파일이 남아 있으면 절대 덮어쓰지 않고 안전하게 공존합니다.</li>
         </ul>
 
       </div>

@@ -1579,12 +1579,57 @@ jinydrive-cli shares <span class="s2">"윈도우1"</span>
 
     <div class="jd-doc-article-wide">
 
-      <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 3. 서버 간 양방향 동기화 실행 (macOS ⇄ Windows 완전 호환)</span>
+      <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 3. 서버 간 양방향 동기화 실행 (macOS ⇄ Windows 완전 호환, 3-way 충돌 보존)</span>
 jinydrive-cli sync-servers <span class="s2">"맥1"</span> &lt;맥1_공유ID&gt; <span class="s2">"윈도우1"</span> &lt;윈도우1_공유ID&gt; <span class="nt">--bidirectional</span>
 
-<span class="c"># 4. 단방향 백업 실행 (야간 크론/작업 스케줄러 연동 추천)</span>
+<span class="c"># 4. 단방향 백업 실행 (덮어쓰기 전 대상 자동 백업 · 야간 크론/작업 스케줄러 추천)</span>
 jinydrive-cli sync-servers <span class="s2">"맥1"</span> &lt;맥1_공유ID&gt; <span class="s2">"맥2"</span> &lt;맥2_공유ID&gt; <span class="nt">--one-way</span>
 </code></pre></div>      </div>
+
+    </div>
+
+  </article>
+
+  <article class="jd-doc-article">
+
+    <h3 id="lan-------jinydrive-handoff-">LAN 탐색 · 오프라인 핀 · 암호화 마이그레이션(<code class="language-plaintext highlighter-rouge">.jinydrive-handoff</code>) 명령어</h3>
+
+    <div class="jd-doc-article-wide">
+
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align: left">명령어</th>
+            <th style="text-align: left">설명</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-cli discover</code></td>
+            <td style="text-align: left">동일 LAN의 JinyDrive 서버를 mDNS + UDP <code class="language-plaintext highlighter-rouge">24861</code> 프로브로 즉시 탐색</td>
+          </tr>
+          <tr>
+            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-cli pin &lt;서버&gt; &lt;공유ID&gt; &lt;항목ID&gt; [--days 7]</code></td>
+            <td style="text-align: left">지정 항목을 기간 지정(또는 무기한) 오프라인 로컬 유지 대상으로 고정</td>
+          </tr>
+          <tr>
+            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-cli unpin</code> / <code class="language-plaintext highlighter-rouge">expire-pins</code> / <code class="language-plaintext highlighter-rouge">evict</code></td>
+            <td style="text-align: left">오프라인 유지 해제, 만료 항목 즉시 정리 및 미고정 로컬 캐시 비우기</td>
+          </tr>
+          <tr>
+            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-cli handoff-export &lt;출력.jinydrive-handoff&gt;</code></td>
+            <td style="text-align: left">Ed25519 신원·서버 목록·TLS 핀을 암호화(PBKDF2 600k + AES-256-GCM) 내보내기</td>
+          </tr>
+          <tr>
+            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-cli handoff-import &lt;파일.jinydrive-handoff&gt;</code></td>
+            <td style="text-align: left">암호화된 <code class="language-plaintext highlighter-rouge">.jinydrive-handoff</code> 패키지로 새 PC에 재페어링 없이 연결 정보 복원</td>
+          </tr>
+          <tr>
+            <td style="text-align: left"><code class="language-plaintext highlighter-rouge">jinydrive-cli disconnect &lt;서버&gt;</code></td>
+            <td style="text-align: left">서버에 <code class="language-plaintext highlighter-rouge">UnpairDevice</code> 전송 후 안전 연결 해제 (로컬 작업 파일 보존)</td>
+          </tr>
+        </tbody>
+      </table>
 
     </div>
 

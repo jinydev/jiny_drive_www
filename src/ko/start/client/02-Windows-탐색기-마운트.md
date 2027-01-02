@@ -5,34 +5,35 @@ title: "3.2 Windows 파일 탐색기 Cloud Files 마운트"
 
 # 3.2 Windows 파일 탐색기 Cloud Files 마운트
 
-Windows용 **JinyDrive Client (Microsoft Store MSIX)**는 Microsoft OneDrive와 동일한 Windows 10/11 공식 **Cloud Files API (`cldapi.dll` + `StorageProviderSyncRootManager`)**를 사용해 별도의 가상 드라이브 드라이버 없이 파일 탐색기에 네이티브 통합됩니다.
+Windows용 **JinyDrive Client (Microsoft Store MSIX · 독립 설치판 `Setup.exe` 모두 지원)**는 Microsoft OneDrive와 동일한 Windows 10/11 공식 **Cloud Files API (`cldapi.dll`)**를 사용해 별도의 커널 드라이버 없이 파일 탐색기에 네이티브 통합됩니다.
 
 <section class="jd-doc-section" markdown="1">
 
-## 1. Microsoft Store MSIX 설치 및 탐색기 자동 마운트
+## 1. Store MSIX · 독립 설치판(`.exe`) 모두 완벽 탐색기 통합
 
 <figure class="jd-doc-section-media">
-<img src="{{ '/assets/img/visuals/2d/2d_windows_server.jpg' | relative_url }}" alt="Windows Microsoft Store MSIX 설치 및 windows.cloudFiles 확장 자동 등록" loading="lazy">
+<img src="{{ '/assets/img/visuals/2d/2d_windows_server.jpg' | relative_url }}" alt="Windows Microsoft Store MSIX 및 독립 설치판 EXE 모두 Cloud Files 탐색기 마운트 지원" loading="lazy">
 </figure>
 
 <div class="jd-doc-section-intro" markdown="1">
 
-MSIX 패키지 매니페스트(`windows.cloudFiles`)가 OS 수준에서 클라우드 파일 공급자를 자동 등록하므로, 추가 설정 없이 서버 페어링 즉시 Windows 파일 탐색기에 드라이브가 나타납니다.
+Microsoft Store(MSIX)는 `StorageProviderSyncRootManager`로, 직접 다운로드하는 독립 설치판(`Setup.exe`)은 언패키지 **`CfRegisterSyncRoot`** + 비관리자 `HKCU` Shell Namespace 확장으로 동작해 **두 배포판 모두 동일한 탐색기 드라이브·우클릭 메뉴·기간 지정 오프라인 핀**을 제공합니다.
 
 </div>
 
 <article class="jd-doc-article" markdown="1">
 
-### 탐색기 좌측 사이드바 독립 등록 (`%USERPROFILE%\JinyDrive`)
+### 탐색기 OneDrive 바로 아래 통합 등록 (`%USERPROFILE%\JinyDrive`)
 
 <div class="jd-doc-article-grid">
 <figure class="jd-doc-article-media">
-<img src="{{ '/assets/img/visuals/2d/2d_explorer_mount.jpg' | relative_url }}" alt="Windows 파일 탐색기 좌측에 서버별 Sync Root 독립 등록" loading="lazy">
+<img src="{{ '/assets/img/visuals/2d/2d_explorer_mount.jpg' | relative_url }}" alt="Windows 파일 탐색기 좌측 OneDrive 바로 아래 통합 JinyDrive 마운트" loading="lazy">
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
-- **서버별 독립 Sync Root:** 페어링된 서버마다 `%USERPROFILE%\JinyDrive\<서버이름>` 경로가 Sync Root로 등록되어 탐색기 좌측 탐색 창에 **`JinyDrive - 맥1`**, **`JinyDrive - 윈도우1`**이 독립 표시됩니다.
-- **표준 Windows 경로 호환:** Microsoft Office, Adobe Creative Cloud, VS Code, PowerShell 등 모든 Windows 앱에서 일반 폴더 경로와 동일하게 열고 저장할 수 있습니다.
+- **통합 3단계 계층 (`JinyDrive > 서버 이름 > 공유 폴더 > 하위 폴더`):** 탐색기 좌측 창에서 **OneDrive 바로 아래**(`SortOrderIndex = 0x43`, 관리자 권한 불필요)에 단일 **`JinyDrive`** 항목이 등록되며, 하위에 각 서버(`%USERPROFILE%\JinyDrive\<서버이름>\<공유폴더>`)가 macOS Finder와 1:1 동일한 구조로 표시됩니다.
+- **실시간 가상 별칭 & 공유 폴더 이름 변경 반영:** 서버 별칭이나 공유 폴더 이름이 바뀌면(`SERVER_RENAMED`) 중복 폴더를 만들지 않고 로컬 동기화 루트·스냅샷 경로를 안전하게 자동 이전합니다.
+- **표준 Windows 경로 호환:** Microsoft Office, Adobe Creative Cloud, VS Code, PowerShell 등 모든 Windows 앱에서 일반 폴더와 동일하게 열고 저장할 수 있습니다.
 
 </div>
 </div>
@@ -135,8 +136,9 @@ Windows 탐색기 우클릭 메뉴에서 오프라인 보관과 공간 확보를
 </figure>
 <div class="jd-doc-article-body" markdown="1">
 
-- **탐색기 우클릭 제어:** 파일이나 폴더를 우클릭해 **`이 장치에 항상 유지`**(로컬 고정) 또는 **`공간 확보`**(클라우드 전용 복귀)를 바로 실행할 수 있습니다.
-- **깔끔한 Sync Root 해제:** 사용자가 연결을 해제(`UnpairDevice`)하거나 서버 관리자가 접근을 회수(`REVOKED`)하면 `StorageProviderSyncRootManager.Unregister`가 호출되어 탐색기 좌측 잔여 항목 없이 즉시 정리됩니다.
+- **탐색기 우클릭 계층 컨텍스트 메뉴 (MSIX · 독립형 EXE 모두):** `%USERPROFILE%\JinyDrive` 내부 파일·폴더 우클릭 시 AQS 필터로 범위가 격리된 전용 **`JinyDrive`** 하위 메뉴가 표시되어 **`항상 이 기기에 유지`**, **`일정 기간 유지(24시간·7일·30일·90일)`**, **`클라우드 전용으로 전환(공간 확보)`**, **`지금 동기화`**를 원클릭 실행할 수 있습니다(15초 주기 만료 스위퍼 자동 공간 회수).
+- **안전 연결 해제 로컬 보존 vs 원격 `REVOKED` 삭제:** 사용자가 직접 연결을 해제(`UnpairDevice`)하면 Sync Root만 해제되고 **로컬에 다운로드·수정하던 파일은 `%USERPROFILE%\JinyDrive`에 그대로 안전 보존**됩니다(다른 활성 서버의 Sync Root 폴더는 `.jinydrive_syncroot` 마커 및 CfApi `SyncRootIdentity` 검증으로 절대 침범하지 않음). 반면 서버 관리자가 분실 기기를 원격 회수(`REVOKED`)하면 보안 정책에 따라 Sync Root와 로컬 캐시를 즉시 삭제합니다.
+- **암호화 마이그레이션 (`.jinydrive-handoff`):** `캐시 및 설정`에서 암호화된 `.jinydrive-handoff` 파일(PBKDF2-SHA256 600,000회 + AES-256-GCM, 16 MiB 스트림 제한)로 내보내면 새 PC나 MSIX↔독립형 전환 시 재페어링 없이 모든 서버 연결을 복원합니다.
 
 </div>
 </div>
